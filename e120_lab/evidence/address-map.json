@@ -1,0 +1,115 @@
+{
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "objdump_version": "GNU objdump (GNU Binutils) 2.47.50.20260923",
+  "objdump_sha256": "83c3738c02c8cae5b556586cf71bd01c5a00406b53a8a3df5cc39b0103f43629",
+  "flat_base": "0x60021020",
+  "windows": [
+    {
+      "name": "descriptor-selector",
+      "start": "0x604b8f1a",
+      "stop_exclusive": "0x604b922d",
+      "code_sha256": "cb081194f2fc70862e38a83879315ebbe8565da62a45578e34add01762330cd7",
+      "listing_sha256": "40fd65c5030b8c80f829b2691c0dd8c4e6e2367f7f81dbe9a3a41121ec16dece"
+    },
+    {
+      "name": "generic-hsl-builder",
+      "start": "0x604b93d8",
+      "stop_exclusive": "0x604b9738",
+      "code_sha256": "e6246bfbb18ff0ef08c6488dc60da8e50a59a2c2030103e42476dfc8e906e86f",
+      "listing_sha256": "038f4da424968f57d99045be2f9e1fae64437cdcb38a3a2227097ff2c4c043e3"
+    },
+    {
+      "name": "hsl-selector",
+      "start": "0x604b974d",
+      "stop_exclusive": "0x604b97f8",
+      "code_sha256": "e2428e9b8d6bc1ac0932ce81163f8eaab84635d373870a1e6f58b20c48c15c48",
+      "listing_sha256": "be1177c0081220063f43d067b1517de76db28702189e08a8d12b42077aca6e2f"
+    },
+    {
+      "name": "coefficient-writer",
+      "start": "0x604790a2",
+      "stop_exclusive": "0x6047927a",
+      "code_sha256": "b7a466113ee71fd0f5919b1859cb4abd0f0b8cc12fda5c4ba20a6f4f5635c7df",
+      "listing_sha256": "64fc11307105502d346f31093520ba53919bf00b7f38e26b39dc38dbfef33523"
+    }
+  ],
+  "section_descriptor_rows": [
+    {
+      "descriptor_address": "0x60026cd0",
+      "words": [
+        "0x60130000",
+        "0x4040f000",
+        "0x60130000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026cdc",
+      "words": [
+        "0x60210000",
+        "0x404ef000",
+        "0x60210000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026ce8",
+      "words": [
+        "0x603f0000",
+        "0x406cf000",
+        "0x603f0000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026cf4",
+      "words": [
+        "0x60673000",
+        "0x40952000",
+        "0x60673000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026d00",
+      "words": [
+        "0x60e10000",
+        "0x410ef000",
+        "0x60e10000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026d0c",
+      "words": [
+        "0x61010000",
+        "0x412ef000",
+        "0x61010000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026d18",
+      "words": [
+        "0x61100000",
+        "0x413df000",
+        "0x61100000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    },
+    {
+      "descriptor_address": "0x60026d24",
+      "words": [
+        "0x61104000",
+        "0x413e3000",
+        "0x61104000"
+      ],
+      "source_offset_equals_flat_destination_offset": true
+    }
+  ],
+  "limitations": [
+    "Static descriptor relationship supports this flat analysis mapping; native loader not replayed.",
+    "GNU objdump labels some multiply instructions udf00; the pinned simulator names these mulq.",
+    "Generated listings contain vendor code and remain local, excluded from Git."
+  ]
+}

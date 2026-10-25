@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-25",
+  "authorization": "User explicitly permitted official stock firmware downloads; camera access and flashing remain excluded.",
+  "official_support_page": "https://support.jp.omsystem.com/en/support/imsg/digicamera/download/software/firm/e1/",
+  "inputs": [
+    {
+      "catalog": {
+        "maker_code": "OLY",
+        "model_name": "E-M10 Mark II",
+        "model_id": "1200",
+        "hardware_kind": "E",
+        "version": "1400",
+        "file_name": "OLY_E_120_1400_0000_0000.BIN",
+        "file_size": "69599232",
+        "up_date": "2019/3/7",
+        "comment": "For more information about the improved features on this camera, click the \"Details\" button.",
+        "detail_url": "https://dl01.om-digitalsolutions.net/ww/ud2/ENU/0001/1200/index04a.html",
+        "extension_comment": "",
+        "url_without_temporary_signature": "https://dl01.om-digitalsolutions.net/OMDS/FIRMWARES/0001/1200/OLY_E_120_1400_0000_0000.BIN",
+        "signature_query_keys": [
+          "Expires",
+          "Signature",
+          "Key-Pair-Id"
+        ],
+        "network_catalog_query": true,
+        "source_response": null,
+        "reported_installed_version": "00001000",
+        "catalog_endpoint": "https://fw01.om-digitalsolutions.net/ww_inform/fcache.do",
+        "camera_accessed": false,
+        "download": {
+          "bytes": 69599232,
+          "sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052"
+        }
+      },
+      "catalog_summary_sha256": "b0f72b5c6c62fcd311d68c3f57a881890227b47df3bdb187cacb8cc44d6a977a"
+    },
+    {
+      "catalog": {
+        "maker_code": "OLY",
+        "model_name": "PEN-F",
+        "model_id": "1220",
+        "hardware_kind": "E",
+        "version": "3101",
+        "file_name": "OLY_E_122_3101_0000_0000.BIN",
+        "file_size": "87031808",
+        "up_date": "2020/1/28",
+        "comment": "For more information about the improved features on this camera, click the \"Details\" button.",
+        "detail_url": "https://dl01.om-digitalsolutions.net/ww/ud2/ENU/0001/1220/index31a.html",
+        "extension_comment": "",
+        "url_without_temporary_signature": "https://dl01.om-digitalsolutions.net/OMDS/FIRMWARES/0001/1220/OLY_E_122_3101_0000_0000.BIN",
+        "signature_query_keys": [
+          "Expires",
+          "Signature",
+          "Key-Pair-Id"
+        ],
+        "network_catalog_query": true,
+        "source_response": null,
+        "reported_installed_version": "00001000",
+        "catalog_endpoint": "https://fw01.om-digitalsolutions.net/ww_inform/fcache.do",
+        "camera_accessed": false,
+        "download": {
+          "bytes": 87031808,
+          "sha256": "77398610b379f80238117f31a6d5bbf65d608b49ec563666c64d84367e969f2c"
+        }
+      },
+      "catalog_summary_sha256": "9291a2988bb39ca7b8ef677729b767e8c6deccf94de03bf436f45f9f3cb74400"
+    }
+  ],
+  "e120_container_checks": {
+    "input_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+    "roundtrip_identical": true,
+    "e120_hsl_support_proven": false
+  },
+  "components": [
+    {
+      "index": 0,
+      "payload_size": 21364672,
+      "model_bytes": "1200",
+      "version_raw_le_u16": "0x1400",
+      "kind": "0x100",
+      "header_address": "0x40300000",
+      "decoded_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+      "checksum_valid": true
+    },
+    {
+      "index": 1,
+      "payload_size": 27262912,
+      "model_bytes": "1200",
+      "version_raw_le_u16": "0x100",
+      "kind": "0x101",
+      "header_address": "0x41760000",
+      "decoded_sha256": "9060299579236c099ec3f318d186cddab004f27eb373b1e6da75e72c4e08179b",
+      "checksum_valid": true
+    },
+    {
+      "index": 2,
+      "payload_size": 20971456,
+      "model_bytes": "1200",
+      "version_raw_le_u16": "0x1000",
+      "kind": "0x106",
+      "header_address": "0x43160000",
+      "decoded_sha256": "5666caec18c928175d09244fe7f48f061fde3f118b113fe6d81e40afd2e6e64c",
+      "checksum_valid": true
+    }
+  ],
+  "camera_installed_version": "unknown; catalogue requests used a placeholder installed version, not a camera read",
+  "vendor_download_authentication": "HTTPS from official catalogue and CDN; exact full-file matches to independently pinned upstream inventory",
+  "signature_limit": "No standalone vendor digital signature verification was available; additive checksums are not authenticity signatures",
+  "direct_unsigned_url_result": "HTTP 403; standard official catalogue supplied the temporary download URL",
+  "signed_urls_committed": false,
+  "firmware_committed": false,
+  "camera_accessed": false
+}

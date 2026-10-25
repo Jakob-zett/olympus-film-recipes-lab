@@ -1,8 +1,10 @@
 # E120: technischer Befund und Arbeitsplan
 
 Quellenstand: Upstream `539fcf1`, lokal gelesen am 25.10.2026.
-Alle Angaben zu echten Firmwaredateien unten stammen aus dem Repository;
-die zugehörigen Binärdateien lagen in dieser Untersuchung nicht vor.
+Die erste Etappe verwendete nur das Repository. Nach ausdrücklicher Freigabe
+wurden E120 1.4 und PEN-F 3101 offiziell bezogen und lokal vollständig geprüft.
+Für E120 1.3 und historische modifizierte Dateien bleiben die Angaben reine
+Upstream-Evidenz. Der aktuelle [native PoC](NATIVE-POC.md) ergänzt diese Befunde.
 
 ## Vorhandene E-M10-II-Unterstützung
 
@@ -23,8 +25,10 @@ Beide haben laut Inventar 69.599.232 Bytes und drei Komponenten:
 | `0x106` | 20.971.456 | `0x43160000` | Unterschiedliche Payload-Hashes zwischen den Versionen |
 
 Das Inventar nennt für 1.4 auch eine OM Digital Solutions Downloadadresse.
-Sie wurde nicht aufgerufen; heutige Erreichbarkeit und Herkunft wurden nicht
-extern verifiziert. Ein passender Dateiname reicht als Identitätsprüfung nicht.
+Die direkte unsignierte URL lieferte HTTP 403. Der offizielle öffentliche
+Katalog lieferte den vorgesehenen temporären Download-Link; darüber wurde
+die Datei bezogen. Vollständiger Hash, Komponenten und Roundtrip stimmen.
+Ein passender Dateiname allein reicht weiterhin nicht als Identitätsprüfung.
 
 [Historische Vergleiche](../provenance/historical-patches.json) dokumentieren für
 beide Versionen zwölf geänderte Main-Bytes in einem zusammenhängenden Bereich:
@@ -39,8 +43,9 @@ Die [Disassembly-Metadaten](../provenance/disassembly-windows.json) enthalten
 E120-1400-Fenster für Einstieg `0x60021020…0x60021114` und
 `client_and_precheck` bei `0x60eb8522…0x60eb8778`. Sie sind an den Main-Hash
 `309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39` gebunden.
-Die eigentlichen Listings sind nicht enthalten. Das ist ein Ausgangspunkt für
-spätere MN103-Analyse, keine jetzt überprüfte Ladeabbildung oder Recovery-Zusage.
+Die ursprünglichen Listings sind nicht enthalten. Inzwischen wurden eigene
+begrenzte Listings des Bildpfads erzeugt; [Fenster und Hashes](evidence/address-map.json)
+sind dokumentiert. Das ist keine Recovery-Zusage oder vollständige Ladeprüfung.
 
 ## Was der PEN-F-HSL-Hack tatsächlich macht
 
@@ -67,10 +72,11 @@ ohne einen kompletten PEN-F-Editor vorauszusetzen.
 
 Der PEN-F-Builder fordert exakt Stock-3101, überprüft ursprüngliche Bereiche,
 Assembler-Ausgabe, Überlappungen, Gesamt-Payloads und Release-Hash. GNU MN103-
-Binutils sowie Stock sind nötig. Er wurde hier **nicht ausgeführt**. Ebenso
-wurden weder native Emulatorprobes noch hardwareabhängige Tests ausgeführt.
-Die 63 Standardtests benutzen synthetische Container, Modellhilfen und einen
-simulierten Wi-Fi-Client; der optionale Loopbackserver war nicht aktiviert.
+Binutils sowie Stock sind nötig. Der Release-Builder wurde hier **nicht ausgeführt**.
+GNU-Emulator und Disassembler wurden lokal gebaut; native E120-Probes laufen
+nun zusätzlich. Die 63 Standardtests benutzen synthetische Container,
+Modellhilfen und einen simulierten Wi-Fi-Client; der optionale Loopbackserver
+war nicht aktiviert. Hardwareabhängige Tests wurden nicht ausgeführt.
 
 ## Machbarer erster Firmware-PoC
 
@@ -81,40 +87,44 @@ neuen Code oder persistente Einstellung. Das begrenzt die Zahl unbekannter
 Schnittstellen. Ein statischer Tabellenwert kann trotzdem mehrere Modi oder
 Bildpfade beeinflussen; alle Verweise und Übergänge müssen untersucht werden.
 
-Diese Annahme ist **noch nicht bestätigt**. Falls E120 einen anderen
-Farbpfad verwendet, muss zunächst dessen sechsachsiger oder anderer nativer
-Parameter verstanden werden. Einfach dieselben Offsets oder die PEN-F-Slider-
-Skalen zu verwenden wäre kein Port.
+Diese Annahme ist für den **isolierten internen Modus 3** inzwischen nativ
+bestätigt: Ein Feld der generischen HSL-Tabelle wird im Request-Builder und
+anschließend im nativen Registerkopierer verarbeitet. GUI-Bezeichnung und
+sichtbare Farbauswirkung sind noch offen. PEN-F-Adressen oder Slider-Skalen
+werden nicht als E120-Adressen bzw. nachgewiesene E120-Regler übernommen.
 
-Der jetzt ausgeführte PoC ist die überprüfbare Vorstufe: H/L-Konvertierung,
+Der erste PoC war die überprüfbare Vorstufe: H/L-Konvertierung,
 Sektorabbildung, gezielte binäre Änderung, vollständiger Differenznachweis,
 Prüfsummenprüfung und Rücknahme an selbst erzeugten Daten. Er zeigt weder einen
 Bildlook noch die Ausführung einer einzigen echten E120-Instruktion.
+Die zweite Etappe führt dagegen echte E120-Instruktionen isoliert aus und
+belegt einen gezielten Datenfluss; die Grenzen stehen im [nativen Befund](NATIVE-POC.md).
 
 ## Meilensteine mit Abnahmekriterien
 
 | Schritt | Status | Konkretes Abschlusskriterium |
 | --- | --- | --- |
 | M0: Quellen und reproduzierbares Labor | Erledigt | Gepinnter Clone, separater Branch, Quellenbefunde, Tests, synthetischer H/L-PoC |
-| M1: Exaktes E120-Stock lokal prüfen | Werkzeug fertig, reale Eingabe fehlt | Autoritativ bezogene Datei, SHA-256/Komponenten/Roundtrip stimmen; Herkunft dokumentiert |
-| M2: Bildpfad kartieren | Offen | Load-/Runtime-Abbildung, Picture-Mode-Dispatch, Tabelle, H/S/L-Felder und Verbraucher mit Disassembly nachgewiesen |
-| M3: Nativer Offline-PoC | Offen | Ein Koeffizient in dekodierter Kopie geändert; native Routine konsumiert ihn; andere Modi, Nachbarfelder und Parameterübergaben kontrolliert |
-| M4: Vollständige Portierungsentscheidung | Offen | Befund zu GUI, Speicherung, RAW, Preview/Video, Tabellen-Sharing und nicht emulierter ISP-Wirkung; begründetes Go/No-go |
+| M1: Exaktes E120-Stock lokal prüfen | Erledigt für 1.4 | Offizieller Bezug, SHA-256, sämtliche Komponenten und Roundtrip stimmen |
+| M2: Bildpfad kartieren | Begrenzter Pfad belegt | Descriptor-Auswahl, HSL-Builder und Registerkopierer kartiert; vollständiger Loader und Aufnahme-Lebenszyklus offen |
+| M3: Nativer Offline-PoC | Erledigt im dokumentierten Umfang | Ein Byte ändert Koeffizient 32→57; 63 native Szenarien einschließlich Gegenproben und Rücknahme bestehen |
+| M4: Vollständige Portierungsentscheidung | Forschungs-Go, kein Hardware-Go | Statischer Parameter-PoC machbar; UI, Speicherung, RAW/Preview/Video und Recovery noch nicht für einen Kamera-Port qualifiziert |
 
 Ein vollständiger Editor ist ein erheblich größeres Reverse-Engineering-Projekt
 als eine statische Tabellenänderung. Eine belastbare Aufwandsschätzung ist erst
-nach M2 möglich; vorher sind weder ein schneller Port noch ein erfolgreicher
-Hardware-Hack zugesichert. M2/M3 können weiterhin rein offline stattfinden.
+nach vollständiger Pipeline-Kartierung möglich; weder ein schneller Editor-Port
+noch ein erfolgreicher Hardware-Hack sind zugesichert. Weitere Pipeline-Arbeit kann offline stattfinden.
 Hardwaretests wären ein eigener, später ausdrücklich zu beauftragender Schritt.
 
 ## Unbekannte Voraussetzungen und Risiken
 
 - Installierter Firmwarestand der konkreten Kamera unbekannt; für diese Phase irrelevant,
   für spätere Hardwarearbeit zwingend zu bestimmen.
-- Keine lokale, unabhängig bestätigte E120-Originalfirmware vorhanden. Der Katalog
-  liefert erwartete Identitäten, ersetzt aber nicht Herkunftsnachweis und lokale Prüfung.
-- Keine bestätigte E120-HSL-Tabelle, Parameter-Skalierung, Picture-Mode-Zuordnung,
-  GUI-/Settings-Struktur, freien Codebereiche oder sichere Recovery-Prozedur.
+- E120 1.4 ist offiziell bezogen und lokal geprüft; eine separate digitale
+  Herstellersignatur wurde nicht verifiziert. Prüfsummen sind keine Signatur.
+- Eine generische E120-HSL-Tabelle und ihr begrenzter Verbraucher sind belegt;
+  visuelle Wirkung, GUI-Zuordnung, Regler-Skalierung, Speicherstruktur,
+  freie Codebereiche und sichere Recovery bleiben offen.
 - MN103-CPU-Emulation bildet die ISP-Pixelrechnung nicht ab. Gute Prüfsummen und
   bestandene Tests beweisen weder sichtbare Bildwirkung noch Boot-/Flashsicherheit.
 - Bereits Upstream dokumentiert einen PEN-F-Ausrichtungsfehler, den die Emulation
@@ -122,6 +132,7 @@ Hardwaretests wären ein eigener, später ausdrücklich zu beauftragender Schrit
 - Upstream-Lizenzumfang ist begrenzt. Die neue MIT-Lizenz gilt nur für unsere
   eigenen Ergänzungen; keine Firmware oder vorhandene Fremdquelle wird umlizenziert.
 
-Nächster sinnvoller Schritt ist M1 mit unabhängig bestätigter E120-1.4-Datei,
-anschließend rein lesende Analyse des Bildpfads. Das Labor ist dafür vorbereitet;
-in dieser Offline-Phase wurden keine Firmware-Downloads oder Kameratests begonnen.
+Nächster sinnvoller Schritt ist die Verbindung des geprüften internen Requests
+mit E120-Aufnahme/Preview und dem tatsächlichen Menüeintrag. Anschließend wären
+Loader-/Lebenszyklusprobes nötig. Kameratests und Firmware-Installation bleiben
+ausgeschlossen und sind keine Voraussetzung für den erreichten Offline-PoC.

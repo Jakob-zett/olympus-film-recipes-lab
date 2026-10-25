@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "tests_run": 24,
+  "failures": 0,
+  "errors": 0,
+  "reference_sha256": "77398610b379f80238117f31a6d5bbf65d608b49ec563666c64d84367e969f2c",
+  "main_sha256": "a2eb1d1f1afe47cce148e9aae0a04dfb82547d9de9437d342e012341140913f4",
+  "engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+  "test_modules": [
+    "test_penf_emulator",
+    "test_penf_color_emulator",
+    "test_penf_mac_context",
+    "test_penf_probe"
+  ],
+  "source_sha256": {
+    "tests/test_penf_emulator.py": "6fbdfa3c5b572f9fd4e98e8145b6650fadffe2cd0331f4c0a3c285b1a1724f4b",
+    "tests/test_penf_color_emulator.py": "07e5cadde08b48f2a20c9b0a45ec873f390c89192ed97ab15409a9f36e5f0414",
+    "tests/test_penf_mac_context.py": "80a72deca411a52cf5929cf11a4568166ecf3aec187f436d2e593683d7961562",
+    "tests/test_penf_probe.py": "1b1cdab8158106536ad024ca3f806ab08b47ab389dcd70014c8ad098f7761ac7"
+  },
+  "output": "test_bounded_loop (test_penf_emulator.EmulatorTests.test_bounded_loop) ... ok\ntest_checksum_entire_main_payload (test_penf_emulator.EmulatorTests.test_checksum_entire_main_payload) ... ok\ntest_checksum_mutation_changes_result (test_penf_emulator.EmulatorTests.test_checksum_mutation_changes_result) ... ok\ntest_checksum_vectors_and_random (test_penf_emulator.EmulatorTests.test_checksum_vectors_and_random) ... ok\ntest_filename_matcher (test_penf_emulator.EmulatorTests.test_filename_matcher) ... ok\ntest_mapping_boundary (test_penf_emulator.EmulatorTests.test_mapping_boundary) ... ok\ntest_memory_write_capture (test_penf_emulator.EmulatorTests.test_memory_write_capture) ... ok\ntest_mulq_candidate_semantics (test_penf_emulator.EmulatorTests.test_mulq_candidate_semantics) ... ok\ntest_read_only_and_non_executable_permissions (test_penf_emulator.EmulatorTests.test_read_only_and_non_executable_permissions) ... ok\ntest_suffix_matches_independent_hex_parser (test_penf_emulator.EmulatorTests.test_suffix_matches_independent_hex_parser) ... ok\ntest_syscall_and_trap_stop (test_penf_emulator.EmulatorTests.test_syscall_and_trap_stop) ... ok\ntest_unknown_instruction_stops_without_exception_frame (test_penf_emulator.EmulatorTests.test_unknown_instruction_stops_without_exception_frame) ... ok\ntest_unmapped_fetch (test_penf_emulator.EmulatorTests.test_unmapped_fetch) ... ok\ntest_unmapped_reads_and_writes (test_penf_emulator.EmulatorTests.test_unmapped_reads_and_writes) ... ok\ntest_combined_hsl_inputs (test_penf_color_emulator.ColorTests.test_combined_hsl_inputs) ... ok\ntest_entry_stops_at_first_controller_read (test_penf_color_emulator.ColorTests.test_entry_stops_at_first_controller_read) ... ok\ntest_full_workspace_parameter_grid (test_penf_color_emulator.ColorTests.test_full_workspace_parameter_grid) ... ok\ntest_firmware_kernel_context_selftest (test_penf_mac_context.MacContextTests.test_firmware_kernel_context_selftest) ... ok\ntest_getcx_data_and_defined_flags (test_penf_mac_context.MacContextTests.test_getcx_data_and_defined_flags) ... ok\ntest_other_unknown_extension_still_stops (test_penf_mac_context.MacContextTests.test_other_unknown_extension_still_stops) ... ok\ntest_putcx_all_register_pairs (test_penf_mac_context.MacContextTests.test_putcx_all_register_pairs) ... ok\ntest_diagnostic_stops_at_terminator_at_end_of_mapped_region (test_penf_probe.ProbeTests.test_diagnostic_stops_at_terminator_at_end_of_mapped_region) ... ok\ntest_missing_terminator_does_not_hide_unmapped_memory (test_penf_probe.ProbeTests.test_missing_terminator_does_not_hide_unmapped_memory) ... ok\ntest_unknown_entry_still_stops_on_native_memory_fault (test_penf_probe.ProbeTests.test_unknown_entry_still_stops_on_native_memory_fault) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 44.137s\n\nOK\n",
+  "camera_accessed": false,
+  "scope": "Upstream bounded native arithmetic/color/memory-boundary probes; no hardware equivalence proof"
+}

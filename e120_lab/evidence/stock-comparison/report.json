@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "reference_sha256": "77398610b379f80238117f31a6d5bbf65d608b49ec563666c64d84367e969f2c",
+  "e120_main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "penf_main_sha256": "a2eb1d1f1afe47cce148e9aae0a04dfb82547d9de9437d342e012341140913f4",
+  "tables": [
+    {
+      "penf_address": "0x60619f84",
+      "table_sha256": "1733db00a075240fe3433a386b4b28a92e04c98522dfd8ac80fc80786cb66ade",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5cc828",
+          "flat_mapping_address_hypothesis": "0x605ed848",
+          "pointer_candidate_main_offsets": [
+            "0x5dfba0",
+            "0x5dfc08",
+            "0x5dfc70",
+            "0x5dfd40",
+            "0x5dfda8",
+            "0x5dfe10",
+            "0x5dfe78",
+            "0x5dfee0",
+            "0x5dff48",
+            "0x5dffb0",
+            "0x5e0018",
+            "0x5e0080",
+            "0x5e00e8",
+            "0x5e0150",
+            "0x5e01b8",
+            "0x5e0254",
+            "0x5e0288",
+            "0x5e02bc"
+          ]
+        },
+        {
+          "component": 0,
+          "decoded_offset": "0x5d5618",
+          "flat_mapping_address_hypothesis": "0x605f6638",
+          "pointer_candidate_main_offsets": [
+            "0x45da2a"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061ab58",
+      "table_sha256": "692db8eabb2a31ea0ff6e5983335654c4b31015ac63237b7d7de69b2f7f3847e",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5cd3fc",
+          "flat_mapping_address_hypothesis": "0x605ee41c",
+          "pointer_candidate_main_offsets": [
+            "0x5dfbd4",
+            "0x5dfc3c",
+            "0x5dfca4",
+            "0x5dfd74",
+            "0x5dfddc",
+            "0x5dfe44",
+            "0x5dfeac",
+            "0x5dff14",
+            "0x5dff7c",
+            "0x5dffe4",
+            "0x5e004c",
+            "0x5e00b4",
+            "0x5e011c",
+            "0x5e0184",
+            "0x5e01ec"
+          ]
+        },
+        {
+          "component": 0,
+          "decoded_offset": "0x5d61ec",
+          "flat_mapping_address_hypothesis": "0x605f720c",
+          "pointer_candidate_main_offsets": [
+            "0x45da08"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061b72c",
+      "table_sha256": "4b22bd3479816194621a0905eb4ebabe7804b92d5226a605c2853e353c8bf63e",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5cdfd0",
+          "flat_mapping_address_hypothesis": "0x605eeff0",
+          "pointer_candidate_main_offsets": [
+            "0x5dfcd8"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061c300",
+      "table_sha256": "173d49cf15c9c3d70940196b1b00b73636ad614f204402d8ab9aa59328cccf58",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5ceba4",
+          "flat_mapping_address_hypothesis": "0x605efbc4",
+          "pointer_candidate_main_offsets": [
+            "0x5dfd0c"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061daa8",
+      "table_sha256": "65aadce7ea7cf9c5d58af8ad65f03f0b3b11f9857b7169dc39a8a577248863f3",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d034c",
+          "flat_mapping_address_hypothesis": "0x605f136c",
+          "pointer_candidate_main_offsets": [
+            "0x5e02f0"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061e67c",
+      "table_sha256": "ae216b7df140cd823955c5526021787f98081347fc3c1839438233f93ca9a9a9",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d0f20",
+          "flat_mapping_address_hypothesis": "0x605f1f40",
+          "pointer_candidate_main_offsets": [
+            "0x5e0324"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061f250",
+      "table_sha256": "29e6617a31cafdc1f997d6142b6794e163de53cada4a6912ff60848a811c818d",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d1af4",
+          "flat_mapping_address_hypothesis": "0x605f2b14",
+          "pointer_candidate_main_offsets": [
+            "0x5e0358",
+            "0x5e038c"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x6061fe24",
+      "table_sha256": "060429142c6539f37c3569ac0636ac13a4635d8d5de0f7105090aef0e9f07898",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d26c8",
+          "flat_mapping_address_hypothesis": "0x605f36e8",
+          "pointer_candidate_main_offsets": [
+            "0x5e03c0"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x606209f8",
+      "table_sha256": "fc9fff5d26540007c28d65ebf3f45fb8d98fbe08f4cf67e262fa202a52819a3c",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d329c",
+          "flat_mapping_address_hypothesis": "0x605f42bc",
+          "pointer_candidate_main_offsets": [
+            "0x5e03f4"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x606215cc",
+      "table_sha256": "76864ba0a9afbabd142dc20c4f266d658ec2d603b6e1a59d216ac6bc1f540946",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d3e70",
+          "flat_mapping_address_hypothesis": "0x605f4e90",
+          "pointer_candidate_main_offsets": [
+            "0x5e0428"
+          ]
+        }
+      ]
+    },
+    {
+      "penf_address": "0x606221a0",
+      "table_sha256": "7a4ae21148882f82915a2bb66cd00f2418c4a5659adb956c8d6cbbf4cdbd36ae",
+      "penf_color_table": false,
+      "e120_matches": []
+    },
+    {
+      "penf_address": "0x60622d74",
+      "table_sha256": "a33d64bdb78ac41ba24ccbff820380f563211a095ac08a12a7c37a51b5c00531",
+      "penf_color_table": true,
+      "e120_matches": []
+    },
+    {
+      "penf_address": "0x60625cc4",
+      "table_sha256": "edd5cf69c2a60dc26ad7f6b5322e53490c6088b854a40823b2f4fa61824345e5",
+      "penf_color_table": false,
+      "e120_matches": [
+        {
+          "component": 0,
+          "decoded_offset": "0x5d6dc0",
+          "flat_mapping_address_hypothesis": "0x605f7de0",
+          "pointer_candidate_main_offsets": [
+            "0x5e0220"
+          ]
+        }
+      ]
+    }
+  ],
+  "code_prefix_candidates": [
+    {
+      "name": "HSL selector prefix",
+      "penf_address": "0x604f747f",
+      "bytes": 32,
+      "sha256": "c075a54c74908ca5d0ccb4f940fafc3ce95f03f442f908034f92a5f532419ea9",
+      "e120_main_offsets": [
+        "0x49872d"
+      ]
+    },
+    {
+      "name": "coefficient writer prefix",
+      "penf_address": "0x604b5006",
+      "bytes": 64,
+      "sha256": "c7d2cf6873a70e703da9920ee28c73c8b2d9637b04beb33beb5d43cbb25fd291",
+      "e120_main_offsets": [
+        "0x458082"
+      ]
+    }
+  ],
+  "matched_reference_tables": 11,
+  "runtime_mapping_assumption": "0x60021020",
+  "limits": [
+    "Exact byte matches only; caller identity and reachability require disassembly/native tests.",
+    "No match does not prove absence of a different COLOR/HSL implementation.",
+    "Flat main addresses are hypotheses until the section loading contract is established."
+  ],
+  "camera_accessed": false,
+  "firmware_modified": false
+}

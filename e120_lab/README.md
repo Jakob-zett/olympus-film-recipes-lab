@@ -1,9 +1,11 @@
 # E120 offline lab
 
 New code: MIT. Upstream dependency: see [rights](../RIGHTS-AND-PROVENANCE.md).
-The CLI has no network, USB, camera, update, or installation commands. Its only
+The `lab` CLI has no network, USB, camera, update, or installation commands. Its only
 modification command accepts the exact generated synthetic fixture. Actual
 firmware can only be inspected, using the upstream stock catalogue allowlist.
+The subsequent [native PoC](NATIVE-POC.md) adds bounded execution of actual E120
+instructions with an in-memory one-byte parameter change. It saves reports only.
 
 ## Reproduce
 
@@ -64,9 +66,10 @@ Nothing executes MN103 firmware or simulates image pixels.
 
 ## Later: inspect a separately verified local stock input
 
-These commands are prepared; **they were not run against real stock firmware**.
-No file was fetched from the catalogue links. The accepted stock hashes are
-listed in [FINDINGS.md](FINDINGS.md).
+The E120 inspection has now been run against officially downloaded, exact-hash
+1.4 stock. A broader [comparison](evidence/stock-comparison/report.json) against
+official PEN-F 3101 found eleven exact generic table matches; the dedicated
+PEN-F COLOR table had no exact match. Accepted hashes are in [FINDINGS.md](FINDINGS.md).
 
 ```sh
 python3 -m e120_lab.lab inspect /path/to/OLY_E_120_1400_0000_0000.BIN \

@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "revision": "87ffb882e0f4d73401a0746177ffabb8e8bbe4ac",
+    "archive_sha256": "afec66cf3187901df8faef4c970178f6791ceacb2de5ba5d96f0a2e1317169f8"
+  },
+  "configure": [
+    "--target=mn10300-elf",
+    "--disable-gdb",
+    "--disable-gdbserver",
+    "--disable-binutils",
+    "--disable-gas",
+    "--disable-ld",
+    "--disable-gprof",
+    "--disable-gprofng",
+    "--disable-nls",
+    "--disable-werror",
+    "--without-debuginfod",
+    "--enable-sim",
+    "--disable-sim-hardware"
+  ],
+  "sha256": {
+    "tools/mn103_runner.c": "b718fec171d0fad6d58a5818399e44593cef549a888ab67d3041e455d2d61e9c",
+    "tools/prepare_mn103_sim.py": "1649926873cc5908b7e735cd22dde0ea3c77ad4d32e1d04ca379c972a381b27e",
+    "tools/mn103_strict.patch": "e9553dc2f6de26c97955c696ddb84b0e7eacd0613b673058c9b5ddacd39262a8",
+    "toolchains/mn103-gnu-src/sim/mn10300/interp.c": "f5082f098c5a49f06969f1e794f9e581f39197f3f02fb1a9d84857f6782bd041",
+    "toolchains/mn103-gnu-src/sim/mn10300/mn10300.igen": "9b509c74593dcb05b08d240b8b67bbd9263721a49f21c8ea0aab8dc4e58d9c01",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "host_adjustments": {
+    "bsd_sed_module_generator_terminator": true,
+    "archive_tree_verification": {
+      "commit": "87ffb882e0f4d73401a0746177ffabb8e8bbe4ac",
+      "tree_sha1": "059d50a3cc76bd13dc10f21023863674e6da515c",
+      "archive_sha256": "afec66cf3187901df8faef4c970178f6791ceacb2de5ba5d96f0a2e1317169f8",
+      "all_git_file_bytes_modes_and_symlinks_verified": true,
+      "official_commit_metadata": "https://gnu.googlesource.com/binutils-gdb/+/87ffb882e0f4d73401a0746177ffabb8e8bbe4ac?format=JSON"
+    },
+    "wrapper_sha256": "2025fa7dc0a3252bcf487622a5e08ee7b16f914a1cd117c90f5306e13fac0872"
+  }
+}
