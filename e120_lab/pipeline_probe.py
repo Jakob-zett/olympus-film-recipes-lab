@@ -85,16 +85,19 @@ def pack(image, helpers, job, *, destination_size=REQUEST_SIZE):
     return request, owned_job
 
 
-def configure(image, request, flags, job, *, previous=None):
+def configure(image, request, flags, job, *, previous=None, initialized_runtime=None):
     require(len(request) == REQUEST_SIZE, "E120 request must be exactly 1116 bytes")
     require(previous is None or len(previous) == 8192, "Configuration fixture size mismatch")
+    require(initialized_runtime is None or len(initialized_runtime) == 0x1F4CC, "Startup data extent mismatch")
     context = bytearray(192)
     struct.pack_into("<3I", context, 4, REQUEST, OUTPUT, OUTPUT + 0x20C)
     struct.pack_into("<I", context, 20, REQUEST + 20)
     struct.pack_into("<I", context, 48, struct.unpack_from("<H", request, 10)[0])
     struct.pack_into("<I", context, 56, flags)
     code = b"\xdd" + struct.pack("<i", CONFIGURE - CALLER) + bytes((0x20, 8))
+    initialized = [] if initialized_runtime is None else [Region("startup_data", 0x615DC540, initialized_runtime)]
     return execute([Region("main", BASE, image, "rx"), Region("caller", CALLER, code, "rx"),
+                    *initialized,
                     Region("stack", STACK, bytes(0x10000), "rw"), Region("request", REQUEST, request),
                     Region("job", JOB, job, "rw", True),
                     Region("configuration", OUTPUT, previous if previous is not None else bytes(8192), "rw", True),

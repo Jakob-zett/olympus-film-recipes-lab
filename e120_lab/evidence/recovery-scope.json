@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "excluded_runtime_range": [
+    "0x605eeff0",
+    "0x605efbc4"
+  ],
+  "runtime_candidate_main_sha256": "cc28a69b177ee3d6d792497eb94321339ab1403051eb0c031c2310f6ede13abe",
+  "native_probe": {
+    "instructions": 2563,
+    "pc": "0x18000007",
+    "result": 0,
+    "returned": true,
+    "modeled_services": [
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "storage backend not executed",
+        "entry": "0x60119b7b",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      }
+    ],
+    "status": "breakpoint",
+    "fault": null,
+    "mode": 0,
+    "input_bytes": 320,
+    "input_sha256": "af8fe5ea3ed7e276f067bba61591e1c4ef8b8db0844c85a3b09b8eb4e1655633",
+    "writes": [
+      {
+        "destination": "0x80300000",
+        "bytes": 320,
+        "backend_mode": 1,
+        "returned_result": 0,
+        "decoded_input_sha256": "46df0a313e7a1013c814ebc72b29ac238b22497bc78d35477cebae1510fa0cd7"
+      }
+    ],
+    "camera_accessed": false,
+    "storage_backend_executed": false
+  },
+  "scope": "Starts at updater function with synthetic caller/package; never demonstrates OK-button entry, failed-boot recovery or NAND restoration",
+  "physical_recovery_proven": false,
+  "source_sha256": {
+    "e120_lab/recovery_scope.py": "cdec6e3218418a81845d64d376bcf2b81aadd49cba60d974a897c8ca5e59cb76",
+    "e120_lab/update_probe.py": "43dabf44557ccdfa18bf1d51b49097e74c82ed8c8ba6147d533dc95eaa0e89b0",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

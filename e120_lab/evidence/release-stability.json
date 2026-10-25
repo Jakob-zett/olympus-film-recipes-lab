@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 2,
+      "changed_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 4,
+      "changed_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x100",
+      "mode": 1,
+      "changed_offsets": []
+    },
+    {
+      "kind": "gain",
+      "format": "0x100",
+      "input": 0,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x100",
+      "input": 1280,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x100",
+      "input": 1408,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x100",
+      "input": 4096,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x100",
+      "input": 5000,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 2,
+      "changed_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 4,
+      "changed_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 3,
+      "changed_offsets": [
+        1270
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "format": "0x200",
+      "mode": 1,
+      "changed_offsets": []
+    },
+    {
+      "kind": "gain",
+      "format": "0x200",
+      "input": 0,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x200",
+      "input": 1280,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x200",
+      "input": 1408,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x200",
+      "input": 4096,
+      "output_coefficient": -39
+    },
+    {
+      "kind": "gain",
+      "format": "0x200",
+      "input": 5000,
+      "output_coefficient": -39
+    }
+  ],
+  "candidate_main_sha256": "cc28a69b177ee3d6d792497eb94321339ab1403051eb0c031c2310f6ede13abe",
+  "camera_accessed": false,
+  "scope": "Native configured outputs, no task scheduling or pixels",
+  "source_sha256": {
+    "e120_lab/release_stability.py": "1083bbc1575b734dc4b7dddec4b13a92563b1472b425d9c22bc7642e368e4ac8",
+    "e120_lab/release_candidate.py": "2dfaa11e90ee5a74f79fedb8686e13b2752e26696a59b48c2c17a89b1c0e5905",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

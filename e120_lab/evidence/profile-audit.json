@@ -1,0 +1,4508 @@
+{
+  "passed": true,
+  "selector_keys": 56,
+  "cases": 448,
+  "rows": [
+    {
+      "key": "0x1",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c28",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c5c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600cf8",
+      "table": "0x605eeff0",
+      "candidate_coefficient_consumer": true,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600cf8",
+      "table": "0x605eeff0",
+      "candidate_coefficient_consumer": true,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d2c",
+      "table": "0x605efbc4",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d2c",
+      "table": "0x605efbc4",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x3",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x4",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c28",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c5c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x5",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101006d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601310",
+      "table": "0x605f136c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601310",
+      "table": "0x605f136c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601310",
+      "table": "0x605f136c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601310",
+      "table": "0x605f136c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010074",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010077",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601378",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601378",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601378",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601378",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1010078",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606013e0",
+      "table": "0x605f36e8",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606013e0",
+      "table": "0x605f36e8",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606013e0",
+      "table": "0x605f36e8",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606013e0",
+      "table": "0x605f36e8",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x101007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601344",
+      "table": "0x605f1f40",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601344",
+      "table": "0x605f1f40",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601344",
+      "table": "0x605f1f40",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601344",
+      "table": "0x605f1f40",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606012dc",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102006d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020077",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606013ac",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606013ac",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606013ac",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606013ac",
+      "table": "0x605f2b14",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x1020078",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601414",
+      "table": "0x605f42bc",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601414",
+      "table": "0x605f42bc",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601414",
+      "table": "0x605f42bc",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601414",
+      "table": "0x605f42bc",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x102007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601448",
+      "table": "0x605f4e90",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601448",
+      "table": "0x605f4e90",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601448",
+      "table": "0x605f4e90",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601448",
+      "table": "0x605f4e90",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x103007a",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000009",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200000d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f68",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f68",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f9c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f9c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000013",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600dc8",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600dc8",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600dfc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600dfc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000015",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000019",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200001f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f00",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f00",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f34",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f34",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000020",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000024",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600fd0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600fd0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601004",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601004",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000025",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002c",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200002d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000032",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000037",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000038",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000039",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200003f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000043",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200007f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000081",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000085",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f68",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f68",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600f9c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600f9c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000086",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600dc8",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600dc8",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600dfc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600dfc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000088",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e30",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e64",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000089",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600e98",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600ecc",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008d",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600fd0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600fd0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601004",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601004",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008e",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606010a0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606010a0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x606010d4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x606010d4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200008f",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000093",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000094",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000095",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x2000096",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x200009b",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601038",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060106c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000a2",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20000c9",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60601108",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60601108",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x6060113c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x6060113c",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e8",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 0,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 0,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x60601170",
+      "table": "0x605ed848",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 1,
+      "alternate_1067": 0,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 0,
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    },
+    {
+      "key": "0x20003e9",
+      "variant_1063": 1,
+      "alternate_1067": 1,
+      "selector_1071": 3,
+      "descriptor": "0x606011a4",
+      "table": "0x605ee41c",
+      "candidate_coefficient_consumer": false,
+      "candidate_in_lut_extent": false
+    }
+  ],
+  "distinct_tables": [
+    "0x605ed848",
+    "0x605ee41c",
+    "0x605eeff0",
+    "0x605efbc4",
+    "0x605f136c",
+    "0x605f1f40",
+    "0x605f2b14",
+    "0x605f36e8",
+    "0x605f42bc",
+    "0x605f4e90"
+  ],
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "scope": "Native descriptor selector plus static extents qualified by the generic builder and native LUT writer; no full ART pipelines or arbitrary custom descriptors",
+  "camera_accessed": false,
+  "source_sha256": {
+    "e120_lab/profile_audit.py": "e263b0a02c0ec697d074c110df6fe67c9189a175b1515e41b6a329831a1e6ddb",
+    "e120_lab/release_candidate.py": "2dfaa11e90ee5a74f79fedb8686e13b2752e26696a59b48c2c17a89b1c0e5905",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

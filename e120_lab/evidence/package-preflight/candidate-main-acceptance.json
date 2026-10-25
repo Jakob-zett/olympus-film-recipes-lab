@@ -1,0 +1,60 @@
+{
+  "instructions": 132194887,
+  "pc": "0x18000007",
+  "result": 0,
+  "returned": true,
+  "modeled_services": [
+    {
+      "kind": "model",
+      "name": "diagnostic output suppressed",
+      "entry": "0x6002306c",
+      "result": 0
+    },
+    {
+      "kind": "model",
+      "name": "diagnostic output suppressed",
+      "entry": "0x6002306c",
+      "result": 0
+    },
+    {
+      "kind": "model",
+      "name": "diagnostic output suppressed",
+      "entry": "0x6002306c",
+      "result": 0
+    },
+    {
+      "kind": "model",
+      "name": "storage backend not executed",
+      "entry": "0x60119b7b",
+      "result": 0
+    },
+    {
+      "kind": "model",
+      "name": "diagnostic output suppressed",
+      "entry": "0x6002306c",
+      "result": 0
+    },
+    {
+      "kind": "model",
+      "name": "diagnostic output suppressed",
+      "entry": "0x6002306c",
+      "result": 0
+    }
+  ],
+  "status": "breakpoint",
+  "fault": null,
+  "mode": 0,
+  "input_bytes": 21364736,
+  "input_sha256": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+  "writes": [
+    {
+      "destination": "0x80300000",
+      "bytes": 21364736,
+      "backend_mode": 1,
+      "returned_result": 0,
+      "decoded_input_sha256": "4c0e07a63d6fa0fcd7a9fb73b2f5307180d1aba536fe2a9a7f8dc92474be9bdc"
+    }
+  ],
+  "camera_accessed": false,
+  "storage_backend_executed": false
+}

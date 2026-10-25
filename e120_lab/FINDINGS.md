@@ -6,8 +6,10 @@ wurden E120 1.4 und PEN-F 3101 offiziell bezogen und lokal vollständig geprüft
 Für E120 1.3 und historische modifizierte Dateien bleiben die Angaben reine
 Upstream-Evidenz. Der aktuelle [native PoC](NATIVE-POC.md) ergänzt diese Befunde.
 Die [Pipeline-Fortsetzung](PIPELINE.md) belegt zusätzlich den nativen Packer,
-Besitzerverknüpfung, höhere Konfiguration und E120-Bankauswahl; vollständige
-Erstinitialisierung stoppt noch an der nicht zugeordneten RAM-Tabelle `0x615dff78`.
+Besitzerverknüpfung, höhere Konfiguration und E120-Bankauswahl. Die RAM-Tabelle
+`0x615dff78` wurde inzwischen aus dem nativen Start-Leseauftrag hergeleitet.
+Aktuell ist der [überarbeitete Kandidat samt Paketprüfung](DELIVERY.md);
+der vorherige Record-0-Edit ist wegen eines benachbarten LUT-Transfers verworfen.
 
 ## Vorhandene E-M10-II-Unterstützung
 
@@ -109,9 +111,9 @@ belegt einen gezielten Datenfluss; die Grenzen stehen im [nativen Befund](NATIVE
 | --- | --- | --- |
 | M0: Quellen und reproduzierbares Labor | Erledigt | Gepinnter Clone, separater Branch, Quellenbefunde, Tests, synthetischer H/L-PoC |
 | M1: Exaktes E120-Stock lokal prüfen | Erledigt für 1.4 | Offizieller Bezug, SHA-256, sämtliche Komponenten und Roundtrip stimmen |
-| M2: Bildpfad kartieren | Begrenzter Pfad erweitert | Native Requests, Besitzerverknüpfung, höhere Farbkonfiguration, Bankauswahl und Abschnitt-Ladeauftrag geprüft; komplette Erstinitialisierung und Aufnahme-Lebenszyklus offen |
-| M3: Nativer Offline-PoC | Erledigt im dokumentierten Umfang | Ein Byte ändert Koeffizient 32→57; 63 native Szenarien einschließlich Gegenproben und Rücknahme bestehen |
-| M4: Vollständige Portierungsentscheidung | Forschungs-Go, kein Hardware-Go | Statischer Parameter-PoC machbar; UI, Speicherung, RAW/Preview/Video und Recovery noch nicht für einen Kamera-Port qualifiziert |
+| M2: Bildpfad kartieren | Konfiguration/Upload geprüft | Native Requests, Besitzerverknüpfung, vollständige Dirty-Masken-Konfiguration, LUT-Upload und Start-Leseaufträge geprüft; kompletter Aufnahme-Lebenszyklus offen |
+| M3: Nativer Offline-PoC | Record-2-Kandidat qualifiziert | Ein Byte ändert −64→−39; 20 Konfigurationen, 40 Uploads, 448 Selector-Kombinationen und 22 Stabilitätsszenarien bestehen |
+| M4: Paketvorbereitung | Review-Paket, Kamera noch ungeprüft | Native Annahme mit abgefangenen Schreibaufrufen; Main-only erfordert bestätigte Originalversion 1.4; physischer Test und Recovery offen |
 
 Ein vollständiger Editor ist ein erheblich größeres Reverse-Engineering-Projekt
 als eine statische Tabellenänderung. Eine belastbare Aufwandsschätzung ist erst

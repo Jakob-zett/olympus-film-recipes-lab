@@ -1,5 +1,10 @@
 # Nativer E120-Picture-Mode-PoC
 
+**Historische Vorstufe:** Der hier beschriebene Record-0-Edit 32→57 wird nicht
+für ein Kamerapaket verwendet. Die vollständige LUT-Prüfung zeigte eine
+zusätzliche Übertragung in einem anderen Modus. Aktueller Stand:
+[überarbeiteter Record-2-Kandidat und Paketvorbereitung](DELIVERY.md).
+
 Stand 25.10.2026. **Ein echter Firmware-Datenpfad ist offline nachgewiesen.**
 Ein einzelnes Byte im E120-1400-Main verändert den zum Lightness-Feld der
 PEN-F-Referenz korrespondierenden Koeffizienten von 32 auf 57. Die originalen

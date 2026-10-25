@@ -4,28 +4,37 @@ Stand: 25. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Ergebnis:** Ein nativer E120-PoC ist erreicht: Ein gezielt geändertes Firmware-
-Byte verändert im isolierten Bildmodus-Pfad den entsprechenden Lightness-
-Koeffizienten von 32 auf 57. 63 native Szenarien prüfen Modusauswahl, unveränderte
-Nachbarfelder, Moduswechsel, Registerkopie und Rücknahme. Dies ist noch kein
-benutzbarer Kamera-Hack und kein Nachweis einer sichtbaren JPEG-Farbwirkung.
+**Aktueller Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
+von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
+Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
+[Paketvorbereitung](e120_lab/DELIVERY.md) zusammengeführt.
+
+**Der frühere Record-0-Kandidat 32→57 ist verworfen.** Sein Byte wurde auch
+im überlangen LUT-Transfer eines benachbarten Modus gelesen. Die neue Position
+vermeidet diesen Bereich. Die älteren PoC-Berichte dokumentieren die Entwicklung
+und sind keine Grundlage für das Kamerapaket.
 
 Nach ausdrücklicher Freigabe wurden E120 1.4 und PEN-F 3.1 vom offiziellen
 OM-Server bezogen und vollständig gegen die erwarteten Hashes geprüft.
-Keine Kamera wurde angesprochen; kein modifiziertes Update wurde gespeichert.
+Keine Kamera wurde angesprochen. Die neue Build-Stufe erzeugt ausschließlich
+ein lokales Review-Paket mit Kandidat, passender Stock-Hauptkomponente und Hashes.
+Vor einem Kameratest bleibt der installierte Firmwarestand 1.4 zu bestätigen.
 
-**Nächste Etappe umgesetzt:** Native Auftragserzeugung, Besitzerverknüpfung,
-höhere Farbkonfiguration und Auswahl der beiden E120-Koeffizientenbänke sind
-in begrenzten Probes verbunden. 40 Konfigurationen, vier Bankpfade und
-Gegenproben bestehen. E120s native Request-Größe ist 1.116 Bytes; die vorige
-Probe wurde entsprechend eingeengt. Siehe [Pipeline-Befund](e120_lab/PIPELINE.md).
+Der Build ist ein technischer Ein-Parameter-Test, noch kein Filmrezept-Editor.
+Sichtbare Bildwirkung, kompletter Aufnahme-/Preview-Lebenszyklus, physische
+Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprüft.
 
 ## Einstieg
 
 - [Bedienung und Reproduktion](e120_lab/README.md)
+- [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
+- [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
+- [Kandidaten-Qualifikation](e120_lab/evidence/release-qualification/report.json)
+- [Native Paketvorprüfung](e120_lab/evidence/package-preflight/report.json)
+- [448 Selector-Szenarien](e120_lab/evidence/profile-audit.json)
 - [Technische Befunde, Unterschiede und Meilensteine](e120_lab/FINDINGS.md)
-- [Nativer E120-PoC und Reproduktion](e120_lab/NATIVE-POC.md)
-- [Erweiterter Pipeline-PoC](e120_lab/PIPELINE.md)
+- [Historischer nativer PoC](e120_lab/NATIVE-POC.md)
+- [Historischer Pipeline-PoC](e120_lab/PIPELINE.md)
 - [63 native Szenarien mit E120-Request-Größe](e120_lab/evidence/native-picture-mode-1116/report.json)
 - [Pipeline-Szenarien und Fehlerkontrollen](e120_lab/evidence/pipeline-stage/report.json)
 - [Nativer Ladeauftrag für den betroffenen Abschnitt](e120_lab/evidence/loader-request.json)
@@ -34,7 +43,7 @@ Probe wurde entsprechend eingeengt. Siehe [Pipeline-Befund](e120_lab/PIPELINE.md
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-pipeline.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-package.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

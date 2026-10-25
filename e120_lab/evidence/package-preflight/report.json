@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "package": {
+    "stock_full_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+    "candidate_sha256": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+    "restore_sha256": "563f3f6c906a77f1d36db053c4c03f3ac36f2aed2bd25ad67727c946b396309d",
+    "candidate_main_sha256": "cc28a69b177ee3d6d792497eb94321339ab1403051eb0c031c2310f6ede13abe",
+    "bytes": 21364736,
+    "patch": {
+      "record": 2,
+      "table": "0x605eeff0",
+      "runtime_field": "0x605ef038",
+      "decoded_offset": "0x5ce018",
+      "before_i16": -64,
+      "after_i16": -39,
+      "before_hex": "c0ff",
+      "after_hex": "d9ff",
+      "changed_decoded_bytes": 1,
+      "reason": "Move outside the preceding table's 128-halfword upload tail"
+    },
+    "encoded_changes": [
+      {
+        "offset": "0x5ce03b",
+        "before": 63,
+        "after": 38
+      },
+      {
+        "offset": "0x145fffc",
+        "before": 129,
+        "after": 104
+      }
+    ],
+    "model_bytes": "1200",
+    "header_build": "1400",
+    "kind": "0100",
+    "container_address": "0x40300000",
+    "metadata_unchanged": true,
+    "independent_encoded_reconstruction": true,
+    "stock_roundtrip_exact": true,
+    "scope": "Main component only; requires camera already on stock 1.4, since other components are not included"
+  },
+  "native_cases": [
+    {
+      "name": "stock-main-acceptance",
+      "input_sha256": "563f3f6c906a77f1d36db053c4c03f3ac36f2aed2bd25ad67727c946b396309d",
+      "returned": true,
+      "result": 0,
+      "write_requests": 1,
+      "instructions": 132194887
+    },
+    {
+      "name": "candidate-main-acceptance",
+      "input_sha256": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+      "returned": true,
+      "result": 0,
+      "write_requests": 1,
+      "instructions": 132194887
+    },
+    {
+      "name": "candidate-validation-only",
+      "input_sha256": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+      "returned": true,
+      "result": 0,
+      "write_requests": 0,
+      "instructions": 132194740
+    },
+    {
+      "name": "candidate-stale-checksum",
+      "input_sha256": "ea84882e518c4070c4c6d4d98cfef5bc4b3ad2371969b151bd7caf6ea03ff9be",
+      "returned": true,
+      "result": 12817,
+      "write_requests": 0,
+      "instructions": 132194652
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "wrong-model",
+      "instructions": 2379,
+      "pc": "0x18000007",
+      "result": 12802,
+      "returned": true,
+      "modeled_services": [
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x6002306c",
+          "result": 0
+        }
+      ],
+      "status": "breakpoint",
+      "fault": null,
+      "mode": 0,
+      "input_bytes": 320,
+      "input_sha256": "277c34dbe9aca8f8b6537f3b4b869fbf68d7379641497fb0f8b8128d25a2c81f",
+      "writes": [],
+      "camera_accessed": false,
+      "storage_backend_executed": false
+    },
+    {
+      "name": "backend-failure",
+      "instructions": 2567,
+      "pc": "0x18000007",
+      "result": 12545,
+      "returned": true,
+      "modeled_services": [
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x6002306c",
+          "result": 0
+        },
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x6002306c",
+          "result": 0
+        },
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x6002306c",
+          "result": 0
+        },
+        {
+          "kind": "model",
+          "name": "storage backend not executed",
+          "entry": "0x60119b7b",
+          "result": 12545
+        },
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x600232e6",
+          "result": 0
+        },
+        {
+          "kind": "model",
+          "name": "diagnostic output suppressed",
+          "entry": "0x600232e6",
+          "result": 0
+        }
+      ],
+      "status": "breakpoint",
+      "fault": null,
+      "mode": 0,
+      "input_bytes": 320,
+      "input_sha256": "af8fe5ea3ed7e276f067bba61591e1c4ef8b8db0844c85a3b09b8eb4e1655633",
+      "writes": [
+        {
+          "destination": "0x80300000",
+          "bytes": 320,
+          "backend_mode": 1,
+          "returned_result": 12545,
+          "decoded_input_sha256": "46df0a313e7a1013c814ebc72b29ac238b22497bc78d35477cebae1510fa0cd7"
+        }
+      ],
+      "camera_accessed": false,
+      "storage_backend_executed": false
+    }
+  ],
+  "camera_accessed": false,
+  "storage_backend_executed": false,
+  "package_saved": false,
+  "limits": "Native updater entry only; physical SD activation, flash reliability and recovery are not proven.",
+  "source_sha256": {
+    "e120_lab/preflight.py": "0a8053a2bd28934fdb4529a3b6e5b0a98c9b46cfe2c17334ad3ad6a56d830b8e",
+    "e120_lab/update_probe.py": "43dabf44557ccdfa18bf1d51b49097e74c82ed8c8ba6147d533dc95eaa0e89b0",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/release_candidate.py": "2dfaa11e90ee5a74f79fedb8686e13b2752e26696a59b48c2c17a89b1c0e5905",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

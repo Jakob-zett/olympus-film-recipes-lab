@@ -1,0 +1,308 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "startup_data": {
+    "passed": true,
+    "native_end_initializer": "0x6002119b..0x600211bf",
+    "native_read_request": "0x600211eb\u21920x600224fb",
+    "source_flash": "0x404af000",
+    "destination_alias": "0xa15dc540",
+    "runtime_start": "0x615dc540",
+    "source_flat_start": "0x601d0000",
+    "source_flat_end": "0x601ef4cc",
+    "bytes": 128204,
+    "runtime_sha256": "f27167a7c1a582f67a7b56c5d40578a970a2b792946fba0ab0e12924f19fec0e",
+    "pointer_table_runtime": "0x615dff78",
+    "pointer_table_flat_source": "0x601d3a38",
+    "pointers": [
+      "0x605ed1fe",
+      "0x605ed202",
+      "0x605ed206",
+      "0x605ed20a",
+      "0x605ed20e",
+      "0x605ed212",
+      "0x605ed216",
+      "0x605ed21a",
+      "0x605ed21e",
+      "0x605ed222",
+      "0x605ed226"
+    ],
+    "coefficient_pairs": [
+      [
+        141,
+        141
+      ],
+      [
+        169,
+        169
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        226,
+        226
+      ],
+      [
+        253,
+        253
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        310,
+        310
+      ],
+      [
+        338,
+        338
+      ],
+      [
+        366,
+        366
+      ],
+      [
+        394,
+        394
+      ],
+      [
+        422,
+        422
+      ]
+    ],
+    "storage_service_executed": false,
+    "scope": "Native request proves source/destination/extent; flash read represented by exact verified source bytes."
+  },
+  "full_dirty_cases": [
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x100",
+      "instructions": 8760,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x200",
+      "instructions": 7906,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x100",
+      "instructions": 8740,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x200",
+      "instructions": 7886,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x100",
+      "instructions": 8965,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x200",
+      "instructions": 8111,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x100",
+      "instructions": 8945,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x200",
+      "instructions": 8091,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x100",
+      "instructions": 8986,
+      "changed_configuration_offsets": [
+        1222
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x200",
+      "instructions": 8132,
+      "changed_configuration_offsets": [
+        1222
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x100",
+      "instructions": 8965,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x200",
+      "instructions": 8111,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x100",
+      "instructions": 8996,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x200",
+      "instructions": 8141,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x100",
+      "instructions": 8975,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x200",
+      "instructions": 8120,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x100",
+      "instructions": 8844,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x200",
+      "instructions": 7990,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x100",
+      "instructions": 8824,
+      "changed_configuration_offsets": []
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x200",
+      "instructions": 7970,
+      "changed_configuration_offsets": []
+    }
+  ],
+  "old_record0_field_lut_read_overlap": [
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x100",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x200",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x100",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x200",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x100",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x200",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x100",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x200",
+      "lut_index": 9,
+      "source": "0x605eef2c",
+      "bytes": 256,
+      "field_in_read_extent": "0x605ef000"
+    }
+  ],
+  "interpretation": "Configuration passes; record-0 candidate overlaps adjacent-table LUT reads and requires revision before packaging.",
+  "camera_accessed": false,
+  "package_created": false,
+  "source_sha256": {
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

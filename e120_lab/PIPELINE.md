@@ -1,5 +1,10 @@
 # E120: nächsthöherer Parameterpfad
 
+**Historischer Zwischenstand.** Die hier noch fehlende Startinitialisierung
+ist inzwischen geklärt. Der Record-0-Edit wurde nach Prüfung vollständiger
+LUT-Uploads verworfen. Der aktuelle Record-2-Kandidat und die Paketprüfung
+stehen in [DELIVERY.md](DELIVERY.md).
+
 Der bestehende Ein-Byte-PoC wurde um native Auftragserzeugung, Verknüpfung mit
 dem Besitzer, höhere Farbkonfiguration und die echte Bankauswahl erweitert.
 Die Kamera wird weiterhin nicht angesprochen. Die originalen und veränderten

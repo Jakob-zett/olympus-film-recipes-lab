@@ -1,5 +1,9 @@
 # E120 offline lab
 
+Current deliverable: [revised candidate and package qualification](DELIVERY.md).
+The original record-0 demo is historical; only the record-2 specification in
+`release_candidate.py` is accepted by the review-package builder.
+
 New code: MIT. Upstream dependency: see [rights](../RIGHTS-AND-PROVENANCE.md).
 The `lab` CLI has no network, USB, camera, update, or installation commands. Its only
 modification command accepts the exact generated synthetic fixture. Actual

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "upstream_commit": "539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "runs": [
+    {
+      "command": [
+        "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/run_checks.py"
+      ],
+      "returncode": 0,
+      "test_counts": [
+        9,
+        4,
+        50
+      ],
+      "output": "Parsed 190 Python files; imported 122 tool modules.\nChecks passed. No camera was contacted or flashed.\n.........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n....\n----------------------------------------------------------------------\nRan 4 tests in 0.013s\n\nOK\n..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.680s\n\nOK\n"
+    },
+    {
+      "command": [
+        "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "e120_lab.test_lab",
+        "e120_lab.test_research",
+        "e120_lab.test_release",
+        "-v"
+      ],
+      "returncode": 0,
+      "test_counts": [
+        39
+      ],
+      "output": "test_demo_output_is_reproducible_and_never_overwritten (e120_lab.test_lab.CommandTests.test_demo_output_is_reproducible_and_never_overwritten) ... ok\ntest_invalid_input_creates_no_output_and_preserves_source (e120_lab.test_lab.CommandTests.test_invalid_input_creates_no_output_and_preserves_source) ... ok\ntest_catalog_e120_pins_and_three_components (e120_lab.test_lab.IdentityTests.test_catalog_e120_pins_and_three_components) ... ok\ntest_catalog_reports_evidence_without_claiming_hsl_support (e120_lab.test_lab.IdentityTests.test_catalog_reports_evidence_without_claiming_hsl_support) ... ok\ntest_exact_match_multiple_overlapping_absent (e120_lab.test_lab.IdentityTests.test_exact_match_multiple_overlapping_absent) ... ok\ntest_readonly_inspection_with_synthetic_e120_tag (e120_lab.test_lab.IdentityTests.test_readonly_inspection_with_synthetic_e120_tag) ... ok\ntest_reference_search_is_only_a_lead (e120_lab.test_lab.IdentityTests.test_reference_search_is_only_a_lead) ... ok\ntest_reject_corruption_even_with_matching_catalog_digest (e120_lab.test_lab.IdentityTests.test_reject_corruption_even_with_matching_catalog_digest) ... ok\ntest_reject_each_wrong_component_property (e120_lab.test_lab.IdentityTests.test_reject_each_wrong_component_property) ... ok\ntest_reject_nonstock_and_wrong_model (e120_lab.test_lab.IdentityTests.test_reject_nonstock_and_wrong_model) ... ok\ntest_reject_wrong_hash_size_and_count (e120_lab.test_lab.IdentityTests.test_reject_wrong_hash_size_and_count) ... ok\ntest_validate_synthetic_container_metadata (e120_lab.test_lab.IdentityTests.test_validate_synthetic_container_metadata) ... ok\ntest_wrong_reference_rejected (e120_lab.test_lab.IdentityTests.test_wrong_reference_rejected) ... ok\ntest_all_360_sector_axis_slider_combinations (e120_lab.test_lab.ParameterTests.test_all_360_sector_axis_slider_combinations) ... ok\ntest_default_lightness_changes_one_byte (e120_lab.test_lab.ParameterTests.test_default_lightness_changes_one_byte) ... ok\ntest_demo_without_network (e120_lab.test_lab.ParameterTests.test_demo_without_network) ... ok\ntest_hash_and_fixture_guard_cannot_be_bypassed_with_new_hash (e120_lab.test_lab.ParameterTests.test_hash_and_fixture_guard_cannot_be_bypassed_with_new_hash) ... ok\ntest_hue_negative_coefficient_signed_little_endian (e120_lab.test_lab.ParameterTests.test_hue_negative_coefficient_signed_little_endian) ... ok\ntest_invalid_ranges_axes_types (e120_lab.test_lab.ParameterTests.test_invalid_ranges_axes_types) ... ok\ntest_zero_is_byte_identical (e120_lab.test_lab.ParameterTests.test_zero_is_byte_identical) ... ok\ntest_bsd_sed_fix_is_specific_and_idempotent (e120_lab.test_research.ResearchTests.test_bsd_sed_fix_is_specific_and_idempotent) ... ok\ntest_bsd_sed_fix_rejects_unknown_or_duplicate_recipe (e120_lab.test_research.ResearchTests.test_bsd_sed_fix_rejects_unknown_or_duplicate_recipe) ... ok\ntest_diff_rejects_length_change (e120_lab.test_research.ResearchTests.test_diff_rejects_length_change) ... ok\ntest_git_object_known_empty_vectors (e120_lab.test_research.ResearchTests.test_git_object_known_empty_vectors) ... ok\ntest_git_tree_mode_is_part_of_identity (e120_lab.test_research.ResearchTests.test_git_tree_mode_is_part_of_identity) ... ok\ntest_job_fixture_has_no_registered_callback_or_pixel_memory (e120_lab.test_research.ResearchTests.test_job_fixture_has_no_registered_callback_or_pixel_memory) ... ok\ntest_job_fixture_limits_are_explicit (e120_lab.test_research.ResearchTests.test_job_fixture_limits_are_explicit) ... ok\ntest_native_patch_refuses_synthetic_and_unpinned_images (e120_lab.test_research.ResearchTests.test_native_patch_refuses_synthetic_and_unpinned_images) ... ok\ntest_pipeline_rejects_penf_sized_request (e120_lab.test_research.ResearchTests.test_pipeline_rejects_penf_sized_request) ... ok\ntest_pipeline_rejects_wrong_configuration_extent (e120_lab.test_research.ResearchTests.test_pipeline_rejects_wrong_configuration_extent) ... ok\ntest_request_fields_and_sentinel_do_not_overlap (e120_lab.test_research.ResearchTests.test_request_fields_and_sentinel_do_not_overlap) ... ok\ntest_wrong_archive_fails_before_extraction (e120_lab.test_research.ResearchTests.test_wrong_archive_fails_before_extraction) ... ok\ntest_build_refuses_changed_source_and_external_path (e120_lab.test_release.ReleaseTests.test_build_refuses_changed_source_and_external_path) ... ok\ntest_build_refuses_failed_or_unidentified_evidence (e120_lab.test_release.ReleaseTests.test_build_refuses_failed_or_unidentified_evidence) ... ok\ntest_candidate_refuses_unknown_or_previous_modified_input (e120_lab.test_release.ReleaseTests.test_candidate_refuses_unknown_or_previous_modified_input) ... ok\ntest_native_pointer_order_has_mixed_widths (e120_lab.test_release.ReleaseTests.test_native_pointer_order_has_mixed_widths) ... ok\ntest_revised_field_is_one_low_byte_step (e120_lab.test_release.ReleaseTests.test_revised_field_is_one_low_byte_step) ... ok\ntest_revised_field_outside_previous_table_tail (e120_lab.test_release.ReleaseTests.test_revised_field_outside_previous_table_tail) ... ok\ntest_runtime_extent_cannot_be_padded_arbitrarily (e120_lab.test_release.ReleaseTests.test_runtime_extent_cannot_be_padded_arbitrarily) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 0.352s\n\nOK\n"
+    }
+  ],
+  "tests_passed": 102,
+  "all_passed": true,
+  "source_sha256": {
+    "START-HERE.md": "dc60a4b1a491cf09100fda0c068709b55a89d1777396cb7944471c5c04a1c29b",
+    "docs/color/pen-f/HSL_TABLES.md": "021769e0dfa319ae994f3ff8ecfbb1efcf6712549a963214569c66545223a829",
+    "e120_lab/DELIVERY.md": "4a170d7ce3aecea59c1378ebbf2b2a4ea61bc4d732f54ed4398cdb825ffe145c",
+    "e120_lab/FINDINGS.md": "5ac770571efdc1f5e00fbef432c9d67647e77c6f600f9c0891e94f5fabf4db97",
+    "e120_lab/LICENSE": "f0f6fec86b9678afa492dc078f81b8576bf25f0a1ca22be9f40e78b731fdf988",
+    "e120_lab/NATIVE-POC.md": "ee787102944aee12be5a10133da7d1aa4814498fdb6533fd69df768cc2e27a79",
+    "e120_lab/PIPELINE.md": "bed22a256c238de0fef739ea6e27c0a7c176f8e93a34bd1c0871f9a50573d2ea",
+    "e120_lab/README.md": "284c4341e4b0afbf3e0e1587cb813ffa8831371d0a42970320fb1a29cbbb3f7f",
+    "e120_lab/REVIEW-PACKAGE.md": "078cb51aa216e9339c558d8b8ca3d571bdc65447c4d84e5030de054c0424f5c5",
+    "e120_lab/__init__.py": "a5a0180ab85b17079f795cd4f5d52954200a7ba72e51b6300ead9369cb2459f7",
+    "e120_lab/build_package.py": "15be7ffc1df7e3d6e0132dff8563eaf39ce5932a463eaa71743721c440823ce2",
+    "e120_lab/check.py": "c2bf06083b9676688249fbf7be4d51afef4ca510f3dc2ef6b1d2601b82371c17",
+    "e120_lab/compare.py": "b6ce675c8958cd896b13c847f9d6501bf2e4acd97c81349177256b3b6f923b4d",
+    "e120_lab/disassemble.py": "47a8f3d5488c6f9bcce45753d0b0727346770ae343b66a4408e18072b2e60157",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa",
+    "e120_lab/loader_probe.py": "1a6357a6f15532e1a23d0f9e5c14130021e7df4239c5d3ac6cca4b41644a7f99",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/preflight.py": "0a8053a2bd28934fdb4529a3b6e5b0a98c9b46cfe2c17334ad3ad6a56d830b8e",
+    "e120_lab/profile_audit.py": "e263b0a02c0ec697d074c110df6fe67c9189a175b1515e41b6a329831a1e6ddb",
+    "e120_lab/qualification.py": "7b16f608f01219f23fdf26c9ab5f8f990752f14533dffbc9741c310168461aef",
+    "e120_lab/qualify_engine.py": "bde7fb7821e65c85d08b7f1c56bd047d9704e67eabca7128a584826d210f2b97",
+    "e120_lab/recovery_scope.py": "cdec6e3218418a81845d64d376bcf2b81aadd49cba60d974a897c8ca5e59cb76",
+    "e120_lab/release_candidate.py": "2dfaa11e90ee5a74f79fedb8686e13b2752e26696a59b48c2c17a89b1c0e5905",
+    "e120_lab/release_stability.py": "1083bbc1575b734dc4b7dddec4b13a92563b1472b425d9c22bc7642e368e4ac8",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/test_lab.py": "748562984475ff0d59f33cbde1feb01f3d21483c8bafbc8615b9e34aad764156",
+    "e120_lab/test_release.py": "d26b20ebfe6a589832a94222d713054883f924a6a4a1a9446789b7036e2b7edf",
+    "e120_lab/test_research.py": "8f1e6c51da5da2d8a764d13af6b3373d61c167da874387761430befa3843db71",
+    "e120_lab/toolchain.py": "2025fa7dc0a3252bcf487622a5e08ee7b16f914a1cd117c90f5306e13fac0872",
+    "e120_lab/update_probe.py": "43dabf44557ccdfa18bf1d51b49097e74c82ed8c8ba6147d533dc95eaa0e89b0",
+    "patches/hsl/pen-f/patch.json": "954d4004dfc6f57a3ca938a7e1b6c91c6d41af449c6ede73a9ecdbf5ccd32749",
+    "provenance/disassembly-windows.json": "91e76b7f89ad4d226a53c2ab5ccfbe6432ae808c8f02263dac3993fce4d709e6",
+    "provenance/firmware-inventory.json": "f470b9834e547a75db66fd63d3d2d4fefac758a94d727779854417a8b72ce3db",
+    "provenance/historical-patches.json": "76289444ff73027a83450be24b4fae4a41061aa9ac81bfaa60aec0c5c0c7345b",
+    "tools/compare_color_generations.py": "c332f3d222a25b0d7934f872effc977963464b2b93ab5737e7deaef596ea7ad6",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "tools/run_checks.py": "095fd72b9bf725e2013dbc4032707ee973c19459aec1b655866b8227082e8955"
+  },
+  "scope": "Offline synthetic/unit checks; no native firmware, ISP or physical camera validation"
+}

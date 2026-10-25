@@ -1,0 +1,70 @@
+{
+  "format": "E120 experimental review bundle",
+  "package": {
+    "stock_full_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+    "candidate_sha256": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+    "restore_sha256": "563f3f6c906a77f1d36db053c4c03f3ac36f2aed2bd25ad67727c946b396309d",
+    "candidate_main_sha256": "cc28a69b177ee3d6d792497eb94321339ab1403051eb0c031c2310f6ede13abe",
+    "bytes": 21364736,
+    "patch": {
+      "record": 2,
+      "table": "0x605eeff0",
+      "runtime_field": "0x605ef038",
+      "decoded_offset": "0x5ce018",
+      "before_i16": -64,
+      "after_i16": -39,
+      "before_hex": "c0ff",
+      "after_hex": "d9ff",
+      "changed_decoded_bytes": 1,
+      "reason": "Move outside the preceding table's 128-halfword upload tail"
+    },
+    "encoded_changes": [
+      {
+        "offset": "0x5ce03b",
+        "before": 63,
+        "after": 38
+      },
+      {
+        "offset": "0x145fffc",
+        "before": 129,
+        "after": 104
+      }
+    ],
+    "model_bytes": "1200",
+    "header_build": "1400",
+    "kind": "0100",
+    "container_address": "0x40300000",
+    "metadata_unchanged": true,
+    "independent_encoded_reconstruction": true,
+    "stock_roundtrip_exact": true,
+    "scope": "Main component only; requires camera already on stock 1.4, since other components are not included"
+  },
+  "files": {
+    "candidate-E120-1400-main.REVIEW.bin": "2a56004248875701c32bd8c2caa26ec45fedd907351a7bf21b800aa00637f384",
+    "stock-E120-1400-main.REVIEW.bin": "563f3f6c906a77f1d36db053c4c03f3ac36f2aed2bd25ad67727c946b396309d"
+  },
+  "evidence_sha256": {
+    "native_preflight": "a61a655dfe77f2b847a63fe85cff9b510e6dded61308fffa60127af7c2352533",
+    "full_configuration_and_uploads": "b73262c2e533f120acf3d53f559414471b3c51619c4525a277d17733d79d0dec",
+    "selector_audit": "673472bf3db434bf5c02135bd27d6275a7a3434d5d6d1074ba99ce78fec8edf3",
+    "reuse_and_gain_cases": "d77187dc3b25f30820f850ba9503d698dd678e29544e6ec0c50e02ce5611ebd6"
+  },
+  "build_source_sha256": "15be7ffc1df7e3d6e0132dff8563eaf39ce5932a463eaa71743721c440823ce2",
+  "readme_source_sha256": "078cb51aa216e9339c558d8b8ca3d571bdc65447c4d84e5030de054c0424f5c5",
+  "evidence_sources": {
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b"
+  },
+  "readiness": {
+    "offline_package_checks": "passed",
+    "physical_camera_test": "not performed",
+    "required_installed_camera_firmware": "1.4",
+    "actual_camera_firmware": "not yet known",
+    "camera_update_authorized_or_started": false,
+    "independent_recovery_proven": false,
+    "status": "REVIEW BUNDLE \u2014 not yet released for loading onto this camera"
+  },
+  "camera_accessed": false,
+  "sd_card_written": false
+}

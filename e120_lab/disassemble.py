@@ -24,6 +24,12 @@ WINDOWS = {
     "helper-relocation-excerpt": (0x60021285, 0x6002129D),
     "diagnostic-label-excerpt": (0x606C4F7F, 0x606C504C),
     "uninitialized-table-consumer": (0x604B8DAC, 0x604B8DE7),
+    "startup-source-end": (0x6002119B, 0x600211BF),
+    "startup-data-load-request": (0x600211EB, 0x60021210),
+    "complete-lut-writer": (0x60479960, 0x60479B92),
+    "e120-shared-updater": (0x60EB8E8B, 0x60EB9A24),
+    "e120-update-backend-boundary": (0x60EB9A7D, 0x60EB9ADC),
+    "e120-sd-client": (0x60EB8522, 0x60EB8774),
 }
 
 
