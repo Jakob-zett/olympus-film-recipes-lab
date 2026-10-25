@@ -1,0 +1,52 @@
+"""Save auditable offline check results. SPDX-License-Identifier: MIT."""
+import argparse
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+
+from e120_lab.lab import ROOT, UPSTREAM_COMMIT, sha
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True, help="New JSON report file")
+    args = parser.parse_args()
+    if args.out.exists():
+        parser.error("Report already exists; choose a new path")
+    commands = [
+        [sys.executable, "tools/run_checks.py"],
+        [sys.executable, "-m", "unittest", "e120_lab.test_lab", "-v"],
+    ]
+    runs = []
+    for command in commands:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
+        output = result.stdout + result.stderr
+        counts = [int(n) for n in re.findall(r"Ran (\d+) tests? in", output)]
+        runs.append({"command": command, "returncode": result.returncode,
+                     "test_counts": counts, "output": output})
+        print(f"{'PASS' if result.returncode == 0 else 'FAIL'}: {' '.join(command[1:])}")
+    paths = [ROOT / "tools/oly_container.py", ROOT / "tools/run_checks.py",
+             ROOT / "provenance/firmware-inventory.json", ROOT / "provenance/historical-patches.json",
+             ROOT / "provenance/disassembly-windows.json", ROOT / "patches/hsl/pen-f/patch.json",
+             ROOT / "docs/color/pen-f/HSL_TABLES.md", ROOT / "tools/penf_emulator.py",
+             ROOT / "tools/compare_color_generations.py", ROOT / "START-HERE.md"]
+    paths.extend(p for p in (ROOT / "e120_lab").iterdir() if p.is_file())
+    report = {
+        "schema_version": 1, "python": sys.version, "platform": platform.platform(),
+        "upstream_commit": UPSTREAM_COMMIT, "runs": runs,
+        "tests_passed": sum(sum(r["test_counts"]) for r in runs if r["returncode"] == 0),
+        "all_passed": all(r["returncode"] == 0 for r in runs),
+        "source_sha256": {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in sorted(paths)},
+        "scope": "Offline synthetic/unit checks; no native firmware, ISP or physical camera validation",
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("x") as file:
+        file.write(json.dumps(report, indent=2) + "\n")
+    return 0 if report["all_passed"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

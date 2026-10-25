@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "evidence": "synthetic data only; PEN-F layout hypothesis, NOT E120 firmware",
+  "upstream_commit": "539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "fixture_sha256": "0e90709aef8654f912d03fe2dd41bdf080e8052f36d975fdcac408e1d79613a1",
+  "modified_sha256": "9d0cbae0bcf646c76cade7f8930b6b2c4ecbc30d5645846d86117bf7439ccdfe",
+  "payload_bytes": 4096,
+  "edit": {
+    "sector_zero_based": 2,
+    "record": 1,
+    "axis": "h",
+    "slider": 7,
+    "native_value_penf_convention": -7000,
+    "decoded_offset": 168,
+    "before_hex": "0000",
+    "after_hex": "a8e4",
+    "changed_offsets": [
+      168,
+      169
+    ]
+  },
+  "checksum_reparse_passed": true,
+  "metadata_preserved": true,
+  "unselected_payload_bytes_preserved": true,
+  "rollback_byte_identical": true,
+  "camera_accessed": false,
+  "native_firmware_executed": false,
+  "e120_hsl_support_proven": false,
+  "installable_output_created": false
+}

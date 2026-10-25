@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "evidence": "upstream catalogue statements only; no stock binaries obtained",
+  "e120_hsl_support_proven": false,
+  "firmware_identities": [
+    {
+      "sha256": "0d5d3c47c8b7d8b80ddf329df1aae8b8325c67a7ce069d2bf48c0a702aec991b",
+      "bytes": 69599232,
+      "components": [
+        {
+          "offset": 0,
+          "payload_bytes": 21364672,
+          "kind": "0x100",
+          "header_build": "1300",
+          "model_bytes": "1200",
+          "container_address": "0x40300000",
+          "decoded_sha256": "cd96028a6f547e7f4c8a735f5f2d7910b26eb6d2b5f6c96d22e5ebde5e749d4f"
+        },
+        {
+          "offset": 21364736,
+          "payload_bytes": 27262912,
+          "kind": "0x101",
+          "header_build": "0100",
+          "model_bytes": "1200",
+          "container_address": "0x41760000",
+          "decoded_sha256": "9060299579236c099ec3f318d186cddab004f27eb373b1e6da75e72c4e08179b"
+        },
+        {
+          "offset": 48627712,
+          "payload_bytes": 20971456,
+          "kind": "0x106",
+          "header_build": "1000",
+          "model_bytes": "1200",
+          "container_address": "0x43160000",
+          "decoded_sha256": "e8d8a612a04b3347fe25779561cc794d2ed48a4d68fd01d330c66c51075df86b"
+        }
+      ],
+      "model": "E-M10 II",
+      "role": "historical_patch",
+      "filenames": [
+        "e1209999.bin"
+      ],
+      "source_urls": [
+        "http://xdel.ru/downloads/olympus-firmware/patched/e-m10ii_v13.rar"
+      ],
+      "verification": {
+        "header_walk_complete": true,
+        "source_reports_checksum_validation": true,
+        "source_reports_exact_roundtrip": true
+      }
+    },
+    {
+      "sha256": "275ac4d31393a30b7569102f9fd53e51e679643f29293229927b8f1577563a10",
+      "bytes": 69599232,
+      "components": [
+        {
+          "offset": 0,
+          "payload_bytes": 21364672,
+          "kind": "0x100",
+          "header_build": "1300",
+          "model_bytes": "1200",
+          "container_address": "0x40300000",
+          "decoded_sha256": "44551b19483416e6157357d08167ec95057da1a637d653417267909d63ad29de"
+        },
+        {
+          "offset": 21364736,
+          "payload_bytes": 27262912,
+          "kind": "0x101",
+          "header_build": "0100",
+          "model_bytes": "1200",
+          "container_address": "0x41760000",
+          "decoded_sha256": "9060299579236c099ec3f318d186cddab004f27eb373b1e6da75e72c4e08179b"
+        },
+        {
+          "offset": 48627712,
+          "payload_bytes": 20971456,
+          "kind": "0x106",
+          "header_build": "1000",
+          "model_bytes": "1200",
+          "container_address": "0x43160000",
+          "decoded_sha256": "e8d8a612a04b3347fe25779561cc794d2ed48a4d68fd01d330c66c51075df86b"
+        }
+      ],
+      "model": "E-M10 II",
+      "role": "stock_reference",
+      "filenames": [
+        "OLY_E_120_1300_0000_0000.BIN"
+      ],
+      "source_urls": [
+        "http://xdel.ru/downloads/olympus-firmware/original/em10mk2/OLY_E_120_1300_0000_0000.BIN",
+        "http://xdel.ru/downloads/olympus-firmware/original/em10mk2/OLY_E_120_1300_0000_0000.BIN.lzma"
+      ],
+      "verification": {
+        "header_walk_complete": true,
+        "source_reports_checksum_validation": true,
+        "source_reports_exact_roundtrip": true
+      }
+    },
+    {
+      "sha256": "cef7a8c1b47a894c7e4538d76f47ccd8d76ad8e637404f7022a2f601c1e2f577",
+      "bytes": 69599232,
+      "components": [
+        {
+          "offset": 0,
+          "payload_bytes": 21364672,
+          "kind": "0x100",
+          "header_build": "1400",
+          "model_bytes": "1200",
+          "container_address": "0x40300000",
+          "decoded_sha256": "2bc4fac76dad4fd4df8eda5b821efef7ea41b837315f04486b323cbb5b007964"
+        },
+        {
+          "offset": 21364736,
+          "payload_bytes": 27262912,
+          "kind": "0x101",
+          "header_build": "0100",
+          "model_bytes": "1200",
+          "container_address": "0x41760000",
+          "decoded_sha256": "9060299579236c099ec3f318d186cddab004f27eb373b1e6da75e72c4e08179b"
+        },
+        {
+          "offset": 48627712,
+          "payload_bytes": 20971456,
+          "kind": "0x106",
+          "header_build": "1000",
+          "model_bytes": "1200",
+          "container_address": "0x43160000",
+          "decoded_sha256": "5666caec18c928175d09244fe7f48f061fde3f118b113fe6d81e40afd2e6e64c"
+        }
+      ],
+      "model": "E-M10 II",
+      "role": "historical_patch",
+      "filenames": [
+        "e1209999.bin"
+      ],
+      "source_urls": [
+        "http://xdel.ru/downloads/olympus-firmware/patched/e_m10ii_v14.rar"
+      ],
+      "verification": {
+        "header_walk_complete": true,
+        "source_reports_checksum_validation": true,
+        "source_reports_exact_roundtrip": true
+      }
+    },
+    {
+      "sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+      "bytes": 69599232,
+      "components": [
+        {
+          "offset": 0,
+          "payload_bytes": 21364672,
+          "kind": "0x100",
+          "header_build": "1400",
+          "model_bytes": "1200",
+          "container_address": "0x40300000",
+          "decoded_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39"
+        },
+        {
+          "offset": 21364736,
+          "payload_bytes": 27262912,
+          "kind": "0x101",
+          "header_build": "0100",
+          "model_bytes": "1200",
+          "container_address": "0x41760000",
+          "decoded_sha256": "9060299579236c099ec3f318d186cddab004f27eb373b1e6da75e72c4e08179b"
+        },
+        {
+          "offset": 48627712,
+          "payload_bytes": 20971456,
+          "kind": "0x106",
+          "header_build": "1000",
+          "model_bytes": "1200",
+          "container_address": "0x43160000",
+          "decoded_sha256": "5666caec18c928175d09244fe7f48f061fde3f118b113fe6d81e40afd2e6e64c"
+        }
+      ],
+      "model": "E-M10 II",
+      "role": "stock_reference",
+      "filenames": [
+        "OLY_E_120_1400_0000_0000.BIN"
+      ],
+      "source_urls": [
+        "http://xdel.ru/downloads/olympus-firmware/original/em10mk2/OLY_E_120_1400_0000_0000.BIN",
+        "http://xdel.ru/downloads/olympus-firmware/original/em10mk2/OLY_E_120_1400_0000_0000.BIN.lzma",
+        "https://dl01.om-digitalsolutions.net/OMDS/FIRMWARES/0001/1200/OLY_E_120_1400_0000_0000.BIN"
+      ],
+      "verification": {
+        "header_walk_complete": true,
+        "source_reports_checksum_validation": true,
+        "source_reports_exact_roundtrip": true
+      },
+      "public_versions": [
+        "1.4"
+      ]
+    }
+  ],
+  "historical_edits": [
+    {
+      "source_url": "http://xdel.ru/downloads/olympus-firmware/patched/e-m10ii_v13.rar",
+      "member": "e1209999.bin",
+      "bytes": 69599232,
+      "sha256": "0d5d3c47c8b7d8b80ddf329df1aae8b8325c67a7ce069d2bf48c0a702aec991b",
+      "stock_sha256": "275ac4d31393a30b7569102f9fd53e51e679643f29293229927b8f1577563a10",
+      "checksums_valid": true,
+      "exact_roundtrip": true,
+      "stock_filename": "OLY_E_120_1300_0000_0000.BIN",
+      "encoded_changed_bytes": 16,
+      "components": [
+        {
+          "kind": "0x100",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 12,
+          "decoded_spans": [
+            {
+              "offset": "0x50d50c",
+              "bytes": 12
+            }
+          ]
+        },
+        {
+          "kind": "0x101",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 0,
+          "decoded_spans": []
+        },
+        {
+          "kind": "0x106",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 0,
+          "decoded_spans": []
+        }
+      ]
+    },
+    {
+      "source_url": "http://xdel.ru/downloads/olympus-firmware/patched/e_m10ii_v14.rar",
+      "member": "e1209999.bin",
+      "bytes": 69599232,
+      "sha256": "cef7a8c1b47a894c7e4538d76f47ccd8d76ad8e637404f7022a2f601c1e2f577",
+      "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+      "checksums_valid": true,
+      "exact_roundtrip": true,
+      "stock_filename": "OLY_E_120_1400_0000_0000.BIN",
+      "encoded_changed_bytes": 16,
+      "components": [
+        {
+          "kind": "0x100",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 12,
+          "decoded_spans": [
+            {
+              "offset": "0x50d52b",
+              "bytes": 12
+            }
+          ]
+        },
+        {
+          "kind": "0x101",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 0,
+          "decoded_spans": []
+        },
+        {
+          "kind": "0x106",
+          "headers_identical": true,
+          "trailer_metadata_identical": true,
+          "decoded_changed_bytes": 0,
+          "decoded_spans": []
+        }
+      ]
+    }
+  ],
+  "disassembly_references": [
+    {
+      "path": "analysis/sd_generation_references/static-verified/em10ii.client_and_precheck.asm",
+      "start": "0x60eb8522",
+      "stop_exclusive": "0x60eb8778",
+      "segments": [
+        {
+          "start": "0x60eb8522",
+          "stop_exclusive": "0x60eb8778"
+        }
+      ],
+      "aliases": [],
+      "listing_sha256s": [
+        "f632ed9bce1c8f0da7761d836055158f26fa561a5b567cf40e887db07b322ddb"
+      ],
+      "input_images": [
+        {
+          "sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+          "bytes": 21364672,
+          "filenames": [
+            "00_0100_40300020.decoded.bin"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "analysis/sd_generation_references/static-verified/em10ii.entry.asm",
+      "start": "0x60021020",
+      "stop_exclusive": "0x60021114",
+      "segments": [
+        {
+          "start": "0x60021020",
+          "stop_exclusive": "0x60021114"
+        }
+      ],
+      "aliases": [],
+      "listing_sha256s": [
+        "03be88d34f30956973543dbcbbaecdf689337e8acc6cb00bdbde8a85f27d7ea8"
+      ],
+      "input_images": [
+        {
+          "sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+          "bytes": 21364672,
+          "filenames": [
+            "00_0100_40300020.decoded.bin"
+          ]
+        }
+      ]
+    }
+  ]
+}
