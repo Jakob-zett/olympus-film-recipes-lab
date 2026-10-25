@@ -1,0 +1,4099 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "reference_main_sha256": "a2eb1d1f1afe47cce148e9aae0a04dfb82547d9de9437d342e012341140913f4",
+  "comparison_to_penf": {
+    "penf_creative_mono_mask_matches": [],
+    "penf_grain_gain_110_300_600_matches": [],
+    "penf_alternate_gain_50_75_100_matches": [],
+    "meaning": "Exact-match comparison only; absence does not prove absence of every alternative algorithm"
+  },
+  "art104_diagnostic_label": "color_tone:       ROUGH_MONOCHROME\n",
+  "grain_routing_cases": [
+    {
+      "compound_key": "0x5",
+      "stage": "0x0",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 105,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x5",
+      "stage": "0x0",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 122,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x5",
+      "stage": "0x100",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 105,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x5",
+      "stage": "0x100",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 122,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x5",
+      "stage": "0x901",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 105,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x5",
+      "stage": "0x901",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 122,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x0",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 98,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x0",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 115,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x100",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 1,
+      "block_words_u32": [
+        0,
+        250486785,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        8388608,
+        128,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3680cd10d1a6e27124f7107793d18eb2eb7bff1e197c85a6501bdd14a01385f0",
+      "instructions": 103,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x100",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 1,
+      "block_words_u32": [
+        0,
+        250486785,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        8388608,
+        128,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3680cd10d1a6e27124f7107793d18eb2eb7bff1e197c85a6501bdd14a01385f0",
+      "instructions": 112,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x901",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 98,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1010068",
+      "stage": "0x901",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 115,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x0",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 100,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x0",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 117,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x100",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 1,
+      "block_words_u32": [
+        0,
+        250486785,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        8388608,
+        128,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3680cd10d1a6e27124f7107793d18eb2eb7bff1e197c85a6501bdd14a01385f0",
+      "instructions": 105,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x100",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 1,
+      "block_words_u32": [
+        0,
+        250486785,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        0,
+        4286578688,
+        4294967168,
+        2752512,
+        1024,
+        0,
+        0,
+        4286578688,
+        4294967168,
+        8323327,
+        127,
+        8388608,
+        128,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3680cd10d1a6e27124f7107793d18eb2eb7bff1e197c85a6501bdd14a01385f0",
+      "instructions": 114,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x901",
+      "kind": 0,
+      "request_bytes": 1116,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 100,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    },
+    {
+      "compound_key": "0x1020068",
+      "stage": "0x901",
+      "kind": 3,
+      "request_bytes": 624,
+      "selected_combiner": 0,
+      "block_words_u32": [
+        0,
+        8192,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2752512,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        0,
+        2757888,
+        67109888,
+        1024,
+        0,
+        0,
+        0,
+        16711935,
+        255,
+        0,
+        0,
+        1,
+        1024,
+        0,
+        0
+      ],
+      "block_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "instructions": 117,
+      "request_read_only": true,
+      "semantics": "Raw combiner configuration; individual words are not declared grain-strength/size units"
+    }
+  ],
+  "grain_upload_cases": [
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "banks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        }
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "banks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        }
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "banks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        }
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "banks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+        }
+      ]
+    }
+  ],
+  "ordinary_controls": [
+    {
+      "mode": 1,
+      "control": "sharpness",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "control": "sharpness",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "control": "contrast",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "ed4245cfb3322a2db9da550830fcf89877b1b85dd7297306a93fc36565b1ece2",
+          "instructions": 8197,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "e77086d9bd2888a99dc82189992c2dc79ab27ae5296148a2ac41dc4bdaf6f970",
+          "instructions": 8199,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "fa269f338f73e7d9dc5dd846972fcbdbeb4d247a5581fb7f92091923862ef7ef",
+          "instructions": 8203,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "5630a18381f1933a1050f8d7861cbdf4b0f0e5269fd0e0c269edf6d644351c3b",
+          "instructions": 8205,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "control": "contrast",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "ed4245cfb3322a2db9da550830fcf89877b1b85dd7297306a93fc36565b1ece2",
+          "instructions": 8347,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "e77086d9bd2888a99dc82189992c2dc79ab27ae5296148a2ac41dc4bdaf6f970",
+          "instructions": 8349,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "fa269f338f73e7d9dc5dd846972fcbdbeb4d247a5581fb7f92091923862ef7ef",
+          "instructions": 8353,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "5630a18381f1933a1050f8d7861cbdf4b0f0e5269fd0e0c269edf6d644351c3b",
+          "instructions": 8355,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "control": "saturation",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "5c3ec9c40be1260238a0173746a7497602d20fd978c31efcd834611ddd3dd248",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "79bce494107eea9badfe259bfa2951e56f76f0f8625de8a3ecd3d05b8343557d",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "589655eb645b423f4441e2df4e3a6fd7154bd2b94e5517df26f95cc9fff31e6e",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658,
+            659
+          ],
+          "output_sha256": "5327439a22a78c7896adaead3d35f3ec46ee73310c7071064e2f4a4bad5eac09",
+          "instructions": 8218,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "control": "saturation",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "c08d7cd336736495020888d7fe647157745b658508502679f30bd5c7161d1da8",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "5c3ec9c40be1260238a0173746a7497602d20fd978c31efcd834611ddd3dd248",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "79bce494107eea9badfe259bfa2951e56f76f0f8625de8a3ecd3d05b8343557d",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "589655eb645b423f4441e2df4e3a6fd7154bd2b94e5517df26f95cc9fff31e6e",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658,
+            659
+          ],
+          "output_sha256": "5327439a22a78c7896adaead3d35f3ec46ee73310c7071064e2f4a4bad5eac09",
+          "instructions": 8368,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "sharpness",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "sharpness",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "contrast",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "77ccde6936715a3580f4b4a19b0849528a55d3251690e76aee20cf051a11b442",
+          "instructions": 8402,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "340dad06caa7076a425cc96e9b463c1671197cf98344b96a2c4b6dff2b7d8294",
+          "instructions": 8404,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "462fa04ea67ca6d5b81f1216ebb457303ab6088047b5be0d187ce9925fac0bf1",
+          "instructions": 8408,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "10db4ed6fd3fa098cc43e5117114eabeea3d61110195e99a4efcab84ae5b04ac",
+          "instructions": 8410,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "contrast",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "77ccde6936715a3580f4b4a19b0849528a55d3251690e76aee20cf051a11b442",
+          "instructions": 8552,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "340dad06caa7076a425cc96e9b463c1671197cf98344b96a2c4b6dff2b7d8294",
+          "instructions": 8554,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "462fa04ea67ca6d5b81f1216ebb457303ab6088047b5be0d187ce9925fac0bf1",
+          "instructions": 8558,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "10db4ed6fd3fa098cc43e5117114eabeea3d61110195e99a4efcab84ae5b04ac",
+          "instructions": 8560,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "saturation",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "49955e45f33d8abeb67fb5cd3e3d3027184482fc39af9225b2cdb7b859f79729",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8e62de1d595ff61305b2c48d4f5af52a41be5ce146d615d18bc9860e2e9879f3",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "312bd1b31d2a3dd66961ffe78bb948408dd54480f3b462541ad5f2b37b0a55c8",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8a90faf0c0b5e23f46454ff207c5090a8dea7fcb7bc0176713a9f76001021a68",
+          "instructions": 8423,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "control": "saturation",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "a254c6ae0e598c2e809e4b336b75414bbc09790b0cf177cf4c9c84ae05514bf2",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "49955e45f33d8abeb67fb5cd3e3d3027184482fc39af9225b2cdb7b859f79729",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8e62de1d595ff61305b2c48d4f5af52a41be5ce146d615d18bc9860e2e9879f3",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "312bd1b31d2a3dd66961ffe78bb948408dd54480f3b462541ad5f2b37b0a55c8",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8a90faf0c0b5e23f46454ff207c5090a8dea7fcb7bc0176713a9f76001021a68",
+          "instructions": 8573,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "sharpness",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "sharpness",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "contrast",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5181,
+            5182
+          ],
+          "output_sha256": "01b48c2874309538e52f4d235bd5e3af29b466e7a3e7c740486159e9c3df879f",
+          "instructions": 8440,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e014e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5181,
+            5182
+          ],
+          "output_sha256": "5095930f672a6eecba11289d4ce249855757808993752dc52d48fba1bb9e088c",
+          "instructions": 8442,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "4053c842b1f0dff6693336a14ca58d86c45e63c510858ee29d214ddd40dac123",
+          "instructions": 8463,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "7910694369ae1626c4612b31b67825212a4956e294b0a38db19f242dea1385bc",
+          "instructions": 8448,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "contrast",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5181,
+            5182
+          ],
+          "output_sha256": "01b48c2874309538e52f4d235bd5e3af29b466e7a3e7c740486159e9c3df879f",
+          "instructions": 8590,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e014e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5181,
+            5182
+          ],
+          "output_sha256": "5095930f672a6eecba11289d4ce249855757808993752dc52d48fba1bb9e088c",
+          "instructions": 8592,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "4053c842b1f0dff6693336a14ca58d86c45e63c510858ee29d214ddd40dac123",
+          "instructions": 8613,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "7910694369ae1626c4612b31b67825212a4956e294b0a38db19f242dea1385bc",
+          "instructions": 8598,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "saturation",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8339ad0419ffabda2f7dc4a2900cc5a77767148c68bb1cde2478964638b3a1b2",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6a83649c60cab087874e0bf4baaa2e8c871b7f135d676dd9c61ba0dc914fd3fa",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "81148c1b26dc3fc0215c37c4620859118f400ec3d51f52addc653da788b567ec",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "c03ac49786717d59e5d837a302e544eb6b82f01321130f26ebf2d916cdf20653",
+          "instructions": 8444,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "control": "saturation",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "00173659ebbb7ed677619cbf4c893c92f359d9c2843b8b0e7ef7303e61575138",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "8339ad0419ffabda2f7dc4a2900cc5a77767148c68bb1cde2478964638b3a1b2",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6a83649c60cab087874e0bf4baaa2e8c871b7f135d676dd9c61ba0dc914fd3fa",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "81148c1b26dc3fc0215c37c4620859118f400ec3d51f52addc653da788b567ec",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "c03ac49786717d59e5d837a302e544eb6b82f01321130f26ebf2d916cdf20653",
+          "instructions": 8594,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "sharpness",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "sharpness",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "contrast",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "686de0c21f46268c5cdd8f5229a65318286c799633d498b5dc7b1ebb968d020d",
+          "instructions": 8449,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e074e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "0f9d7e9be2bfda29fddda0dd6f5a230e2f365b25e0c7bcb91983449adc729ed0",
+          "instructions": 8451,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e094e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "000f11fdf5a05877140782b7107f1fdf7122427aacdc1221ff7fea0de8a9ef9f",
+          "instructions": 8455,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0d4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "e517288998a5610dc9d9490890d23fedb3a377ea84ef6eeaff4a9a5b200f81b1",
+          "instructions": 8457,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0f4e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "contrast",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "686de0c21f46268c5cdd8f5229a65318286c799633d498b5dc7b1ebb968d020d",
+          "instructions": 8599,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e074e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "0f9d7e9be2bfda29fddda0dd6f5a230e2f365b25e0c7bcb91983449adc729ed0",
+          "instructions": 8601,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e094e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "000f11fdf5a05877140782b7107f1fdf7122427aacdc1221ff7fea0de8a9ef9f",
+          "instructions": 8605,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0d4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5181
+          ],
+          "output_sha256": "e517288998a5610dc9d9490890d23fedb3a377ea84ef6eeaff4a9a5b200f81b1",
+          "instructions": 8607,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0f4e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "saturation",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "e45c094dedab66a4738a5475f254ccfb135c0408dde2c310ffb108511380a93d",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6bad8eae2ada348c4c0de85d62264bf1cdf095a3401b3860e12a2a2dc6318a51",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "922355a080f06998e52c17648dc1bad3da7d828a4b6a5709cdfcc8582cbf5243",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6314667a193c96eee27dd0637e99ff3a943bdb8255364a70a1874b7ad4550daf",
+          "instructions": 8453,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "control": "saturation",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "43870681eaf7037ee81d77ad06af17d019d7ea4fff10a198db3e40955552ba23",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "e45c094dedab66a4738a5475f254ccfb135c0408dde2c310ffb108511380a93d",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6bad8eae2ada348c4c0de85d62264bf1cdf095a3401b3860e12a2a2dc6318a51",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "922355a080f06998e52c17648dc1bad3da7d828a4b6a5709cdfcc8582cbf5243",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "6314667a193c96eee27dd0637e99ff3a943bdb8255364a70a1874b7ad4550daf",
+          "instructions": 8603,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e0b4e"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "sharpness",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "sharpness",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "contrast",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "f27aaf85a2e112d223f0cc68bdfc263036d1a0d7bd1106b3c376b5af7e9c79dc",
+          "instructions": 8281,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "e8c8d8cedf9710a4e687f57298ae43630737727cb78586abe2fe7262824361ef",
+          "instructions": 8283,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "63021e2390873e6311e7b34f8173e862052683e8b6e457caf97c9b5440520e86",
+          "instructions": 8287,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "55270594ed9ccc49f1f88f19a865fa76ea0faf64270b4ac038ee2ccf797831b6",
+          "instructions": 8289,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "contrast",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "f27aaf85a2e112d223f0cc68bdfc263036d1a0d7bd1106b3c376b5af7e9c79dc",
+          "instructions": 8431,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e034e"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "e8c8d8cedf9710a4e687f57298ae43630737727cb78586abe2fe7262824361ef",
+          "instructions": 8433,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df74e"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181
+          ],
+          "output_sha256": "63021e2390873e6311e7b34f8173e862052683e8b6e457caf97c9b5440520e86",
+          "instructions": 8437,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605df54e"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            5180,
+            5181,
+            5182
+          ],
+          "output_sha256": "55270594ed9ccc49f1f88f19a865fa76ea0faf64270b4ac038ee2ccf797831b6",
+          "instructions": 8439,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605e054e"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "saturation",
+      "sensitivity_raw": 1280,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "4c8ef69503f85697e28a05765eb63f844d070e5741b8af4a5b38a9d48f9beb8d",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "7732ebf3628b3d30e684f1ae68672ff27583ab3e5c29b2e1d0dadbe91c8bd1b3",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "e557eceee625a7883be1e2486e6527877e3d596a2a06bfbb61ce6108964e8d16",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "0a5e6b117c9d9260c7b55fc2aff7339723a18b105118a302a74941ed4e99b94f",
+          "instructions": 8302,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "control": "saturation",
+      "sensitivity_raw": 2560,
+      "cases": [
+        {
+          "input": 0,
+          "changed_offsets_vs_zero": [],
+          "output_sha256": "394122edcde6214a2c65a0d30d14362e8829617ae93dd63dc69ed5d3363b938a",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "4c8ef69503f85697e28a05765eb63f844d070e5741b8af4a5b38a9d48f9beb8d",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": -1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "7732ebf3628b3d30e684f1ae68672ff27583ab3e5c29b2e1d0dadbe91c8bd1b3",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 1,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "e557eceee625a7883be1e2486e6527877e3d596a2a06bfbb61ce6108964e8d16",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        },
+        {
+          "input": 2,
+          "changed_offsets_vs_zero": [
+            656,
+            658
+          ],
+          "output_sha256": "0a5e6b117c9d9260c7b55fc2aff7339723a18b105118a302a74941ed4e99b94f",
+          "instructions": 8452,
+          "sharpness_bytes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tone_pointer": "0x605d8144"
+        }
+      ]
+    }
+  ],
+  "recipe_profiles_created": false,
+  "firmware_exported": false,
+  "all_requested_controls_available": false,
+  "camera_accessed": false,
+  "limits": [
+    "Native configuration and writes into modeled register RAM; no rendered pixels or physical grain validation.",
+    "ART combiner routing is not yet an independent per-profile grain strength/size control.",
+    "Stock slider transport/configuration does not qualify new menu entries or persistence.",
+    "Normal Monotone can show sensor/noise texture; these selected combiner tests do not classify a user's photographs."
+  ],
+  "source_sha256": {
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

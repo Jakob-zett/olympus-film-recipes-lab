@@ -1,0 +1,431 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "key": "0x2",
+      "alternate": 0,
+      "format_bits": "0x0",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x2",
+      "alternate": 0,
+      "format_bits": "0x10",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x2",
+      "alternate": 0,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 140
+    },
+    {
+      "key": "0x2",
+      "alternate": 1,
+      "format_bits": "0x0",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x2",
+      "alternate": 1,
+      "format_bits": "0x10",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x2",
+      "alternate": 1,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 173
+    },
+    {
+      "key": "0x5",
+      "alternate": 0,
+      "format_bits": "0x0",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x5",
+      "alternate": 0,
+      "format_bits": "0x10",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x5",
+      "alternate": 0,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 140
+    },
+    {
+      "key": "0x5",
+      "alternate": 1,
+      "format_bits": "0x0",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x5",
+      "alternate": 1,
+      "format_bits": "0x10",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488c75",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 202
+    },
+    {
+      "key": "0x5",
+      "alternate": 1,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 173
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 0,
+      "format_bits": "0x0",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 318
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 0,
+      "format_bits": "0x10",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 318
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 0,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 140
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 1,
+      "format_bits": "0x0",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 318
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 1,
+      "format_bits": "0x10",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 318
+    },
+    {
+      "key": "0x1010068",
+      "alternate": 1,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 173
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 0,
+      "format_bits": "0x0",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 335
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 0,
+      "format_bits": "0x10",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 335
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 0,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 140
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 1,
+      "format_bits": "0x0",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 335
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 1,
+      "format_bits": "0x10",
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 335
+    },
+    {
+      "key": "0x1020068",
+      "alternate": 1,
+      "format_bits": "0x100",
+      "count": 1,
+      "entries": [
+        [
+          "0x60488b45",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "instructions": 173
+    }
+  ],
+  "scope": "Native list selection only; no allocation, mask generation, image jobs, pixel data or completion IRQs executed",
+  "grain_strength_or_size_control_proven": false,
+  "recipe_profiles_created": false,
+  "camera_accessed": false,
+  "source_sha256": {
+    "e120_lab/grain_jobs.py": "dd98f1dfe22e6ea9d19747e43a1dfa74fcfba3c0057b4258e8257c28f520a885",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

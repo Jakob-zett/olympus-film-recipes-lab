@@ -1,0 +1,131 @@
+# E120-Reglerinventar
+
+**Stand: unvollständig erschlossen.** Drei zusätzliche Profile und die gewünschten
+Looks sind zurückgestellt, bis der relevante Parameterumfang geklärt ist.
+Das folgende Raster unterscheidet vorhandene Kamerafunktionen, native Befunde
+und tatsächlich qualifizierte neue Profilregler.
+
+| Bereich | Aktueller Beleg | Noch offen für eigene Profile |
+| --- | --- | --- |
+| HSL-Farbsektoren | Tabellenstruktur, Builder und Uploads kartiert; gezielter L-Datenedit qualifiziert | H/S-Skalierung für E120, visuelle Sektoren, unabhängige neue Tabellen und Profilzuordnung |
+| Sechsachsige Farbsteuerung | Eigenständiger E120-Builder `0x604b7aff`; unterschiedliche Stock-Vektoren nativ beobachtet | Achsensemantik, vollständiger Wertebereich und profilgebundene neue Vektoren |
+| Sättigung | Stock-Parameter wird nativ vom Job in den Request transportiert und in der Konfiguration geprüft | Visuelle Wirkung, Grenzen und Wechselwirkung mit HSL, Schwarzweiß und NR |
+| Kontrast | Stock-Parametertransport und Konfigurationsvariation geprüft | Eigene Kurven statt Stock-Stufen, Lichter-/Schatten-/Mitteltongates |
+| Tonkurven | Native Auswahl liefert je nach Modus andere Tabellenzeiger; vollständiger LUT-Upload kartiert | Frei definierbare Kurve, geteilte Tabellen, tatsächliche Pixelkennlinie |
+| Schärfung | 50 Stock-Reglerszenarien und 100 Registerkopien geprüft; interner Gain-Nullversuch in 15 Fällen wirksam | Profilisolierter Gain, getrenntes Coring/Limits und räumliche Struktur; Pixelwirkung |
+| Schwarzweiß | Modus 5, benannte Felder `ucMonoFilter` / `ucMonoColor` und Transport zugeordnet | Vollständige Werte-/Effektsemantik, Kombination mit Körnung, eigene Menü-/Speicherbindung |
+| Körnung / ART | Native ART-104/ROUGH_MONOCHROME-Route, Combiner-Auswahl, Konfiguration und Registerkopie untersucht | Kein qualifizierter freier Regler für Stärke, Größe, Textur, Seed oder Helligkeitsverteilung |
+| PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
+| Weißabgleich / Shift | Stock-Kamerafunktion; bisher kein eigener E120-Profilvertrag | Getrennte Speicherung, WB-Quelle, Gain-/Matrix-Übergabe und Neutralität gegenüber AWB |
+| Rauschfilter / Langzeit-NR | Feld `chNf` und Transport nachgewiesen; Langzeit-NR bleibt separat | Filterverbraucher und vollständige Regler-/Tabellensemantik, ISO-Abhängigkeit, Wechselwirkung mit Körnung |
+| Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
+| Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
+| Color Chrome / FX Blue | Keine direkte E120-Entsprechung nachgewiesen | Eigenes Verfahren oder begründete Annäherung erforderlich |
+| Drei zusätzliche Profile | Anforderung festgehalten | Menü, IDs, Speicher, Benachrichtigungen, Bildbesitz und Reset vollständig offen |
+
+## Körnung: drei Dinge auseinanderhalten
+
+Das [E-M10-II-Handbuch](https://download.omsystem.com/pages/inst/em10m2/manual_em10m2_ENU.pdf)
+führt Monotone und den ART-Filter „Grainy Film“ getrennt auf (Seiten 28, 68–70).
+Das klassifiziert noch nicht die von Jakob-zett beobachteten Bilder: sichtbare
+Schwarzweißtextur kann zusätzlich von ISO, Rauschfilter und Schärfung abhängen.
+
+Die native Diagnose-Tabelle ordnet ART-Wert 104 der Bezeichnung
+`ROUGH_MONOCHROME` zu. Im geprüften E120-Combiner-Selector `0x604bd9e9`
+wählen die Schlüssel `0x01010068` / `0x01020068` bei Stufe `0x0100`
+Combiner 1. Normaler Modus 5 und andere geprüfte Stufen wählen diesen
+Combiner nicht. Das ist eine eng begrenzte Routing-Aussage, kein Beweis,
+dass Monotone unter allen Bedingungen keinerlei Textur erzeugt.
+
+Builder `0x604acc37` erzeugt einen 164-Byte-Block. Der native Dispatcher
+schreibt dessen Werte über `0x604796e0` in die modellierten Bänke
+`0x9e000800` / `0x9e004800`. Die Kopie lässt sich vollständig prüfen.
+Einzelne Wörter dieses Blocks werden **noch nicht als Kornstärke oder
+Korngröße benannt**; dafür fehlt die nachgewiesene Semantik des vollständigen
+Bildjobs und der Pixelwirkung.
+
+Auch die native [Job-Auswahl](evidence/grain-job-selection.json) unterscheidet
+die Pfade: Im geprüften Standardszenario erzeugen normaler Farbmodus und
+Monotone jeweils einen Job, ART-Grainy-Film I/II dagegen drei. Die Körnung ist
+damit nicht als isolierter Schalter über einem ansonsten identischen Bildpfad
+qualifiziert. Die Job-Liste wurde erzeugt, die Bildjobs wurden noch nicht ausgeführt.
+
+Die Request-Fixtures halten die E120-Längen ein: 1.116 Bytes für Kind 0,
+624 Bytes für den untersuchten Kind-3-Pfad. Das vermeidet die stillschweigende
+Übernahme der längeren PEN-F-Strukturen.
+
+Der separate PEN-F-Creative-MONO-Pfad verwendet u.a. Gains 110/300/600 und eine
+spezifische 256-Werte-Maske. Für diese Referenzen wurden im E120-Main keine
+exakten Treffer gefunden. Das schließt andere E120-Algorithmen nicht aus,
+verhindert aber die Behauptung, die PEN-F-Regler seien bereits übernommen.
+
+## Native Standardparameter
+
+Die Erschließungsprobe prüft die originalen Parameter Sharpness, Contrast und
+Saturation in den internen Modi 1…5, mit Stock-Stufen −2…+2 und zwei
+Sensitivitäts-Szenarien. Sie erzeugt die Requests mit dem nativen E120-Packer,
+prüft die übertragenen Bytes und führt die höhere Konfiguration aus.
+
+Ein geänderter Konfigurationswert oder Tabellenzeiger belegt die Transport-
+und Auswahlmechanik. Er ersetzt keinen Bildvergleich. Plateaus oder im
+Schwarzweißpfad ignorierte Farbeinstellungen sind deshalb kein automatischer
+Fehler der Probe. UI-Setter, Speicherung und vollständige Bild-Lebenszyklen
+werden hier nicht ausgeführt.
+
+Die 150 Konfigurationsfälle liefern für Kontrast und Sättigung jeweils
+unterschiedliche Ausgaben. Beim Schärfen ist die Verarbeitungsstufe entscheidend:
+Formatklasse `0x0200` überspringt den YC-Schärfungspfad. Die ergänzende
+[Schärfungsprobe](evidence/sharpening-controls.json) prüft deshalb die frühere
+Klasse `0x0100`: 50 Fälle variieren den Regler; 100 native Registerkopien
+übertragen die resultierenden Werte. Drei Gegenproben bestätigen die
+ausgeschaltete spätere Stufe. Das ist keine universelle Aussage über vollständige
+RAW-/JPEG-/Preview-Abläufe.
+
+Ein weiterer [reiner RAM-Versuch](evidence/sharpening-gain.json) setzt die elf
+Werte der identifizierten Gain-Tabelle auf null. In 15 Szenarien ändert sich
+genau der ausgewählte Schärfungs-Gain, während Coring, Limits und die übrige
+Konfiguration gleich bleiben. Damit ist ein interner Eingriff jenseits des
+Stock-Sliders gezeigt. Die Tabelle ist geteilt, nicht bereits profilisoliert;
+„sämtliche Schärfung aus“ wird daraus nicht abgeleitet. Keine veränderte
+Firmwaredatei wird gespeichert.
+
+## Benannte Felder statt geratenen IDs
+
+Die [Parameterzuordnung](evidence/named-parameters.json) verbindet acht
+originale Diagnosebezeichnungen mit den tatsächlichen Lese-/Kopierinstruktionen
+und dem nativen Request-Packer:
+
+| Native Bezeichnung | Parameteroffset | Requestoffset |
+| --- | ---: | ---: |
+| `chSharp` | 5670 | 1058 |
+| `chContrast` | 5671 | 1059 |
+| `chTone` | 5672 | 1060 |
+| `chSaturation` | 5673 | 1061 |
+| `chNf` | 5674 | 1062 |
+| `ucRGBColorSpace` | 5675 | 1063 |
+| `ucMonoFilter` | 5676 | 1065 |
+| `ucMonoColor` | 5677 | 1066 |
+
+Damit ist insbesondere der bisher nur als „Variante 1063“ bezeichnete Wert
+als Farbraumfeld identifiziert. Die GUI-Zuordnung seiner numerischen Werte
+und die vollständigen Wertebereiche aller Felder bleiben gesondert zu prüfen.
+Transportmarker sind keine Rezeptwerte und kein Nachweis für NR- oder Filter-Pixelwirkung.
+
+## Reproduktion und nächste Beweise
+
+[Native Befunde](evidence/control-surface/report.json),
+[Zielumfang und Abnahmekriterien](PROFILE-REQUIREMENTS.md).
+
+```sh
+python3 -m e120_lab.control_surface \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --reference firmware_files/penf-catalog/OLY_E_122_3101_0000_0000.BIN \
+  --out generated/control-surface-new
+```
+
+Als Nächstes sind die Erzeugung der Körnungs-/Maskeneingaben vor dem Combiner,
+ihre möglichen Stärke-/Größenparameter und die Verbindung zur ART-Variante zu
+verfolgen. Parallel müssen die Kurven-, WB- und NR-Parameter präzise zugeordnet
+werden. Erst aus dieser qualifizierten Reglerbasis sollen die drei Looks und
+zusätzlichen Profilplätze entstehen. Diese Probe erstellt keine Rezepte und
+keine neue Firmwaredatei.

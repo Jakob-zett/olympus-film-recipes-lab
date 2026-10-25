@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "gain_table": "0x605ed404",
+  "stock_gain_values": [
+    64,
+    96,
+    128,
+    160,
+    208,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256
+  ],
+  "counterfactual": "All 11 gains zero in host memory only",
+  "cases": [
+    {
+      "mode": 1,
+      "sharpness": -2,
+      "stock_gain_byte": 30,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 1,
+      "sharpness": 0,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 1,
+      "sharpness": 2,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 2,
+      "sharpness": -2,
+      "stock_gain_byte": 23,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 2,
+      "sharpness": 0,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 2,
+      "sharpness": 2,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 3,
+      "sharpness": -2,
+      "stock_gain_byte": 18,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 3,
+      "sharpness": 0,
+      "stock_gain_byte": 30,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 3,
+      "sharpness": 2,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 4,
+      "sharpness": -2,
+      "stock_gain_byte": 18,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 4,
+      "sharpness": 0,
+      "stock_gain_byte": 30,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 4,
+      "sharpness": 2,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 5,
+      "sharpness": -2,
+      "stock_gain_byte": 30,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 5,
+      "sharpness": 0,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    },
+    {
+      "mode": 5,
+      "sharpness": 2,
+      "stock_gain_byte": 37,
+      "counterfactual_gain_byte": 0,
+      "changed_configuration_offsets": [
+        538
+      ]
+    }
+  ],
+  "code_bytes_changed": 0,
+  "firmware_exported": false,
+  "recipes_created": false,
+  "camera_accessed": false,
+  "limits": "One shared YC-gain table in selected native paths. Not per-profile isolation, not a new stored control, not proof that every sharpening stage or demosaicing enhancement is off.",
+  "source_sha256": {
+    "e120_lab/sharpening_gain_probe.py": "580d87b743d4bd32b43116d44f050eeed29014908b5976939f379c8d1773af89",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -30,6 +30,16 @@ WINDOWS = {
     "e120-shared-updater": (0x60EB8E8B, 0x60EB9A24),
     "e120-update-backend-boundary": (0x60EB9A7D, 0x60EB9ADC),
     "e120-sd-client": (0x60EB8522, 0x60EB8774),
+    "e120-icm-selector": (0x604BD9E9, 0x604BDC3B),
+    "e120-icm-builder": (0x604ACC37, 0x604AD2E6),
+    "e120-icm-register-writer": (0x604796E0, 0x604796FE),
+    "e120-yc-sharpening-builder": (0x604B61AB, 0x604B6473),
+    "e120-six-axis-builder": (0x604B7AFF, 0x604B7FE4),
+    "e120-compact-kind3-packer": (0x604873CA, 0x60487477),
+    "e120-grain-intermediate-job": (0x6048C10A, 0x6048C236),
+    "e120-grain-final-job": (0x6048C483, 0x6048C4F4),
+    "e120-art-diagnostic-labels": (0x60517CA0, 0x60517D5F),
+    "e120-named-profile-parameter-fields": (0x604F5337, 0x604F53CF),
 }
 
 

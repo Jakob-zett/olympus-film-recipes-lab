@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "fields": [
+    {
+      "native_name": "chSharp",
+      "parameter_offset": 5670,
+      "job_offset": 5706,
+      "request_offset": 1058,
+      "diagnostic_entry": "0x604f5337",
+      "packer_entry": "0x604870db",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 254
+    },
+    {
+      "native_name": "chContrast",
+      "parameter_offset": 5671,
+      "job_offset": 5707,
+      "request_offset": 1059,
+      "diagnostic_entry": "0x604f534a",
+      "packer_entry": "0x604870e3",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 2
+    },
+    {
+      "native_name": "chTone",
+      "parameter_offset": 5672,
+      "job_offset": 5708,
+      "request_offset": 1060,
+      "diagnostic_entry": "0x604f535d",
+      "packer_entry": "0x604870eb",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 1
+    },
+    {
+      "native_name": "chSaturation",
+      "parameter_offset": 5673,
+      "job_offset": 5709,
+      "request_offset": 1061,
+      "diagnostic_entry": "0x604f5370",
+      "packer_entry": "0x604870f3",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 255
+    },
+    {
+      "native_name": "chNf",
+      "parameter_offset": 5674,
+      "job_offset": 5710,
+      "request_offset": 1062,
+      "diagnostic_entry": "0x604f5383",
+      "packer_entry": "0x604870fb",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 255
+    },
+    {
+      "native_name": "ucRGBColorSpace",
+      "parameter_offset": 5675,
+      "job_offset": 5711,
+      "request_offset": 1063,
+      "diagnostic_entry": "0x604f5396",
+      "packer_entry": "0x60487103",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 1
+    },
+    {
+      "native_name": "ucMonoFilter",
+      "parameter_offset": 5676,
+      "job_offset": 5712,
+      "request_offset": 1065,
+      "diagnostic_entry": "0x604f53a9",
+      "packer_entry": "0x60487110",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 2
+    },
+    {
+      "native_name": "ucMonoColor",
+      "parameter_offset": 5677,
+      "job_offset": 5713,
+      "request_offset": 1066,
+      "diagnostic_entry": "0x604f53bc",
+      "packer_entry": "0x60487118",
+      "field_bytes": 1,
+      "ui_value_names_and_full_ranges_qualified": false,
+      "transport_witness_raw_byte": 3
+    }
+  ],
+  "rgb_color_space_finding": "Previously called variant_1063 in isolated tests; native diagnostics name it ucRGBColorSpace",
+  "scope": "Native diagnostic names, instruction offsets and packet transport. Marker bytes are not recipes; noise/filter/tint pixel effects, GUI enum meanings and persistence remain separate work.",
+  "camera_accessed": false,
+  "recipes_created": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/parameter_map.py": "f3804c7ac4c491133ece6125b319a92f0f2803ef263626f84f80a615f2842ffa",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -1,5 +1,10 @@
 # E120: Paketvorbereitung und verbleibender Kameraschritt
 
+**Aktualisierte Zielvorgabe:** Dieses Ein-Parameter-Paket bleibt technischer
+Vorlauf. Jakob-zett möchte zuerst umfassende Profilregler einschließlich Körnung
+und anschließend drei zusätzliche Profile. Es enthält keine der gewünschten
+Fuji-inspirierten Rezepturen. Aktuell: [Reglerinventar](CONTROL-SURFACE.md).
+
 Der aktuelle Kandidat ist ein **kleiner experimenteller Firmware-Testbuild**
 für eine E-M10 Mark II auf Originalversion 1.4. Ein neuer HSL-Editor oder eine
 Filmrezept-Verwaltung sind nicht enthalten. Das Ziel dieser Etappe ist ein

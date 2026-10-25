@@ -1,0 +1,1433 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "mode": 1,
+      "sensitivity_raw": 1280,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        30
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9134,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 1280,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9134,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 1280,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9134,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 1280,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9134,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 1280,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9134,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 2560,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9349,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 2560,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9349,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 2560,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9349,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 2560,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9349,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "sensitivity_raw": 2560,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9349,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 1280,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9339,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 1280,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        30
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9339,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 1280,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9339,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 1280,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9339,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 1280,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9339,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 2560,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        18
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9554,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 2560,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9554,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 2560,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9554,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 2560,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9554,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "sensitivity_raw": 2560,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9554,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 1280,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        18
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9360,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007120090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007120090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 1280,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9360,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 1280,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        30
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9360,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 1280,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9360,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 1280,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9360,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 2560,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        14
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9575,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b0e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b0e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 2560,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        18
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9575,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 2560,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9575,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 2560,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9575,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "sensitivity_raw": 2560,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9575,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 1280,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        18
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9370,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007120090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007120090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 1280,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9370,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 1280,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        30
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9370,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 1280,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9370,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 1280,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9370,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 2560,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        14
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9585,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b0e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b0e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 2560,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        18
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9585,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b120090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 2560,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9585,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 2560,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9585,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "sensitivity_raw": 2560,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9585,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 1280,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        30
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9218,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "00071e0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 1280,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9218,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 1280,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9218,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 1280,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9218,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 1280,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        7,
+        37
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9218,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "0007250090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 2560,
+      "sharpness": -2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        23
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9433,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b170090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 2560,
+      "sharpness": -1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9433,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 2560,
+      "sharpness": 0,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9433,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 2560,
+      "sharpness": 1,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9433,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "sensitivity_raw": 2560,
+      "sharpness": 2,
+      "source_format": "0x0100",
+      "control_bytes": [
+        0,
+        11,
+        29
+      ],
+      "limit_halfwords": [
+        144,
+        384
+      ],
+      "instructions": 9433,
+      "uploads": [
+        {
+          "bank": "0x9e001800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        },
+        {
+          "bank": "0x9e005800",
+          "controls": "000b1d0090008001",
+          "instructions": 1528
+        }
+      ]
+    }
+  ],
+  "later_path_controls": [
+    {
+      "source_format": "0x0200",
+      "sharpness": -2,
+      "controls": "0000000000000000"
+    },
+    {
+      "source_format": "0x0200",
+      "sharpness": 0,
+      "controls": "0000000000000000"
+    },
+    {
+      "source_format": "0x0200",
+      "sharpness": 2,
+      "controls": "0000000000000000"
+    }
+  ],
+  "scope": "Native stock slider and register values; no pixel sharpening, new profile storage, UI setter or independent coring/radius control qualification",
+  "camera_accessed": false,
+  "recipes_created": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/sharpening_controls.py": "97a1d853dfcba1d8ecdc8104555bdf9148b8e6f038a603b1a4372ea0966a9bd3",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

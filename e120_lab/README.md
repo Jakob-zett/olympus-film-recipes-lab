@@ -1,6 +1,10 @@
 # E120 offline lab
 
-Current deliverable: [revised candidate and package qualification](DELIVERY.md).
+Current development priority: [complete the relevant profile controls](PROFILE-REQUIREMENTS.md),
+especially grain, before designing the three additional looks. The older
+single-parameter bundle is not a recipe implementation.
+
+Earlier technical deliverable: [revised candidate and package qualification](DELIVERY.md).
 The original record-0 demo is historical; only the record-2 specification in
 `release_candidate.py` is accepted by the review-package builder.
 

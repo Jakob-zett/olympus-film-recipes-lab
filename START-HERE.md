@@ -4,7 +4,15 @@ Stand: 25. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Aktueller Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
+**Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
+Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
+sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
+Zielrichtungen; es wurden noch keine entsprechenden Rezepte oder Menüeinträge
+angelegt. Das frühere Ein-Parameter-Paket ist nur technischer Vorlauf.
+Siehe [Anforderungen](e120_lab/PROFILE-REQUIREMENTS.md) und
+[Reglerinventar](e120_lab/CONTROL-SURFACE.md).
+
+**Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
 [Paketvorbereitung](e120_lab/DELIVERY.md) zusammengeführt.
@@ -26,6 +34,10 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 
 ## Einstieg
 
+- [Aktueller Parameterumfang und offene Regler](e120_lab/CONTROL-SURFACE.md)
+- [Anforderungen an drei zusätzliche Profile](e120_lab/PROFILE-REQUIREMENTS.md)
+- [Native Standardregler und ART-Körnung](e120_lab/evidence/control-surface/report.json)
+- [Native Job-Auswahl für ART-Körnung](e120_lab/evidence/grain-job-selection.json)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -43,7 +55,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-package.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-controls.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
