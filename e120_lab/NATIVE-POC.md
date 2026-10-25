@@ -31,7 +31,8 @@ Die Adressen gelten **nur für den exakten E120-1400-Main-Hash**
 `309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39`.
 Der Emulator verwendet die flache Basis `0x60021020`. Acht frühe
 Descriptor-Zeilen stützen diese Zuordnung zwischen Container-Quelloffset und
-Zieladresse; der Loader wurde noch nicht nativ wiedergegeben.
+Zieladresse. Ein ergänzender nativer Loader-Probe bestätigt den Ladeauftrag bis
+zur Storage-Service-Grenze; der tatsächliche Speichertransfer bleibt ungetestet.
 
 | Stelle | Adresse / Wert | Beleg |
 | --- | --- | --- |
@@ -49,6 +50,15 @@ und aktive Auswahlflags `0x64602e`. Die Variante 1063=1 verwendet eine andere
 Tabelle. Andere geprüfte Modi bleiben unverändert. Die Verbindung dieses
 internen Werts mit einer konkreten Menübezeichnung ist noch nicht qualifiziert.
 Auch „Record 0“ wird noch keiner beobachteten E120-Bildfarbe zugeordnet.
+
+Der [Loader-Probe](evidence/loader-request.json) führt 76 originale Instruktionen
+ab `0x6004212d` aus und stoppt **vor** Storage-Service `0x60073b90`. Für die
+explizit vorgegebene Abschnittsnummer 3 entstehen nativ die Quell-/Zielaliase
+`0x806cf000` / `0xa03f0000`, Länge `0x272000` und Flags `0x101`.
+Das entspricht Runtime `0x603f0000…0x60662000`; unser Feld liegt darin bei
+logischer Flash-Adresse `0x408ce000`. Ohne den expliziten Abschnittszustand
+stoppt die Gegenprobe mit einem Speicherfehler. Es wurde kein Storage-Backend
+ausgeführt und kein Abschnitt tatsächlich von einer Kamera gelesen.
 
 ## Kontrollen und Grenzen
 
@@ -118,6 +128,9 @@ python3 -m e120_lab.qualify_engine \
 python3 -m e120_lab.native_probe \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/e120-native-new
+python3 -m e120_lab.loader_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/e120-loader-new.json
 python3 -m e120_lab.disassemble \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --objdump toolchains/mn103-disasm-build/binutils/objdump \

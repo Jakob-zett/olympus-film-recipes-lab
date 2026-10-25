@@ -106,7 +106,7 @@ belegt einen gezielten Datenfluss; die Grenzen stehen im [nativen Befund](NATIVE
 | --- | --- | --- |
 | M0: Quellen und reproduzierbares Labor | Erledigt | Gepinnter Clone, separater Branch, Quellenbefunde, Tests, synthetischer H/L-PoC |
 | M1: Exaktes E120-Stock lokal prüfen | Erledigt für 1.4 | Offizieller Bezug, SHA-256, sämtliche Komponenten und Roundtrip stimmen |
-| M2: Bildpfad kartieren | Begrenzter Pfad belegt | Descriptor-Auswahl, HSL-Builder und Registerkopierer kartiert; vollständiger Loader und Aufnahme-Lebenszyklus offen |
+| M2: Bildpfad kartieren | Begrenzter Pfad belegt | Descriptor-Auswahl, HSL-Builder, Registerkopierer und nativer Abschnitt-Ladeauftrag geprüft; tatsächlicher Transfer und Aufnahme-Lebenszyklus offen |
 | M3: Nativer Offline-PoC | Erledigt im dokumentierten Umfang | Ein Byte ändert Koeffizient 32→57; 63 native Szenarien einschließlich Gegenproben und Rücknahme bestehen |
 | M4: Vollständige Portierungsentscheidung | Forschungs-Go, kein Hardware-Go | Statischer Parameter-PoC machbar; UI, Speicherung, RAW/Preview/Video und Recovery noch nicht für einen Kamera-Port qualifiziert |
 

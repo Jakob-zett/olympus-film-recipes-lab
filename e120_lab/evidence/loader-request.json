@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "entry": "0x6004212d",
+  "stop_before_storage_service": "0x60073b90",
+  "instructions": 76,
+  "section_id_fixture": 3,
+  "native_request": {
+    "destination_alias": "0xa03f0000",
+    "source_alias": "0x806cf000",
+    "bytes": 2564096,
+    "flags": "0x101"
+  },
+  "runtime_start": "0x603f0000",
+  "runtime_end_exclusive": "0x60662000",
+  "logical_flash_source": "0x406cf000",
+  "decoded_source_offset": "0x3cefe0",
+  "section_source_sha256": "88cdae7516e90938e3d40e8e630eb66a63e149817198682b38c9be32038a6b56",
+  "candidate_field_in_section": true,
+  "candidate_logical_flash_address": "0x408ce000",
+  "missing_global_negative_control": "memory_fault at selected-section address",
+  "storage_backend_executed": false,
+  "section_bytes_actually_loaded": false,
+  "camera_accessed": false,
+  "installable_output_saved": false,
+  "source_sha256": {
+    "e120_lab/loader_probe.py": "1a6357a6f15532e1a23d0f9e5c14130021e7df4239c5d3ac6cca4b41644a7f99",
+    "native_engine": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "limits": "Native callback and address conversion only. Stops before storage-service execution; no boot, NAND, update or recovery claim."
+}
