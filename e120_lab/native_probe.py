@@ -27,6 +27,7 @@ BANK_FIELD = 728 + 22
 CALLER, STACK, SP = 0x18000000, 0x18010000, 0x18018000
 REQUEST, OUTPUT, CONTEXT, BANK = 0x19000000, 0x19010000, 0x19020000, 0x1A000000
 SAVED = dict(d2=0x22334455, d3=0x66778899, a2=0x13579BDF, a3=0x2468ACE0)
+REQUEST_SIZE = 1116  # E120 native packer 0x60486f63; PEN-F uses 1132.
 
 
 def memory(result, name):
@@ -53,7 +54,7 @@ def call(image, address, mask, frame, registers, regions):
 
 
 def request_for(mode, variant=0, gain_input=0, sentinel=False):
-    request = bytearray(1132)
+    request = bytearray(REQUEST_SIZE)
     struct.pack_into("<H", request, 10, mode)
     struct.pack_into("<H", request, 1038, gain_input)
     request[1063] = variant

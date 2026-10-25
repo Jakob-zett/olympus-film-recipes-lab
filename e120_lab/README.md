@@ -6,6 +6,9 @@ modification command accepts the exact generated synthetic fixture. Actual
 firmware can only be inspected, using the upstream stock catalogue allowlist.
 The subsequent [native PoC](NATIVE-POC.md) adds bounded execution of actual E120
 instructions with an in-memory one-byte parameter change. It saves reports only.
+The [pipeline extension](PIPELINE.md) additionally executes E120's 1,116-byte
+request packer, owner-record linking, higher color configuration and native
+coefficient-bank selection. Complete capture/preview execution remains open.
 
 ## Reproduce
 

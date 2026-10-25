@@ -4,10 +4,30 @@ import struct
 import tempfile
 import unittest
 
-from e120_lab import lab, native_probe, toolchain
+from e120_lab import lab, native_probe, toolchain, pipeline_probe
 
 
 class ResearchTests(unittest.TestCase):
+    def test_pipeline_rejects_penf_sized_request(self):
+        with self.assertRaisesRegex(ValueError, "1116"):
+            pipeline_probe.configure(b"", bytes(1132), 0, b"")
+
+    def test_pipeline_rejects_wrong_configuration_extent(self):
+        with self.assertRaisesRegex(ValueError, "Configuration fixture size"):
+            pipeline_probe.configure(b"", bytes(1116), 0, b"", previous=bytes(8191))
+
+    def test_job_fixture_limits_are_explicit(self):
+        for mode, variant, fmt in ((0, 0, 0x200), (6, 0, 0x200), (True, 0, 0x200),
+                                   (3, 2, 0x200), (3, True, 0x200), (3, 0, 0x300)):
+            with self.subTest(mode=mode, variant=variant, fmt=fmt), self.assertRaises(ValueError):
+                pipeline_probe.job_fixture(mode, variant, fmt)
+
+    def test_job_fixture_has_no_registered_callback_or_pixel_memory(self):
+        job = pipeline_probe.job_fixture(3, 1, 0x200)
+        self.assertEqual(job[4:8], bytes(4))
+        self.assertEqual(struct.unpack_from("<I", job, 36)[0], 0x40000000)
+        self.assertEqual(job[14044:14044 + 16 * 52], bytes(16 * 52))
+
     def test_bsd_sed_fix_is_specific_and_idempotent(self):
         recipe = r"sed '/^sim_install_/{s/^\(sim_install_[a-z_0-9A-Z]*\).*/\1/;p}' other ';p;}'"
         updated = toolchain.portable_module_recipe(recipe)
@@ -46,7 +66,7 @@ class ResearchTests(unittest.TestCase):
 
     def test_request_fields_and_sentinel_do_not_overlap(self):
         request = native_probe.request_for(3, 1, 1408, True)
-        self.assertEqual(len(request), 1132)
+        self.assertEqual(len(request), 1116)
         self.assertEqual(struct.unpack_from("<H", request, 10)[0], 3)
         self.assertEqual(struct.unpack_from("<H", request, 12)[0], 0xF00D)
         self.assertEqual(struct.unpack_from("<H", request, 1038)[0], 1408)

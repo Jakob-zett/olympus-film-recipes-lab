@@ -14,6 +14,16 @@ WINDOWS = {
     "generic-hsl-builder": (0x604B93D8, 0x604B9738),
     "hsl-selector": (0x604B974D, 0x604B97F8),
     "coefficient-writer": (0x604790A2, 0x6047927A),
+    "e120-request-packer": (0x60486F63, 0x604871EA),
+    "operation-record-selector": (0x60486E0B, 0x60486E2F),
+    "request-owner-link-excerpt": (0x60486E5F, 0x60486E7D),
+    "source-descriptor-copy-excerpt": (0x6048EB0B, 0x6048EB1C),
+    "configuration-dispatch": (0x604B500E, 0x604B5079),
+    "configuration-sequence": (0x604BA774, 0x604BA83F),
+    "bank-dispatch-prefix": (0x604789CF, 0x60478A9A),
+    "helper-relocation-excerpt": (0x60021285, 0x6002129D),
+    "diagnostic-label-excerpt": (0x606C4F7F, 0x606C504C),
+    "uninitialized-table-consumer": (0x604B8DAC, 0x604B8DE7),
 }
 
 

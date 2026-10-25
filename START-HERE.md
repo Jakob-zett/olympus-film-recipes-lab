@@ -14,19 +14,27 @@ Nach ausdrücklicher Freigabe wurden E120 1.4 und PEN-F 3.1 vom offiziellen
 OM-Server bezogen und vollständig gegen die erwarteten Hashes geprüft.
 Keine Kamera wurde angesprochen; kein modifiziertes Update wurde gespeichert.
 
+**Nächste Etappe umgesetzt:** Native Auftragserzeugung, Besitzerverknüpfung,
+höhere Farbkonfiguration und Auswahl der beiden E120-Koeffizientenbänke sind
+in begrenzten Probes verbunden. 40 Konfigurationen, vier Bankpfade und
+Gegenproben bestehen. E120s native Request-Größe ist 1.116 Bytes; die vorige
+Probe wurde entsprechend eingeengt. Siehe [Pipeline-Befund](e120_lab/PIPELINE.md).
+
 ## Einstieg
 
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Technische Befunde, Unterschiede und Meilensteine](e120_lab/FINDINGS.md)
 - [Nativer E120-PoC und Reproduktion](e120_lab/NATIVE-POC.md)
-- [63 native Szenarien](e120_lab/evidence/native-picture-mode/report.json)
+- [Erweiterter Pipeline-PoC](e120_lab/PIPELINE.md)
+- [63 native Szenarien mit E120-Request-Größe](e120_lab/evidence/native-picture-mode-1116/report.json)
+- [Pipeline-Szenarien und Fehlerkontrollen](e120_lab/evidence/pipeline-stage/report.json)
 - [Nativer Ladeauftrag für den betroffenen Abschnitt](e120_lab/evidence/loader-request.json)
 - [Offizielle Eingaben und Prüfbelege](e120_lab/evidence/official-inputs.json)
 - [Werkzeug](e120_lab/lab.py) und [Tests](e120_lab/test_lab.py)
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-final.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-pipeline.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

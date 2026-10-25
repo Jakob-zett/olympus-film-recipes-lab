@@ -11,6 +11,10 @@ Das ist ein Forschungs-PoC für einen vorhandenen internen Picture Mode.
 Es ist noch keine bedienbare Film-Recipe-Firmware, kein voller PEN-F-HSL-Port
 und kein Nachweis einer bestimmten Farbe oder Helligkeitswirkung im JPEG.
 
+Fortsetzung: Der [Pipeline-PoC](PIPELINE.md) erweitert die belegte Kette und
+korrigiert die Request-Größe auf native 1.116 Bytes. Die alten 63 Szenarien
+wurden mit dieser engeren Grenze erneut erfolgreich ausgeführt.
+
 ## Tatsächlich geprüfte Eingaben
 
 E120 1.4 / Build 1400 und PEN-F 3.1 / Build 3101 wurden über den öffentlichen
@@ -62,7 +66,7 @@ ausgeführt und kein Abschnitt tatsächlich von einer Kamera gelesen.
 
 ## Kontrollen und Grenzen
 
-[63 native Szenarien](evidence/native-picture-mode/report.json) bestehen:
+[63 native Szenarien](evidence/native-picture-mode-1116/report.json) bestehen:
 
 - 48 Kombinationen aus internen Modi 1…12, zwei Descriptor-Varianten und
   aktiven/inaktiven Flags. Unveränderte Rückgaberegister, Kontext und

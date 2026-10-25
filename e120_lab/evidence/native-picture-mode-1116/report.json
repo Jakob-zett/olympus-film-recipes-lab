@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "all_assertions_passed": true,
+  "cases": 63,
+  "results": [
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 1,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 1,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600c90",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1747
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 1,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 1,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600cc4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1746
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 2,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 2,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1894
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 2,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 2,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1892
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 3,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600cf8",
+      "table": "0x605eeff0",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 3,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600cf8",
+      "table": "0x605eeff0",
+      "changed_output_offsets": [
+        698
+      ],
+      "instructions": 1899
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 3,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600d2c",
+      "table": "0x605efbc4",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 3,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600d2c",
+      "table": "0x605efbc4",
+      "changed_output_offsets": [],
+      "instructions": 1897
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 4,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 4,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1907
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 4,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 4,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1905
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 5,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 5,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1806
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 5,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 5,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1804
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 6,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 6,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1934
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 6,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 6,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1933
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 7,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 7,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1926
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 7,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 7,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1925
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 8,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 8,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600d60",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1899
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 8,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 8,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600d94",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1897
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 9,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 9,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1910
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 9,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 9,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1909
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 10,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 10,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1902
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 10,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 10,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1901
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 11,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 11,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1894
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 11,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 11,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1893
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 12,
+      "variant_1063": 0,
+      "flags": "0x0",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 12,
+      "variant_1063": 0,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bc0",
+      "table": "0x605ed848",
+      "changed_output_offsets": [],
+      "instructions": 1886
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 12,
+      "variant_1063": 1,
+      "flags": "0x0",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 22
+    },
+    {
+      "kind": "mode_matrix",
+      "raw_mode": 12,
+      "variant_1063": 1,
+      "flags": "0x64602e",
+      "descriptor": "0x60600bf4",
+      "table": "0x605ee41c",
+      "changed_output_offsets": [],
+      "instructions": 1885
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 0,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 1280,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 1408,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 1536,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 2048,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 3072,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 4096,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "gain_and_register_copy",
+      "request_halfword_1038": 5000,
+      "source_coefficient": 32,
+      "modified_coefficient": 57,
+      "changed_output_offsets": [
+        698
+      ],
+      "changed_modeled_register_offsets": [
+        750
+      ]
+    },
+    {
+      "kind": "sentinel_bypass",
+      "unchanged": true
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 3,
+      "changed_output_offsets": [
+        698
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 2,
+      "changed_output_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 3,
+      "changed_output_offsets": [
+        698
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 4,
+      "changed_output_offsets": []
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 3,
+      "changed_output_offsets": [
+        698
+      ]
+    },
+    {
+      "kind": "reused_output",
+      "raw_mode": 1,
+      "changed_output_offsets": []
+    }
+  ],
+  "evidence": "Actual E120 1400 instructions under bounded synthetic request/RAM contracts",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "changed_main_sha256": "199784c08caec19a811600e862eef7fae84526bbedcf52685f61dc810c8e4ca0",
+  "edit": {
+    "table": "0x605eeff0",
+    "flat_runtime_field": "0x605ef000",
+    "decoded_offset": "0x5cdfe0",
+    "before_i16": 32,
+    "after_i16": 57,
+    "decoded_bytes_changed": 1,
+    "interpretation": "PEN-F-corresponding record-0 lightness coefficient; E120 visual hue sector and GUI mode label not qualified"
+  },
+  "entrypoints": {
+    "descriptor_selector": "0x604b8f1a",
+    "hsl_selector": "0x604b974d",
+    "coefficient_writer": "0x604790a2"
+  },
+  "repack": {
+    "performed_in_memory_only": true,
+    "checksums_valid": true,
+    "metadata_preserved": true,
+    "other_components_identical": true,
+    "encoded_changed_offsets": [
+      6086657,
+      21364732
+    ],
+    "stock_rollback_byte_identical": true
+  },
+  "source_sha256": {
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "tools/mn103_runner.c": "b718fec171d0fad6d58a5818399e44593cef549a888ab67d3041e455d2d61e9c",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "limits": [
+    "No whole boot, native loader replay, complete capture/preview/video lifecycle, UI or storage tests.",
+    "Flat main mapping supported by section descriptors; not a full runtime ownership proof.",
+    "Register writer destination is synthetic RAM, not an identified or contacted E120 peripheral bank.",
+    "No ISP pixels, visual color effect, physical alignment/timing/cache or recovery qualification.",
+    "Raw Picture Mode 3 and request byte 1063 are internal selectors; user-facing labels remain unverified.",
+    "GNU engine has known alignment/model limitations; no hardware safety conclusion."
+  ],
+  "camera_accessed": false,
+  "installable_output_saved": false,
+  "stock_modified": false
+}

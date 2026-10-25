@@ -1,0 +1,479 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "request_bytes": 1116,
+  "helper_copy": {
+    "native_copy_start": "0x60021285",
+    "stop": "0x6002129d",
+    "source_alias": "0xa113e800",
+    "destination": "0x47001000",
+    "bytes": 4096,
+    "sha256": "288febdd54fe65550c2b7de8aa07a66c7ac5bfdb8635fee11265b6505639f5df",
+    "instructions": 7172,
+    "scope": "Native word-copy loop; source bytes supplied from verified file, flash service not executed"
+  },
+  "configuration_cases": [
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8105
+    },
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 1,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7626
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8085
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 1,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7606
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8255
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 2,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7776
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8234
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 2,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7755
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [
+        1222
+      ],
+      "instructions": 8244
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 3,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [
+        1222
+      ],
+      "instructions": 7765
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8223
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 3,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7744
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5994
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8253
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 4,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7773
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5994
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8232
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 4,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7752
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8178
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 5,
+      "variant": 0,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7699
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5993
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x100",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 8157
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x0",
+      "changed_configuration_offsets": [],
+      "instructions": 5531
+    },
+    {
+      "raw_mode": 5,
+      "variant": 1,
+      "source_format": "0x200",
+      "dirty_flags": "0x20",
+      "changed_configuration_offsets": [],
+      "instructions": 7678
+    }
+  ],
+  "ownership": {
+    "native_record_selector": "0x60486e0b",
+    "record_offset": 14044,
+    "record_stride": 52,
+    "native_link_excerpt": "0x60486e63\u21920x60486e7d",
+    "upstream_job_callback_fixture": "null; native optional-callback branch returns 1"
+  },
+  "bank_cases": [
+    {
+      "source_format": "0x100",
+      "bank": 0,
+      "address": "0x9e001800",
+      "changed_offset": 750,
+      "other_bank_untouched": true,
+      "stop_before_lut_call": "0x60478a6c"
+    },
+    {
+      "source_format": "0x100",
+      "bank": 1,
+      "address": "0x9e005800",
+      "changed_offset": 750,
+      "other_bank_untouched": true,
+      "stop_before_lut_call": "0x60478a8e"
+    },
+    {
+      "source_format": "0x200",
+      "bank": 0,
+      "address": "0x9e001800",
+      "changed_offset": 750,
+      "other_bank_untouched": true,
+      "stop_before_lut_call": "0x60478a6c"
+    },
+    {
+      "source_format": "0x200",
+      "bank": 1,
+      "address": "0x9e005800",
+      "changed_offset": 750,
+      "other_bank_untouched": true,
+      "stop_before_lut_call": "0x60478a8e"
+    }
+  ],
+  "reused_configuration_modes": [
+    3,
+    2,
+    3,
+    4,
+    3,
+    1
+  ],
+  "diagnostic_labels": {
+    "values": [
+      {
+        "diagnostic_enum_value": 1,
+        "label": "COLORTONE_VIVID"
+      },
+      {
+        "diagnostic_enum_value": 2,
+        "label": "COLORTONE_NATURAL"
+      },
+      {
+        "diagnostic_enum_value": 3,
+        "label": "COLORTONE_FLAT"
+      },
+      {
+        "diagnostic_enum_value": 4,
+        "label": "COLORTONE_PORTRAIT"
+      },
+      {
+        "diagnostic_enum_value": 5,
+        "label": "COLORTONE_MONOTONE"
+      }
+    ],
+    "limit": "Native diagnostic enum switch only. Its identity with the request enum and the GUI label is not yet proved."
+  },
+  "negative_controls": [
+    {
+      "case": "short_request_destination",
+      "status": "memory_fault",
+      "fault": {
+        "kind": 1,
+        "pc": 1191189941,
+        "map": 1,
+        "address": 419431512,
+        "size": 4,
+        "access": "write"
+      }
+    },
+    {
+      "case": "missing_relocated_helpers",
+      "status": "memory_fault",
+      "fault": {
+        "kind": 1,
+        "pc": 1191189911,
+        "map": 2,
+        "address": 1191189911,
+        "size": 1,
+        "access": "execute"
+      }
+    },
+    {
+      "case": "unlinked_request_owner",
+      "status": "memory_fault",
+      "fault": {
+        "kind": 1,
+        "pc": 1615364025,
+        "map": 0,
+        "address": 0,
+        "size": 4,
+        "access": "read"
+      }
+    }
+  ],
+  "known_boundary": {
+    "dirty_flags": "0xffffffff",
+    "status": "memory_fault",
+    "address": "0x615dff8c",
+    "instruction": "0x604b8dd3",
+    "table_base": "0x615dff78",
+    "same_for_stock_and_candidate": true,
+    "missing_data_not_synthesized": true
+  },
+  "source_sha256": {
+    "e120_lab/pipeline_probe.py": "337e2906805034a563a7beaa3cb156124b353ccecb72c75d911bf8f3c5d4c1d3",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "limits": [
+    "Synthetic job and partial-update dirty flags; producer/capture/preview lifecycle not executed.",
+    "Native descriptor-copy excerpt is joined explicitly; its original caller's allocation/stage checks are excluded.",
+    "Operation record allocated/linked natively; upstream job callback intentionally absent, task submission not executed.",
+    "Bank bits are fixture choices. Real E120 addresses are selected by native code, but mapped to test RAM only.",
+    "Stops before LUT upload; no IRQ completion, physical ISP pixels, UI operation, persistence or recovery test.",
+    "Diagnostic COLORTONE enum and request mode have not been connected to a verified GUI menu label."
+  ],
+  "camera_accessed": false,
+  "firmware_saved_or_flashed": false
+}
