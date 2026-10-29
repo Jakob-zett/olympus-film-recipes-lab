@@ -127,6 +127,40 @@ und Auswahl der Verarbeitungsfunktionen bis zur tatsächlich benötigten
 Hardwareoperation verfolgen. Die frühere Grenze `0x60486c9b` ist ein
 Auftragswrapper, noch nicht die unmittelbare ISP-Grenze.
 
+### Kontextbindung und Werkzeuggrenze
+
+Die [Kontextprobe](grain_context.py) führt diesen Zustand inzwischen weiter.
+Sechs Fälle (drei Formatwerte, jeweils freier oder zwischengespeicherter
+Pooleintrag) erreichen die Standardvorbereitung `0x60473e32`. Die native
+Poolauswahl `0x604baf7c`, der echte Service-1-Callback, Descriptorverweise und
+die Kind-3-Auswahl `0x6046ed33` werden ausgeführt. Der belegte zweite Pooleintrag
+bleibt unverändert. Zielformat `0x03a2` nimmt nicht den Sonderpfad für
+`0x0702`/`0x0703`. Die Standardvorbereitung selbst ist noch nicht ausgeführt.
+
+CPU 0, Task-ID 7 und die freien/zwischengespeicherten Poolzustände sind
+ausdrückliche Testbedingungen. **Die Kennung `0x8000` wird modelliert.** Der
+native Kennungsallocator lässt sich mit dem unveränderten GNU-Emulator derzeit
+nicht als korrekt qualifizieren: Die D0-Implementierung von `BSCH` setzt nur
+das Carry-Flag und schreibt das Zielregister nicht. Die E120-Hilfsfunktion
+`0x604be468` liefert damit unter anderem 255 für Bitmap 0 und 0 für
+`0xffffffff`. Vier isolierte Aufrufe halten dieses Verhalten im Bericht fest.
+
+Upstream behandelt dieselbe Instruktion in
+`tools/penf_processing_dispatch_probe.py` bereits gesondert. Das dort genannte
+Prozessorhandbuch liegt hier nicht vor; deshalb wurde weder eine ungeprüfte
+Emulatorkorrektur übernommen noch die modellierte Kennung als native Leistung
+ausgegeben. Der nächste Werkzeugschritt ist eine unabhängige Qualifikation der
+Instruktionssemantik. Unabhängig davon kann die weitere Bildvorbereitung unter
+dem offengelegten Kennungsszenario untersucht werden.
+
+[Sechs Kontextfälle und vier Instruktionsdiagnosen](evidence/grain-context.json).
+
+```sh
+python3 -m e120_lab.grain_context \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/grain-context-new.json
+```
+
 Zuerst den Auftrag `0xf002` bis zur konkreten Pixelverarbeitungs-/ISP-Grenze
 verfolgen: wird die Vorlage skaliert, ausgeschnitten, transponiert oder anders
 konvertiert? Danach den Combiner gegen definierte Testsignale untersuchen, um
