@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "public_mode_fixture": 1,
+      "bit9_fixture": 0,
+      "parameter_domain": {
+        "source": "0x600b0758",
+        "source_binding_instruction": "0x60076195",
+        "parsed_records": 453,
+        "allocated_payload_bytes": 4964,
+        "required_record": {
+          "record": "0x7b62",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b1774",
+          "fixture_payload": "0x19a00b4e",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meaning of 0x7b62 remain unqualified."
+      },
+      "queries_executed_natively": [
+        "0x1215"
+      ],
+      "response_stub_used": false,
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1613451050,
+        "map": 0,
+        "address": 1636209976,
+        "size": 1,
+        "access": "read"
+      },
+      "refresh_callback_reached": false,
+      "edit_completed": false
+    },
+    {
+      "public_mode_fixture": 1,
+      "bit9_fixture": 1,
+      "parameter_domain": {
+        "source": "0x600b0758",
+        "source_binding_instruction": "0x60076195",
+        "parsed_records": 453,
+        "allocated_payload_bytes": 4964,
+        "required_record": {
+          "record": "0x7b62",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b1774",
+          "fixture_payload": "0x19a00b4e",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meaning of 0x7b62 remain unqualified."
+      },
+      "queries_executed_natively": [
+        "0x1215"
+      ],
+      "response_stub_used": false,
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1613451176,
+        "map": 0,
+        "address": 1636210428,
+        "size": 2,
+        "access": "read"
+      },
+      "refresh_callback_reached": false,
+      "edit_completed": false
+    }
+  ],
+  "limits": [
+    "Both flag states are test inputs, not observed camera states or guessed successful query responses.",
+    "The differing next runtime fields are left absent; their owners and initialization remain open.",
+    "No completed GUI edit, profile extension, image processing or persistence."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/query_edit.py": "275bb6c1c463f9b3a0534ce1b479e1519c3644fdf7f78b17d5d22d35be0c9c1a",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/current_settings.py": "bb2cba201364986faa64b30d2dcb72f8bad078e031ad11be424afb833c94f6cb",
+    "e120_lab/record_domains.py": "b5eb9be2ebd4dec57f8f008933528b2a1ca9999c6ec0273a76d7a5e7139b868f",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

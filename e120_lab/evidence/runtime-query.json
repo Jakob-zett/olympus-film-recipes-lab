@@ -1,0 +1,522 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "entry": "0x6017f252",
+  "query": "0x1215",
+  "startup_provenance": {
+    "passed": true,
+    "native_end_initializer": "0x6002119b..0x600211bf",
+    "native_read_request": "0x600211eb\u21920x600224fb",
+    "source_flash": "0x404af000",
+    "destination_alias": "0xa15dc540",
+    "runtime_start": "0x615dc540",
+    "source_flat_start": "0x601d0000",
+    "source_flat_end": "0x601ef4cc",
+    "bytes": 128204,
+    "runtime_sha256": "f27167a7c1a582f67a7b56c5d40578a970a2b792946fba0ab0e12924f19fec0e",
+    "pointer_table_runtime": "0x615dff78",
+    "pointer_table_flat_source": "0x601d3a38",
+    "pointers": [
+      "0x605ed1fe",
+      "0x605ed202",
+      "0x605ed206",
+      "0x605ed20a",
+      "0x605ed20e",
+      "0x605ed212",
+      "0x605ed216",
+      "0x605ed21a",
+      "0x605ed21e",
+      "0x605ed222",
+      "0x605ed226"
+    ],
+    "coefficient_pairs": [
+      [
+        141,
+        141
+      ],
+      [
+        169,
+        169
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        226,
+        226
+      ],
+      [
+        253,
+        253
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        310,
+        310
+      ],
+      [
+        338,
+        338
+      ],
+      [
+        366,
+        366
+      ],
+      [
+        394,
+        394
+      ],
+      [
+        422,
+        422
+      ]
+    ],
+    "storage_service_executed": false,
+    "scope": "Native request proves source/destination/extent; flash read represented by exact verified source bytes."
+  },
+  "group": 1,
+  "entry_index": 9,
+  "flag_address": "0xa1c1802c",
+  "bit": 9,
+  "cases": [
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 0,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 0,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 0,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 0,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 0,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 1,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 1,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 1,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 1,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 1,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 255,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 255,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 255,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 255,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 0,
+      "gate_fixture": 255,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 0,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 0,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 0,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 0,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 0,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 1,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 1,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 1,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 1,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 1,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 255,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 255,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 255,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 255,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 1,
+      "gate_fixture": 255,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 0,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 0,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 0,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 0,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 0,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 1,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 1,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 1,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 1,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 1,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 255,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 255,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 255,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 255,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 2,
+      "gate_fixture": 255,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 0,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 0,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 0,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 0,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 425
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 0,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 426
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 1,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 1,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 1,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 1,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 1,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 255,
+      "flag_word": "0x0",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 255,
+      "flag_word": "0x1",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 255,
+      "flag_word": "0x200",
+      "native_result": 1,
+      "instructions": 422
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 255,
+      "flag_word": "0xfffffdff",
+      "native_result": 0,
+      "instructions": 421
+    },
+    {
+      "table_selector_fixture": 3,
+      "gate_fixture": 255,
+      "flag_word": "0xffffffff",
+      "native_result": 1,
+      "instructions": 422
+    }
+  ],
+  "response_modeled": false,
+  "limits": [
+    "Only this query and the four inspected table positions are qualified; selector values are not GUI modes.",
+    "Actual runtime flag contents and the event/setter path that owns bit 9 remain unqualified.",
+    "Gate independence is established for 0x1215 in these states, not every query.",
+    "No completed mode edit, hardware state, pixel processing or profile creation claimed."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

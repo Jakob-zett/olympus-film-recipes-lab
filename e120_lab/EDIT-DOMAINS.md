@@ -1,5 +1,9 @@
 # E120: zusätzlicher Record-Bereich im Modus-Edit
 
+Die [Abfrage-Fortsetzung](RUNTIME-QUERY.md) löst inzwischen `0x1215` nativ
+als Bitabfrage auf und verfolgt beide expliziten Bitzustände weiter. Die
+frühere Grenze unten bleibt als eigener reproduzierbarer Schritt erhalten.
+
 [Record-Initialisierung](record_domains.py), [Fortsetzungsprobe](edit_domains.py),
 [Ergebnisse](evidence/edit-domains.json).
 
