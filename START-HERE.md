@@ -56,6 +56,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Native Settings-Prüfsumme und Typprüfung](e120_lab/evidence/settings-checksum.json)
 - [Save-Vorbereitung, Zähler und RAM-Wiederladen](e120_lab/SETTINGS-COMMIT.md)
 - [Aktuelle Records und Lebensdauer zusammengesetzter Moduswerte](e120_lab/CURRENT-SETTINGS.md)
+- [Registrierter Edit-Pfad und Abhängigkeitsgrenze](e120_lab/REGISTERED-EDIT.md)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -73,7 +74,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-current-settings.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-registered-edit.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

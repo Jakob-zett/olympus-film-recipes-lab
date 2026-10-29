@@ -21,7 +21,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
 | Color Chrome / FX Blue | Keine direkte E120-Entsprechung nachgewiesen | Eigenes Verfahren oder begründete Annäherung erforderlich |
-| Drei zusätzliche Profile | Typregistry, Current-Records/temporäre Moduswerte, Bankkopien und Save-/Reload-Vorbereitung im RAM-Modell geprüft | Neue IDs, freie Kapazität, physische Speicherung, registrierte Callback-/Menübindung, Migration, Aufnahmesnapshots und Reset offen |
+| Drei zusätzliche Profile | Drei Registries, Current/LIVE-Edit-Präfix, temporäre Moduswerte sowie Bank-/Save-/Reload-Verträge im RAM-Modell erschlossen | Vollständige Abhängigkeiten/Callbacks, neue IDs/Kapazität, physische Speicherung, Menü, Migration, Aufnahmesnapshots und Reset offen |
 
 ## Körnung: drei Dinge auseinanderhalten
 

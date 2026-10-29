@@ -1,0 +1,280 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "registries": [
+    {
+      "name": "callbacks",
+      "entries": 311,
+      "distinct_keys": 311,
+      "native_instructions": 10216
+    },
+    {
+      "name": "rules",
+      "entries": 221,
+      "distinct_keys": 221,
+      "native_instructions": 8606
+    }
+  ],
+  "native_dependency_index": [
+    {
+      "setting": 111,
+      "list_record": "0x60358e8c",
+      "affected_rule_keys": [
+        428,
+        317,
+        9,
+        91,
+        133,
+        870,
+        47,
+        48,
+        49,
+        571,
+        56,
+        172,
+        112,
+        241,
+        102,
+        815,
+        821,
+        818,
+        824,
+        60,
+        271
+      ]
+    },
+    {
+      "setting": 897,
+      "list_record": "0x0",
+      "affected_rule_keys": []
+    }
+  ],
+  "continuation_frontier": {
+    "public_mode_fixture": 1,
+    "stopped_before_error_diagnostic": "0x600760ca",
+    "error_code": "0x1c005002",
+    "missing_record": "0x7b62",
+    "candidate_stock_header": "0x600b1770",
+    "candidate_header_not_yet_parsed": true,
+    "dependency_phase_entered": true,
+    "refresh_callback_reached": false,
+    "scope": "Exact initialized-data bytes plus explicit idle rule counters; missing record is left absent, not synthesized."
+  },
+  "mode_callback_descriptor": "0x6033b32c",
+  "post_edit_callback": "0x602a0cd6",
+  "cases": [
+    {
+      "public_value": 1,
+      "compound_values": [
+        2,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 2,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 1002,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 3,
+      "compound_values": [
+        5,
+        1
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 5,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 1,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 968,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 2,
+      "compound_values": [
+        3,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 3,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 944,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 7,
+      "compound_values": [
+        7,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 7,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 908,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 12,
+      "compound_values": [
+        104,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 104,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 1064,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 1,
+      "compound_values": [
+        2,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 2,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 932,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": false,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    },
+    {
+      "public_value": 54,
+      "compound_values": [
+        7,
+        0
+      ],
+      "updates": [
+        {
+          "setting": 111,
+          "current_record": "0x9481",
+          "value": 7,
+          "live_updated": true
+        },
+        {
+          "setting": 897,
+          "current_record": "0x84b1",
+          "value": 0,
+          "live_updated": true
+        }
+      ],
+      "native_instructions": 1179,
+      "stop_before": "0x6029cf11",
+      "current_and_live_updated": true,
+      "active_and_saved_unchanged": true,
+      "unknown_public_fallback_control": true,
+      "dependency_propagation_executed": false,
+      "refresh_callback_executed": false
+    }
+  ],
+  "limits": [
+    "Uses parsed stock-default record fixtures, explicit initial cache flags and synthetic record pointers.",
+    "Each prefix is separately entered; its unfinished outer frame is discarded before the next fixture call.",
+    "Stops before dependency propagation, refresh, observer notifications and public setter return.",
+    "No GUI interaction, successful completed transaction, ACTIVE commit, image snapshot or persistence claimed."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/current_settings.py": "bb2cba201364986faa64b30d2dcb72f8bad078e031ad11be424afb833c94f6cb",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

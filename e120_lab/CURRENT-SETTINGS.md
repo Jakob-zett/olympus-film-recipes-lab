@@ -1,5 +1,9 @@
 # E120: aktuelle Records, Zwischenzustände und temporäre Werte
 
+Die [registrierte Edit-Fortsetzung](REGISTERED-EDIT.md) ergänzt inzwischen
+Callback-/Regelregistrierung und die native Aktualisierung von Current und
+LIVE bis vor die Abhängigkeitsphase. Der vollständige Edit bleibt ungeprüft.
+
 [Probe](current_settings.py), [Ergebnisse](evidence/current-settings.json).
 Keine Kamera, gespeicherten Benutzerdaten oder dauerhaften Schreibvorgänge.
 
