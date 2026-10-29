@@ -40,6 +40,14 @@ WINDOWS = {
     "e120-grain-final-job": (0x6048C483, 0x6048C4F4),
     "e120-art-diagnostic-labels": (0x60517CA0, 0x60517D5F),
     "e120-named-profile-parameter-fields": (0x604F5337, 0x604F53CF),
+    "e120-grain-resource-directories": (0x60297835, 0x602978C7),
+    "e120-resource-accessor": (0x60297CBC, 0x602982D9),
+    "e120-resource-size-query": (0x60298330, 0x602983DF),
+    "e120-grain-acquisition-callsite": (0x6048A3BF, 0x6048A485),
+    "e120-grain-source-callback": (0x6048C091, 0x6048C10A),
+    "e120-grain-resource-wrapper": (0x6049C5A6, 0x6049C5CB),
+    "e120-grain-source-geometry": (0x6049CA81, 0x6049CBB6),
+    "e120-grain-source-builder": (0x6049CE75, 0x6049D185),
 }
 
 

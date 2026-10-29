@@ -14,7 +14,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Tonkurven | Native Auswahl liefert je nach Modus andere Tabellenzeiger; vollständiger LUT-Upload kartiert | Frei definierbare Kurve, geteilte Tabellen, tatsächliche Pixelkennlinie |
 | Schärfung | 50 Stock-Reglerszenarien und 100 Registerkopien geprüft; interner Gain-Nullversuch in 15 Fällen wirksam | Profilisolierter Gain, getrenntes Coring/Limits und räumliche Struktur; Pixelwirkung |
 | Schwarzweiß | Modus 5, benannte Felder `ucMonoFilter` / `ucMonoColor` und Transport zugeordnet | Vollständige Werte-/Effektsemantik, Kombination mit Körnung, eigene Menü-/Speicherbindung |
-| Körnung / ART | Native ART-104/ROUGH_MONOCHROME-Route, Combiner-Auswahl, Konfiguration und Registerkopie untersucht | Kein qualifizierter freier Regler für Stärke, Größe, Textur, Seed oder Helligkeitsverteilung |
+| Körnung / ART | ART-104-Route und Combiner kartiert; originale 1536×1536-Quelle gefunden und nativ bis zum ersten Bildauftrag verfolgt | Getrennte Stärke/Größe, Pixelwirkung, Cache-Lebensdauer und profilgebundene Textur bleiben offen |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
 | Weißabgleich / Shift | Stock-Kamerafunktion; bisher kein eigener E120-Profilvertrag | Getrennte Speicherung, WB-Quelle, Gain-/Matrix-Übergabe und Neutralität gegenüber AWB |
 | Rauschfilter / Langzeit-NR | Feld `chNf` und Transport nachgewiesen; Langzeit-NR bleibt separat | Filterverbraucher und vollständige Regler-/Tabellensemantik, ISO-Abhängigkeit, Wechselwirkung mit Körnung |
@@ -53,6 +53,14 @@ qualifiziert. Die Job-Liste wurde erzeugt, die Bildjobs wurden noch nicht ausgef
 Die Request-Fixtures halten die E120-Längen ein: 1.116 Bytes für Kind 0,
 624 Bytes für den untersuchten Kind-3-Pfad. Das vermeidet die stillschweigende
 Übernahme der längeren PEN-F-Strukturen.
+
+Die ergänzende [Quellenprobe vom 29.10.2026](GRAIN-SOURCE.md) identifiziert
+Ressource `0x8001/0`: 1536×1536 Bytes mit Werten 0…63. Native Verzeichnis-
+und Größenabfragen verbinden sie mit Komponente `0x106`; drei Builder-Läufe
+laden diese Quelle und erzeugen den ersten Vorbereitungsauftrag `0xf002`.
+Sie stoppen vor der Pixelverarbeitung. Sechs Geometriefälle und zwölf isolierte
+Callback-Fälle prüfen die Ausdehnung bzw. den Descriptortransport. Damit ist
+die Quelle erschlossen, aber kein frei nutzbarer Größen-/Stärkeregler bewiesen.
 
 Der separate PEN-F-Creative-MONO-Pfad verwendet u.a. Gains 110/300/600 und eine
 spezifische 256-Werte-Maske. Für diese Referenzen wurden im E120-Main keine
@@ -123,9 +131,9 @@ python3 -m e120_lab.control_surface \
   --out generated/control-surface-new
 ```
 
-Als Nächstes sind die Erzeugung der Körnungs-/Maskeneingaben vor dem Combiner,
-ihre möglichen Stärke-/Größenparameter und die Verbindung zur ART-Variante zu
-verfolgen. Parallel müssen die Kurven-, WB- und NR-Parameter präzise zugeordnet
+Als Nächstes ist der Vorbereitungsauftrag `0xf002` bis zur Pixelverarbeitungs-
+grenze zu verfolgen, danach die Stärke-/Neutralpunkt-Semantik des Combiners.
+Außerdem müssen die Kurven-, WB- und NR-Parameter präzise zugeordnet
 werden. Erst aus dieser qualifizierten Reglerbasis sollen die drei Looks und
 zusätzlichen Profilplätze entstehen. Diese Probe erstellt keine Rezepte und
 keine neue Firmwaredatei.

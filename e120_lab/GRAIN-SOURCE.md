@@ -1,0 +1,101 @@
+# E120: Quelle und Vorbereitung der ART-Körnung
+
+Stand: 29. Oktober 2026. Originale E120-Firmware 1.4, unverändert.
+[Reproduzierbare Probe](grain_source.py), [Prüfbericht](evidence/grain-source.json).
+
+## Ergebnis
+
+Die Körnung hat eine konkrete Bildressource in der offiziellen Firmware:
+Ressourcenklasse `0x8001`, Eintrag 0, in Komponente `0x106` bei logischer
+Flashadresse `0x43160800`. Sie umfasst **2.359.296 Bytes = 1536 × 1536**.
+Alle 64 Bytewerte von 0 bis 63 kommen vor. SHA-256:
+`93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614`.
+
+Der native Builder `0x6049ce75` lädt genau diese Bytes und bereitet einen
+Bildauftrag mit Quellformat `0x0304`, Zielformat `0x03a2`, Kind 3 und Stufe
+`0xf002` vor. Die Probe hält **vor** der ersten Bildverarbeitung bei
+`0x60486c9b` an. Der Zahlenbereich der Quelle ist damit belegt, ihre Umsetzung
+in Ausgangshelligkeiten oder sichtbare Kornstärke noch nicht.
+
+Die Ressource ist ein möglicher Ansatzpunkt für eine andere Kornstruktur.
+Ein Austausch wäre aber eine Änderung geteilter Bilddaten, kein bereits
+profilgebundener Regler. Es wurde weder eine Ersatztextur noch eine veränderte
+Firmwaredatei erzeugt.
+
+## Was nativ ausgeführt wurde
+
+1. Der originale Initialisierungsabschnitt `0x60297835..0x602978c7` fordert
+   das Ressourcenverzeichnis und sieben Unterverzeichnisse an. Die acht
+   Speicherlesevorgänge werden ausschließlich aus exakten, geprüften
+   Paketbytes bedient. Die native Größenabfrage `0x60298330` ordnet `0x8001/0`
+   demselben 2.359.296-Byte-Eintrag zu.
+2. Sechs Geometriefälle: interne Formatwerte 2, 3 und 4 liefern die folgenden
+   drei Halbwortwerte. `0x11`, `0x22` und `0x40` werden im geprüften Szenario
+   abgewiesen. Die Werte sind **keine Korngrößen-Auswahlwerte** und nicht als
+   konkrete Kameramenü-Einstellungen qualifiziert.
+3. Drei Builder-Läufe führen die originale Geometrie, Größenabfrage,
+   Ressourcenauflösung, Descriptor-Erstellung und Request-Erstellung aus.
+   Sie laden dieselbe unveränderte Quelle. Unterschiedliche Zielausdehnungen
+   folgen aus dem Bildformat; der erste Auftrag ist auf maximal 1536 Elemente
+   je Richtung begrenzt. Weitere Streifen, Kopien und Pixeloperationen werden
+   in dieser Probe nicht ausgeführt.
+4. Zwölf Callback-Fälle prüfen die anschließende Descriptor-Weitergabe isoliert:
+   Kind 0 verwendet Requestoffset 340, Kind 3 Offset 84. Je vier Offsetwerte
+   werden geprüft; vier Kind-4-Gegenproben verändern keinen Requestinhalt.
+   Der Pixelzeiger wird als `Basis + (Joboffset & Maskenwert)` gebildet und
+   die Stufe auf `0x0100` gesetzt. Alle übrigen Requestbytes bleiben exakt gleich.
+
+| Interner Formatwert | Geometrie: drei native Halbwortwerte | Ausgerichtete Zielausdehnung | Angeforderter Zielspeicher |
+| --- | --- | --- | ---: |
+| 2 | 640, 896, 480 | 896 × 480 | 860.160 Bytes |
+| 3 | 1280, 1536, 720 | 1536 × 736 | 2.260.992 Bytes |
+| 4 | 1920, 2176, 1080 | 2176 × 1088 | 4.734.976 Bytes |
+
+Die dritte Geometriekomponente wird auf 32 ausgerichtet. Die Achsen-/Stride-
+Bedeutung des ISP-Formats wird nicht allein aus den Descriptorwerten abgeleitet.
+Der vollständige Kameraaufnahme-Modus mit 16-MP-Bildern wurde hier nicht geprüft.
+
+## Modellgrenzen
+
+- Dies ist ein Initialisierungsabschnitt, kein vollständiger Bootvorgang.
+- Speicherreservierung, Ressourcensperren und logisches Lesen sind ausdrücklich
+  Hostmodelle. Die belegten Quelldaten stammen vollständig aus der Stockdatei.
+  Zwei globale Resource-Flags werden als 0 vorgegeben; ihr Bootzustand wird
+  nicht behauptet. Nicht initialisierte Globals bleiben mit `0xa5` markiert.
+- Zielpixel sind **nicht gemappt**. Es gibt keine als erfolgreich ausgegebene
+  Ersatz-Bildverarbeitung und keine erzeugten Kamerapixel.
+- Die Callback-Prüfung verwendet synthetische vorbereitete Descriptoren und
+  einen ausdrücklich vorgegebenen Maskenwert. Sie belegt den Transport,
+  nicht die erfolgreiche Herstellung dieser Textur durch den Builder.
+- Der Zusammenhang mit den beiden Grainy-Film-Schlüsseln ist am Callsite
+  `0x6048a3bf..0x6048a485` statisch sichtbar. Die gesamte Cache-Akquisition
+  und ihre Lebensdauer sind noch nicht nativ durchlaufen.
+- Die unabhängigen Regler **Stärke**, **Größe**, Helligkeitsabhängigkeit und
+  ISO-Abhängigkeit sowie ihre Speicherung bleiben offen. „Alle Fuji-Regler“
+  sind damit weiterhin nicht verfügbar.
+
+## Reproduktion
+
+Vom Repositoryverzeichnis aus; kein Netzwerk und keine Kamera erforderlich:
+
+```sh
+python3 -m e120_lab.grain_source \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/grain-source-new.json
+python3 -m unittest e120_lab.test_grain_source -v
+```
+
+Die native Probe braucht den bereits qualifizierten MN103-Emulator und erzeugt
+nur einen JSON-Bericht. Originalressourcen und Disassemblierungen bleiben lokal
+und sind durch `.gitignore` vom Repository ausgeschlossen.
+
+## Nächster sinnvoller Beweis
+
+Zuerst den Auftrag `0xf002` bis zur konkreten Pixelverarbeitungs-/ISP-Grenze
+verfolgen: wird die Vorlage skaliert, ausgeschnitten, transponiert oder anders
+konvertiert? Danach den Combiner gegen definierte Testsignale untersuchen, um
+einen tatsächlichen Stärkeparameter samt Neutralpunkt und Begrenzung zu belegen.
+Erst diese beiden Ergebnisse könnten einen getrennten Größen-/Stärkeregler
+begründen. Anschließend folgen Cache-Schlüssel, Speicherlebensdauer und die
+Einbindung in zusätzliche Profile. Die bisherigen Befunde rechtfertigen noch
+keinen Kameratest oder Firmware-Upload.

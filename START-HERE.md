@@ -1,6 +1,6 @@
 # Olympus E-M10 II / E120 – Offline-Firmware-Labor
 
-Stand: 25. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
+Stand: 29. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
@@ -38,6 +38,8 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Anforderungen an drei zusätzliche Profile](e120_lab/PROFILE-REQUIREMENTS.md)
 - [Native Standardregler und ART-Körnung](e120_lab/evidence/control-surface/report.json)
 - [Native Job-Auswahl für ART-Körnung](e120_lab/evidence/grain-job-selection.json)
+- [Originale Körnungsquelle und native Vorbereitung](e120_lab/GRAIN-SOURCE.md)
+- [Prüfbericht zur Körnungsquelle](e120_lab/evidence/grain-source.json)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -55,7 +57,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-controls.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-source.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
