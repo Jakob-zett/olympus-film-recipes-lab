@@ -1,5 +1,26 @@
 # E120: Quelle und Vorbereitung der ART-Körnung
 
+**Neuester Stand:** Die [Instruktionssemantik](INSTRUCTION-MODEL.md) ist inzwischen
+anhand des Panasonic-Handbuchs geprüft. Die [Vorbereitungsprobe](grain_prepare.py)
+führt den originalen Kennungsallocator mit begrenzter BSCH-Korrektur aus und
+erreicht nach nativer Bildkonfiguration in sechs Fällen Rückgabecode 0 bei
+`0x6046ac67`. Noch keine Hardwareübergabe oder Pixelwirkung.
+
+[Sechs Vorbereitungsfälle](evidence/grain-prepare.json): Quelle, Request und
+zweiter Pooleintrag bleiben unverändert. Freie und zwischengespeicherte
+Pooleinträge ergeben dieselbe Konfiguration. Die ursprünglichen Startup-Daten
+werden aus der geprüften Hauptkomponente übernommen; Zielpixel und MMIO-Bänke
+sind nicht gemappt. Nächster Schritt ist die Übergabe dieser Konfiguration an
+die Hardware sowie die Bedeutung der Konvertierungs-/Mischparameter.
+
+```sh
+python3 -m e120_lab.grain_prepare \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/grain-prepare-new.json
+```
+
+Die folgenden Abschnitte halten auch frühere Untersuchungsgrenzen fest.
+
 Stand: 29. Oktober 2026. Originale E120-Firmware 1.4, unverändert.
 [Reproduzierbare Probe](grain_source.py), [Prüfbericht](evidence/grain-source.json).
 
