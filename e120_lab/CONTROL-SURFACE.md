@@ -16,7 +16,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Schwarzweiß | 200 Filter-/Tonungskombinationen mit nichtleerer Testmatrix sowie 24 Wiederverwendungsfälle geprüft | GUI-Wertnamen, kalibrierte Matrix, Pixelwirkung, Kombination mit Körnung und Speicherung |
 | Körnung / ART | ART-104-Route und Combiner kartiert; originale 1536×1536-Quelle gefunden und nativ bis zum ersten Bildauftrag verfolgt | Getrennte Stärke/Größe, Pixelwirkung, Cache-Lebensdauer und profilgebundene Textur bleiben offen |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
-| Weißabgleich / Shift | Benannte Quellfelder und vier native Gain-Vektorkopien zugeordnet; Request nutzt berechnete Jobgains | Vorgelagerte AWB/Shift-Berechnung, Kanal-/Skalensemantik und profilgebundene Speicherung |
+| Weißabgleich / Shift | 75 native Shift-Berechnungen für Hauptbild/Thumbnail samt nachfolgendem Packen geprüft | AWB-/Preset-Ausgangsgains, weitere ART/Live-Guide-Pfade, Kanal-/Pixelwirkung und profilgebundene Speicherung |
 | Rauschfilter / Langzeit-NR | `chNf` mit 48 nativen Transport-/Verbraucherfällen geprüft; Wert 1 verändert die frühe Konfiguration | Weitere Verbraucher, GUI-Zuordnung, Pixelwirkung und Interaktion mit Körnung; Langzeit-NR bleibt separat |
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
@@ -78,8 +78,9 @@ verhindert aber die Behauptung, die PEN-F-Regler seien bereits übernommen.
 
 [Schwarzweiß-/Tonwertprobe](MONO-TONE.md) und [WB-Transport](WB-TRANSPORT.md)
 erweitern den Verbraucherstand. Filter und Tonung ändern getrennte Bytes,
-während der WB-Packer bereits berechnete Gain-Vektoren liest. Die vorgelagerte
-WB-Berechnung und die tatsächliche Wirkung der Shiftfelder bleiben ungeprüft.
+während der WB-Packer bereits berechnete Gain-Vektoren liest. Die ergänzende
+WB-Shift-Probe erschließt deren normale Vorberechnung. AWB-Schätzung und
+die tatsächliche Pixelwirkung der Shiftfelder bleiben ungeprüft.
 
 Die ergänzende [Rauschfilterprobe](NOISE-FILTER.md) verfolgt `chNf` bis zu
 konkreten Tabellen-/Konfigurationsentscheidungen. Die frühere reine

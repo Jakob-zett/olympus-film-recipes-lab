@@ -1,5 +1,46 @@
 # E120: Weißabgleich vor dem Request-Packer
 
+## Erweiterung: native Shift-Berechnung
+
+[wb_shift.py](wb_shift.py) führt jetzt den originalen Caller-Ausschnitt
+`0x60486294..0x6048631d` samt Berechnung `0x604bde9d` aus. 75 Fälle prüfen
+drei Grundvektoren und ein 5×5-Raster beider Shifts. Hauptbild und Thumbnail
+werden getrennt berechnet; danach übernimmt der native Packer exakt die
+resultierenden Vektoren. [Prüfbericht](evidence/wb-shift.json).
+
+Die Probe wählt ausdrücklich den Pfad ohne Live-Guide, mit Metadaten-Modus 2
+und ohne ART-Zusatzmodifikatoren. Basis-Gains sind synthetische Eingaben;
+AWB-Schätzung, Kamera-Presets und das Ermitteln dieser Ausgangswerte fehlen.
+Das Raster −7/−1/0/1/7 ist ein Testbereich, kein neu bestätigter Menüvertrag.
+
+Die originalen Konstanten −2/100/2/100 erzeugen entgegengesetzte RB-Anpassungen
+der ersten zwei Vektorelemente sowie eine gleichgerichtete GM-Anpassung.
+Normalisierung, ganzzahlige Zwischenschritte und Rückskalierung verwenden den
+kleineren der beiden letzten Elemente; diese letzten Elemente bleiben erhalten.
+Bei beiden Shifts 0 wird der Quellvektor unverändert kopiert. Eine unabhängige
+Integer-Rechnung wird für jeden Fall gegen die native Ausgabe geprüft.
+
+Beispiel mit synthetischem Ausgangsvektor `(512,384,256,256)`:
+
+| RB | GM | Berechneter Vektor |
+| ---: | ---: | --- |
+| 0 | 0 | 512, 384, 256, 256 |
+| 1 | 0 | 522, 376, 256, 256 |
+| 0 | 1 | 500, 376, 256, 256 |
+
+Diese Zahlen sind keine Kelvin-, Farbtemperatur- oder Belichtungsangaben.
+Physische Kanalzuordnung, sichtbare Farbwirkung und Speicherung bleiben offen.
+Die Testfunktion weist Nullnenner, unpassende Vektorlängen, nicht geprüfte
+Shiftwerte und normalisierte Verhältnisse mit möglichem Zwischenüberlauf zurück.
+
+```sh
+python3 -m e120_lab.wb_shift \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/wb-shift-new.json
+```
+
+## Frühere reine Transportprüfung
+
 [Probe](wb_transport.py), [Belege](evidence/wb-transport.json).
 
 Die originalen Diagnosebezeichnungen und Ladeinstruktionen identifizieren:

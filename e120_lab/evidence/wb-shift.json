@@ -1,0 +1,2358 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -7,
+      "resolved": [
+        500,
+        496,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        376,
+        662,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -1,
+      "resolved": [
+        448,
+        444,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        336,
+        592,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 0,
+      "resolved": [
+        440,
+        436,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        330,
+        582,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 1,
+      "resolved": [
+        430,
+        426,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        322,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 7,
+      "resolved": [
+        378,
+        374,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        282,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -7,
+      "resolved": [
+        570,
+        444,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        428,
+        594,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -1,
+      "resolved": [
+        510,
+        396,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        382,
+        532,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 0,
+      "resolved": [
+        500,
+        390,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        376,
+        522,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 1,
+      "resolved": [
+        490,
+        382,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        368,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 7,
+      "resolved": [
+        430,
+        334,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        322,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -7,
+      "resolved": [
+        582,
+        436,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        436,
+        582,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -1,
+      "resolved": [
+        522,
+        390,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        390,
+        522,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 0,
+      "resolved": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "instructions": 328,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 1,
+      "resolved": [
+        500,
+        376,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        376,
+        500,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 7,
+      "resolved": [
+        440,
+        330,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        330,
+        440,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -7,
+      "resolved": [
+        594,
+        428,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        444,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -1,
+      "resolved": [
+        532,
+        382,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        396,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 0,
+      "resolved": [
+        522,
+        376,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        390,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 1,
+      "resolved": [
+        510,
+        368,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        382,
+        490,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 7,
+      "resolved": [
+        448,
+        322,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        334,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -7,
+      "resolved": [
+        662,
+        376,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        496,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -1,
+      "resolved": [
+        592,
+        336,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        444,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 0,
+      "resolved": [
+        582,
+        330,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        436,
+        440,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 1,
+      "resolved": [
+        570,
+        322,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        426,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        512,
+        384,
+        256,
+        256
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 7,
+      "resolved": [
+        500,
+        282,
+        256,
+        256
+      ],
+      "resolved_thumbnail": [
+        374,
+        378,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -7,
+      "resolved": [
+        626,
+        662,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        376,
+        662,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -1,
+      "resolved": [
+        560,
+        592,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        336,
+        592,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 0,
+      "resolved": [
+        550,
+        582,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        330,
+        582,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 1,
+      "resolved": [
+        538,
+        570,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        322,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 7,
+      "resolved": [
+        472,
+        500,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        282,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -7,
+      "resolved": [
+        712,
+        594,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        428,
+        594,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -1,
+      "resolved": [
+        638,
+        532,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        382,
+        532,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 0,
+      "resolved": [
+        626,
+        522,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        376,
+        522,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 1,
+      "resolved": [
+        612,
+        510,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        368,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 7,
+      "resolved": [
+        538,
+        448,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        322,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -7,
+      "resolved": [
+        728,
+        582,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        436,
+        582,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -1,
+      "resolved": [
+        652,
+        522,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        390,
+        522,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 0,
+      "resolved": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "instructions": 327,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 1,
+      "resolved": [
+        626,
+        500,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        376,
+        500,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 7,
+      "resolved": [
+        550,
+        440,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        330,
+        440,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -7,
+      "resolved": [
+        742,
+        570,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        444,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -1,
+      "resolved": [
+        664,
+        510,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        396,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 0,
+      "resolved": [
+        652,
+        500,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        390,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 1,
+      "resolved": [
+        638,
+        490,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        382,
+        490,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 7,
+      "resolved": [
+        560,
+        430,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        334,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -7,
+      "resolved": [
+        828,
+        500,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        496,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -1,
+      "resolved": [
+        742,
+        448,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        444,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 0,
+      "resolved": [
+        728,
+        440,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        436,
+        440,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 1,
+      "resolved": [
+        712,
+        430,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        426,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        640,
+        512,
+        256,
+        320
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 7,
+      "resolved": [
+        626,
+        378,
+        256,
+        320
+      ],
+      "resolved_thumbnail": [
+        374,
+        378,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -7,
+      "resolved": [
+        1000,
+        992,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        376,
+        662,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": -1,
+      "resolved": [
+        896,
+        888,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        336,
+        592,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 0,
+      "resolved": [
+        880,
+        872,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        330,
+        582,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 1,
+      "resolved": [
+        860,
+        852,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        322,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -7,
+      "shift_GM": 7,
+      "resolved": [
+        756,
+        748,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        282,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -7,
+      "resolved": [
+        1140,
+        888,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        428,
+        594,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": -1,
+      "resolved": [
+        1020,
+        792,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        382,
+        532,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 0,
+      "resolved": [
+        1000,
+        780,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        376,
+        522,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 1,
+      "resolved": [
+        980,
+        764,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        368,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": -1,
+      "shift_GM": 7,
+      "resolved": [
+        860,
+        668,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        322,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -7,
+      "resolved": [
+        1164,
+        872,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        436,
+        582,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": -1,
+      "resolved": [
+        1044,
+        780,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        390,
+        522,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 0,
+      "resolved": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "instructions": 328,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 1,
+      "resolved": [
+        1000,
+        752,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        376,
+        500,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 0,
+      "shift_GM": 7,
+      "resolved": [
+        880,
+        660,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        330,
+        440,
+        256,
+        256
+      ],
+      "instructions": 494,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -7,
+      "resolved": [
+        1188,
+        856,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        444,
+        570,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": -1,
+      "resolved": [
+        1064,
+        764,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        396,
+        510,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 0,
+      "resolved": [
+        1044,
+        752,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        390,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 1,
+      "resolved": [
+        1020,
+        736,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        382,
+        490,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 1,
+      "shift_GM": 7,
+      "resolved": [
+        896,
+        644,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        334,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -7,
+      "resolved": [
+        1324,
+        752,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        496,
+        500,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": -1,
+      "resolved": [
+        1184,
+        672,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        444,
+        448,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 0,
+      "resolved": [
+        1164,
+        660,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        436,
+        440,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 1,
+      "resolved": [
+        1140,
+        644,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        426,
+        430,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    },
+    {
+      "source": [
+        1024,
+        768,
+        512,
+        512
+      ],
+      "source_thumbnail": [
+        384,
+        512,
+        256,
+        256
+      ],
+      "shift_RB": 7,
+      "shift_GM": 7,
+      "resolved": [
+        1000,
+        564,
+        512,
+        512
+      ],
+      "resolved_thumbnail": [
+        374,
+        378,
+        256,
+        256
+      ],
+      "instructions": 486,
+      "source_settings_unchanged": true,
+      "native_packer_gain_vectors_match": true
+    }
+  ],
+  "caller_excerpt": [
+    "0x60486294",
+    "0x6048631d"
+  ],
+  "gain_calculation": "0x604bde9d",
+  "native_constants": [
+    -2,
+    100,
+    2,
+    100
+  ],
+  "limits": [
+    "Explicit source gains and no-live-guide branch; AWB/preset estimation and preceding dispatch not executed.",
+    "Mode metadata 2, no ART-specific WB modifier; extra parameters 5682/5683 remain zero.",
+    "Numeric shift grid is a test domain, not a confirmed GUI limit or photographic unit.",
+    "No gain channel naming, visual color calibration, complete pipeline or profile persistence proven."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

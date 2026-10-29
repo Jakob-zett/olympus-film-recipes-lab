@@ -49,6 +49,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Rauschfilter bis zum Konfigurationsverbraucher](e120_lab/NOISE-FILTER.md)
 - [Schwarzweißfilter, Tonung und Tonkurven](e120_lab/MONO-TONE.md)
 - [Weißabgleich: Quellparameter und berechnete Gains](e120_lab/WB-TRANSPORT.md)
+- [75 native WB-Shift-Fälle bis zum Bildauftrag](e120_lab/evidence/wb-shift.json)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -66,7 +67,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-mono-wb.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-wb-shift.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
