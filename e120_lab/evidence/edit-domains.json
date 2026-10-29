@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "without_parameter_domain": {
+    "public_mode_fixture": 1,
+    "stopped_before_error_diagnostic": "0x600760ca",
+    "error_code": "0x1c005002",
+    "missing_record": "0x7b62",
+    "candidate_stock_header": "0x600b1770",
+    "candidate_header_not_yet_parsed": true,
+    "dependency_phase_entered": true,
+    "refresh_callback_reached": false,
+    "scope": "Exact initialized-data bytes plus explicit idle rule counters; missing record is left absent, not synthesized."
+  },
+  "cases": [
+    {
+      "public_mode": 1,
+      "parameter_domain": {
+        "source": "0x600b0758",
+        "source_binding_instruction": "0x60076195",
+        "parsed_records": 453,
+        "allocated_payload_bytes": 4964,
+        "required_record": {
+          "record": "0x7b62",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b1774",
+          "fixture_payload": "0x19a00b4e",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meaning of 0x7b62 remain unqualified."
+      },
+      "native_edit_instructions": 1503,
+      "missing_record_boundary_resolved": true,
+      "next_query_entry": "0x6017f252",
+      "query_code": "0x1215",
+      "query_caller_return": "0x602aa4bf",
+      "unknown_runtime_read": {
+        "kind": 1,
+        "pc": 1612182107,
+        "map": 0,
+        "address": 2713813021,
+        "size": 1,
+        "access": "read"
+      },
+      "query_result_modeled": false,
+      "refresh_callback_reached": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode": 3,
+      "parameter_domain": {
+        "source": "0x600b0758",
+        "source_binding_instruction": "0x60076195",
+        "parsed_records": 453,
+        "allocated_payload_bytes": 4964,
+        "required_record": {
+          "record": "0x7b62",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b1774",
+          "fixture_payload": "0x19a00b4e",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meaning of 0x7b62 remain unqualified."
+      },
+      "native_edit_instructions": 1539,
+      "missing_record_boundary_resolved": true,
+      "next_query_entry": "0x6017f252",
+      "query_code": "0x1215",
+      "query_caller_return": "0x602aa4bf",
+      "unknown_runtime_read": {
+        "kind": 1,
+        "pc": 1612182107,
+        "map": 0,
+        "address": 2713813021,
+        "size": 1,
+        "access": "read"
+      },
+      "query_result_modeled": false,
+      "refresh_callback_reached": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode": 7,
+      "parameter_domain": {
+        "source": "0x600b0758",
+        "source_binding_instruction": "0x60076195",
+        "parsed_records": 453,
+        "allocated_payload_bytes": 4964,
+        "required_record": {
+          "record": "0x7b62",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b1774",
+          "fixture_payload": "0x19a00b4e",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meaning of 0x7b62 remain unqualified."
+      },
+      "native_edit_instructions": 1479,
+      "missing_record_boundary_resolved": true,
+      "next_query_entry": "0x6017f252",
+      "query_code": "0x1215",
+      "query_caller_return": "0x602aa4bf",
+      "unknown_runtime_read": {
+        "kind": 1,
+        "pc": 1612182107,
+        "map": 0,
+        "address": 2713813021,
+        "size": 1,
+        "access": "read"
+      },
+      "query_result_modeled": false,
+      "refresh_callback_reached": false,
+      "transaction_completed": false
+    }
+  ],
+  "limits": [
+    "Only exact ROM default record bytes; device-specific overrides and completed startup are unmeasured.",
+    "The new runtime flag/query semantics are not assigned a name or response.",
+    "No full dependency completion, refresh, GUI selection, profile creation or persistence claimed."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/edit_domains.py": "ef4b86e660c9ced8433e3df9e83318a698fc1fb574c80e6fc3cdf47504c94169",
+    "e120_lab/record_domains.py": "b5eb9be2ebd4dec57f8f008933528b2a1ca9999c6ec0273a76d7a5e7139b868f",
+    "e120_lab/current_settings.py": "bb2cba201364986faa64b30d2dcb72f8bad078e031ad11be424afb833c94f6cb",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -1,5 +1,9 @@
 # E120: öffentlicher Modus-Edit bis zur Abhängigkeitsphase
 
+Die [Record-Domänen-Fortsetzung](EDIT-DOMAINS.md) behebt inzwischen den unten
+beschriebenen fehlenden Record aus geprüften Stock-Deklarationen. Die frühere
+Probe bleibt als reproduzierbarer Vergleich ohne diesen Bereich erhalten.
+
 [Probe](registered_edit.py), [Ergebnisse](evidence/registered-edit.json).
 Keine Kamera oder dauerhafte Speicherung; noch kein abgeschlossener GUI-Edit.
 
