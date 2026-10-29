@@ -1,0 +1,579 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "immediate_site": "0x604acc56",
+  "stock_value": 1024,
+  "cases": [
+    {
+      "scenario": "grain_I",
+      "key": "0x1010068",
+      "stage": "0x100",
+      "kind": 0,
+      "selected_combiner": 1,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_I",
+      "key": "0x1010068",
+      "stage": "0x100",
+      "kind": 0,
+      "selected_combiner": 1,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_II",
+      "key": "0x1020068",
+      "stage": "0x100",
+      "kind": 0,
+      "selected_combiner": 1,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_II",
+      "key": "0x1020068",
+      "stage": "0x100",
+      "kind": 0,
+      "selected_combiner": 1,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_I_kind3",
+      "key": "0x1010068",
+      "stage": "0x100",
+      "kind": 3,
+      "selected_combiner": 1,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_I_kind3",
+      "key": "0x1010068",
+      "stage": "0x100",
+      "kind": 3,
+      "selected_combiner": 1,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_II_kind3",
+      "key": "0x1020068",
+      "stage": "0x100",
+      "kind": 3,
+      "selected_combiner": 1,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+        }
+      ]
+    },
+    {
+      "scenario": "grain_II_kind3",
+      "key": "0x1020068",
+      "stage": "0x100",
+      "kind": 3,
+      "selected_combiner": 1,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 68,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 112,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": [
+        {
+          "bank": 0,
+          "address": "0x9e000800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        },
+        {
+          "bank": 1,
+          "address": "0x9e004800",
+          "instructions": 402,
+          "exact_register_copy": true,
+          "other_bank_untouched": true,
+          "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+        }
+      ]
+    },
+    {
+      "scenario": "default_no_combiner",
+      "key": "0x5",
+      "stage": "0x0",
+      "kind": 0,
+      "selected_combiner": 0,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "default_no_combiner",
+      "key": "0x5",
+      "stage": "0x0",
+      "kind": 0,
+      "selected_combiner": 0,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_119",
+      "key": "0x1010077",
+      "stage": "0x504",
+      "kind": 0,
+      "selected_combiner": 4,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_119",
+      "key": "0x1010077",
+      "stage": "0x504",
+      "kind": 0,
+      "selected_combiner": 4,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_120_stage600",
+      "key": "0x1010078",
+      "stage": "0x600",
+      "kind": 3,
+      "selected_combiner": 5,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_120_stage600",
+      "key": "0x1010078",
+      "stage": "0x600",
+      "kind": 3,
+      "selected_combiner": 5,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_120_stage602",
+      "key": "0x1010078",
+      "stage": "0x602",
+      "kind": 3,
+      "selected_combiner": 6,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_key_120_stage602",
+      "key": "0x1010078",
+      "stage": "0x602",
+      "kind": 3,
+      "selected_combiner": 6,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_stage_f00f",
+      "key": "0x5",
+      "stage": "0xf00f",
+      "kind": 3,
+      "selected_combiner": 18,
+      "host_immediate": 0,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 116,
+          "before": 1024,
+          "after": 0
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 0
+        }
+      ],
+      "isolated_writer_checks": []
+    },
+    {
+      "scenario": "other_stage_f00f",
+      "key": "0x5",
+      "stage": "0xf00f",
+      "kind": 3,
+      "selected_combiner": 18,
+      "host_immediate": 512,
+      "changed_words": [
+        {
+          "block_offset": 72,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 116,
+          "before": 1024,
+          "after": 512
+        },
+        {
+          "block_offset": 152,
+          "before": 1024,
+          "after": 512
+        }
+      ],
+      "isolated_writer_checks": []
+    }
+  ],
+  "grain_I_II_block_equal": true,
+  "isolated_grain_control": false,
+  "decision": "Reject an unguarded change of this shared immediate as a per-profile grain control.",
+  "limits": [
+    "Counterfactual code bytes exist only in host memory; no candidate firmware exported.",
+    "Changed ICM words and native writer transfers do not prove strength units, clipping, neutral value or pixel effect.",
+    "Equal I/II combiner blocks do not prove identical full ART rendering.",
+    "Other scenario names are internal keys/stages, not inferred GUI feature names."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_constant.py": "2e7a2195eec0ef3866f48f1f1b5c99e403ee8a76bc62c5f86b0ee74b84e0b28d",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

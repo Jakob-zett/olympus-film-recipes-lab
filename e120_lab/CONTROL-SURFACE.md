@@ -69,6 +69,11 @@ Sechs Gegenproben belegen, dass beliebiger vorheriger Poolinhalt trotz erfolgrei
 Vorbereitung zu ungültigen Tabellenlesevorgängen führt. Native Initialisierung,
 Lebensdauer und Pixelwirkung bleiben deshalb erforderliche Nachweise.
 
+18 [Mischer-Gegenversuche](GRAIN-CONSTANT.md) verwerfen die globale Konstante
+1024 als isolierten Kornregler: Sie speist drei Wörter im Grainy-Film-Block
+und verändert auch andere aktive Mischerpfade. Die native Kopie in beide
+Registerbänke ist geprüft; eine Kornstärke-Einheit oder „0 = aus“ ist nicht belegt.
+
 Der separate PEN-F-Creative-MONO-Pfad verwendet u.a. Gains 110/300/600 und eine
 spezifische 256-Werte-Maske. Für diese Referenzen wurden im E120-Main keine
 exakten Treffer gefunden. Das schließt andere E120-Algorithmen nicht aus,

@@ -1,5 +1,11 @@
 # E120: Quelle und Vorbereitung der ART-Körnung
 
+**Mischer-Regler geprüft:** Die [Konstantenprobe](GRAIN-CONSTANT.md) zeigt, dass
+ein naheliegender Wert 1024 drei Wörter im Grainy-Film-Block speist, zugleich
+aber mehrere andere aktive Mischerpfade verändert. Ein globaler Patch ist kein
+isolierter Kornregler. Die Stock-Mischerblöcke von Grainy Film I/II sind in den
+geprüften Szenarien gleich; ihre übrige Bildverarbeitung ist damit nicht gleichgesetzt.
+
 **Ergänzter Initialisierungsbeleg:** [pool_startup.py](pool_startup.py) führt
 den originalen Startabschnitt `0x60027086` bis zum Löschaufruf aus. Dieser
 fordert `0x61829000..0x61b83a40` an und umfasst beide Pooleinträge vollständig.
