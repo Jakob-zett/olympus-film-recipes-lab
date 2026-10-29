@@ -91,6 +91,42 @@ und sind durch `.gitignore` vom Repository ausgeschlossen.
 
 ## Nächster sinnvoller Beweis
 
+### Fortsetzung: native Auftragsübergabe
+
+Die [Dispatch-Probe](grain_dispatch.py) führt inzwischen den tatsächlichen
+Builderzustand weiter; sie erzeugt keinen Ersatzrequest. In sechs Fällen
+(drei Formatwerte × zwei Szenarien einer Threadzustandsabfrage) bleiben Quelle,
+Ziel, Stufe und sämtliche Requestbytes ab Offset 8 unverändert. Der originale
+Wrapper trägt Callback `0x60487edf` und einen beidseitigen Eigentümerverweis ein.
+
+Im zugelassenen Szenario folgt der Pfad
+`0x60486c9b → 0x60486c5e → 0x604877e3 → 0x6046aa49 → 0x6046ac41`.
+Er initialisiert 192 Kontextbytes und erreicht `0x60477961`, wo die Probe vor
+der Kontextakquisition anhält. Im abgewiesenen Szenario wird der native Fehler
+`0x9e05` bis zum Eintritt in die Fehlerbereinigung `0x60482d51` weitergegeben.
+Die Bereinigung selbst wird nicht als abgeschlossen behauptet.
+
+Zusätzliche Hostmodelle sind ein erfolgreicher Operationstoken mit Wert 1 und
+das Ergebnis der Abfrage `0x60039214`. Diese liest einen Threadzustand über
+CPU-Index `0x8050`; dessen konkrete Betriebssystembedeutung ist noch offen.
+Sie wird deshalb nicht als allgemeiner „ISP-busy“-Schalter bezeichnet.
+Auch diese Probe berechnet keine Pixel und bestätigt noch keine Effektstärke.
+
+[Sechs native Fälle](evidence/grain-dispatch.json),
+[erneute Quellprobe nach Erweiterung](evidence/grain-source-dispatch-prefix.json),
+[Offline-Tests](evidence/checks-grain-dispatch.json).
+
+```sh
+python3 -m e120_lab.grain_dispatch \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/grain-dispatch-new.json
+```
+
+Die nächste Fortsetzung beginnt konkret bei `0x60477961`: native Kontextbindung
+und Auswahl der Verarbeitungsfunktionen bis zur tatsächlich benötigten
+Hardwareoperation verfolgen. Die frühere Grenze `0x60486c9b` ist ein
+Auftragswrapper, noch nicht die unmittelbare ISP-Grenze.
+
 Zuerst den Auftrag `0xf002` bis zur konkreten Pixelverarbeitungs-/ISP-Grenze
 verfolgen: wird die Vorlage skaliert, ausgeschnitten, transponiert oder anders
 konvertiert? Danach den Combiner gegen definierte Testsignale untersuchen, um

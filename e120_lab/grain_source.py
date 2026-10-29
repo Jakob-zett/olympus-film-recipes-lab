@@ -116,7 +116,7 @@ def descriptor(data):
                 geometry_halfwords=list(struct.unpack_from('<9H', data, 10)))
 
 
-def builder_prefix(image, blocks, regions, helpers, format_code):
+def builder_prefix(image, blocks, regions, helpers, format_code, *, observer=None):
     slot = bytearray(100)
     struct.pack_into('<H', slot, 0, format_code)
     state = E120State(image, BUILDER, 0xF0, 16, {'a0': SLOT, 'a1': JOB},
@@ -138,12 +138,13 @@ def builder_prefix(image, blocks, regions, helpers, format_code):
                     'Incomplete native resource preparation')
             require(transfers[0]['source'] == '0x43160800' and
                     transfers[0]['sha256'] == ASSET_SHA, 'Builder did not load the stock grain asset')
-            return dict(format_code=hex(format_code), instructions=state.steps,
+            report = dict(format_code=hex(format_code), instructions=state.steps,
                         allocations=allocations, storage=transfers, lock_models=locks,
                         stopped_before=hex(PIXEL_WORK), request_kind=3, stage='0xf002',
                         source=descriptor(request[20:84]), destination=descriptor(request[276:340]),
                         native_slot_descriptor=descriptor(state.read(SLOT + 8, 64)),
                         pixel_work_executed=False)
+            return observer(state, report) if observer is not None else report
         require(pc != CALLER + 7, 'Builder returned before first image job')
         if pc == 0x60482B37:
             require(state.regs['a0'] == JOB and len(allocations) < 2, 'Unexpected allocator owner/count')

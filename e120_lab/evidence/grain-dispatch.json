@@ -1,0 +1,619 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "format_code": "0x2",
+      "instructions": 1255,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 860160,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          448,
+          240
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          320,
+          240
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": false,
+        "native_instructions": 372,
+        "stop": "0x60477961",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": null,
+        "processing_context_initialized": true,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    },
+    {
+      "format_code": "0x3",
+      "instructions": 1259,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 2260992,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          768,
+          368
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          640,
+          368
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": false,
+        "native_instructions": 372,
+        "stop": "0x60477961",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": null,
+        "processing_context_initialized": true,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    },
+    {
+      "format_code": "0x4",
+      "instructions": 1261,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 4734976,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          768,
+          544
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          2176,
+          1088,
+          2176,
+          1088,
+          0,
+          0,
+          960,
+          544
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": false,
+        "native_instructions": 372,
+        "stop": "0x60477961",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": null,
+        "processing_context_initialized": true,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    },
+    {
+      "format_code": "0x2",
+      "instructions": 1255,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 860160,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          448,
+          240
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          320,
+          240
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": true,
+        "native_instructions": 149,
+        "stop": "0x60482d51",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": "0x9e05",
+        "processing_context_initialized": false,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    },
+    {
+      "format_code": "0x3",
+      "instructions": 1259,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 2260992,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          768,
+          368
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          640,
+          368
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": true,
+        "native_instructions": 149,
+        "stop": "0x60482d51",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": "0x9e05",
+        "processing_context_initialized": false,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    },
+    {
+      "format_code": "0x4",
+      "instructions": 1261,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 4734976,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          768,
+          544
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          2176,
+          1088,
+          2176,
+          1088,
+          0,
+          0,
+          960,
+          544
+        ]
+      },
+      "pixel_work_executed": false,
+      "dispatch": {
+        "guard_nonzero_scenario": true,
+        "native_instructions": 149,
+        "stop": "0x60482d51",
+        "callback": "0x60487edf",
+        "owner_link_valid": true,
+        "request_data_unchanged": true,
+        "native_error": "0x9e05",
+        "processing_context_initialized": false,
+        "context_acquisition_executed": false,
+        "pixel_processing_executed": false
+      }
+    }
+  ],
+  "directory_provenance": {
+    "excerpt": [
+      "0x60297835",
+      "0x602978c7"
+    ],
+    "reads": [
+      {
+        "source": "0x43160000",
+        "destination": "0xa1c601f0",
+        "bytes": 1024,
+        "sha256": "3d785e126fdd5dd28268edf39098d39224a0a1702959b0896deac5d7388893de"
+      },
+      {
+        "source": "0x43160400",
+        "destination": "0xa1c60600",
+        "bytes": 1024,
+        "sha256": "0157298877af78dee0b776aad023e7f445c29635845106b6ecf67c0431ec06d2"
+      },
+      {
+        "source": "0x43960000",
+        "destination": "0xa1c60a10",
+        "bytes": 3072,
+        "sha256": "dddd721b7dce6c3ce451f7557f725e60ba2c1d034b654545d06fea68277c0af5"
+      },
+      {
+        "source": "0x43a60000",
+        "destination": "0xa1c61640",
+        "bytes": 3072,
+        "sha256": "726c70030f554a544fa55b83efbc97e0c388ee8cc3fb571f47871c32ed5dff07"
+      },
+      {
+        "source": "0x43ae0000",
+        "destination": "0xa1c62270",
+        "bytes": 3072,
+        "sha256": "0622c488178a56d2c1df2a24e33c06a3337edd9d9814a45d540ef65a56093679"
+      },
+      {
+        "source": "0x43b60000",
+        "destination": "0xa1c62ea0",
+        "bytes": 2048,
+        "sha256": "f1bbde47404e164d11541266fe1cf2816668c2e5e9daa2563f109ceb1b5755ec"
+      },
+      {
+        "source": "0x43e60000",
+        "destination": "0xa1c636c0",
+        "bytes": 1024,
+        "sha256": "38e7d41a84e108e46b5803490e5223b0862af3aed679843391a33f890cc17385"
+      },
+      {
+        "source": "0x44360000",
+        "destination": "0xa1c63ad0",
+        "bytes": 1024,
+        "sha256": "5e6d6434efbed66aadd3d44e84ad0ca321efd5857ec1ecaed950fb4c921ade5c"
+      }
+    ],
+    "instructions": 333,
+    "asset_table": "0xa1c60620",
+    "asset_address": "0x43160800",
+    "asset_bytes": 2359296,
+    "native_size_query_instructions": 48
+  },
+  "limits": [
+    "Continues the actual native builder state; no synthetic replacement request.",
+    "Storage, allocation and lock models from grain_source remain in effect; operation token is modeled as 1.",
+    "Thread-state guard query is modeled in two scenarios; actual camera state is unknown.",
+    "Stops before context acquisition or before failure cleanup; no completion/IRQ/pixels.",
+    "Correct request dispatch does not establish grain strength or size semantics."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_dispatch.py": "4d97dfbf0db14db14748fbbed017112a11c14b3ce18d8ae3d49cc90fe15595e1",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

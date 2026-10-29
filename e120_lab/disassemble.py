@@ -48,6 +48,12 @@ WINDOWS = {
     "e120-grain-resource-wrapper": (0x6049C5A6, 0x6049C5CB),
     "e120-grain-source-geometry": (0x6049CA81, 0x6049CBB6),
     "e120-grain-source-builder": (0x6049CE75, 0x6049D185),
+    "e120-thread-state-query": (0x60039214, 0x60039230),
+    "e120-operation-wrapper": (0x60486C5E, 0x60486CC4),
+    "e120-operation-dispatch": (0x604877E3, 0x60487DB0),
+    "e120-processing-kind-dispatch": (0x6046AA49, 0x6046AAB6),
+    "e120-processing-context-path": (0x6046AC41, 0x6046ACD9),
+    "e120-context-binding-prefix": (0x60477961, 0x60477B20),
 }
 
 

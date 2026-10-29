@@ -40,6 +40,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Native Job-Auswahl für ART-Körnung](e120_lab/evidence/grain-job-selection.json)
 - [Originale Körnungsquelle und native Vorbereitung](e120_lab/GRAIN-SOURCE.md)
 - [Prüfbericht zur Körnungsquelle](e120_lab/evidence/grain-source.json)
+- [Native Fortsetzung bis zur Verarbeitungskontext-Bindung](e120_lab/evidence/grain-dispatch.json)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -57,7 +58,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-source.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-dispatch.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

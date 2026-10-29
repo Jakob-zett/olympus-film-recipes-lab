@@ -1,0 +1,590 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "resource_component_sha256": "5666caec18c928175d09244fe7f48f061fde3f118b113fe6d81e40afd2e6e64c",
+  "directory": {
+    "excerpt": [
+      "0x60297835",
+      "0x602978c7"
+    ],
+    "reads": [
+      {
+        "source": "0x43160000",
+        "destination": "0xa1c601f0",
+        "bytes": 1024,
+        "sha256": "3d785e126fdd5dd28268edf39098d39224a0a1702959b0896deac5d7388893de"
+      },
+      {
+        "source": "0x43160400",
+        "destination": "0xa1c60600",
+        "bytes": 1024,
+        "sha256": "0157298877af78dee0b776aad023e7f445c29635845106b6ecf67c0431ec06d2"
+      },
+      {
+        "source": "0x43960000",
+        "destination": "0xa1c60a10",
+        "bytes": 3072,
+        "sha256": "dddd721b7dce6c3ce451f7557f725e60ba2c1d034b654545d06fea68277c0af5"
+      },
+      {
+        "source": "0x43a60000",
+        "destination": "0xa1c61640",
+        "bytes": 3072,
+        "sha256": "726c70030f554a544fa55b83efbc97e0c388ee8cc3fb571f47871c32ed5dff07"
+      },
+      {
+        "source": "0x43ae0000",
+        "destination": "0xa1c62270",
+        "bytes": 3072,
+        "sha256": "0622c488178a56d2c1df2a24e33c06a3337edd9d9814a45d540ef65a56093679"
+      },
+      {
+        "source": "0x43b60000",
+        "destination": "0xa1c62ea0",
+        "bytes": 2048,
+        "sha256": "f1bbde47404e164d11541266fe1cf2816668c2e5e9daa2563f109ceb1b5755ec"
+      },
+      {
+        "source": "0x43e60000",
+        "destination": "0xa1c636c0",
+        "bytes": 1024,
+        "sha256": "38e7d41a84e108e46b5803490e5223b0862af3aed679843391a33f890cc17385"
+      },
+      {
+        "source": "0x44360000",
+        "destination": "0xa1c63ad0",
+        "bytes": 1024,
+        "sha256": "5e6d6434efbed66aadd3d44e84ad0ca321efd5857ec1ecaed950fb4c921ade5c"
+      }
+    ],
+    "instructions": 333,
+    "asset_table": "0xa1c60620",
+    "asset_address": "0x43160800",
+    "asset_bytes": 2359296,
+    "native_size_query_instructions": 48
+  },
+  "asset": {
+    "resource_id": "0x8001",
+    "index": 0,
+    "address": "0x43160800",
+    "bytes": 2359296,
+    "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614",
+    "dimensions": [
+      1536,
+      1536
+    ],
+    "byte_range": [
+      0,
+      63
+    ],
+    "distinct_byte_values": 63,
+    "histogram": [
+      91912,
+      73674,
+      110148,
+      73792,
+      46212,
+      64834,
+      46038,
+      55598,
+      36659,
+      46368,
+      55396,
+      37073,
+      45757,
+      46159,
+      27973,
+      46314,
+      18440,
+      46237,
+      45984,
+      45871,
+      27632,
+      46265,
+      45815,
+      18370,
+      45812,
+      27709,
+      27657,
+      36579,
+      27828,
+      27646,
+      45789,
+      18650,
+      27838,
+      37194,
+      27589,
+      46034,
+      27740,
+      37019,
+      9257,
+      37164,
+      27491,
+      27551,
+      36894,
+      27606,
+      27715,
+      36950,
+      27646,
+      27767,
+      18314,
+      27613,
+      18424,
+      27704,
+      36524,
+      27734,
+      27543,
+      36657,
+      9287,
+      37061,
+      8874,
+      45981,
+      0,
+      36874,
+      27546,
+      27514
+    ],
+    "interpretation": "One byte per source grid element; output luminance/ISP format semantics unqualified"
+  },
+  "geometry_cases": [
+    {
+      "format_code": "0x2",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        640,
+        896,
+        480
+      ],
+      "instructions": 43
+    },
+    {
+      "format_code": "0x3",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        1280,
+        1536,
+        720
+      ],
+      "instructions": 48
+    },
+    {
+      "format_code": "0x4",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        1920,
+        2176,
+        1080
+      ],
+      "instructions": 50
+    },
+    {
+      "format_code": "0x11",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": false,
+      "dimensions": [
+        42405,
+        42405,
+        42405
+      ],
+      "instructions": 35
+    },
+    {
+      "format_code": "0x22",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": false,
+      "dimensions": [
+        42405,
+        42405,
+        42405
+      ],
+      "instructions": 37
+    },
+    {
+      "format_code": "0x40",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": false,
+      "dimensions": [
+        42405,
+        42405,
+        42405
+      ],
+      "instructions": 38
+    }
+  ],
+  "builder_prefixes": [
+    {
+      "format_code": "0x2",
+      "instructions": 1255,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 860160,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          448,
+          240
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          480,
+          896,
+          480,
+          896,
+          480,
+          0,
+          0,
+          320,
+          240
+        ]
+      },
+      "pixel_work_executed": false
+    },
+    {
+      "format_code": "0x3",
+      "instructions": 1259,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 2260992,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          768,
+          368
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          736,
+          1536,
+          736,
+          1536,
+          736,
+          0,
+          0,
+          640,
+          368
+        ]
+      },
+      "pixel_work_executed": false
+    },
+    {
+      "format_code": "0x4",
+      "instructions": 1261,
+      "allocations": [
+        {
+          "bytes": 2360320,
+          "tag": "0x11100",
+          "pointer": "0x20000000"
+        },
+        {
+          "bytes": 4734976,
+          "tag": "0x1104",
+          "pointer": "0x21000000"
+        }
+      ],
+      "storage": [
+        {
+          "source": "0x43160800",
+          "destination": "0x20000000",
+          "bytes": 2359296,
+          "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+        }
+      ],
+      "lock_models": [
+        "0x6049c554",
+        "0x6049c570"
+      ],
+      "stopped_before": "0x60486c9b",
+      "request_kind": 3,
+      "stage": "0xf002",
+      "source": {
+        "pointer": "0x20000000",
+        "format": "0x304",
+        "geometry_halfwords": [
+          1536,
+          1536,
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          768,
+          544
+        ]
+      },
+      "destination": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          1536,
+          1088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native_slot_descriptor": {
+        "pointer": "0x21000000",
+        "format": "0x3a2",
+        "geometry_halfwords": [
+          1088,
+          2176,
+          1088,
+          2176,
+          1088,
+          0,
+          0,
+          960,
+          544
+        ]
+      },
+      "pixel_work_executed": false
+    }
+  ],
+  "callback_cases": [
+    {
+      "kind": 0,
+      "offset": "0x0",
+      "passed": true,
+      "instructions": 126,
+      "ignored": false
+    },
+    {
+      "kind": 0,
+      "offset": "0x40",
+      "passed": true,
+      "instructions": 126,
+      "ignored": false
+    },
+    {
+      "kind": 0,
+      "offset": "0x12345",
+      "passed": true,
+      "instructions": 126,
+      "ignored": false
+    },
+    {
+      "kind": 0,
+      "offset": "0xffffffff",
+      "passed": true,
+      "instructions": 126,
+      "ignored": false
+    },
+    {
+      "kind": 3,
+      "offset": "0x0",
+      "passed": true,
+      "instructions": 128,
+      "ignored": false
+    },
+    {
+      "kind": 3,
+      "offset": "0x40",
+      "passed": true,
+      "instructions": 128,
+      "ignored": false
+    },
+    {
+      "kind": 3,
+      "offset": "0x12345",
+      "passed": true,
+      "instructions": 128,
+      "ignored": false
+    },
+    {
+      "kind": 3,
+      "offset": "0xffffffff",
+      "passed": true,
+      "instructions": 128,
+      "ignored": false
+    },
+    {
+      "kind": 4,
+      "offset": "0x0",
+      "passed": true,
+      "instructions": 12,
+      "ignored": true
+    },
+    {
+      "kind": 4,
+      "offset": "0x40",
+      "passed": true,
+      "instructions": 12,
+      "ignored": true
+    },
+    {
+      "kind": 4,
+      "offset": "0x12345",
+      "passed": true,
+      "instructions": 12,
+      "ignored": true
+    },
+    {
+      "kind": 4,
+      "offset": "0xffffffff",
+      "passed": true,
+      "instructions": 12,
+      "ignored": true
+    }
+  ],
+  "helpers": {
+    "native_copy_start": "0x60021285",
+    "stop": "0x6002129d",
+    "source_alias": "0xa113e800",
+    "destination": "0x47001000",
+    "bytes": 4096,
+    "sha256": "288febdd54fe65550c2b7de8aa07a66c7ac5bfdb8635fee11265b6505639f5df",
+    "instructions": 7172,
+    "scope": "Native word-copy loop; source bytes supplied from verified file, flash service not executed"
+  },
+  "limits": [
+    "Native directory initialization is a scoped excerpt, not whole boot.",
+    "Allocation, resource storage, unlocked flags and locks are explicit host models.",
+    "All builders stop before the first image-processing call; no texture output pixels exist.",
+    "Callback tests use synthetic prepared descriptors, not builder-produced pixels.",
+    "Geometry inputs are internal format scenarios, not grain-size UI values.",
+    "No independent grain strength/size, profile isolation, persistence or JPEG effect proven."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "recipes_created": false,
+  "source_sha256": {
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
