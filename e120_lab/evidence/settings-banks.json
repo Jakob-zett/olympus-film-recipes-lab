@@ -1,0 +1,349 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "bank_fixture_count": 9,
+  "stock_record_headers": [
+    {
+      "address": "0x600fb9f0",
+      "record": "0x85d4",
+      "declared_u32_elements": 18540
+    },
+    {
+      "address": "0x6010dd60",
+      "record": "0x8b54",
+      "declared_u32_elements": 1030
+    },
+    {
+      "address": "0x6010ed7c",
+      "record": "0x8b64",
+      "declared_u32_elements": 2060
+    }
+  ],
+  "native_record_declarations": {
+    "native_parser": "0x600760d6",
+    "source_suffix_start": "0x600fb9f0",
+    "instructions": 32646,
+    "registered_records": 584,
+    "selected_records": [
+      {
+        "record": "0x85d4",
+        "declared_u32_elements": 18540,
+        "stock_payload": "0x600fb9f4"
+      },
+      {
+        "record": "0x8b54",
+        "declared_u32_elements": 1030,
+        "stock_payload": "0x6010dd64"
+      },
+      {
+        "record": "0x8b64",
+        "declared_u32_elements": 2060,
+        "stock_payload": "0x6010ed80"
+      }
+    ],
+    "scope": "Native parsing of a stock record suffix into a synthetic directory, with direct readonly ROM payload pointers; not whole Mode-store initialization or saved camera data."
+  },
+  "saved_payload_tail_words": 36,
+  "active_payload_tail_words": 4,
+  "tail_words_preserved": true,
+  "words_per_part": 1028,
+  "bytes_per_bank": 8224,
+  "copy_cases": [
+    {
+      "operation": "load",
+      "bank_fixture": 0,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 0,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 0,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 1,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 1,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 1,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 2,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 2,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 2,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 3,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 3,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 3,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 4,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 4,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 4,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 5,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 5,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 5,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 6,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 6,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 6,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 7,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 7,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 7,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "load",
+      "bank_fixture": 8,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save",
+      "bank_fixture": 8,
+      "instructions": 174766,
+      "copied_words": 2056,
+      "other_storage_unchanged": true,
+      "guards_preserved": true
+    },
+    {
+      "operation": "save_then_reload",
+      "bank_fixture": 8,
+      "instructions": 174766,
+      "both_parts_identical": true,
+      "guards_preserved": true
+    }
+  ],
+  "cell_read_cases": [
+    {
+      "key": 0,
+      "bank_fixture": 0,
+      "part_fixture": 0,
+      "value": "0x11000000",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 1027,
+      "bank_fixture": 0,
+      "part_fixture": 0,
+      "value": "0x15030403",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 0,
+      "bank_fixture": 0,
+      "part_fixture": 1,
+      "value": "0x15040404",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 1027,
+      "bank_fixture": 0,
+      "part_fixture": 1,
+      "value": "0x19070807",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 111,
+      "bank_fixture": 1,
+      "part_fixture": 0,
+      "value": "0x226f006f",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 897,
+      "bank_fixture": 2,
+      "part_fixture": 1,
+      "value": "0x34850785",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 1028,
+      "bank_fixture": 0,
+      "part_fixture": 0,
+      "value": "0x0",
+      "invalid_key_returns_zero": true,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 65535,
+      "bank_fixture": 0,
+      "part_fixture": 1,
+      "value": "0x0",
+      "invalid_key_returns_zero": true,
+      "aliases_next_bank": false
+    },
+    {
+      "key": 0,
+      "bank_fixture": 0,
+      "part_fixture": 2,
+      "value": "0x22000000",
+      "invalid_key_returns_zero": false,
+      "aliases_next_bank": true
+    }
+  ],
+  "model_scope": "Synthetic record payloads and global pointers; all copy, scalar read/write and CPU0 pointer conversion instructions execute natively.",
+  "limits": [
+    "Fixture sizes match natively parsed stock record declarations; whole Mode-store initialization and UI bank count remain unqualified.",
+    "Part index 2 aliases the next bank; it is not extra storage.",
+    "These copies do not validate setting values or publish effective capture parameters.",
+    "No nonvolatile write, store checksum, reset, callbacks, migration or power-loss recovery proved."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/settings_banks.py": "5bb4377d3725423168932afd576e0a6e334cc9dd22da4d645eceef40f5e793ef",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

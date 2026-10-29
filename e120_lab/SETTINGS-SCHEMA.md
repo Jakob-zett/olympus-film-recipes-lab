@@ -48,6 +48,10 @@ Abhängigkeitsregeln und die Weitergabe in einen Aufnahmeauftrag fehlen hier.
 
 ## Speicherbank-Grenze
 
+Die anschließende [Bankprobe](SETTINGS-BANKS.md) erweitert diesen Stand um
+native Record-Deklarationen sowie vollständige RAM-Kopien. Dauerhafte
+Speicherung und die GUI-Bedeutung der Banken bleiben getrennte Nachweise.
+
 E120-Code verwendet 1.028 Wörter je Teil und 2.056 Wörter je Bank; PEN-F nutzt
 andere Zahlen. Drei native Anforderungsproben (Bankindex-Fixtures 0/1/2)
 erreichen den skalaren Leser mit Record `0x85d4` und Startindizes 0/2056/4112.

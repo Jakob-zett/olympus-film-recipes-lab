@@ -52,6 +52,8 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [75 native WB-Shift-Fälle bis zum Bildauftrag](e120_lab/evidence/wb-shift.json)
 - [Prüfung einer geteilten Körnungs-Mischer-Konstante](e120_lab/GRAIN-CONSTANT.md)
 - [Native Modusauswahl und Grenzen zusätzlicher Profilspeicher](e120_lab/SETTINGS-SCHEMA.md)
+- [Bank-Kopien, Record-Längen und geschützte Randbereiche](e120_lab/SETTINGS-BANKS.md)
+- [Native Settings-Prüfsumme und Typprüfung](e120_lab/evidence/settings-checksum.json)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -69,7 +71,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-settings-schema.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-settings-storage.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
