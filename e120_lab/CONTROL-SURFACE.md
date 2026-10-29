@@ -21,7 +21,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
 | Color Chrome / FX Blue | Keine direkte E120-Entsprechung nachgewiesen | Eigenes Verfahren oder begründete Annäherung erforderlich |
-| Drei zusätzliche Profile | Anforderung festgehalten | Menü, IDs, Speicher, Benachrichtigungen, Bildbesitz und Reset vollständig offen |
+| Drei zusätzliche Profile | Native E120-Typregistry, 23 Moduskonvertierungen, Compound-Mitglieder 111/897 und Bank-Indexberechnung erschlossen | Neue IDs/Speicherung, Callback-/Menübindung, Migration, Bildbesitz und Reset weiterhin offen |
 
 ## Körnung: drei Dinge auseinanderhalten
 
@@ -143,6 +143,11 @@ und die vollständigen Wertebereiche aller Felder bleiben gesondert zu prüfen.
 Transportmarker sind keine Rezeptwerte und kein Nachweis für NR- oder Filter-Pixelwirkung.
 
 ## Reproduktion und nächste Beweise
+
+Die [Modus-/Schemaanalyse](SETTINGS-SCHEMA.md) zeigt, dass unbekannte
+Auswahlwerte still auf bestehende Einträge fallen können. Zusätzliche Profile
+dürfen daher erst nach Prüfung der gesamten Auswahl-/Speicherkette als solche
+bezeichnet werden. Es wurde noch kein neuer Profilplatz eingerichtet.
 
 [Native Befunde](evidence/control-surface/report.json),
 [Zielumfang und Abnahmekriterien](PROFILE-REQUIREMENTS.md).

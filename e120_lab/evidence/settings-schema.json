@@ -1,0 +1,946 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "initialization": {
+    "instructions": 26803,
+    "buckets": 128,
+    "nodes": 753,
+    "longest_chain": 11,
+    "registry_sha256": "f5545af7f71b1e68458b64b0b8d90a75cc19e52aa1dc7ae5609fd19876d4d227",
+    "all_native_links_valid": true,
+    "distinct_keys": 725,
+    "duplicate_descriptor_keys": {
+      "2": [
+        "0x60390848",
+        "0x6039085c",
+        "0x60390870"
+      ],
+      "3": [
+        "0x6039076c",
+        "0x60390780",
+        "0x60390794"
+      ],
+      "4": [
+        "0x603907a8",
+        "0x603907bc",
+        "0x603907d0"
+      ],
+      "5": [
+        "0x6038ffc4",
+        "0x6038ffd8",
+        "0x6038ffec"
+      ],
+      "6": [
+        "0x60390820",
+        "0x60390834"
+      ],
+      "9": [
+        "0x6038ff9c",
+        "0x6038ffb0"
+      ],
+      "140": [
+        "0x603901b8",
+        "0x603901cc",
+        "0x603901e0"
+      ],
+      "17": [
+        "0x60390884",
+        "0x60390898",
+        "0x603908ac"
+      ],
+      "530": [
+        "0x60390500",
+        "0x60390514",
+        "0x60390528"
+      ],
+      "2358": [
+        "0x603907e4",
+        "0x603907f8",
+        "0x6039080c"
+      ],
+      "86": [
+        "0x60390ff0",
+        "0x60391004",
+        "0x60391018"
+      ],
+      "476": [
+        "0x60390000",
+        "0x60390014",
+        "0x60390028"
+      ],
+      "614": [
+        "0x60390618",
+        "0x6039062c",
+        "0x60390640"
+      ],
+      "491": [
+        "0x603926e8",
+        "0x60392710",
+        "0x60392738"
+      ],
+      "492": [
+        "0x603926fc",
+        "0x60392724",
+        "0x6039274c"
+      ]
+    }
+  },
+  "native_registry_initializer": "0x602a55bb",
+  "native_lookup": "0x602a5612",
+  "base_setting_directory": {
+    "address": "0x603aa9e0",
+    "entries": 1028,
+    "bank_part_words": 1028,
+    "bank_stride_words": 2056,
+    "note": "Constants from E120 native bounds/bank routines; no bank storage instantiated."
+  },
+  "selected_registry_lookups": [
+    {
+      "key": 3,
+      "descriptor": "0x6039076c",
+      "registered": true
+    },
+    {
+      "key": 5,
+      "descriptor": "0x6038ffc4",
+      "registered": true
+    },
+    {
+      "key": 9,
+      "descriptor": "0x6038ff9c",
+      "registered": true
+    },
+    {
+      "key": 476,
+      "descriptor": "0x60390000",
+      "registered": true
+    },
+    {
+      "key": 530,
+      "descriptor": "0x60390500",
+      "registered": true
+    },
+    {
+      "key": 41,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 111,
+      "descriptor": "0x60390208",
+      "registered": true
+    },
+    {
+      "key": 897,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 906,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 910,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 912,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 919,
+      "descriptor": "0x60390960",
+      "registered": true
+    },
+    {
+      "key": 931,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 977,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1027,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1028,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1048,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1049,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1050,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1083,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 1086,
+      "descriptor": "0x0",
+      "registered": false
+    },
+    {
+      "key": 65535,
+      "descriptor": "0x0",
+      "registered": false
+    }
+  ],
+  "selected_record_mappings": [
+    {
+      "key": 3,
+      "record": "0x80ca",
+      "index": 0
+    },
+    {
+      "key": 5,
+      "record": "0x8281",
+      "index": 0
+    },
+    {
+      "key": 9,
+      "record": "0x8121",
+      "index": 0
+    },
+    {
+      "key": 476,
+      "record": "0xddf1",
+      "index": 0
+    },
+    {
+      "key": 530,
+      "record": "0xe191",
+      "index": 0
+    },
+    {
+      "key": 41,
+      "record": "0x8601",
+      "index": 0
+    },
+    {
+      "key": 111,
+      "record": "0x9481",
+      "index": 0
+    },
+    {
+      "key": 897,
+      "record": "0x84b1",
+      "index": 0
+    },
+    {
+      "key": 906,
+      "record": "0x8d31",
+      "index": 0
+    },
+    {
+      "key": 910,
+      "record": "0x8892",
+      "index": 0
+    },
+    {
+      "key": 912,
+      "record": "0x88d2",
+      "index": 0
+    },
+    {
+      "key": 919,
+      "record": "0x84f9",
+      "index": 9
+    },
+    {
+      "key": 931,
+      "record": "0x8fa1",
+      "index": 0
+    },
+    {
+      "key": 977,
+      "record": "0x9dca",
+      "index": 0
+    },
+    {
+      "key": 1027,
+      "record": "0xd761",
+      "index": 0
+    }
+  ],
+  "native_bank_read_requests": [
+    {
+      "bank_index_fixture": 0,
+      "record": "0x85d4",
+      "first_scalar_index": 0,
+      "storage_read_executed": false
+    },
+    {
+      "bank_index_fixture": 1,
+      "record": "0x85d4",
+      "first_scalar_index": 2056,
+      "storage_read_executed": false
+    },
+    {
+      "bank_index_fixture": 2,
+      "record": "0x85d4",
+      "first_scalar_index": 4112,
+      "storage_read_executed": false
+    }
+  ],
+  "mode_property": 111,
+  "stock_mode_conversions": [
+    {
+      "public_value": 7,
+      "row": "0x60387f94",
+      "compound_words": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 0,
+      "row": "0x60387fd4",
+      "compound_words": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 1,
+      "row": "0x60388014",
+      "compound_words": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 2,
+      "row": "0x60388054",
+      "compound_words": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 5,
+      "row": "0x60388094",
+      "compound_words": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 3,
+      "row": "0x603880d4",
+      "compound_words": [
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 6,
+      "row": "0x60388114",
+      "compound_words": [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 20,
+      "row": "0x60388154",
+      "compound_words": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 21,
+      "row": "0x60388194",
+      "compound_words": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 8,
+      "row": "0x603881d4",
+      "compound_words": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 9,
+      "row": "0x60388214",
+      "compound_words": [
+        101,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 10,
+      "row": "0x60388254",
+      "compound_words": [
+        102,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 11,
+      "row": "0x60388294",
+      "compound_words": [
+        103,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 12,
+      "row": "0x603882d4",
+      "compound_words": [
+        104,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 13,
+      "row": "0x60388314",
+      "compound_words": [
+        105,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 14,
+      "row": "0x60388354",
+      "compound_words": [
+        106,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 15,
+      "row": "0x60388394",
+      "compound_words": [
+        107,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 16,
+      "row": "0x603883d4",
+      "compound_words": [
+        108,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 17,
+      "row": "0x60388414",
+      "compound_words": [
+        109,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 18,
+      "row": "0x60388454",
+      "compound_words": [
+        119,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 19,
+      "row": "0x60388494",
+      "compound_words": [
+        120,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 26,
+      "row": "0x603884d4",
+      "compound_words": [
+        121,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    },
+    {
+      "public_value": 27,
+      "row": "0x60388514",
+      "compound_words": [
+        122,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundtrip": true
+    }
+  ],
+  "unknown_public_values": [
+    {
+      "public_value": 4,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 22,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 23,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 28,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 54,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 55,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 56,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    },
+    {
+      "public_value": 4294967295,
+      "fallback_public_value": 7,
+      "fallback_row": "0x60387f94"
+    }
+  ],
+  "compound_members": {
+    "table": "0x6033a434",
+    "properties": [
+      111,
+      897
+    ],
+    "terminator": 2000,
+    "scalar_fixtures": [
+      {
+        "current_setting_fixtures": {
+          "111": 2,
+          "897": 0
+        },
+        "native_read_keys": [
+          111,
+          897
+        ],
+        "public_value": 1,
+        "padding_zeroed": true,
+        "matches_stock_compound": true,
+        "actual_settings_store_read": false
+      },
+      {
+        "current_setting_fixtures": {
+          "111": 5,
+          "897": 1
+        },
+        "native_read_keys": [
+          111,
+          897
+        ],
+        "public_value": 3,
+        "padding_zeroed": true,
+        "matches_stock_compound": true,
+        "actual_settings_store_read": false
+      },
+      {
+        "current_setting_fixtures": {
+          "111": 5,
+          "897": 0
+        },
+        "native_read_keys": [
+          111,
+          897
+        ],
+        "public_value": 27,
+        "padding_zeroed": true,
+        "matches_stock_compound": false,
+        "actual_settings_store_read": false
+      }
+    ]
+  },
+  "limits": [
+    "Type registry and conversion only; no property callbacks, dependency registry or GUI eligibility replay.",
+    "A missing type descriptor is not proof of an unused setting ID or free storage.",
+    "Compound row padding is not declared spare profile capacity.",
+    "Unknown public modes silently fall back; returned data does not prove a new profile was selected.",
+    "No saved bank or nonvolatile write, camera access, extra mode or recipe created."
+  ],
+  "source_sha256": {
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
