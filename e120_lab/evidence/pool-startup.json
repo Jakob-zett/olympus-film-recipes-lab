@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "startup_callsite": "0x60027086",
+      "clear_function": "0x60027851",
+      "requested_start": "0x61829000",
+      "requested_end_exclusive": "0x61b83a40",
+      "bulk_bytes": 3514368,
+      "remainder_bytes": 2624,
+      "processing_pool_start": "0x6187dda8",
+      "processing_pool_bytes": 16816,
+      "pool_within_bulk_clear": true,
+      "clock_initial": "0x0",
+      "fifo_words": [
+        "0x510",
+        "0x0",
+        "0xc148000",
+        "0x203ff9ac",
+        "0xff",
+        "0x0"
+      ],
+      "native_instructions": 67,
+      "completion_status_not_modeled": true,
+      "expected_status_read_fault": {
+        "kind": 1,
+        "pc": 1610774769,
+        "map": 0,
+        "address": 2618294276,
+        "size": 4,
+        "access": "read"
+      },
+      "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+    },
+    {
+      "startup_callsite": "0x60027086",
+      "clear_function": "0x60027851",
+      "requested_start": "0x61829000",
+      "requested_end_exclusive": "0x61b83a40",
+      "bulk_bytes": 3514368,
+      "remainder_bytes": 2624,
+      "processing_pool_start": "0x6187dda8",
+      "processing_pool_bytes": 16816,
+      "pool_within_bulk_clear": true,
+      "clock_initial": "0x400001",
+      "fifo_words": [
+        "0x510",
+        "0x0",
+        "0xc148000",
+        "0x203ff9ac",
+        "0xff",
+        "0x0"
+      ],
+      "native_instructions": 67,
+      "completion_status_not_modeled": true,
+      "expected_status_read_fault": {
+        "kind": 1,
+        "pc": 1610774769,
+        "map": 0,
+        "address": 2618294276,
+        "size": 4,
+        "access": "read"
+      },
+      "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+    }
+  ],
+  "dma_completed": false,
+  "pool_bytes_actually_cleared": false,
+  "camera_accessed": false,
+  "source_sha256": {
+    "e120_lab/pool_startup.py": "057f78a6e289569ecab77490e4a34f4cf67f0b2c8abf2ed5438ef9f4cffcdd3f",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

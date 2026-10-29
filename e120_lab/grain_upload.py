@@ -16,6 +16,7 @@ from e120_lab.grain_context import bind
 from e120_lab.grain_prepare import prepare
 from e120_lab.pipeline_probe import load_helpers
 from e120_lab.initialization_probe import startup_data
+from e120_lab.pool_startup import prove as startup_clear_proof
 
 REGISTER_JOB = 0x6047A678
 CAPTURES = [('engine',0x9E000000,65536),('clock',0x988000D4,8),
@@ -83,16 +84,17 @@ def run(stock):
                     observer=lambda s,r:prepare(s,r,runtime,
                         observer=lambda s,r:upload(s,r,fill)))))
     return dict(passed=True,main_sha256=sha(image),stock_sha256=sha(stock),cases=cases,
+        startup_clear_intent=startup_clear_proof(image),
         complete_register_upload_scenarios=3,dirty_pool_negative_controls=6,
         limits=['Inherited storage/allocation/CPU/task/lock/BSCH models remain.',
-                'Three positive cases require an explicit zero-filled pool; this is not native boot evidence.',
+                'Native startup commands cover the pool; positive cases assume their successful DMA completion and no intervening corruption. Whole boot/lifetime is not replayed.',
                 'Six dirty-pool controls prove the earlier preparation-return test alone does not qualify upload.',
                 'No readable peripheral state, job registration, IRQ, engine start, pixel conversion, or visual effect.'],
         camera_accessed=False,firmware_exported=False,
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),ROOT/'e120_lab/grain_context.py',ROOT/'e120_lab/grain_prepare.py',
              ROOT/'e120_lab/grain_dispatch.py',ROOT/'e120_lab/grain_source.py',
-             ROOT/'e120_lab/instructions.py',ROOT/'e120_lab/runtime.py',ENGINE)})
+             ROOT/'e120_lab/instructions.py',ROOT/'e120_lab/pool_startup.py',ROOT/'e120_lab/runtime.py',ENGINE)})
 
 
 def main():

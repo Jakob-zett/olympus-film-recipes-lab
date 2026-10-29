@@ -1,5 +1,25 @@
 # E120: Quelle und Vorbereitung der ART-Körnung
 
+**Ergänzter Initialisierungsbeleg:** [pool_startup.py](pool_startup.py) führt
+den originalen Startabschnitt `0x60027086` bis zum Löschaufruf aus. Dieser
+fordert `0x61829000..0x61b83a40` an und umfasst beide Pooleinträge vollständig.
+Die Routine `0x60027851` erzeugt nativ sechs FIFO-Wörter sowie den DMA-Startbefehl.
+Zwei Ausgangswerte des Clock-Control-Registers prüfen dessen Erhaltung beim
+Setzen des benötigten Bits. Die Probe hält beim ersten Statuslesen an und
+bestätigt ausdrücklich den Fehler bei fehlendem lesbarem Hardwarestatus.
+
+Damit ist die Löschabsicht der Firmware belegt. Die Register-Upload-Szenarien
+setzen weiterhin erfolgreiche DMA-Ausführung und anschließend korrekten
+Speicherbesitz voraus; die gesamte Startreihenfolge und Wiederverwendung sind
+nicht nachgespielt. [Initialisierungsbericht](evidence/pool-startup.json),
+[Uploadbericht mit verknüpfter Herkunft](evidence/grain-upload-startup.json).
+
+```sh
+python3 -m e120_lab.pool_startup \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/pool-startup-new.json
+```
+
 ## Aktueller Stand der Registerübergabe
 
 Die [Upload-Probe](grain_upload.py) führt jetzt auch die originalen

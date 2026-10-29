@@ -45,6 +45,8 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Abgesicherte Instruktionskorrektur](e120_lab/INSTRUCTION-MODEL.md)
 - [Native Körnungsvorbereitung bis vor Hardwareübergabe](e120_lab/evidence/grain-prepare.json)
 - [Registerübergabe mit expliziter Poolvoraussetzung und Gegenproben](e120_lab/evidence/grain-upload.json)
+- [Native Löschanforderung für den Pool](e120_lab/evidence/pool-startup.json)
+- [Rauschfilter bis zum Konfigurationsverbraucher](e120_lab/NOISE-FILTER.md)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -62,7 +64,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-upload.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-pool-nr.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

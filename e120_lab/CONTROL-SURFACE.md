@@ -17,7 +17,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Körnung / ART | ART-104-Route und Combiner kartiert; originale 1536×1536-Quelle gefunden und nativ bis zum ersten Bildauftrag verfolgt | Getrennte Stärke/Größe, Pixelwirkung, Cache-Lebensdauer und profilgebundene Textur bleiben offen |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
 | Weißabgleich / Shift | Stock-Kamerafunktion; bisher kein eigener E120-Profilvertrag | Getrennte Speicherung, WB-Quelle, Gain-/Matrix-Übergabe und Neutralität gegenüber AWB |
-| Rauschfilter / Langzeit-NR | Feld `chNf` und Transport nachgewiesen; Langzeit-NR bleibt separat | Filterverbraucher und vollständige Regler-/Tabellensemantik, ISO-Abhängigkeit, Wechselwirkung mit Körnung |
+| Rauschfilter / Langzeit-NR | `chNf` mit 48 nativen Transport-/Verbraucherfällen geprüft; Wert 1 verändert die frühe Konfiguration | Weitere Verbraucher, GUI-Zuordnung, Pixelwirkung und Interaktion mit Körnung; Langzeit-NR bleibt separat |
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
 | Color Chrome / FX Blue | Keine direkte E120-Entsprechung nachgewiesen | Eigenes Verfahren oder begründete Annäherung erforderlich |
@@ -75,6 +75,11 @@ exakten Treffer gefunden. Das schließt andere E120-Algorithmen nicht aus,
 verhindert aber die Behauptung, die PEN-F-Regler seien bereits übernommen.
 
 ## Native Standardparameter
+
+Die ergänzende [Rauschfilterprobe](NOISE-FILTER.md) verfolgt `chNf` bis zu
+konkreten Tabellen-/Konfigurationsentscheidungen. Die frühere reine
+Transportzuordnung ist damit erweitert, aber noch kein frei kalibrierter
+Rauschminderungsregler für zusätzliche Profile.
 
 Die Erschließungsprobe prüft die originalen Parameter Sharpness, Contrast und
 Saturation in den internen Modi 1…5, mit Stock-Stufen −2…+2 und zwei
