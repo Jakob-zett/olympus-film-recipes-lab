@@ -1,5 +1,9 @@
 # E120: native Speicherbank-Kopien und Record-Längen
 
+Die [Save-/Reload-Fortsetzung](SETTINGS-COMMIT.md) prüft inzwischen die
+zusammenhängende native Vorbereitung und Validierung um eine ausdrücklich
+modellierte RAM-Transfergrenze. Sie ist weiterhin kein physischer Speichertest.
+
 [Probe](settings_banks.py), [Ergebnisse](evidence/settings-banks.json).
 Keine Kamera oder dauerhafte Speicherung; alle veränderlichen Nutzdaten sind
 synthetische Markierungen in begrenzten RAM-Puffern.
