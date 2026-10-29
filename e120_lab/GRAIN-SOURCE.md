@@ -1,6 +1,41 @@
 # E120: Quelle und Vorbereitung der ART-Körnung
 
-**Neuester Stand:** Die [Instruktionssemantik](INSTRUCTION-MODEL.md) ist inzwischen
+## Aktueller Stand der Registerübergabe
+
+Die [Upload-Probe](grain_upload.py) führt jetzt auch die originalen
+Registerschreiber aus und hält vor der Jobregistrierung `0x6047a678` an.
+Sämtliche Peripheriebereiche sind ausschließlich beschreibbare Hostpuffer;
+unbekannte Statuslesevorgänge bleiben damit verboten. Es gibt keine Kamera-
+oder Hardwareverbindung, keinen Engine-Start und keine erzeugten Pixel.
+
+**Wesentliche Voraussetzung:** Drei erfolgreiche Fälle verwenden einen
+ausdrücklich auf null initialisierten Pool. Die native Bootinitialisierung
+dieses Pools ist damit nicht bewiesen. Sechs Gegenproben mit `0xa5` bzw. `0x5a`
+scheitern erwartungsgemäß beim Lesen eines nicht initialisierten Tabellenzeigers
+an `0x604799fa`. Das präzisiert die Grenze der bisherigen Berichte:
+Rückgabecode 0 aus der Vorbereitung belegt allein keinen vollständigen Upload.
+
+Die drei positiven Fälle übertragen Quell-/Zielzeiger sowie die Geometrie
+nachvollziehbar in die modellierten Register. In diesen Aufträgen sind Quell-
+und Zielausschnitte gleich groß: 896×480, 1536×736 bzw. 1536×1088. Das ist
+ein Datenflussbeleg, keine vollständige Interpretation der ISP-Konvertierung
+und noch kein unabhängiger Korngrößenregler. Die größte vorbereitete Textur
+umfasst mehr als diesen ersten Ausschnitt; weitere Streifen/Kopien fehlen hier.
+
+[Drei Uploadfälle und sechs Gegenproben](evidence/grain-upload.json),
+[Offline-Tests](evidence/checks-grain-upload.json).
+
+```sh
+python3 -m e120_lab.grain_upload \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/grain-upload-new.json
+```
+
+Offen bleiben native Poolinitialisierung und Wiederverwendung, Jobregistrierung,
+Start/Abschluss sowie die Pixelbedeutung der Konvertierungs- und Mischparameter.
+Die Rohwerte der Register werden nicht als fertige Stärke-/Größenregler angeboten.
+
+**Vorheriger Schritt:** Die [Instruktionssemantik](INSTRUCTION-MODEL.md) ist inzwischen
 anhand des Panasonic-Handbuchs geprüft. Die [Vorbereitungsprobe](grain_prepare.py)
 führt den originalen Kennungsallocator mit begrenzter BSCH-Korrektur aus und
 erreicht nach nativer Bildkonfiguration in sechs Fällen Rückgabecode 0 bei

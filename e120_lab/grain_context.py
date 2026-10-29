@@ -25,12 +25,13 @@ TASK_QUERY = 0x60031BE2
 STANDARD_PREPARE = 0x60473E32
 
 
-def bind(state, report, cached, *, native_ids=False, observer=None):
+def bind(state, report, cached, *, native_ids=False, observer=None, pool_fill=0xA5):
     continue_dispatch(state, report, False)
     context, request = state.regs['a0'], state.regs['a1']
     original = state.read(request, 624)
     state.regions.append(Region('cpu0_scenario', 0x8050, bytes(4)))
-    pool = bytearray(b'\xa5' * (2 * STRIDE))
+    require(pool_fill in (0,0x5A,0xA5), 'Unreviewed pool initialization scenario')
+    pool = bytearray(bytes([pool_fill]) * (2 * STRIDE))
     pool[8404] = 2 if cached else 0
     pool[STRIDE + 8404] = 1  # Occupied second slot must be preserved.
     struct.pack_into('<I', pool, 8396, 7)
@@ -82,7 +83,7 @@ def bind(state, report, cached, *, native_ids=False, observer=None):
             'Preparation did not retain the processing context')
     if native_ids:
         require(state.read(0xA1C21650,32) == bytes.fromhex('00000080') + bytes(28), 'Native ID bitmap differs')
-    report['context_binding'] = dict(cached_slot_scenario=cached,
+    report['context_binding'] = dict(cached_slot_scenario=cached, pool_initial_fill=hex(pool_fill),
         native_instructions=state.steps-before, identifier=hex(identifier), identifier_allocator_executed=native_ids,
         native_pool=hex(POOL), occupied_second_slot_unchanged=True,
         request_unchanged=True, callback_executed_natively=True,

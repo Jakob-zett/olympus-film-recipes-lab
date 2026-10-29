@@ -17,7 +17,7 @@ from e120_lab.pipeline_probe import load_helpers
 from e120_lab.initialization_probe import startup_data, DATA_RAM
 
 
-def prepare(state, report, runtime):
+def prepare(state, report, runtime, *, observer=None):
     context = struct.unpack('<I', state.read(state.regs['a0'], 4))[0]
     request = struct.unpack('<I', state.read(context + 4, 4))[0]
     before = state.read(request, 624)
@@ -44,7 +44,7 @@ def prepare(state, report, runtime):
         context_sha256=sha(state.read(context,192)),
         target_pixels_mapped=False, peripheral_banks_mapped=False,
         submitted=False, completed_pixels=False)
-    return report
+    return observer(state, report) if observer is not None else report
 
 
 def run(stock):

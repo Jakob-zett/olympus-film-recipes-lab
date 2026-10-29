@@ -62,6 +62,13 @@ Sie stoppen vor der Pixelverarbeitung. Sechs Geometriefälle und zwölf isoliert
 Callback-Fälle prüfen die Ausdehnung bzw. den Descriptortransport. Damit ist
 die Quelle erschlossen, aber kein frei nutzbarer Größen-/Stärkeregler bewiesen.
 
+Die anschließende Registerprobe erreicht unter einem ausdrücklich nullgefüllten
+Pool die Grenze vor der Jobregistrierung. Drei Geometriefälle übertragen
+Zeiger und Ausschnittgrößen in ausschließlich beschreibbare Registerpuffer.
+Sechs Gegenproben belegen, dass beliebiger vorheriger Poolinhalt trotz erfolgreicher
+Vorbereitung zu ungültigen Tabellenlesevorgängen führt. Native Initialisierung,
+Lebensdauer und Pixelwirkung bleiben deshalb erforderliche Nachweise.
+
 Der separate PEN-F-Creative-MONO-Pfad verwendet u.a. Gains 110/300/600 und eine
 spezifische 256-Werte-Maske. Für diese Referenzen wurden im E120-Main keine
 exakten Treffer gefunden. Das schließt andere E120-Algorithmen nicht aus,
