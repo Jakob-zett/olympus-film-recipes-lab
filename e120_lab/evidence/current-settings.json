@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "native_record_suffix": "0x600fb950",
+  "parsed_records": 602,
+  "current_record_cases": [
+    {
+      "setting": 111,
+      "value": 2,
+      "record": "0x9481",
+      "width": 1,
+      "native_set_instructions": 156,
+      "only_target_cell_changed": true
+    },
+    {
+      "setting": 897,
+      "value": 0,
+      "record": "0x84b1",
+      "width": 1,
+      "native_set_instructions": 156,
+      "only_target_cell_changed": true
+    },
+    {
+      "setting": 111,
+      "value": 5,
+      "record": "0x9481",
+      "width": 1,
+      "native_set_instructions": 121,
+      "only_target_cell_changed": true
+    },
+    {
+      "setting": 897,
+      "value": 1,
+      "record": "0x84b1",
+      "width": 1,
+      "native_set_instructions": 121,
+      "only_target_cell_changed": true
+    },
+    {
+      "setting": 111,
+      "value": 2,
+      "record": "0x9481",
+      "width": 1,
+      "native_set_instructions": 121,
+      "only_target_cell_changed": true
+    },
+    {
+      "setting": 897,
+      "value": 0,
+      "record": "0x84b1",
+      "width": 1,
+      "native_set_instructions": 121,
+      "only_target_cell_changed": true
+    }
+  ],
+  "compound_mode_cases": [
+    {
+      "raw_values": [
+        2,
+        0
+      ],
+      "public_value": 1,
+      "scratch": "0x61862b48",
+      "no_scalar_getter_models": true
+    },
+    {
+      "raw_values": [
+        5,
+        1
+      ],
+      "public_value": 3,
+      "scratch": "0x61862b88",
+      "no_scalar_getter_models": true
+    }
+  ],
+  "intermediate_scalar_edit": {
+    "values": [
+      5,
+      0
+    ],
+    "converted_public_value": 27,
+    "canonical_after_second_scalar_write": 3,
+    "registered_edit_route_executed": false
+  },
+  "scratch_lifetime": {
+    "calls": 21,
+    "reused_first_pointer": "0x61862c48",
+    "earlier_pointer_contents_overwritten": true,
+    "host_copy_sha256": "8a023a9e4affbb255a6b48ae85cc4a7d1a1b9e8e6809fe9e48535c01c1fc071a",
+    "later_contents_sha256": "f229d4c93707883697a9566c438ba955c2c6f43a0528c40cea29a8533efbadb9",
+    "camera_image_snapshot_executed": false
+  },
+  "write_inhibit_control_passed": true,
+  "limits": [
+    "Stock ROM defaults copied into native-allocated test record extents; whole startup and saved camera state not reproduced.",
+    "CPU0, primary directory, empty pointer cache and initial write flag are explicit scenarios.",
+    "Direct current setters bypass registered callbacks/dependency rules; ACTIVE/LIVE/saved-bank records remain unchanged.",
+    "No GUI selection, image snapshot, new profile or nonvolatile write established."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/current_settings.py": "bb2cba201364986faa64b30d2dcb72f8bad078e031ad11be424afb833c94f6cb",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

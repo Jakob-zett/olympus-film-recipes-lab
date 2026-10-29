@@ -1,5 +1,10 @@
 # E120: Modusauswahl und Grenzen der Profilerweiterung
 
+Die [Current-Record-Fortsetzung](CURRENT-SETTINGS.md) führt inzwischen die
+skalaren Getter/Setter und Compound-Scratch-Verwaltung nativ auf aus Stockdaten
+initialisierten Testrecords aus. Die frühere Probe unten modelliert die zwei
+skalaren Werte noch ausdrücklich und bleibt als getrennte Stufe erhalten.
+
 [Probe](settings_schema.py), [native Ergebnisse](evidence/settings-schema.json).
 Keine Kamera, Änderung gespeicherter Einstellungen oder Firmwareausgabe.
 
