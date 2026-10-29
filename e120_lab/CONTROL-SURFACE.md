@@ -11,12 +11,12 @@ und tatsächlich qualifizierte neue Profilregler.
 | Sechsachsige Farbsteuerung | Eigenständiger E120-Builder `0x604b7aff`; unterschiedliche Stock-Vektoren nativ beobachtet | Achsensemantik, vollständiger Wertebereich und profilgebundene neue Vektoren |
 | Sättigung | Stock-Parameter wird nativ vom Job in den Request transportiert und in der Konfiguration geprüft | Visuelle Wirkung, Grenzen und Wechselwirkung mit HSL, Schwarzweiß und NR |
 | Kontrast | Stock-Parametertransport und Konfigurationsvariation geprüft | Eigene Kurven statt Stock-Stufen, Lichter-/Schatten-/Mitteltongates |
-| Tonkurven | Native Auswahl liefert je nach Modus andere Tabellenzeiger; vollständiger LUT-Upload kartiert | Frei definierbare Kurve, geteilte Tabellen, tatsächliche Pixelkennlinie |
+| Tonkurven | 48 `chTone`-Fälle wählen vier identifizierte monotone Tabellen; LUT-Upload kartiert | Freie Kurven, Trennung geteilter Tabellen, weitere Eingaben und Pixelkennlinie |
 | Schärfung | 50 Stock-Reglerszenarien und 100 Registerkopien geprüft; interner Gain-Nullversuch in 15 Fällen wirksam | Profilisolierter Gain, getrenntes Coring/Limits und räumliche Struktur; Pixelwirkung |
-| Schwarzweiß | Modus 5, benannte Felder `ucMonoFilter` / `ucMonoColor` und Transport zugeordnet | Vollständige Werte-/Effektsemantik, Kombination mit Körnung, eigene Menü-/Speicherbindung |
+| Schwarzweiß | 200 Filter-/Tonungskombinationen mit nichtleerer Testmatrix sowie 24 Wiederverwendungsfälle geprüft | GUI-Wertnamen, kalibrierte Matrix, Pixelwirkung, Kombination mit Körnung und Speicherung |
 | Körnung / ART | ART-104-Route und Combiner kartiert; originale 1536×1536-Quelle gefunden und nativ bis zum ersten Bildauftrag verfolgt | Getrennte Stärke/Größe, Pixelwirkung, Cache-Lebensdauer und profilgebundene Textur bleiben offen |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
-| Weißabgleich / Shift | Stock-Kamerafunktion; bisher kein eigener E120-Profilvertrag | Getrennte Speicherung, WB-Quelle, Gain-/Matrix-Übergabe und Neutralität gegenüber AWB |
+| Weißabgleich / Shift | Benannte Quellfelder und vier native Gain-Vektorkopien zugeordnet; Request nutzt berechnete Jobgains | Vorgelagerte AWB/Shift-Berechnung, Kanal-/Skalensemantik und profilgebundene Speicherung |
 | Rauschfilter / Langzeit-NR | `chNf` mit 48 nativen Transport-/Verbraucherfällen geprüft; Wert 1 verändert die frühe Konfiguration | Weitere Verbraucher, GUI-Zuordnung, Pixelwirkung und Interaktion mit Körnung; Langzeit-NR bleibt separat |
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
@@ -75,6 +75,11 @@ exakten Treffer gefunden. Das schließt andere E120-Algorithmen nicht aus,
 verhindert aber die Behauptung, die PEN-F-Regler seien bereits übernommen.
 
 ## Native Standardparameter
+
+[Schwarzweiß-/Tonwertprobe](MONO-TONE.md) und [WB-Transport](WB-TRANSPORT.md)
+erweitern den Verbraucherstand. Filter und Tonung ändern getrennte Bytes,
+während der WB-Packer bereits berechnete Gain-Vektoren liest. Die vorgelagerte
+WB-Berechnung und die tatsächliche Wirkung der Shiftfelder bleiben ungeprüft.
 
 Die ergänzende [Rauschfilterprobe](NOISE-FILTER.md) verfolgt `chNf` bis zu
 konkreten Tabellen-/Konfigurationsentscheidungen. Die frühere reine

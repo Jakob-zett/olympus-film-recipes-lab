@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "native_labels": [
+    "ausWBGain[0]",
+    "ausWBGainThumb[0]",
+    "ausWBGain5300K[0]",
+    "ausWBGain7500K[0]",
+    "chWBShiftRB",
+    "chWBShiftGM"
+  ],
+  "gain_transfers": [
+    {
+      "name": "resolved_WB",
+      "job_offset": 12190,
+      "request_offset": 988,
+      "values": [
+        513,
+        514,
+        515,
+        516
+      ]
+    },
+    {
+      "name": "resolved_thumb",
+      "job_offset": 12198,
+      "request_offset": 996,
+      "values": [
+        769,
+        770,
+        771,
+        772
+      ]
+    },
+    {
+      "name": "reference_5300K",
+      "job_offset": 4994,
+      "request_offset": 1004,
+      "values": [
+        1281,
+        1282,
+        1283,
+        1284
+      ]
+    },
+    {
+      "name": "reference_7500K",
+      "job_offset": 5002,
+      "request_offset": 1012,
+      "values": [
+        1537,
+        1538,
+        1539,
+        1540
+      ]
+    }
+  ],
+  "source_only_change_packet_unchanged": true,
+  "source_settings": {
+    "WB_parameter_offset": 4942,
+    "thumb_parameter_offset": 4950,
+    "shift_RB_parameter_offset": 5668,
+    "shift_GM_parameter_offset": 5669
+  },
+  "limits": [
+    "Resolved job gains were supplied explicitly; their derivation from AWB, shifts, CWB or presets was not executed.",
+    "An unchanged packet after source-only edits describes this isolated packer, not camera behavior.",
+    "No GUI ranges, gain channel order/scaling, pixel effect or profile persistence proven."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/wb_transport.py": "84f2394a020c21cf4e7a3cdc88ce4fc0cbc5a9508854ace7789e36ef1e0bcf89",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
