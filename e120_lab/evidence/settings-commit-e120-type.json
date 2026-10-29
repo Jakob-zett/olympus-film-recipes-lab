@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "name": "unchanged",
+      "bytes": 512,
+      "dirty": false,
+      "dual_backing": true,
+      "initial_selector": 0,
+      "transfer_failed_scenario": false,
+      "transfers": [],
+      "save_instructions": 5546,
+      "reload_instructions": 4575,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 0,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    },
+    {
+      "name": "single",
+      "bytes": 512,
+      "dirty": true,
+      "dual_backing": false,
+      "initial_selector": 0,
+      "transfer_failed_scenario": false,
+      "transfers": [
+        {
+          "source": "0x19600000",
+          "destination": "0x19700000",
+          "bytes": 512,
+          "flags": 0,
+          "sha256": "54f6de82d24bc258cad9bd670745df091254f8836a444b0997206cf59d822c95",
+          "modeled_result": 0
+        }
+      ],
+      "save_instructions": 2182,
+      "reload_instructions": 2710,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 0,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    },
+    {
+      "name": "dual_0",
+      "bytes": 512,
+      "dirty": true,
+      "dual_backing": true,
+      "initial_selector": 0,
+      "transfer_failed_scenario": false,
+      "transfers": [
+        {
+          "source": "0x19600000",
+          "destination": "0x19800000",
+          "bytes": 512,
+          "flags": 0,
+          "sha256": "54f6de82d24bc258cad9bd670745df091254f8836a444b0997206cf59d822c95",
+          "modeled_result": 0
+        }
+      ],
+      "save_instructions": 2185,
+      "reload_instructions": 4578,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 0,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    },
+    {
+      "name": "dual_1",
+      "bytes": 512,
+      "dirty": true,
+      "dual_backing": true,
+      "initial_selector": 1,
+      "transfer_failed_scenario": false,
+      "transfers": [
+        {
+          "source": "0x19600000",
+          "destination": "0x19700000",
+          "bytes": 512,
+          "flags": 0,
+          "sha256": "54f6de82d24bc258cad9bd670745df091254f8836a444b0997206cf59d822c95",
+          "modeled_result": 0
+        }
+      ],
+      "save_instructions": 2185,
+      "reload_instructions": 4575,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 0,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    },
+    {
+      "name": "transfer_failure",
+      "bytes": 512,
+      "dirty": true,
+      "dual_backing": true,
+      "initial_selector": 0,
+      "transfer_failed_scenario": true,
+      "transfers": [
+        {
+          "source": "0x19600000",
+          "destination": "0x19800000",
+          "bytes": 512,
+          "flags": 0,
+          "sha256": "54f6de82d24bc258cad9bd670745df091254f8836a444b0997206cf59d822c95",
+          "modeled_result": 1
+        }
+      ],
+      "save_instructions": 2185,
+      "reload_instructions": 4575,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 1,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    },
+    {
+      "name": "full_size",
+      "bytes": 131072,
+      "dirty": true,
+      "dual_backing": true,
+      "initial_selector": 0,
+      "transfer_failed_scenario": false,
+      "transfers": [
+        {
+          "source": "0x19600000",
+          "destination": "0x19800000",
+          "bytes": 131072,
+          "flags": 0,
+          "sha256": "7755443694b1ad7829e6f1a7944c3d7cc1c51ab74aa67de8f76d1e4e4953bb6c",
+          "modeled_result": 0
+        }
+      ],
+      "save_instructions": 459145,
+      "reload_instructions": 1114338,
+      "reload_diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8bc",
+        "0x6009e8c0"
+      ],
+      "save_result": 0,
+      "reload_result": 0,
+      "reload_bytes_verified": true
+    }
+  ],
+  "tested_store_type": "0x2c",
+  "native_type_source": "0x600fb168",
+  "counter_selection_cases": [
+    {
+      "back0_counter": 7,
+      "back1_counter": 7,
+      "native_selection_result": 254,
+      "diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8"
+      ],
+      "accepted": false
+    },
+    {
+      "back0_counter": 7,
+      "back1_counter": 10,
+      "native_selection_result": 254,
+      "diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8"
+      ],
+      "accepted": false
+    },
+    {
+      "back0_counter": 0,
+      "back1_counter": 4294967295,
+      "native_selection_result": 0,
+      "diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8"
+      ],
+      "accepted": true
+    },
+    {
+      "back0_counter": 4294967295,
+      "back1_counter": 0,
+      "native_selection_result": 1,
+      "diagnostic_models": [
+        "0x6009e8b4",
+        "0x6009e8b8",
+        "0x6009e8b4",
+        "0x6009e8b8"
+      ],
+      "accepted": true
+    }
+  ],
+  "rejected_loader_frontier": {
+    "kind": 1,
+    "pc": 1611091036,
+    "map": 0,
+    "address": 424674300,
+    "size": 4,
+    "access": "read"
+  },
+  "camera_accessed": false,
+  "physical_backend_executed": false,
+  "settings_file_exported": false,
+  "limits": [
+    "Opaque synthetic stores; no record-schema completeness or camera settings validity claimed.",
+    "Backend outcome is modeled as all-or-nothing RAM copy/failure; real partial writes and power loss are untested.",
+    "Native selection, comparison, counter, checksum, validation and copying execute around that model.",
+    "Equal/nonconsecutive counters are rejected; the outer loader performs an out-of-object pointer read. The bounded model stops there and does not claim a physical crash or complete recovery.",
+    "GUI notifications, image snapshots, migration and new profile storage remain separate work."
+  ],
+  "source_sha256": {
+    "e120_lab/settings_commit.py": "b803289554e396376a7ee39d09afe4da80e0995f21f24128ebee2f41382b2bc8",
+    "e120_lab/settings_checksum.py": "a6d14aa2aca12b2a5a5a7f70fb50712006e0461ce5dd18c1d36a3cd13e764174",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

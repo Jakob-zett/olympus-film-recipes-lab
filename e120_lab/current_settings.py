@@ -30,14 +30,20 @@ def invoke(state,entry,mask,frame,registers=None):
     return state.regs['d0'],state.steps-before
 
 
-def setup(image):
+def setup(image, *, full_mode=False):
+    source=0x600FB170 if full_mode else SOURCE
+    if full_mode:
+        require(image[0x600762F8-BASE:0x600762FE-BASE]==b'\xfc\xdd'+struct.pack('<I',0x600FB168),
+                'Native full Mode-store source binding differs')
+        require(struct.unpack_from('<H',image,0x600FB168-BASE)[0]==0x2C,
+                'E120 Mode-store type differs')
     state=E120State(image,0x600760D6,0xF0,44)
     state.ram('source_directory',0x19300000,bytes(32768),aliases=False)
     state.ram('runtime_directory',DIRECTORY,bytes(32768))
     state.ram('current_payload',PAYLOAD,b'\xa5'*0x20000,aliases=False)
-    invoke(state,0x600760D6,0xF0,44,{'a0':SOURCE,'a1':0,'d0':0x19300000})
+    invoke(state,0x600760D6,0xF0,44,{'a0':source,'a1':0,'d0':0x19300000})
     original=state.read(0x19300000,32768)
-    invoke(state,0x600760D6,0xF0,44,{'a0':SOURCE,'a1':PAYLOAD,'d0':DIRECTORY})
+    invoke(state,0x600760D6,0xF0,44,{'a0':source,'a1':PAYLOAD,'d0':DIRECTORY})
     relocated=state.read(DIRECTORY,32768);records={}
     for offset in range(0,32768,8):
         key,count,source=struct.unpack_from('<HHI',original,offset)

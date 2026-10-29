@@ -1,5 +1,9 @@
 # E120: Abfrage 0x1215 und ihre Rolle im Modus-Edit
 
+Die [Reset-Fortsetzung](EDIT-RESET.md) initialisiert inzwischen die unten
+fehlenden Felder durch Originalcode und vollständiger erschlossene Default-
+Records. Der ältere Zwei-Zustands-Test bleibt als Vergleich erhalten.
+
 [Native Abfrageprobe](runtime_query.py), [60 Fälle](evidence/runtime-query.json),
 [Edit-Fortsetzung](query_edit.py), [zwei Zustände](evidence/query-edit.json).
 

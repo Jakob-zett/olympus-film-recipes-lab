@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "public_mode_fixture": 1,
+      "query_bit9_fixture": 0,
+      "mode_defaults": {
+        "type": "0x2c",
+        "header": "0x600fb168",
+        "record_source": "0x600fb170",
+        "records": 801
+      },
+      "additional_domains": [
+        {
+          "domain": "parameters",
+          "source": "0x600b0758",
+          "source_binding_instruction": "0x60076195",
+          "parsed_records": 453,
+          "allocated_payload_bytes": 4964,
+          "required_record": {
+            "record": "0x7b62",
+            "count": 1,
+            "width": 2,
+            "stock_payload": "0x600b1774",
+            "fixture_payload": "0x19a00b4e",
+            "stock_bytes": "0000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "store35",
+          "source": "0x600f8314",
+          "source_binding_instruction": "0x6007628a",
+          "parsed_records": 95,
+          "allocated_payload_bytes": 11384,
+          "required_record": {
+            "record": "0x63a4",
+            "count": 1,
+            "width": 4,
+            "stock_payload": "0x600f8e44",
+            "fixture_payload": "0x19c00a24",
+            "stock_bytes": "00000000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        }
+      ],
+      "native_runtime_reset": {
+        "module_label": "STB_EXTERNAL",
+        "object_status_initializer": "0x60146478",
+        "state_initializer": "0x602b2d5e",
+        "enclosing_excerpt": [
+          "0x602b27d5",
+          "0x602b27dc"
+        ],
+        "native_instructions": 953,
+        "state_byte_61869538": 0,
+        "state_halfword_618696fc": 0,
+        "fallback_parameter_record": "0x63a4",
+        "fallback_value": "0x0",
+        "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+      },
+      "queries_executed_natively": [
+        "0x1215"
+      ],
+      "next_unqualified_read": {
+        "kind": 1,
+        "pc": 1616153992,
+        "map": 0,
+        "address": 2714003348,
+        "size": 4,
+        "access": "read"
+      },
+      "refresh_callback_reached": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode_fixture": 1,
+      "query_bit9_fixture": 1,
+      "mode_defaults": {
+        "type": "0x2c",
+        "header": "0x600fb168",
+        "record_source": "0x600fb170",
+        "records": 801
+      },
+      "additional_domains": [
+        {
+          "domain": "parameters",
+          "source": "0x600b0758",
+          "source_binding_instruction": "0x60076195",
+          "parsed_records": 453,
+          "allocated_payload_bytes": 4964,
+          "required_record": {
+            "record": "0x7b62",
+            "count": 1,
+            "width": 2,
+            "stock_payload": "0x600b1774",
+            "fixture_payload": "0x19a00b4e",
+            "stock_bytes": "0000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "store35",
+          "source": "0x600f8314",
+          "source_binding_instruction": "0x6007628a",
+          "parsed_records": 95,
+          "allocated_payload_bytes": 11384,
+          "required_record": {
+            "record": "0x63a4",
+            "count": 1,
+            "width": 4,
+            "stock_payload": "0x600f8e44",
+            "fixture_payload": "0x19c00a24",
+            "stock_bytes": "00000000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        }
+      ],
+      "native_runtime_reset": {
+        "module_label": "STB_EXTERNAL",
+        "object_status_initializer": "0x60146478",
+        "state_initializer": "0x602b2d5e",
+        "enclosing_excerpt": [
+          "0x602b27d5",
+          "0x602b27dc"
+        ],
+        "native_instructions": 953,
+        "state_byte_61869538": 0,
+        "state_halfword_618696fc": 0,
+        "fallback_parameter_record": "0x63a4",
+        "fallback_value": "0x0",
+        "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+      },
+      "queries_executed_natively": [
+        "0x1215"
+      ],
+      "next_unqualified_read": {
+        "kind": 1,
+        "pc": 1616153992,
+        "map": 0,
+        "address": 2714003348,
+        "size": 4,
+        "access": "read"
+      },
+      "refresh_callback_reached": false,
+      "transaction_completed": false
+    }
+  ],
+  "limits": [
+    "Complete declared Mode defaults are not saved user settings or a full boot.",
+    "Native software reset uses unregistered object slots, not measured physical attachment state.",
+    "Query bit states remain explicit independent fixtures; cross-module event coherence is not asserted.",
+    "Further runtime-object ownership, refresh, GUI completion, images and persistence remain open."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/edit_reset.py": "0296e567342f8639322144151e22fb3476515a85c7fd0a8117495527877a06c0",
+    "e120_lab/runtime_state.py": "274098f82a87d9ef60353be5071c8ebf3f33a39b8594122e834fcf030d9e2588",
+    "e120_lab/record_domains.py": "c2d20a810d1049d68175c1a4ca4fec8be7c9d1d5420180215681ff4b164cf28c",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

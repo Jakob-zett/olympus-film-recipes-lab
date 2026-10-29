@@ -54,13 +54,15 @@ def drive(state,allow_transfer=False,fail=False):
 
 def run(stock):
     _,blocks=select_e120(stock);image=blocks[0].payload
+    store_type=struct.unpack_from('<H',image,0x600FB168-0x60021020)[0]
+    require(store_type==0x2C,'E120 Mode-store type differs')
     rows=[]
     scenarios=[('unchanged',512,False,0,False),('single',512,True,0,False),
                ('dual_0',512,True,0,False),('dual_1',512,True,1,False),
                ('transfer_failure',512,True,0,True),('full_size',0x20000,True,0,False)]
     for name,size,dirty,selected,fail in scenarios:
         blob=bytearray((i*13+5)&255 for i in range(size))
-        struct.pack_into('<HHI',blob,0,0x54,0,7)
+        struct.pack_into('<HHI',blob,0,store_type,0,7)
         stock_blob,_,_=checksum_call(image,blob,True)
         older=bytearray(stock_blob);struct.pack_into('<I',older,4,6)
         old_blob,_,_=checksum_call(image,older,True)
@@ -68,7 +70,7 @@ def run(stock):
         work=bytearray(stock_blob)
         if dirty:work[32]^=0x40
         dual=name!='single'
-        descriptor=bytearray(struct.pack('<7I',0x54,BACK0,BACK1 if dual else 0,0,WORK,size,1))
+        descriptor=bytearray(struct.pack('<7I',store_type,BACK0,BACK1 if dual else 0,0,WORK,size,1))
         descriptor[2]=selected
         state=state_for(image,0x60074EAD,0xF0,24,descriptor,work,initial_back0,initial_back1)
         transfers,_=drive(state,allow_transfer=True,fail=fail)
@@ -100,9 +102,9 @@ def run(stock):
     counters=[]
     for left,right,wanted in ((7,7,254),(7,10,254),(0,0xFFFFFFFF,0),(0xFFFFFFFF,0,1)):
         def envelope(counter):
-            data=bytearray(512);struct.pack_into('<HHI',data,0,0x54,0,counter)
+            data=bytearray(512);struct.pack_into('<HHI',data,0,store_type,0,counter)
             return checksum_call(image,data,True)[0]
-        descriptor=struct.pack('<7I',0x54,BACK0,BACK1,0,WORK,512,1)
+        descriptor=struct.pack('<7I',store_type,BACK0,BACK1,0,WORK,512,1)
         selector=state_for(image,0x60074CB5,0xF0,28,descriptor,bytes(512),envelope(left),envelope(right))
         _,logs=drive(selector)
         require(selector.regs['d0']==wanted,'Native counter selection differs')
@@ -122,7 +124,7 @@ def run(stock):
     require(result['status']=='memory_fault' and result['fault']['address']==OBJECT+0x3FC and
             result['fault']['access']=='read' and rejected.read(WORK,512)==b'\xa5'*512,
             'Rejected selection did not stop at the reviewed out-of-object read')
-    return dict(passed=True,main_sha256=sha(image),cases=rows,
+    return dict(passed=True,main_sha256=sha(image),cases=rows,tested_store_type=hex(store_type),native_type_source='0x600fb168',
         counter_selection_cases=counters,rejected_loader_frontier=result['fault'],
         camera_accessed=False,physical_backend_executed=False,settings_file_exported=False,
         limits=['Opaque synthetic stores; no record-schema completeness or camera settings validity claimed.',

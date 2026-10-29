@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "bytes": 64,
+      "writer": {
+        "instructions": 226,
+        "diagnostic_models": []
+      },
+      "validator": {
+        "instructions": 266,
+        "diagnostic_models": [
+          "0x6009e8b4",
+          "0x6009e8b8"
+        ]
+      },
+      "correct_checksum_accepted": true,
+      "corruption_rejected": true,
+      "wrong_type_rejected": true,
+      "repaired_payload_accepted": true,
+      "only_checksum_word_written": true,
+      "observation": "Rechecksummed arbitrary payload passes this validator; semantic record validity is not established."
+    },
+    {
+      "bytes": 512,
+      "writer": {
+        "instructions": 1794,
+        "diagnostic_models": []
+      },
+      "validator": {
+        "instructions": 1834,
+        "diagnostic_models": [
+          "0x6009e8b4",
+          "0x6009e8b8"
+        ]
+      },
+      "correct_checksum_accepted": true,
+      "corruption_rejected": true,
+      "wrong_type_rejected": true,
+      "repaired_payload_accepted": true,
+      "only_checksum_word_written": true,
+      "observation": "Rechecksummed arbitrary payload passes this validator; semantic record validity is not established."
+    },
+    {
+      "bytes": 131072,
+      "writer": {
+        "instructions": 458754,
+        "diagnostic_models": []
+      },
+      "validator": {
+        "instructions": 458794,
+        "diagnostic_models": [
+          "0x6009e8b4",
+          "0x6009e8b8"
+        ]
+      },
+      "correct_checksum_accepted": true,
+      "corruption_rejected": true,
+      "wrong_type_rejected": true,
+      "repaired_payload_accepted": true,
+      "only_checksum_word_written": true,
+      "observation": "Rechecksummed arbitrary payload passes this validator; semantic record validity is not established."
+    }
+  ],
+  "tested_store_type": "0x2c",
+  "native_type_source": "0x600fb168",
+  "checksum_writer": "0x60075015",
+  "validator": "0x60074fb8",
+  "camera_accessed": false,
+  "nonvolatile_backend_executed": false,
+  "settings_file_exported": false,
+  "limits": [
+    "Synthetic opaque data, not a camera settings file or migration artifact.",
+    "Only type and additive checksum validation; no authentication, record schema, effective settings or recovery test.",
+    "Diagnostic output is modeled; all checksum arithmetic and type branches execute natively."
+  ],
+  "source_sha256": {
+    "e120_lab/settings_checksum.py": "a6d14aa2aca12b2a5a5a7f70fb50712006e0461ce5dd18c1d36a3cd13e764174",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

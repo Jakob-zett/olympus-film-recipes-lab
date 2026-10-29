@@ -1,5 +1,11 @@
 # E120: Save-Vorbereitung und Wiederladen im RAM-Modell
 
+**Typpräzisierung:** Der tatsächliche E120-Mode-Store-Typ ist inzwischen als
+`0x2c` aus der Originaldeklaration bestätigt und erneut geprüft:
+[aktueller Bericht](evidence/settings-commit-e120-type.json).
+Der frühere Typ `0x54` unten war eine generische synthetische Fixture,
+keine Identifikation des E120-Mode-Stores. Siehe [Quellenbeleg](EDIT-RESET.md).
+
 [Probe](settings_commit.py), [Ergebnisse](evidence/settings-commit.json).
 
 Sechs Fälle verbinden den originalen Save-Vorbereiter `0x60074ead`,
