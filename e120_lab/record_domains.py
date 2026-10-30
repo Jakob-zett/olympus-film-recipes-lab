@@ -1,4 +1,4 @@
-"""Add the native parameter-default record domain to the bounded E120 fixture.
+"""Attach exact native record domains to bounded E120 fixtures.
 
 SPDX-License-Identifier: MIT
 Only exact stock declarations/data are used; saved device-specific overrides
@@ -16,14 +16,33 @@ CAPACITY=0x10000
 
 
 def attach(state,image,domain='parameters'):
-    require(domain in ('parameters','store35'),'Unreviewed record domain')
+    require(domain in ('parameters','store35','store9','parameters_primary','store0e'),'Unreviewed record domain')
     if domain=='parameters':
         root,binding,literal,opcode=SOURCE,0x60076195,SOURCE,b'\xfc\xcc'
         temporary,payload,capacity,required_key=TEMP_DIRECTORY,PAYLOAD,CAPACITY,0x7B62
-    else:
+    elif domain=='store35':
         root,binding,literal,opcode=0x600F8314,0x6007628A,0x600F830C,b'\xfc\xdd'
         temporary,payload,capacity,required_key=0x19B00000,0x19C00000,0x10000,0x63A4
         require(struct.unpack_from('<H',image,literal-BASE)[0]==0x35,'Store type differs')
+        require(image[0x60074C67-BASE:0x60074C6C-BASE]==b'\xf8\x20\x0c\x20\x08',
+                'Native default-record payload offset differs')
+    elif domain=='store9':
+        root,binding,literal,opcode=0x6009ECC0,0x60076220,0x6009ECB8,b'\xfc\xdd'
+        temporary,payload,capacity,required_key=0x19D00000,0x19D10000,60,0xA011
+        require(struct.unpack_from('<H',image,literal-BASE)[0]==9,'Store type differs')
+        require(image[0x60076242-BASE:0x60076244-BASE]==b'\x80\x3c',
+                'Native small-store capacity differs')
+        require(image[0x60074C67-BASE:0x60074C6C-BASE]==b'\xf8\x20\x0c\x20\x08',
+                'Native default-record payload offset differs')
+    elif domain=='parameters_primary':
+        root,binding,literal,opcode=0x6009ED3C,0x60076189,0x6009ED3C,b'\xfc\xcc'
+        temporary,payload,capacity,required_key=0x1A100000,0x1A200000,0x20000,0x02E1
+    else:
+        root,binding,literal,opcode=0x600B2448,0x600761D3,0x600B2440,b'\xfc\xdd'
+        temporary,payload,capacity,required_key=0x1A300000,0x1A400000,0x60000,0x0AA2
+        require(struct.unpack_from('<H',image,literal-BASE)[0]==0x0E,'Store type differs')
+        require(image[0x600761F5-BASE:0x600761FB-BASE]==b'\xfc\xcc\x00\x00\x06\x00',
+                'Native store capacity differs')
         require(image[0x60074C67-BASE:0x60074C6C-BASE]==b'\xf8\x20\x0c\x20\x08',
                 'Native default-record payload offset differs')
     require(image[binding-BASE:binding-BASE+6]==opcode+struct.pack('<I',literal),

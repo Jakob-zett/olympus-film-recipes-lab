@@ -1,0 +1,636 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "scenarios": [
+    {
+      "query_bit9_fixture": 0,
+      "additional_record_domains": [
+        {
+          "domain": "store9",
+          "source": "0x6009ecc0",
+          "source_binding_instruction": "0x60076220",
+          "parsed_records": 15,
+          "allocated_payload_bytes": 32,
+          "required_record": {
+            "record": "0xa011",
+            "count": 1,
+            "width": 1,
+            "stock_payload": "0x6009ecdc",
+            "fixture_payload": "0x19d10006",
+            "stock_bytes": "00"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "parameters_primary",
+          "source": "0x6009ed3c",
+          "source_binding_instruction": "0x60076189",
+          "parsed_records": 424,
+          "allocated_payload_bytes": 69936,
+          "required_record": {
+            "record": "0x2e1",
+            "count": 1,
+            "width": 1,
+            "stock_payload": "0x6009eea0",
+            "fixture_payload": "0x1a200142",
+            "stock_bytes": "00"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "store0e",
+          "source": "0x600b2448",
+          "source_binding_instruction": "0x600761d3",
+          "parsed_records": 128,
+          "allocated_payload_bytes": 285790,
+          "required_record": {
+            "record": "0xaa2",
+            "count": 1,
+            "width": 2,
+            "stock_payload": "0x600b24e4",
+            "fixture_payload": "0x1a400060",
+            "stock_bytes": "0000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        }
+      ],
+      "first_snapshot": {
+        "current_copy_entry": "0x602cbfe0",
+        "current_copy_instructions": 209116,
+        "live_copy_entry": "0x602cbd9b",
+        "live_copy_instructions": 73204,
+        "staged_sha256": "029e41f66720726c38a0b058aab46007b7597d161ab82db0eec37c5355e3751f",
+        "live_shadow_sha256": "9678918b71fae63f6b008e233d5e01e7eae9d6d9f704bf59b2e937091b0a5932",
+        "skipped_range_bytes": 480,
+        "skipped_range_fill": 165,
+        "neighbor_pointers_and_inhibit_flag_preserved": true
+      },
+      "initial_public": {
+        "111": 1,
+        "120": 1,
+        "8": 1,
+        "7": 2,
+        "59": 0,
+        "9": 9,
+        "39": 0,
+        "132": 0
+      },
+      "current_edits": [
+        {
+          "property": 120,
+          "requested_public": 2,
+          "return_d0": 120,
+          "native_instructions": 61438,
+          "model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ]
+        },
+        {
+          "property": 91,
+          "requested_public": 4294967294,
+          "return_d0": 91,
+          "native_instructions": 4072,
+          "model_events": []
+        },
+        {
+          "property": 133,
+          "requested_public": 3,
+          "return_d0": 133,
+          "native_instructions": 4142,
+          "model_events": []
+        },
+        {
+          "property": 9,
+          "requested_public": 0,
+          "return_d0": 9,
+          "native_instructions": 18509,
+          "model_events": []
+        },
+        {
+          "property": 111,
+          "requested_public": 3,
+          "return_d0": 111,
+          "native_instructions": 234880,
+          "model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ]
+        }
+      ],
+      "current_public": {
+        "111": 3,
+        "120": 2,
+        "8": 0,
+        "7": 1,
+        "59": 0,
+        "9": 0,
+        "39": 4294967294,
+        "132": 3
+      },
+      "unchanged_staged_public": {
+        "111": 1,
+        "120": 1,
+        "8": 1,
+        "7": 2,
+        "59": 0,
+        "9": 9,
+        "39": 0,
+        "132": 0
+      },
+      "initial_vector": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_staged_vector": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_current_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "record_value_isolation": {
+        "property": 1516,
+        "record": "0xa011",
+        "record_pointer": "0x19d10006",
+        "staged_value": 0,
+        "current_observed_host_mutation": 60,
+        "staged_value_unchanged": true,
+        "original_payload_restored": true,
+        "native_payload_write_claimed": false
+      },
+      "skipped_range_control": {
+        "property": 10000,
+        "observed_marker": "0xa5a5a5a5",
+        "not_initialized_by_copy": true
+      },
+      "refreshed_snapshot": {
+        "current_copy_entry": "0x602cbfe0",
+        "current_copy_instructions": 175656,
+        "live_copy_entry": "0x602cbd9b",
+        "live_copy_instructions": 61934,
+        "staged_sha256": "4915444cbba2177dcf12bdfc7617e692bd3d1ee73195cad625ea4426b70f7b5d",
+        "live_shadow_sha256": "1985daf6e0a3b914c655760397c61a6122bb0200d4ac4154f9179f722b739096",
+        "skipped_range_bytes": 480,
+        "skipped_range_fill": 165,
+        "neighbor_pointers_and_inhibit_flag_preserved": true
+      },
+      "refreshed_public": {
+        "111": 3,
+        "120": 2,
+        "8": 0,
+        "7": 1,
+        "59": 0,
+        "9": 0,
+        "39": 4294967294,
+        "132": 3
+      },
+      "restore_direction_control": {
+        "entry": "0x602cbfc7",
+        "native_instructions": 6191,
+        "direction": "shadow to LIVE",
+        "host_live_word_perturbation_restored": true,
+        "other_current_records_unchanged": true
+      },
+      "saved_and_active_banks_unchanged": true
+    },
+    {
+      "query_bit9_fixture": 1,
+      "additional_record_domains": [
+        {
+          "domain": "store9",
+          "source": "0x6009ecc0",
+          "source_binding_instruction": "0x60076220",
+          "parsed_records": 15,
+          "allocated_payload_bytes": 32,
+          "required_record": {
+            "record": "0xa011",
+            "count": 1,
+            "width": 1,
+            "stock_payload": "0x6009ecdc",
+            "fixture_payload": "0x19d10006",
+            "stock_bytes": "00"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "parameters_primary",
+          "source": "0x6009ed3c",
+          "source_binding_instruction": "0x60076189",
+          "parsed_records": 424,
+          "allocated_payload_bytes": 69936,
+          "required_record": {
+            "record": "0x2e1",
+            "count": 1,
+            "width": 1,
+            "stock_payload": "0x6009eea0",
+            "fixture_payload": "0x1a200142",
+            "stock_bytes": "00"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "store0e",
+          "source": "0x600b2448",
+          "source_binding_instruction": "0x600761d3",
+          "parsed_records": 128,
+          "allocated_payload_bytes": 285790,
+          "required_record": {
+            "record": "0xaa2",
+            "count": 1,
+            "width": 2,
+            "stock_payload": "0x600b24e4",
+            "fixture_payload": "0x1a400060",
+            "stock_bytes": "0000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        }
+      ],
+      "first_snapshot": {
+        "current_copy_entry": "0x602cbfe0",
+        "current_copy_instructions": 209116,
+        "live_copy_entry": "0x602cbd9b",
+        "live_copy_instructions": 73204,
+        "staged_sha256": "2289e900aa2eea4f94667d5afa4346c663ed05861dfc064ee4ee379b9a5866b9",
+        "live_shadow_sha256": "9678918b71fae63f6b008e233d5e01e7eae9d6d9f704bf59b2e937091b0a5932",
+        "skipped_range_bytes": 480,
+        "skipped_range_fill": 90,
+        "neighbor_pointers_and_inhibit_flag_preserved": true
+      },
+      "initial_public": {
+        "111": 1,
+        "120": 1,
+        "8": 1,
+        "7": 2,
+        "59": 0,
+        "9": 9,
+        "39": 0,
+        "132": 0
+      },
+      "current_edits": [
+        {
+          "property": 120,
+          "requested_public": 2,
+          "return_d0": 120,
+          "native_instructions": 61438,
+          "model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ]
+        },
+        {
+          "property": 91,
+          "requested_public": 4294967294,
+          "return_d0": 91,
+          "native_instructions": 4072,
+          "model_events": []
+        },
+        {
+          "property": 133,
+          "requested_public": 3,
+          "return_d0": 133,
+          "native_instructions": 4142,
+          "model_events": []
+        },
+        {
+          "property": 9,
+          "requested_public": 0,
+          "return_d0": 9,
+          "native_instructions": 18509,
+          "model_events": []
+        },
+        {
+          "property": 111,
+          "requested_public": 3,
+          "return_d0": 111,
+          "native_instructions": 235069,
+          "model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ]
+        }
+      ],
+      "current_public": {
+        "111": 3,
+        "120": 2,
+        "8": 0,
+        "7": 1,
+        "59": 0,
+        "9": 0,
+        "39": 4294967294,
+        "132": 3
+      },
+      "unchanged_staged_public": {
+        "111": 1,
+        "120": 1,
+        "8": 1,
+        "7": 2,
+        "59": 0,
+        "9": 9,
+        "39": 0,
+        "132": 0
+      },
+      "initial_vector": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_staged_vector": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_current_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "record_value_isolation": {
+        "property": 1516,
+        "record": "0xa011",
+        "record_pointer": "0x19d10006",
+        "staged_value": 0,
+        "current_observed_host_mutation": 60,
+        "staged_value_unchanged": true,
+        "original_payload_restored": true,
+        "native_payload_write_claimed": false
+      },
+      "skipped_range_control": {
+        "property": 10000,
+        "observed_marker": "0x5a5a5a5a",
+        "not_initialized_by_copy": true
+      },
+      "refreshed_snapshot": {
+        "current_copy_entry": "0x602cbfe0",
+        "current_copy_instructions": 175656,
+        "live_copy_entry": "0x602cbd9b",
+        "live_copy_instructions": 61934,
+        "staged_sha256": "dd985a5b8f5563cddcb1e36cd8a69208e0fb96e35a5c2f5df18c62492aa306d8",
+        "live_shadow_sha256": "1985daf6e0a3b914c655760397c61a6122bb0200d4ac4154f9179f722b739096",
+        "skipped_range_bytes": 480,
+        "skipped_range_fill": 90,
+        "neighbor_pointers_and_inhibit_flag_preserved": true
+      },
+      "refreshed_public": {
+        "111": 3,
+        "120": 2,
+        "8": 0,
+        "7": 1,
+        "59": 0,
+        "9": 0,
+        "39": 4294967294,
+        "132": 3
+      },
+      "restore_direction_control": {
+        "entry": "0x602cbfc7",
+        "native_instructions": 6191,
+        "direction": "shadow to LIVE",
+        "host_live_word_perturbation_restored": true,
+        "other_current_records_unchanged": true
+      },
+      "saved_and_active_banks_unchanged": true
+    }
+  ],
+  "copied_ranges": [
+    {
+      "first_key": 0,
+      "count": 1028,
+      "destination": "0x61871810"
+    },
+    {
+      "first_key": 1500,
+      "count": 19,
+      "destination": "0x61872820"
+    },
+    {
+      "first_key": 3000,
+      "count": 23,
+      "destination": "0x6187286c"
+    },
+    {
+      "first_key": 4000,
+      "count": 22,
+      "destination": "0x618728c8"
+    },
+    {
+      "first_key": 15000,
+      "count": 263,
+      "destination": "0x61872b00"
+    }
+  ],
+  "copied_slots": 1355,
+  "live_shadow_words": 1028,
+  "limits": [
+    "Complete standalone copy routines, not their enclosing transition or real capture trigger.",
+    "Native caller may initialize additional ranges or apply state before copying; this probe does not assert atomicity.",
+    "Record lookup caches hold pointers, but staged entries store decoded values; object-graph semantics of every value remain unqualified.",
+    "The 10000..10119 group is untouched by this routine; other initialization is required before use.",
+    "Added record domains contain exact ROM defaults, not device-specific persisted calibration/configuration.",
+    "Current edits retain the scoped semaphore model; no scheduling, pixels, new profiles or persistent commit proved."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/staged_settings.py": "3bac328ed8a1a59be104024431feef66be30981399c1f509cd279f920386b927",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/rec_mem_lock.py": "667359649f6230772ebd8bcf561ab93a3379484d13a0b1d3ec16eeb1cb4ac7ba",
+    "e120_lab/edit_refresh.py": "8bc95c8c5f9c76b95776dfbaf00f3a6c8d661da9aa1ded073e06d748a42313a6",
+    "e120_lab/trace_control.py": "38b83a8d47175f0f0fab854712aa0101f8e3daf935dfcc69796ddd54926d2b18",
+    "e120_lab/runtime_catalog.py": "b895eb361027ae7c6be70dc296b439ba1ae68632273c19ec709de5db8a2d9ac2",
+    "e120_lab/runtime_state.py": "274098f82a87d9ef60353be5071c8ebf3f33a39b8594122e834fcf030d9e2588",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/record_domains.py": "73235987b58a810c98f0c52d0163ce3dd30d16203fe4415278e5a25567902705",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/mode_parameters.py": "c085d19f72e2cec6a459d40cfadd039cdaa78339a24b5dc8db2aaa663c2a4a2f",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb"
+  }
+}

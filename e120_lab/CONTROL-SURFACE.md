@@ -196,3 +196,9 @@ und verbindet ausgewählte gespeicherte Shiftpaare mit Hauptbild-/Thumbnail-
 Gains im Request. Die Liste −7 bis +7 ist in der Firmware belegt. Die getesteten
 Bildmoduswechsel wählen kein eigenes WB-Paar; zusätzliche Rezeptprofile
 brauchen dafür eine explizite Zuordnung. Ausgangsgains bleiben synthetisch.
+
+Die [Kontext-1-Probe](STAGED-SETTINGS.md) führt die nativen Arbeitskopien
+vollständig aus und prüft alte gegenüber nachträglich geänderten Modus-/WB-
+Werten samt 19-Werte-Vektoren. Die Kopiergrenzen, ein ausgelassener Bereich
+und die Gegenrichtung der LIVE-Wiederherstellung sind belegt. Der umschließende
+Übergang, Atomizität und der tatsächliche Aufnahmezeitpunkt bleiben offen.
