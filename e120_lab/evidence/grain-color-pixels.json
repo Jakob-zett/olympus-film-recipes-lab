@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "samples": 500,
+  "native_desktop_calls": 4008,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "desktop_library_sha256": "2fd0124a524fae7a5cff0ee30dd4d155ef9c79c3bdf193192a9600d5e84a7b05",
+  "native_mixer_blocks": {
+    "stock_sha256": "3680cd10d1a6e27124f7107793d18eb2eb7bff1e197c85a6501bdd14a01385f0",
+    "candidate_sha256": "9e0cce36f6ac6dd181e1b8fa7d73e31e39908be5f7582591293b206d31703e19"
+  },
+  "source0_gains": {
+    "stock": [
+      1024,
+      0,
+      0
+    ],
+    "candidate": [
+      1024,
+      1024,
+      1024
+    ]
+  },
+  "source1_gains": [
+    1024,
+    0,
+    0
+  ],
+  "examples": [
+    {
+      "source": [
+        32768,
+        10000,
+        50000
+      ],
+      "noise": 0,
+      "stock": [
+        32768,
+        32768,
+        32768
+      ],
+      "color_candidate": [
+        32768,
+        10000,
+        50000
+      ]
+    },
+    {
+      "source": [
+        32768,
+        10000,
+        50000
+      ],
+      "noise": 1028,
+      "stock": [
+        33796,
+        32768,
+        32768
+      ],
+      "color_candidate": [
+        33796,
+        10000,
+        50000
+      ]
+    },
+    {
+      "source": [
+        32768,
+        10000,
+        50000
+      ],
+      "noise": 7967,
+      "stock": [
+        40735,
+        32768,
+        32768
+      ],
+      "color_candidate": [
+        40735,
+        10000,
+        50000
+      ]
+    },
+    {
+      "source": [
+        32768,
+        10000,
+        50000
+      ],
+      "noise": 16191,
+      "stock": [
+        48959,
+        32768,
+        32768
+      ],
+      "color_candidate": [
+        48959,
+        10000,
+        50000
+      ]
+    }
+  ],
+  "incomplete_controls": [
+    {
+      "retained_chroma_component": 1,
+      "result": [
+        22000,
+        48000,
+        32768
+      ]
+    },
+    {
+      "retained_chroma_component": 2,
+      "result": [
+        22000,
+        32768,
+        7000
+      ]
+    }
+  ],
+  "exact_chroma_retention_in_desktop_arithmetic": true,
+  "luminance_response_equal_to_stock": true,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "camera_pixel_equivalence_proved": false,
+  "limits": [
+    "The emulator produces real E120 coefficient bytes, but translation to tagICM_PARAM uses an explicit normalized 8-to-16-bit model.",
+    "Native desktop source selection, gain multiplication and mixing execute; source preparation, random generation, final tone curve and full capture do not.",
+    "Texture sample amplitudes include 8-bit asset values multiplied by 257, as observed in desktop resource preparation, not measured E120 ISP precision.",
+    "This is a cross-check of the mixer mechanism, not proof of a working physical camera color-grain mode or calibrated grain strength.",
+    "Only unity source-color gains were added; independent grain strength/size and neutral-tone overlay remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/grain_color_pixels.py": "5efc0fb9328a526c69b3653652f4cd73de86eabfdad538f12f325daf6c963af9",
+    "e120_lab/grain_color.py": "7fff4a04a2b4afec33028e191b7ec3ca9684034f99766a8a98c0a51378666e6d",
+    "e120_lab/grain_isolated.py": "a2df11771bf60f41f12d2ea7de191080d94fef6e233b7a3b092f22ab61be58b8",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/workspace_color_probe.py": "0e6aa2e5516694ce4f70107630c18c8baf9b6e86921f8e0a9b88778f8215cdfc",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa"
+  }
+}

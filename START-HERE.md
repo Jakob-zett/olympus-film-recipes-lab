@@ -37,6 +37,12 @@ sind lokal geprüft. Jakob-zett priorisiert einen sehr ähnlichen, überzeugende
 identische Fuji-Pixel oder sämtliche interne Fuji-Algorithmen sind nicht nötig.
 Die Referenzen ersetzen noch keine passende Olympus-Eingangsaufbereitung.
 
+**Farbkörnung:** Ein [kombinierter E120-Laborprototyp](e120_lab/GRAIN-COLOR.md)
+schaltet die feste Chromaausgabe nur in den geprüften Grainy-Film-Bildpfaden ab
+und erhält die beiden Farbkanäle im Kornmischer. 56 Konfigurationen und eine
+Gegenprobe mit originaler Desktop-Arithmetik bestehen. Kameraplatzierung,
+vollständige Aufnahme und getrennte Profilbindung sind noch offen.
+
 **Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
@@ -120,7 +126,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-fuji-references.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-color.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

@@ -1,0 +1,1581 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "selector_pointers": [
+    "0x60602554",
+    "0x6060255c"
+  ],
+  "old_target": "0x604ba53d",
+  "new_target": "0x604ba604",
+  "hook_site": "0x604acca3",
+  "emulator_only_target": "0x1b000000",
+  "thunk_bytes": 50,
+  "thunk_hex": "fccc0120ee0ef81204fccc00002a00f81240f81e4404f81648f8126cf81e70fccc00040004f81244f81e4884f81274dff014",
+  "changed_main_offsets": [
+    4766851,
+    4766852,
+    4766853,
+    4766854,
+    4766855,
+    6165812,
+    6165813,
+    6165820,
+    6165821
+  ],
+  "direct_mixer_cases": [
+    {
+      "name": "grain_I",
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "grain_II",
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "grain_I_kind3",
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "grain_II_kind3",
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "default_no_combiner",
+      "selector": 0,
+      "changed_offsets": [],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "other_key_119",
+      "selector": 4,
+      "changed_offsets": [],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "other_key_120_stage600",
+      "selector": 5,
+      "changed_offsets": [],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "other_key_120_stage602",
+      "selector": 6,
+      "changed_offsets": [],
+      "all_return_registers_equal": true
+    },
+    {
+      "name": "other_stage_f00f",
+      "selector": 18,
+      "changed_offsets": [],
+      "all_return_registers_equal": true
+    }
+  ],
+  "configuration_cases": [
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x0",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x808001",
+      "format_forced_mono_preserved": true,
+      "changed_offsets": [],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 0,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "fill": 165,
+      "old_tint_word": "0x808001",
+      "new_tint_word": "0x0",
+      "format_forced_mono_preserved": false,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "tone_pointer_unchanged": true
+    }
+  ],
+  "bank_cases": [
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "bank": 0,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "bank": 1,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "ec305e63eba8a0ad5cff18c3c37e2a70d52d29c148d192592011662f24790e22"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "bank": 0,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "bank": 1,
+      "uploaded_tint": "01808000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "bank": 0,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 0,
+        "address": "0x9e000800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "bank": 1,
+      "uploaded_tint": "00000000",
+      "icm_upload": {
+        "bank": 1,
+        "address": "0x9e004800",
+        "instructions": 402,
+        "exact_register_copy": true,
+        "other_bank_untouched": true,
+        "register_sha256": "a996a6edf9a3a6ef6822f2c00c4157af3b3a0fdfa535f877a370e0710ae037b8"
+      }
+    }
+  ],
+  "unchanged_controls": [
+    {
+      "key": "0x2",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0xf001",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "unchanged": true
+    }
+  ],
+  "reused_cases": [
+    {
+      "key": "0x1010068",
+      "format": "0x100",
+      "stage": "0x100",
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ]
+    },
+    {
+      "key": "0x2",
+      "format": "0x100",
+      "stage": "0x0",
+      "changed_offsets": []
+    },
+    {
+      "key": "0x5",
+      "format": "0x100",
+      "stage": "0x0",
+      "changed_offsets": []
+    },
+    {
+      "key": "0x1020068",
+      "format": "0x302",
+      "stage": "0x101",
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "format": "0x100",
+      "stage": "0x100",
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        6127,
+        6129
+      ]
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "camera_pixels_executed": false,
+  "limits": [
+    "Two existing Grainy Film selector entries are changed in emulator memory, not new profile slots.",
+    "The 50-byte hook has no qualified physical camera placement in this probe.",
+    "Named chroma-gain interpretation is cross-checked separately with desktop arithmetic; no silicon pixel equivalence claim.",
+    "Synthetic source/owner/matrix fixtures and separate ABI calls; no whole capture, real storage, DMA or JPEG completion.",
+    "Format-forced monochrome paths 0x304/0x3a4 remain untouched; actual source formats/lifetimes still require end-to-end qualification.",
+    "Tone curves remain stock Grainy Film. This is not neutral grain on top of a finished Classic Chrome profile."
+  ],
+  "source_sha256": {
+    "e120_lab/grain_color.py": "7fff4a04a2b4afec33028e191b7ec3ca9684034f99766a8a98c0a51378666e6d",
+    "e120_lab/grain_variants.py": "200e467a55f690e3ae5cdd878f059f264f639b402421fcf52315806f9861b558",
+    "e120_lab/grain_isolated.py": "a2df11771bf60f41f12d2ea7de191080d94fef6e233b7a3b092f22ab61be58b8",
+    "e120_lab/grain_constant.py": "2e7a2195eec0ef3866f48f1f1b5c99e403ee8a76bc62c5f86b0ee74b84e0b28d",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

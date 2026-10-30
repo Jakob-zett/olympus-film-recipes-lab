@@ -13,6 +13,12 @@ bleiben offen. Die Source-Maske aktiviert sieben der zwölf untersuchten Records
 H/S/L-Felder sind nicht automatisch visuell unabhängig. Der geprüfte
 Desktop-Kornfilter erzwingt Schwarzweiß.
 
+Der anschließende [Farbkorn-Prototyp](GRAIN-COLOR.md) geht über diesen
+Desktopfilter hinaus: E120-Instruktionen erzeugen geänderte feste Chromaausgabe
+und Source-0-Farbgains; unter einer ausdrücklich modellierten Parameterübersetzung
+bestätigt originale Desktop-Mischerarithmetik den Farberhalt. Das ist weiterhin
+kein physischer Kameratest, keine vollständige Aufnahme oder Profilintegration.
+
 | Bereich | Aktueller Beleg | Noch offen für eigene Profile |
 | --- | --- | --- |
 | HSL-Farbsektoren | Alle 36 rohen H/S/L-Felder einzeln geprüft; 27 gemeinsam in Records 2…10, samt Registerkopien und Moduswechseln | Visuelle Sektoren/Skalierung; Records 0/1 wirken in fremde LUT-Transfers, Record 11 hat leere Geometrie; unabhängige neue Tabellen und Profilzuordnung |
