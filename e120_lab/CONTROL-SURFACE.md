@@ -190,3 +190,9 @@ Die [Tonwert-/NR-/Mono-Anbindung](SETTINGS-TONE-MONO.md) verbindet weitere
 Consumer-Wege behandeln das Tonwertflag und Mono-Parameter unterschiedlich;
 die Befunde gelten deshalb pfadbezogen. Die vollständige Pfadauswahl ist
 noch nicht qualifiziert.
+
+Die [WB-Settings-Anbindung](SETTINGS-WB.md) prüft 13 native Quellenzuordnungen
+und verbindet ausgewählte gespeicherte Shiftpaare mit Hauptbild-/Thumbnail-
+Gains im Request. Die Liste −7 bis +7 ist in der Firmware belegt. Die getesteten
+Bildmoduswechsel wählen kein eigenes WB-Paar; zusätzliche Rezeptprofile
+brauchen dafür eine explizite Zuordnung. Ausgangsgains bleiben synthetisch.

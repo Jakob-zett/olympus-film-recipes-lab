@@ -1,5 +1,9 @@
 # E120: Weißabgleich vor dem Request-Packer
 
+Die [neuere Settings-Anbindung](SETTINGS-WB.md) verbindet die nativen
+WB-Quellen und öffentlichen Edits mit dieser Berechnung. Sie belegt auch die
+Firmwareliste −7 bis +7; AWB-Ausgangsgains und vollständige Pfadauswahl bleiben offen.
+
 ## Erweiterung: native Shift-Berechnung
 
 [wb_shift.py](wb_shift.py) führt jetzt den originalen Caller-Ausschnitt

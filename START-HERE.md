@@ -66,6 +66,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Getrennte Parameterquellen, aktive/inaktive Edits und Wiederherstellung](e120_lab/MODE-PARAMETERS.md)
 - [Modusparameter über Metadaten bis zum nativen Bildauftrag](e120_lab/SETTINGS-REQUEST.md)
 - [Tonwert, NR und Mono-Parameter über unterschiedliche Consumer-Pfade](e120_lab/SETTINGS-TONE-MONO.md)
+- [WB-Auswahl und gespeicherte Shifts bis zu den Request-Gains](e120_lab/SETTINGS-WB.md)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -83,7 +84,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-settings-tone-mono.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-settings-wb.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
