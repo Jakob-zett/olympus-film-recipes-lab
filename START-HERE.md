@@ -12,6 +12,14 @@ angelegt. Das frühere Ein-Parameter-Paket ist nur technischer Vorlauf.
 Siehe [Anforderungen](e120_lab/PROFILE-REQUIREMENTS.md) und
 [Reglerinventar](e120_lab/CONTROL-SURFACE.md).
 
+**Priorisierung vom 30.10.:** Der Ausbau lohnt für Jakob-zett nur bei überzeugender
+Nähe zu den Fuji-Vorbildern. Aktuell werden deshalb gezielte Farbänderungen
+und kontrollierbare Körnung geprüft; zusätzliche Profilplätze allein sind
+kein ausreichender Meilenstein. Neue Ergebnisse: [getrennte H/S/L-Koeffizienten
+und Nebenwirkungen](e120_lab/COLOR-AXES.md), [Kornmischer unabhängig von der
+Tonkurvenauswahl](e120_lab/GRAIN-TONE-INDEPENDENCE.md). Beide sind native
+Konfigurationsnachweise, noch keine gerenderten oder visuell bewerteten Looks.
+
 **Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
@@ -95,7 +103,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-native-buffers.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-color-grain-axes.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

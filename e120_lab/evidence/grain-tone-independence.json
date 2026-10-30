@@ -1,0 +1,1143 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e1f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 1,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x300",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x304",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 0,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x0",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e2f4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 0,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 512,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    },
+    {
+      "variant": 2,
+      "format": "0x400",
+      "initial_fill": 165,
+      "tone_override": "0x101",
+      "raw_mixer_value": 1024,
+      "selected_curve": "0x605e4d4e",
+      "changed_offsets": [],
+      "tone_and_all_other_configuration_bytes_unchanged": true,
+      "registers_equal_at_all_three_returns": true
+    }
+  ],
+  "coefficient_bank_cases": [
+    {
+      "variant": 1,
+      "raw_value": 0,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+    },
+    {
+      "variant": 1,
+      "raw_value": 0,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+    },
+    {
+      "variant": 1,
+      "raw_value": 512,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+    },
+    {
+      "variant": 1,
+      "raw_value": 512,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+    },
+    {
+      "variant": 1,
+      "raw_value": 1024,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+    },
+    {
+      "variant": 1,
+      "raw_value": 1024,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+    },
+    {
+      "variant": 2,
+      "raw_value": 0,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+    },
+    {
+      "variant": 2,
+      "raw_value": 0,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f"
+    },
+    {
+      "variant": 2,
+      "raw_value": 512,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+    },
+    {
+      "variant": 2,
+      "raw_value": 512,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92"
+    },
+    {
+      "variant": 2,
+      "raw_value": 1024,
+      "bank": 0,
+      "address": "0x9e000800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+    },
+    {
+      "variant": 2,
+      "raw_value": 1024,
+      "bank": 1,
+      "address": "0x9e004800",
+      "instructions": 402,
+      "exact_register_copy": true,
+      "other_bank_untouched": true,
+      "register_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a"
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "pixels_validated": false,
+  "independent_visual_grain_strength_proved": false,
+  "independent_visual_grain_size_proved": false,
+  "color_preserving_grain_proved": false,
+  "limits": [
+    "Original mixer builder, final callback and tone configuration run in synthetic order with fresh ABI frames and preserved buffers.",
+    "No pixel job was run or falsely completed; this does not qualify actual scheduling or a complete capture.",
+    "Values 0/512/1024 are raw test coefficients, not Off/Weak/Strong or a measured neutral point.",
+    "Tone selectors and remaining configuration bytes stay unchanged; this does not prove constant image contrast after pixel mixing.",
+    "Only existing Grainy Film I/II paths are covered; grain on a Classic Chrome color path is not established.",
+    "The 18-byte detour is host/emulator-only; no camera placement or profile binding is validated."
+  ],
+  "source_sha256": {
+    "e120_lab/grain_tone_independence.py": "cf34d151e007b46a4b6f8b73466ee1df73f31aff652fbcb907444dc277d73cfe",
+    "e120_lab/grain_detour.py": "fa38ed26805683f43e81a921cf3acc41097b6c3cd8b387c93f5ec6ebd53a6b48",
+    "e120_lab/grain_isolated.py": "a2df11771bf60f41f12d2ea7de191080d94fef6e233b7a3b092f22ab61be58b8",
+    "e120_lab/grain_variants.py": "200e467a55f690e3ae5cdd878f059f264f639b402421fcf52315806f9861b558",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

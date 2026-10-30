@@ -7,14 +7,14 @@ und tatsächlich qualifizierte neue Profilregler.
 
 | Bereich | Aktueller Beleg | Noch offen für eigene Profile |
 | --- | --- | --- |
-| HSL-Farbsektoren | Tabellenstruktur, Builder und Uploads kartiert; gezielter L-Datenedit qualifiziert | H/S-Skalierung für E120, visuelle Sektoren, unabhängige neue Tabellen und Profilzuordnung |
+| HSL-Farbsektoren | Alle 36 rohen H/S/L-Felder einzeln geprüft; 27 gemeinsam in Records 2…10, samt Registerkopien und Moduswechseln | Visuelle Sektoren/Skalierung; Records 0/1 wirken in fremde LUT-Transfers, Record 11 hat leere Geometrie; unabhängige neue Tabellen und Profilzuordnung |
 | Sechsachsige Farbsteuerung | Eigenständiger E120-Builder `0x604b7aff`; unterschiedliche Stock-Vektoren nativ beobachtet | Achsensemantik, vollständiger Wertebereich und profilgebundene neue Vektoren |
 | Sättigung | Stock-Parameter wird nativ vom Job in den Request transportiert und in der Konfiguration geprüft | Visuelle Wirkung, Grenzen und Wechselwirkung mit HSL, Schwarzweiß und NR |
 | Kontrast | Stock-Parametertransport und Konfigurationsvariation geprüft | Eigene Kurven statt Stock-Stufen, Lichter-/Schatten-/Mitteltongates |
 | Tonkurven | 48 `chTone`-Fälle wählen vier identifizierte monotone Tabellen; LUT-Upload kartiert | Freie Kurven, Trennung geteilter Tabellen, weitere Eingaben und Pixelkennlinie |
 | Schärfung | 50 Stock-Reglerszenarien und 100 Registerkopien geprüft; interner Gain-Nullversuch in 15 Fällen wirksam | Profilisolierter Gain, getrenntes Coring/Limits und räumliche Struktur; Pixelwirkung |
 | Schwarzweiß | 200 Filter-/Tonungskombinationen mit nichtleerer Testmatrix sowie 24 Wiederverwendungsfälle geprüft | GUI-Wertnamen, kalibrierte Matrix, Pixelwirkung, Kombination mit Körnung und Speicherung |
-| Körnung / ART | ART-104-Route und Combiner kartiert; originale 1536×1536-Quelle gefunden und nativ bis zum ersten Bildauftrag verfolgt | Getrennte Stärke/Größe, Pixelwirkung, Cache-Lebensdauer und profilgebundene Textur bleiben offen |
+| Körnung / ART | Originalquelle und native Puffer bis zum Pixelauftrag verfolgt; 72 Vergleiche trennen rohe Mischeränderung von Schluss-Tonkurvenauswahl | Sichtbare Stärke/Größe, Pixelwirkung, vollständige Bild-Lebensdauer und profilgebundene Textur; farberhaltende Körnung offen |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
 | Weißabgleich / Shift | 75 native Shift-Berechnungen für Hauptbild/Thumbnail samt nachfolgendem Packen geprüft | AWB-/Preset-Ausgangsgains, weitere ART/Live-Guide-Pfade, Kanal-/Pixelwirkung und profilgebundene Speicherung |
 | Rauschfilter / Langzeit-NR | `chNf` mit 48 nativen Transport-/Verbraucherfällen geprüft; Wert 1 verändert die frühe Konfiguration | Weitere Verbraucher, GUI-Zuordnung, Pixelwirkung und Interaktion mit Körnung; Langzeit-NR bleibt separat |
@@ -159,12 +159,14 @@ python3 -m e120_lab.control_surface \
   --out generated/control-surface-new
 ```
 
-Als Nächstes ist der Vorbereitungsauftrag `0xf002` bis zur Pixelverarbeitungs-
-grenze zu verfolgen, danach die Stärke-/Neutralpunkt-Semantik des Combiners.
-Außerdem müssen die Kurven-, WB- und NR-Parameter präzise zugeordnet
-werden. Erst aus dieser qualifizierten Reglerbasis sollen die drei Looks und
-zusätzlichen Profilplätze entstehen. Diese Probe erstellt keine Rezepte und
-keine neue Firmwaredatei.
+Der Vorbereitungsauftrag `0xf002` ist inzwischen mit nativen Quell-/Zielpuffern
+bis zur Pixelverarbeitungsgrenze verfolgt. Priorität hat jetzt die für den
+Ziellook entscheidende Wirkung: [Farbzuordnung und Grenzen der H/S/L-Records](COLOR-AXES.md)
+sowie Stärke-/Neutralpunkt-Semantik der Körnung. Die
+[Trennung von Kornmischer und Tonkurve](GRAIN-TONE-INDEPENDENCE.md) ist auf
+Konfigurationsebene belegt. Ein passendes Softwaregegenstück oder spätere
+reale Bildmessungen müssen die Pixelwirkung zeigen. Keine der Proben erstellt
+bereits ein kalibriertes Rezept oder eine neue Firmwaredatei.
 
 Die [Modus-Rücklaufprobe](EDIT-ROUNDTRIP.md) prüft bestehende öffentliche Modi
 1 → 3 → 1 bei beiden Query-Bit-Szenarien. Der Original-Setter und sein

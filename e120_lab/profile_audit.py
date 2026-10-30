@@ -11,8 +11,12 @@ from e120_lab.release_candidate import FIELD, TABLE
 
 
 def source_extents(table):
-    return [(table + 336 + i * 384, 512) for i in range(4)] + \
-           [(table + 1872 + i * 192, 256) for i in range(6)]
+    # Native generic builder 604b96b3..604b9731 and writer widths, in
+    # configuration-pointer order. Word/halfword arrays are interleaved;
+    # treating the source as four contiguous word arrays was inaccurate.
+    return [(table + offset, size) for offset, size in
+            ((336,512),(1680,512),(720,512),(1104,256),(2064,512),
+             (2448,256),(1296,256),(2640,256),(1488,256),(2832,256))]
 
 
 def run(stock):

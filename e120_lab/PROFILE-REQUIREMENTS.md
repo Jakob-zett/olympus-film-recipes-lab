@@ -9,6 +9,14 @@ sind noch nicht angelegt**.
 Das frühere Ein-Parameter-Testpaket ist lediglich technischer Vorlauf. Es erfüllt
 diese Zielvorgabe nicht und ist kein geeigneter Test für die drei gewünschten Looks.
 
+**Präzisierung vom 30.10.2026:** Jakob-zett möchte den Ausbau nur bei ausreichend
+naher Annäherung an die Fuji-Vorbilder. Zuerst einen zusätzlichen Profilplatz
+zu bauen, erfüllt dieses Kriterium nicht. Die aktuelle Arbeit fokussiert die
+notwendigen Farb-/Tonwertänderungen und ausdrücklich weiterhin Körnung.
+Bildwirkung und Machbarkeit haben Vorrang vor der bloßen Vollständigkeit
+einer Reglerliste. Alle Grenzen zwischen Transport, Pixelwirkung und visueller
+Ähnlichkeit bleiben kenntlich.
+
 ## Was „Zugriff auf die Parameter“ hier bedeutet
 
 Ein lesbares Wort im Firmwareabbild ist noch kein nutzbarer Profilregler.
@@ -66,9 +74,11 @@ vorhandene Olympus-Schalter behauptet.
 4. Vor drei zusätzlichen Einträgen müssen E120-Registrierung, Speicherformat,
    Menüressourcen und Profil-IDs qualifiziert sein. Es werden keine freien IDs,
    RAM-Slots oder Speicherbereiche geraten.
-5. Erst danach beginnen konkrete Look-Parameter und Bildvergleiche. Die
-   tatsächliche visuelle Abstimmung bleibt eine gesonderte, nachvollziehbare
-   Kamera-/Referenzbildprüfung.
+5. Für die Machbarkeitsentscheidung beginnen konkrete Look-Anforderungen und
+   nach Möglichkeit begrenzte Bildvergleiche bereits vor zusätzlichen Profilen.
+   Ein frei gestalteter Desktop-Filter gilt nicht als Nachweis für die
+   Umsetzung auf der E120. Die tatsächliche visuelle Abstimmung benötigt
+   nachvollziehbare Referenzen und qualifizierte Pixelverarbeitung.
 
 Das ist ein Ausbau des Forschungsprojekts. Vollständige Fuji-Parität wird
 nicht zugesichert, solange diese Punkte nicht nachgewiesen sind. Die Kamera

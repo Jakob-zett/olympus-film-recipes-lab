@@ -41,6 +41,16 @@ class ReleaseTests(unittest.TestCase):
         streams = initialization_probe.lut_ranges(data)
         self.assertEqual([row["bytes"] for row in streams], [512, 512, 512, 256, 512, 256, 256, 256, 256, 256])
 
+    def test_source_extents_follow_interleaved_native_luts(self):
+        table = 0x605EEFF0
+        extents = profile_audit.source_extents(table)
+        self.assertEqual(extents[1], (table + 1680, 512))
+        self.assertEqual(extents[3:5], [(table + 1104,256), (table + 2064,512)])
+        self.assertEqual(extents[8], (table + 1488, 256))
+        self.assertTrue(any(start <= table+2100 < start+size for start,size in extents))
+        # The final overread still reaches records 0 and 1 of the next table.
+        self.assertEqual(extents[-1], (table + 2832, 256))
+
     def test_candidate_refuses_unknown_or_previous_modified_input(self):
         for data in (b"", bytes(1024), b"wrong input"):
             with self.assertRaisesRegex(ValueError, "exact E120"):
