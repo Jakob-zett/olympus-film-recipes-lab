@@ -43,6 +43,10 @@ initialisiert.
 
 ## Konkrete neue Grenze
 
+Die [nachfolgende Variante](EDIT-ROUNDTRIP.md) verwendet ausschließlich für
+geprüfte Wait/Release-Paare ein explizites Sperrmodell. Die hier dokumentierte
+strengere Variante ohne Modell bleibt unverändert bestehen.
+
 Der nicht protokollierte Pfad kommt aus dem in der Firmware benannten
 `rec_mem.c`. Er ruft über `0x604fa15c` und `0x604fb86b` die originale
 Funktion `0x60069606` mit ID **100** und Warteargument `0xffffffff` auf.

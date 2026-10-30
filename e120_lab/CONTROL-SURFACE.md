@@ -21,7 +21,7 @@ und tatsächlich qualifizierte neue Profilregler.
 | Lichter/Schatten/Dynamik | Stock-Tonwertfunktionen; Teilpfade durch Konfiguration sichtbar | Exakte E120-Kurvenparameter; keine nachgewiesene Fuji-DR-Entsprechung |
 | Farbraum / kreative Abschattung | `ucRGBColorSpace` als bisheriger Variant-Byte +1063 identifiziert; Abschattung nicht erschlossen | GUI-Wertzuordnung, Speicherbindung sowie Abschattungsjobs und Grenzen |
 | Color Chrome / FX Blue | Keine direkte E120-Entsprechung nachgewiesen | Eigenes Verfahren oder begründete Annäherung erforderlich |
-| Drei zusätzliche Profile | Drei Registries, Current/LIVE-Edit-Präfix, temporäre Moduswerte sowie Bank-/Save-/Reload-Verträge im RAM-Modell erschlossen | Vollständige Abhängigkeiten/Callbacks, neue IDs/Kapazität, physische Speicherung, Menü, Migration, Aufnahmesnapshots und Reset offen |
+| Drei zusätzliche Profile | Sechs vollständige Setter-Rückläufe für bestehende Modi und 114 Parameter-Rücklesungen unter engem Semaphormodell; Registry-/Bank-/Save-/Reload-Verträge erschlossen | Native Nebenläufigkeit, weitere Modi/Callbacks, neue IDs/Kapazität, physische Speicherung, Menü, Migration, Aufnahmesnapshots und Reset offen |
 
 ## Körnung: drei Dinge auseinanderhalten
 
@@ -165,3 +165,9 @@ Außerdem müssen die Kurven-, WB- und NR-Parameter präzise zugeordnet
 werden. Erst aus dieser qualifizierten Reglerbasis sollen die drei Looks und
 zusätzlichen Profilplätze entstehen. Diese Probe erstellt keine Rezepte und
 keine neue Firmwaredatei.
+
+Die [Modus-Rücklaufprobe](EDIT-ROUNDTRIP.md) prüft bestehende öffentliche Modi
+1 → 3 → 1 bei beiden Query-Bit-Szenarien. Der Original-Setter und sein
+Parameter-Refresh kehren zurück; ausschließlich geprüfte Semaphor-100-Paare
+werden als konfliktfrei modelliert. Das ist noch keine Registrierung neuer
+Profile und kein nativ reproduzierter Kamerastart.

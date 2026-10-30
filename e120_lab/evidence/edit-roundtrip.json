@@ -1,0 +1,1210 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "sequences": [
+    {
+      "query_bit9_fixture": 0,
+      "trace": {
+        "command": "itrace",
+        "setter": "0x60509ad2",
+        "query": "0x60509b3f",
+        "input_enabled": 0,
+        "input_mode": 2,
+        "stored_enabled": 0,
+        "stored_mode": 2,
+        "native_instructions": 13,
+        "scope": "Explicit diagnostic-control scenario set through original code; not an observed or inferred boot default."
+      },
+      "manager_reset": {
+        "entry": "0x6050b656",
+        "caller": "0x6050ac2b",
+        "native_instructions": 30,
+        "initial_fill": 165,
+        "reset_bytes": 6,
+        "scope": "Original six-byte manager control reset only; remaining manager objects and scheduler are not initialized."
+      },
+      "rec_mem_reset": {
+        "entry": "0x604f9c02",
+        "stop_before": "0x604f9c36",
+        "initial_fill": 165,
+        "native_reset": true,
+        "semaphore_model": true,
+        "padding_preserved": true,
+        "scope": "Bounded protected clear only; next initializer refresh and full recording-memory lifecycle not executed."
+      },
+      "initialization_model_events": [
+        {
+          "entry": "0x60069606",
+          "caller_return": "0x604f9c10",
+          "semaphore": 100,
+          "operation": "wait",
+          "modeled_result": 0
+        },
+        {
+          "entry": "0x600696f9",
+          "caller_return": "0x604f9c36",
+          "semaphore": 100,
+          "operation": "release",
+          "modeled_result": 0
+        }
+      ],
+      "consecutive_calls_same_state": true,
+      "cases": [
+        {
+          "requested_public": 1,
+          "readback_public": 1,
+          "compound_current": [
+            2,
+            0
+          ],
+          "native_instructions_in_edit": 250470,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        },
+        {
+          "requested_public": 3,
+          "readback_public": 3,
+          "compound_current": [
+            5,
+            1
+          ],
+          "native_instructions_in_edit": 221328,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        },
+        {
+          "requested_public": 1,
+          "readback_public": 1,
+          "compound_current": [
+            2,
+            0
+          ],
+          "native_instructions_in_edit": 220799,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        }
+      ]
+    },
+    {
+      "query_bit9_fixture": 1,
+      "trace": {
+        "command": "itrace",
+        "setter": "0x60509ad2",
+        "query": "0x60509b3f",
+        "input_enabled": 0,
+        "input_mode": 2,
+        "stored_enabled": 0,
+        "stored_mode": 2,
+        "native_instructions": 13,
+        "scope": "Explicit diagnostic-control scenario set through original code; not an observed or inferred boot default."
+      },
+      "manager_reset": {
+        "entry": "0x6050b656",
+        "caller": "0x6050ac2b",
+        "native_instructions": 30,
+        "initial_fill": 90,
+        "reset_bytes": 6,
+        "scope": "Original six-byte manager control reset only; remaining manager objects and scheduler are not initialized."
+      },
+      "rec_mem_reset": {
+        "entry": "0x604f9c02",
+        "stop_before": "0x604f9c36",
+        "initial_fill": 90,
+        "native_reset": true,
+        "semaphore_model": true,
+        "padding_preserved": true,
+        "scope": "Bounded protected clear only; next initializer refresh and full recording-memory lifecycle not executed."
+      },
+      "initialization_model_events": [
+        {
+          "entry": "0x60069606",
+          "caller_return": "0x604f9c10",
+          "semaphore": 100,
+          "operation": "wait",
+          "modeled_result": 0
+        },
+        {
+          "entry": "0x600696f9",
+          "caller_return": "0x604f9c36",
+          "semaphore": 100,
+          "operation": "release",
+          "modeled_result": 0
+        }
+      ],
+      "consecutive_calls_same_state": true,
+      "cases": [
+        {
+          "requested_public": 1,
+          "readback_public": 1,
+          "compound_current": [
+            2,
+            0
+          ],
+          "native_instructions_in_edit": 250677,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        },
+        {
+          "requested_public": 3,
+          "readback_public": 3,
+          "compound_current": [
+            5,
+            1
+          ],
+          "native_instructions_in_edit": 221517,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        },
+        {
+          "requested_public": 1,
+          "readback_public": 1,
+          "compound_current": [
+            2,
+            0
+          ],
+          "native_instructions_in_edit": 220988,
+          "return_d0": 111,
+          "stack_and_saved_registers_restored": true,
+          "parameter_refresh_returned": true,
+          "public_setter_returned": true,
+          "parameters": [
+            {
+              "property": 8,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 7,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 59,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 130,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 131,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 105,
+              "prepared_public": 1,
+              "readback_public": 1,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 967,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 307,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 362,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 394,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 395,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 396,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 424,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 425,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 593,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 594,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 666,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 667,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            },
+            {
+              "property": 397,
+              "prepared_public": 0,
+              "readback_public": 0,
+              "current_raw": 0,
+              "live_raw": 0
+            }
+          ],
+          "semaphore_model_events": [
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x60069606",
+              "caller_return": "0x604fa161",
+              "semaphore": 100,
+              "operation": "wait",
+              "modeled_result": 0
+            },
+            {
+              "entry": "0x600696f9",
+              "caller_return": "0x604fa201",
+              "semaphore": 100,
+              "operation": "release",
+              "modeled_result": 0
+            }
+          ],
+          "saved_and_active_banks_unchanged": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Only reviewed semaphore-100 wait/release pairs are modeled as uncontended; scheduler is not executed.",
+    "All post-boundary firmware functions execute normally, but these results depend on the exclusion model.",
+    "ROM/default and reset fixtures do not reproduce a running camera or full memory-manager startup.",
+    "Three consecutive setter calls per query-bit scenario, not arbitrary modes or concurrency.",
+    "Prepared public parameters can encode differently in raw records; numeric equality is not assumed.",
+    "No GUI, additional profile registration, persistent commit, pixel output or hardware safety established."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/edit_roundtrip.py": "c005b4011da88be4bd236899d90ba846f90cd43031f8dfcb4d6aa135f037d790",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/rec_mem_lock.py": "667359649f6230772ebd8bcf561ab93a3379484d13a0b1d3ec16eeb1cb4ac7ba",
+    "e120_lab/edit_refresh.py": "8bc95c8c5f9c76b95776dfbaf00f3a6c8d661da9aa1ded073e06d748a42313a6",
+    "e120_lab/trace_control.py": "38b83a8d47175f0f0fab854712aa0101f8e3daf935dfcc69796ddd54926d2b18",
+    "e120_lab/runtime_catalog.py": "b895eb361027ae7c6be70dc296b439ba1ae68632273c19ec709de5db8a2d9ac2",
+    "e120_lab/runtime_state.py": "274098f82a87d9ef60353be5071c8ebf3f33a39b8594122e834fcf030d9e2588",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/record_domains.py": "c2d20a810d1049d68175c1a4ca4fec8be7c9d1d5420180215681ff4b164cf28c",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb"
+  }
+}
