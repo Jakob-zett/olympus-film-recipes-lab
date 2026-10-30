@@ -50,6 +50,10 @@ Kamerastarts werden dadurch nicht nachgewiesen.
 
 ## Neue offene Grenze
 
+Die [anschließende Diagnoseprobe](EDIT-TRACE.md) identifiziert diesen Zustand
+als `itrace` und verfolgt die Übergabe bis zum benötigten OS-Thread-Kontext.
+Die folgenden Angaben halten die damalige Grenze fest.
+
 Die erste Parameter-Übergabe hält bei `0x60509b3f`: Die Firmware liest ein
 Halbwort aus `0xa1c286f4`. Der angrenzende Code prüft einen Steuerzustand und
 ein weiteres Halbwort bei `0xa1c286f6`; dessen tatsächliche Initialisierung und

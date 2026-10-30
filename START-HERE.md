@@ -61,6 +61,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Native Bitabfrage und zwei Edit-Fortsetzungen](e120_lab/RUNTIME-QUERY.md)
 - [Native Reset-Initialisierung und bestätigter E120-Store-Typ](e120_lab/EDIT-RESET.md)
 - [Moduswechsel bis zur Vorbereitung des Parameter-Refresh](e120_lab/EDIT-REFRESH.md)
+- [Diagnoseschalter und Parameterübergabe bis zur Betriebssystemgrenze](e120_lab/EDIT-TRACE.md)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -78,7 +79,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-edit-refresh.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-edit-trace.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
