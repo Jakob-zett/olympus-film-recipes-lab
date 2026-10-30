@@ -20,6 +20,11 @@ und Nebenwirkungen](e120_lab/COLOR-AXES.md), [Kornmischer unabhängig von der
 Tonkurvenauswahl](e120_lab/GRAIN-TONE-INDEPENDENCE.md). Beide sind native
 Konfigurationsnachweise, noch keine gerenderten oder visuell bewerteten Looks.
 
+**Neue Desktop-Etappe:** [Originale Olympus-Pixelbausteine](e120_lab/WORKSPACE-PIXELS.md)
+laufen jetzt isoliert mit E120-Farbdaten und identischem Kornasset. 204.800
+skalare Farbkorrekturen und drei native Körnungs-Testbilder sind geprüft.
+Das ist noch keine vollständige E120-RAW-Verarbeitung oder Fuji-Abstimmung.
+
 **Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
@@ -103,7 +108,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-color-grain-axes.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-workspace-pixels.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

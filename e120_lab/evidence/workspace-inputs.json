@@ -1,0 +1,26 @@
+{
+  "application_version": "2.5.0.2",
+  "acquisition": "User downloaded OWSetup.dmg after receiving the official download page.",
+  "source_page": "https://download.omsystem.com/pages/owdownload/en/",
+  "download_transport_observed": false,
+  "dmg": {
+    "name": "OWSetup.dmg",
+    "bytes": 112606014,
+    "sha256": "e1f715664be5267b1c272ab802fe455a51aa93146e484c6ca910ccb0379ce0a5"
+  },
+  "pkg": {
+    "name": "OMWorkspace.pkg",
+    "sha256": "e48cc7362f6c432b1195cd09db4fa436838fff073cd76853b1699766e6cac087"
+  },
+  "signature_verification": {
+    "command": "pkgutil --check-signature OMWorkspace.pkg",
+    "result": "Package \"OMWorkspace.pkg\":\n   Status: signed by a developer certificate issued by Apple for distribution\n   Notarization: trusted by the Apple notary service\n   Signed with a trusted timestamp on: 2026-07-04 11:31:50 +0000\n   Certificate Chain:\n    1. Developer ID Installer: OM Digital Solutions Corporation (G7555NN639)\n       Expires: 2027-02-01 22:12:15 +0000\n       SHA256 Fingerprint:\n           7F EA B3 36 3F FF 7C 34 45 CF FE 71 49 73 06 36 FA D0 84 03 FF 59 \n           24 2F 07 51 17 B9 AA E2 24 11\n       ------------------------------------------------------------------------\n    2. Developer ID Certification Authority\n       Expires: 2027-02-01 22:12:15 +0000\n       SHA256 Fingerprint:\n           7A FC 9D 01 A6 2F 03 A2 DE 96 37 93 6D 4A FE 68 09 0D 2D E1 8D 03 \n           F2 9C 88 CF B0 B1 BA 63 58 7F\n       ------------------------------------------------------------------------\n    3. Apple Root CA\n       Expires: 2035-02-09 21:40:36 +0000\n       SHA256 Fingerprint:\n           B0 B1 73 0E CB C7 FF 45 05 14 2C 49 F1 29 5E 6E DA 6B CA ED 7E 2C \n           68 C5 BE 91 B5 A1 10 01 F0 24\n\n",
+    "verified_outside_restricted_environment": true
+  },
+  "extraction": "hdiutil attach -readonly -nobrowse -noautoopen, then pkgutil --expand-full; no installer scripts executed",
+  "installer_executed": false,
+  "application_installed": false,
+  "camera_accessed": false,
+  "architecture": "arm64",
+  "proprietary_inputs_committed": false
+}

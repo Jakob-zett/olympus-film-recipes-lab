@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "library_sha256": "7c3076736e1c61ff6abb3ad5dcbad55e65966dfbc069461786c780fe35a1cb1e",
+  "resource_png_sha256": "9919777a2e1ec910567ddd462405c2a30c56b2f131ab0733be3121547d318316",
+  "firmware_asset_sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "resource_pixels_identical": 2359296,
+  "rows": [
+    {
+      "noise_scale": 0.5,
+      "noise_dimensions": [
+        768,
+        768
+      ],
+      "native_output_sha256": "f1197eb54e2f587ce79aa4248c4d0683562d0d758806c8b1548007745b66f5ec",
+      "gamma_sha256": "dbcb8536e3b17c178c723716a6a27bc6b49793115f4c9947c78d074d09e28e94",
+      "exact_formula_match": true,
+      "repeat_identical": true,
+      "source_and_guards_unchanged": true,
+      "forced_neutral_chroma": true,
+      "pixels": 16384
+    },
+    {
+      "noise_scale": 1.0,
+      "noise_dimensions": [
+        1536,
+        1536
+      ],
+      "native_output_sha256": "3e6203b999437e79ead56ff39754d48c40c16c62d8d961bf9db5fb9ed9f4327b",
+      "gamma_sha256": "dbcb8536e3b17c178c723716a6a27bc6b49793115f4c9947c78d074d09e28e94",
+      "exact_formula_match": true,
+      "repeat_identical": true,
+      "source_and_guards_unchanged": true,
+      "forced_neutral_chroma": true,
+      "pixels": 16384
+    },
+    {
+      "noise_scale": 2.0,
+      "noise_dimensions": [
+        3072,
+        3072
+      ],
+      "native_output_sha256": "5a1954b96e8b7a911cd39d11e79dd2115b8a58bf42ac31d0f5fa7dd02b7e5a7b",
+      "gamma_sha256": "dbcb8536e3b17c178c723716a6a27bc6b49793115f4c9947c78d074d09e28e94",
+      "exact_formula_match": true,
+      "repeat_identical": true,
+      "source_and_guards_unchanged": true,
+      "forced_neutral_chroma": true,
+      "pixels": 16384
+    }
+  ],
+  "native_entrypoints": {
+    "anchor": "0x33d8",
+    "constructor": "0x1e3b0",
+    "scale": "0x20068",
+    "noise": "0x1dac4",
+    "gamma": "0x1febc",
+    "render": "0x1f73c"
+  },
+  "chart": {
+    "path": "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/workspace-pixel-preview/workspace-grain-swatches.png",
+    "sha256": "6cb52e9b42f3294251008c9571618686c07fec6aa19721a2ac9e8b57e125dceb"
+  },
+  "native_desktop_grain_pixels_executed": true,
+  "camera_pixels_validated": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Original desktop GrainyFilmDC9 filter with default desktop gamma and synthetic 16-bit YCbCr input, not a complete E120 RAW/JPEG path.",
+    "Noise scale changes texture resampling; no firmware size control or mapping to E120 raw mixer values 0/512/1024 has been proved.",
+    "The native filter forces constant chroma; it cannot be called a color-preserving grain overlay.",
+    "The reference pixel equation is checked against native noise/gamma preparation, not an independently calibrated camera response.",
+    "C++ temporary vectors are confined to the short-lived worker process; no installer or camera helper is run."
+  ],
+  "source_sha256": {
+    "e120_lab/workspace_grain_probe.py": "1e563542a9a5bc1ee156dfa4364d43f24700f7e0d9b74f51ff3b2d96db5df96e",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b"
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "status": "scanned",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "references": {
+    "e120_hsl_table": {
+      "bytes": 3028,
+      "sha256": "4b22bd3479816194621a0905eb4ebabe7804b92d5226a605c2853e353c8bf63e"
+    },
+    "e120_hsl_records": {
+      "bytes": 336,
+      "sha256": "13f69be330e065b9a9d8d09944d370b5c6347f75cca47ac37050fcdc8f98e4a9"
+    },
+    "e120_hsl_record_00": {
+      "bytes": 28,
+      "sha256": "9c90054ccc332f6790183dfc8fa22b8b5afb2ee289b5296f38f4020629314352"
+    },
+    "e120_hsl_record_01": {
+      "bytes": 28,
+      "sha256": "04455d049af72f9821e1069f6627e01dd4a33f10d52e804bbb5b6b32541bb7cd"
+    },
+    "e120_hsl_record_02": {
+      "bytes": 28,
+      "sha256": "891e791199d40e443834de89aec9b0d81aaeed64fbc1e6737980963dd7bd456f"
+    },
+    "e120_hsl_record_03": {
+      "bytes": 28,
+      "sha256": "82b0800e82ecabad5c619f6af1298a3393573cd3632481812ac9272d6bd59edb"
+    },
+    "e120_hsl_record_04": {
+      "bytes": 28,
+      "sha256": "05c977bff4e375e62f7af1f15ab446ab71f8e80a0c704b6e5d50989fca578e47"
+    },
+    "e120_hsl_record_05": {
+      "bytes": 28,
+      "sha256": "2de32fb0714c17d352b957a4161930c2820d89de48c12e8006d4d4bcccfb4a5d"
+    },
+    "e120_hsl_record_06": {
+      "bytes": 28,
+      "sha256": "b05f78b87a3e63a87e7837a9ea7b6e47e7d35fd16941c32ce3d5f17e407df8a7"
+    },
+    "e120_hsl_record_07": {
+      "bytes": 28,
+      "sha256": "1f6fd57ba38cf641424c134cfe61c70e2e6056afe59f1145472c1c79f6ef6e19"
+    },
+    "e120_hsl_record_08": {
+      "bytes": 28,
+      "sha256": "2935cea60ab96eb2b6b1230611cc969163153b00a986cbbb3b81f9ab5d8cc280"
+    },
+    "e120_hsl_record_09": {
+      "bytes": 28,
+      "sha256": "273ba8bae4c7d1ce6b6c7849b54d27889c386205f3f8b24bb607686e43aa8754"
+    },
+    "e120_hsl_record_10": {
+      "bytes": 28,
+      "sha256": "88fe1377c0c2cc6657a3e3c4c7c971d864665e1849af37d98250eba8bdb3149b"
+    },
+    "e120_tone_605e134e": {
+      "bytes": 512,
+      "sha256": "cdd2df9d82b375e2fe89e9f16b9b4124d1319a40ca7a31e03e70509190282ff6"
+    },
+    "e120_tone_605d8144": {
+      "bytes": 512,
+      "sha256": "8ef45d7de8746b48e7b04fe690d045885cde1c1e62d03fefd3304f50281a538a"
+    },
+    "e120_tone_605df74e": {
+      "bytes": 512,
+      "sha256": "cbfb61b69ed5f06b5805d812457afdda46d81891814694cd0fefa10c1f6bb61d"
+    },
+    "e120_tone_605e114e": {
+      "bytes": 512,
+      "sha256": "51b95b50e53d413d29d56cfc5afbc37ebae87b2e62bb070fe23019a4c484cb56"
+    },
+    "e120_grain_I_tone": {
+      "bytes": 512,
+      "sha256": "82287d41096679c01014b4122cd04546995fa75a5c28976f93012b2394002b20"
+    },
+    "e120_grain_II_tone": {
+      "bytes": 512,
+      "sha256": "88653c87b38e8d41035c3a5693992a1acbf65bf20e299fddb4dcdebe6b9b1cd5"
+    },
+    "e120_grain_asset": {
+      "bytes": 2359296,
+      "sha256": "93c4e55881cde2ae217377d37b720e9dff64a2b90246ddfca636f60021e20614"
+    },
+    "penf_color_reference": {
+      "bytes": 3028,
+      "sha256": "a33d64bdb78ac41ba24ccbff820380f563211a095ac08a12a7c37a51b5c00531"
+    }
+  },
+  "files": [
+    {
+      "name": "OlyAcacia",
+      "bytes": 2850160,
+      "sha256": "9afcb8e018c0111547b0590eec0d61eb38582016a7122fda0849e7d6ce0eb814",
+      "matches": {
+        "e120_hsl_table": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_records": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_00": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_01": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_02": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_03": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_04": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_05": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_06": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_07": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_08": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_09": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_10": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e134e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605d8144": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605df74e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e114e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_I_tone": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_II_tone": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_asset": {
+          "offsets": [],
+          "truncated": false
+        },
+        "penf_color_reference": {
+          "offsets": [
+            1537504
+          ],
+          "truncated": false
+        }
+      },
+      "matching_signatures": 1,
+      "interpretation": "Exact byte matches are data correspondences, not proof of an active E120 renderer."
+    },
+    {
+      "name": "OlyAcacia_arm",
+      "bytes": 1084512,
+      "sha256": "6e9ae0062cda83e30521296bb6f31cc715655a8f44e3cd9ae6507c85c77f61c1",
+      "matches": {
+        "e120_hsl_table": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_records": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_00": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_01": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_02": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_03": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_04": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_05": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_06": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_07": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_08": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_09": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_10": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e134e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605d8144": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605df74e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e114e": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_I_tone": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_II_tone": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_grain_asset": {
+          "offsets": [],
+          "truncated": false
+        },
+        "penf_color_reference": {
+          "offsets": [
+            451736
+          ],
+          "truncated": false
+        }
+      },
+      "matching_signatures": 1,
+      "interpretation": "Exact byte matches are data correspondences, not proof of an active E120 renderer."
+    },
+    {
+      "name": "OlyPomegranate",
+      "bytes": 7235248,
+      "sha256": "1e985e9a6ef62295d7bc70412bbcc0d8532159a87c3acae95e6d130cfddaabc4",
+      "matches": {
+        "e120_hsl_table": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_records": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_00": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_01": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_02": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_03": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_04": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_05": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_06": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_07": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_08": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_09": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_10": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e134e": {
+          "offsets": [
+            4664032
+          ],
+          "truncated": false
+        },
+        "e120_tone_605d8144": {
+          "offsets": [
+            4607200,
+            4648672,
+            4649184,
+            4649696,
+            4650720,
+            4651232,
+            4651744,
+            4652256,
+            4652768,
+            4653280,
+            4655328,
+            4657376,
+            4673248,
+            4675808,
+            4676320,
+            4678880,
+            4679392,
+            4688608,
+            4689120,
+            4689632,
+            4690144,
+            4691168
+          ],
+          "truncated": false
+        },
+        "e120_tone_605df74e": {
+          "offsets": [
+            4654816,
+            4659424
+          ],
+          "truncated": false
+        },
+        "e120_tone_605e114e": {
+          "offsets": [
+            4663520
+          ],
+          "truncated": false
+        },
+        "e120_grain_I_tone": {
+          "offsets": [
+            4667104
+          ],
+          "truncated": false
+        },
+        "e120_grain_II_tone": {
+          "offsets": [
+            4671712
+          ],
+          "truncated": false
+        },
+        "e120_grain_asset": {
+          "offsets": [],
+          "truncated": false
+        },
+        "penf_color_reference": {
+          "offsets": [],
+          "truncated": false
+        }
+      },
+      "matching_signatures": 6,
+      "interpretation": "Exact byte matches are data correspondences, not proof of an active E120 renderer."
+    },
+    {
+      "name": "OlyPomegranate_arm",
+      "bytes": 2711616,
+      "sha256": "2fd0124a524fae7a5cff0ee30dd4d155ef9c79c3bdf193192a9600d5e84a7b05",
+      "matches": {
+        "e120_hsl_table": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_records": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_00": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_01": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_02": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_03": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_04": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_05": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_06": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_07": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_08": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_09": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_hsl_record_10": {
+          "offsets": [],
+          "truncated": false
+        },
+        "e120_tone_605e134e": {
+          "offsets": [
+            1554768
+          ],
+          "truncated": false
+        },
+        "e120_tone_605d8144": {
+          "offsets": [
+            1497936,
+            1539408,
+            1539920,
+            1540432,
+            1541456,
+            1541968,
+            1542480,
+            1542992,
+            1543504,
+            1544016,
+            1546064,
+            1548112,
+            1563984,
+            1566544,
+            1567056,
+            1569616,
+            1570128,
+            1579386,
+            1579898,
+            1580410,
+            1580922,
+            1581946
+          ],
+          "truncated": false
+        },
+        "e120_tone_605df74e": {
+          "offsets": [
+            1545552,
+            1550160
+          ],
+          "truncated": false
+        },
+        "e120_tone_605e114e": {
+          "offsets": [
+            1554256
+          ],
+          "truncated": false
+        },
+        "e120_grain_I_tone": {
+          "offsets": [
+            1557840
+          ],
+          "truncated": false
+        },
+        "e120_grain_II_tone": {
+          "offsets": [
+            1562448
+          ],
+          "truncated": false
+        },
+        "e120_grain_asset": {
+          "offsets": [],
+          "truncated": false
+        },
+        "penf_color_reference": {
+          "offsets": [],
+          "truncated": false
+        }
+      },
+      "matching_signatures": 6,
+      "interpretation": "Exact byte matches are data correspondences, not proof of an active E120 renderer."
+    }
+  ],
+  "rendering_available": false,
+  "camera_accessed": false,
+  "software_executed": false,
+  "firmware_exported": false,
+  "limits": [
+    "No matches do not establish absence: data may be compressed, transformed or downloaded separately.",
+    "A match does not identify the active model branch, calling convention or pixel arithmetic.",
+    "File offsets are not virtual addresses, especially in universal Mach-O or PE files.",
+    "PEN-F reference matches do not imply equivalent E120 grain or COLOR support."
+  ],
+  "source_sha256": {
+    "e120_lab/workspace_match.py": "4396420e46562f7e74157d36f8ca2bbea52534971add493e0013a610dc344c4c",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
+    "provenance/firmware-inventory.json": "f470b9834e547a75db66fd63d3d2d4fefac758a94d727779854417a8b72ce3db"
+  }
+}

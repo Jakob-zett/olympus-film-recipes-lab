@@ -1,0 +1,1962 @@
+{
+  "passed": true,
+  "library_sha256": "2fd0124a524fae7a5cff0ee30dd4d155ef9c79c3bdf193192a9600d5e84a7b05",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "source_table_sha256": "4b22bd3479816194621a0905eb4ebabe7804b92d5226a605c2853e353c8bf63e",
+  "native_entrypoints": {
+    "anchor": "0x2de0",
+    "unpack": "0x126ba0",
+    "correct": "0x128000",
+    "area": "0x129084"
+  },
+  "table_offset_in_desktop_parameters": "0x4ae",
+  "sample_count": 2560,
+  "scalar_function_calls": 204800,
+  "stock_mask": "0x3c7",
+  "active_record_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9
+  ],
+  "single_axis_responses": [
+    {
+      "record": 0,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 68,
+      "changed_output_axes": [
+        "h",
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "by_luminance": {
+        "64": 8,
+        "256": 14,
+        "512": 16,
+        "768": 15,
+        "960": 15
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            12800,
+            256,
+            512
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            12800,
+            256,
+            768
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            12800,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 0,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 68,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 8,
+        "256": 14,
+        "512": 16,
+        "768": 15,
+        "960": 15
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            12800,
+            256,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            12800,
+            256,
+            768
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            12800,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 0,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 61,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "by_luminance": {
+        "64": 5,
+        "256": 13,
+        "512": 16,
+        "768": 14,
+        "960": 13
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            12800,
+            256,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            12800,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            13056,
+            256,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "record": 1,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 445,
+      "changed_output_axes": [
+        "h"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 89,
+        "256": 89,
+        "512": 89,
+        "768": 89,
+        "960": 89
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            0,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            6,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 1,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 425,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 85,
+        "256": 85,
+        "512": 85,
+        "768": 85,
+        "960": 85
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            0,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 1,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 325,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "by_luminance": {
+        "64": 65,
+        "256": 65,
+        "512": 65,
+        "768": 65,
+        "960": 65
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            0,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "input_hsy": [
+            0,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "record": 2,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 96,
+      "changed_output_axes": [
+        "h",
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "by_luminance": {
+        "64": 18,
+        "256": 26,
+        "512": 26,
+        "768": 0,
+        "960": 26
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            24832,
+            256,
+            256
+          ],
+          "delta_hsy": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            24832,
+            256,
+            512
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            24832,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 2,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 148,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 29,
+        "256": 37,
+        "512": 41,
+        "768": 0,
+        "960": 41
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            24576,
+            256,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            24576,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            24576,
+            512,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 2,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 142,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "by_luminance": {
+        "64": 27,
+        "256": 37,
+        "512": 39,
+        "768": 0,
+        "960": 39
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            24832,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            24832,
+            64,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            24832,
+            256,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "record": 3,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 3,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 3,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 4,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 4,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 4,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 5,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 5,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 5,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 6,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 42,
+      "changed_output_axes": [
+        "h"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 14,
+        "256": 14,
+        "512": 14,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            8960,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            8960,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            8960,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 6,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 47,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 16,
+        "256": 16,
+        "512": 15,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            9216,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 6,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 48,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "by_luminance": {
+        "64": 16,
+        "256": 16,
+        "512": 16,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            9216,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "record": 7,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 299,
+      "changed_output_axes": [
+        "h"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 49,
+        "256": 76,
+        "512": 0,
+        "768": 79,
+        "960": 95
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            9216,
+            64,
+            960
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            256,
+            768
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            9216,
+            256,
+            960
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 7,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 333,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 63,
+        "256": 79,
+        "512": 0,
+        "768": 87,
+        "960": 104
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            8960,
+            64,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            8960,
+            512,
+            768
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            8960,
+            512,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 7,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 130,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "by_luminance": {
+        "64": 25,
+        "256": 35,
+        "512": 0,
+        "768": 35,
+        "960": 35
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            25600,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            25600,
+            64,
+            768
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            25600,
+            64,
+            960
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "record": 8,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 212,
+      "changed_output_axes": [
+        "h",
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "by_luminance": {
+        "64": 49,
+        "256": 59,
+        "512": 0,
+        "768": 52,
+        "960": 52
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            13824,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13824,
+            256,
+            256
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13824,
+            512,
+            256
+          ],
+          "delta_hsy": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 8,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 184,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 39,
+        "256": 55,
+        "512": 0,
+        "768": 45,
+        "960": 45
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            14080,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            14080,
+            256,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            14080,
+            512,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 8,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 212,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "by_luminance": {
+        "64": 49,
+        "256": 59,
+        "512": 0,
+        "768": 52,
+        "960": 52
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            14080,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            14080,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input_hsy": [
+            14080,
+            64,
+            768
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "record": 9,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 100,
+      "changed_output_axes": [
+        "h"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 20,
+        "256": 20,
+        "512": 20,
+        "768": 20,
+        "960": 20
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            13568,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            3,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 9,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 100,
+      "changed_output_axes": [
+        "s"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 20,
+        "256": 20,
+        "512": 20,
+        "768": 20,
+        "960": 20
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            13568,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "record": 9,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": true,
+      "changed_samples": 160,
+      "changed_output_axes": [
+        "y"
+      ],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "by_luminance": {
+        "64": 32,
+        "256": 32,
+        "512": 32,
+        "768": 32,
+        "960": 32
+      },
+      "first_witnesses": [
+        {
+          "input_hsy": [
+            13568,
+            64,
+            64
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            256
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input_hsy": [
+            13568,
+            64,
+            512
+          ],
+          "delta_hsy": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "record": 10,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 10,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 10,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 11,
+      "axis": "h",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 11,
+      "axis": "s",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    },
+    {
+      "record": 11,
+      "axis": "l",
+      "raw_delta": 17,
+      "enabled_by_stock_mask": false,
+      "changed_samples": 0,
+      "changed_output_axes": [],
+      "delta_ranges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "by_luminance": {
+        "64": 0,
+        "256": 0,
+        "512": 0,
+        "768": 0,
+        "960": 0
+      },
+      "first_witnesses": []
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "zero_amplitudes",
+      "samples": 2560,
+      "all_corrections_zero": true
+    },
+    {
+      "name": "zero_region_mask",
+      "samples": 2560,
+      "all_corrections_zero": true
+    }
+  ],
+  "stock_restoration_exact": true,
+  "buffer_canaries_and_read_only_inputs_intact": true,
+  "desktop_scalar_pixels_executed": true,
+  "full_image_rendered": false,
+  "camera_pixels_validated": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "E120 source data is injected into an explicitly built desktop parameter object; automatic E120 RAW routing is not yet shown.",
+    "Only original LUT unpacking and per-pixel H/S/Y correction run. No demosaic, color matrix, full RGB/JPEG, NR or grain render.",
+    "Inputs are internal H/S/Y samples, not calibrated RGB hue names or photographs.",
+    "No proof that the physical ISP rounds, clips or orders stages exactly like this desktop implementation.",
+    "The unchanged original desktop library is loaded only in a child process; software installation and camera helpers are not invoked."
+  ],
+  "source_sha256": {
+    "e120_lab/workspace_color_probe.py": "0e6aa2e5516694ce4f70107630c18c8baf9b6e86921f8e0a9b88778f8215cdfc",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b"
+  }
+}
