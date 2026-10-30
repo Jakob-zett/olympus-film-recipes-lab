@@ -25,6 +25,13 @@ laufen jetzt isoliert mit E120-Farbdaten und identischem Kornasset. 204.800
 skalare Farbkorrekturen und drei native Körnungs-Testbilder sind geprüft.
 Das ist noch keine vollständige E120-RAW-Verarbeitung oder Fuji-Abstimmung.
 
+**Echte Aufnahme:** Die [helle E120-RAW-Referenz](e120_lab/DAYLIGHT-ORF.md)
+ist inzwischen vollständig durch OM Workspace entwickelt. Eine unveränderte
+Kontrollkopie liefert identische Pixel; zwei reine Metadaten-Testkopien zeigen
+reproduzierbare Farbparameterwirkung. Der gespeicherte T-Block stimmt vollständig
+mit einem Block der geprüften Firmware 1.4 überein. Interner Rendererpfad,
+Kameragleichheit und Fuji-Abstimmung bleiben gesondert zu belegen.
+
 **Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
@@ -108,7 +115,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-workspace-pixels.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-daylight-orf.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

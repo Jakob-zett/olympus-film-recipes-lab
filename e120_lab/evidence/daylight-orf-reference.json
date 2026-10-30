@@ -1,0 +1,93 @@
+{
+  "model": "E-M10MarkII",
+  "recorded_software": "Version 1.2",
+  "recorded_version_is_not_current_camera_confirmation": true,
+  "iso": [
+    200
+  ],
+  "picture_mode": [
+    2,
+    2
+  ],
+  "source_sha256": "9fd02783c6cc6fdc2739c4953edcbc123657a1fe8fdd36cd818eb946590b1313",
+  "source_bytes": 14658858,
+  "parameter_sha256": "2d6592e16b5a41f48c252002b8530edbf1a0313a9aa4652d50449d46d4dc4ac5",
+  "table_sha256": "62db1127c17b51f309977f332f9efd4644c496880192a90c3cdb5fd81a2e902f",
+  "parameter_bytes": 5764,
+  "table_bytes": 103552,
+  "strips": [
+    {
+      "offset": 1485312,
+      "bytes": 13173546,
+      "sha256": "d6b569e31c71eb5270e5bcd49ca80226c6fc2876adcc1b9b85ee823b50b07bac"
+    }
+  ],
+  "table_firmware_14_match": {
+    "address": "0x601ade40",
+    "bytes": 103552
+  },
+  "photo_content_committed": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "witnesses": [
+    {
+      "raw_delta": -256,
+      "edits": [
+        {
+          "parameter_offset": "0x3a0",
+          "before": -16,
+          "after": -272
+        },
+        {
+          "parameter_offset": "0x3e8",
+          "before": -16,
+          "after": -272
+        }
+      ],
+      "changed_offsets": [
+        18905,
+        18977
+      ],
+      "raw_strips_byte_identical": true,
+      "table_byte_identical": true,
+      "all_other_file_bytes_identical": true,
+      "output_sha256": "0be5593c22e5881ccbca45c3d28639f5430ea6540e9c94e1e00289200a4020f8",
+      "file": "record1-minus.ORF"
+    },
+    {
+      "raw_delta": 256,
+      "edits": [
+        {
+          "parameter_offset": "0x3a0",
+          "before": -16,
+          "after": 240
+        },
+        {
+          "parameter_offset": "0x3e8",
+          "before": -16,
+          "after": 240
+        }
+      ],
+      "changed_offsets": [
+        18905,
+        18977
+      ],
+      "raw_strips_byte_identical": true,
+      "table_byte_identical": true,
+      "all_other_file_bytes_identical": true,
+      "output_sha256": "2fd25ff34b25c6bf300fe48d993e1a6aa8e854cc5d81102d22014e5e8d1d0043",
+      "file": "record1-plus.ORF"
+    }
+  ],
+  "limits": [
+    "Matching tuning bytes do not prove all firmware versions or entire pipelines identical.",
+    "A new TIFF export proves RAW development, not yet the internal module/branch selection.",
+    "Witnesses test two E120 CMIO parameter offsets; they are not calibrated recipe values."
+  ],
+  "source_unchanged": true,
+  "source_code_sha256": {
+    "e120_lab/orf_reference.py": "a9d2d3e13af12c05ae0510334db3918acf3fc1f7b06f2c073cbfe89806778351",
+    "tools/penf_orf_controls.py": "9b4f77f88fb62dc722e024b9089d2198e25e728d242eb5d12d2ba98f4be1ed29",
+    "e120_lab/lab.py": "793d79da9ec62df4480ad4e7112e0e637cedbb9d17e999659e4034e43bd127fa"
+  }
+}

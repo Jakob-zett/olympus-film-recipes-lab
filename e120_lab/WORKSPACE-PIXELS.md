@@ -120,6 +120,11 @@ und kein Fuji-Rezept. Die horizontale Vergrößerung dient nur der Darstellung.
 4. Erst daraus einen ersten Classic-Chrome-Kandidaten und Vergleichsbilder
    ableiten. Eine überzeugende Ähnlichkeit wird hier noch nicht behauptet.
 
+Die anschließende [echte RAW-Probe](DAYLIGHT-ORF.md) ergänzt inzwischen die
+vollständige Desktopentwicklung einer E120-Aufnahme, den bytegenauen CMIO-T-
+Abgleich und die Wirkung eines begrenzten CMIO-P-Edits mit identischer
+unveränderter Kontrollentwicklung. Die genaue interne Modulwahl bleibt offen.
+
 ## Reproduktion
 
 `--frameworks` bezeichnet das entpackte Verzeichnis `OM Workspace.app/Contents/Frameworks`.

@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "source_sha256": "9fd02783c6cc6fdc2739c4953edcbc123657a1fe8fdd36cd818eb946590b1313",
+  "recorded_firmware": "Version 1.2",
+  "source_model": "E-M10MarkII",
+  "baseline": {
+    "file_sha256": "8ccaced36382fa891d8e31c3acb146f41867e60f264294e4448bbb9c4eb3eb13",
+    "pixel_sha256": "9db3bc8a1445faab841fb6861867f8a10a51f80deafaeb8a40f215122839069a",
+    "width": 4608,
+    "height": 3456,
+    "bits_per_channel": 16,
+    "software": "OM Workspace 2.5M",
+    "icc_sha256": "677b5fd54d1eaf3607a23dc5a7660bf0f48ebbf13a53cac8a907f1dbab27f2e4"
+  },
+  "control": {
+    "file_sha256": "674dd61e5a58368da895bd9b596371b7f1b259639b525077807c31963fb6f38a",
+    "pixel_sha256": "9db3bc8a1445faab841fb6861867f8a10a51f80deafaeb8a40f215122839069a",
+    "width": 4608,
+    "height": 3456,
+    "bits_per_channel": 16,
+    "software": "OM Workspace 2.5M",
+    "icc_sha256": "677b5fd54d1eaf3607a23dc5a7660bf0f48ebbf13a53cac8a907f1dbab27f2e4"
+  },
+  "unchanged_control_pixel_identical": true,
+  "cases": [
+    {
+      "case": "record1-minus",
+      "raw_delta": -256,
+      "metadata_edit": {
+        "raw_delta": -256,
+        "edits": [
+          {
+            "parameter_offset": "0x3a0",
+            "before": -16,
+            "after": -272
+          },
+          {
+            "parameter_offset": "0x3e8",
+            "before": -16,
+            "after": -272
+          }
+        ],
+        "changed_offsets": [
+          18905,
+          18977
+        ],
+        "raw_strips_byte_identical": true,
+        "table_byte_identical": true,
+        "all_other_file_bytes_identical": true,
+        "output_sha256": "0be5593c22e5881ccbca45c3d28639f5430ea6540e9c94e1e00289200a4020f8"
+      },
+      "export": {
+        "file_sha256": "ddda4bf1b3c1a9bf571f727b2dbf99415df5fbe0341b4b664d33cde0e452c797",
+        "pixel_sha256": "ec75953bb5b2fb976aeed04d8cc92320c8e7989a274118fd78fb0fe28be1b795",
+        "width": 4608,
+        "height": 3456,
+        "bits_per_channel": 16,
+        "software": "OM Workspace 2.5M",
+        "icc_sha256": "677b5fd54d1eaf3607a23dc5a7660bf0f48ebbf13a53cac8a907f1dbab27f2e4"
+      },
+      "changed_pixels": 11006327,
+      "total_pixels": 15925248,
+      "changed_pixel_fraction": 0.6911243705592528,
+      "maximum_absolute_channel_delta": 21234,
+      "mean_absolute_channel_delta": 245.1692064491973
+    },
+    {
+      "case": "record1-plus",
+      "raw_delta": 256,
+      "metadata_edit": {
+        "raw_delta": 256,
+        "edits": [
+          {
+            "parameter_offset": "0x3a0",
+            "before": -16,
+            "after": 240
+          },
+          {
+            "parameter_offset": "0x3e8",
+            "before": -16,
+            "after": 240
+          }
+        ],
+        "changed_offsets": [
+          18905,
+          18977
+        ],
+        "raw_strips_byte_identical": true,
+        "table_byte_identical": true,
+        "all_other_file_bytes_identical": true,
+        "output_sha256": "2fd25ff34b25c6bf300fe48d993e1a6aa8e854cc5d81102d22014e5e8d1d0043"
+      },
+      "export": {
+        "file_sha256": "a7784eecef1d4d89e2cbf8bd038e39b3f87f31ca4a05a0ace3a27025456e5cfb",
+        "pixel_sha256": "9558973c661b6877b3a3e511c660b76af2c7523ad21b07f6b2854a96ab45cc1f",
+        "width": 4608,
+        "height": 3456,
+        "bits_per_channel": 16,
+        "software": "OM Workspace 2.5M",
+        "icc_sha256": "677b5fd54d1eaf3607a23dc5a7660bf0f48ebbf13a53cac8a907f1dbab27f2e4"
+      },
+      "changed_pixels": 11023509,
+      "total_pixels": 15925248,
+      "changed_pixel_fraction": 0.6922032862533758,
+      "maximum_absolute_channel_delta": 24113,
+      "mean_absolute_channel_delta": 275.2147496018063
+    }
+  ],
+  "preview": {
+    "path": "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/e120-daylight-parameter-comparison.png",
+    "sha256": "15525f0b4d3515870906dca616f8315059b097aa358f9d93ced03c6678f85cf4"
+  },
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "calibrated_recipe": false,
+  "limits": [
+    "Tests one raw coefficient in two output-space slots of this E120 CMIO-P layout.",
+    "Both slots change together; this does not identify which output color-space slot was consumed.",
+    "A complete desktop render responds; exact internal module/call path and physical camera equivalence remain untraced.",
+    "Changed-pixel fraction is sensitivity evidence, not perceived strength or Fuji-look similarity.",
+    "Counterfactual values are not camera-safe bounds or presets. Images and RAW copies stay private/ignored."
+  ],
+  "source_code_sha256": {
+    "e120_lab/orf_render_compare.py": "d322e0926359e428eda6b3ae514341fd651c5a64a4894b7d33d19eeb4e40a676",
+    "e120_lab/orf_reference.py": "a9d2d3e13af12c05ae0510334db3918acf3fc1f7b06f2c073cbfe89806778351",
+    "tools/penf_orf_controls.py": "9b4f77f88fb62dc722e024b9089d2198e25e728d242eb5d12d2ba98f4be1ed29"
+  }
+}
