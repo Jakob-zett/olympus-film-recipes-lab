@@ -237,3 +237,9 @@ platzierten Code vollständig und ohne modellierte Service-Ergebnisse durch.
 Descriptor-Daten und Rücksprungregister entsprechen Stock. Verbleibende
 Anfangsmuster, andere Laufzeitverbraucher und Hardwareeigenschaften verhindern
 weiterhin eine allgemeine Speicher- oder Ladefreigabe.
+
+Der [native Allokations-Client](GRAIN-ALLOCATION-CLIENT.md) reicht die
+Quelltextur-Größe unverändert bis zum tatsächlichen Speicher-Backend durch.
+Registrierung und fehlende/inaktive Callback-Metadaten sind geprüft. Die
+Reservierung selbst stoppt noch vor der Exklusion und ist nicht als erfolgreich
+modelliert.

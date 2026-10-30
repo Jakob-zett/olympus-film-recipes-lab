@@ -1,0 +1,386 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "metadata_registration": [
+    {
+      "logical_id": 1,
+      "null_output": false,
+      "return_code": "0x0",
+      "native_bytes_match": true
+    },
+    {
+      "logical_id": 9,
+      "null_output": false,
+      "return_code": "0x0",
+      "native_bytes_match": true
+    },
+    {
+      "logical_id": 0,
+      "null_output": false,
+      "return_code": "0x9c82",
+      "native_bytes_match": true
+    },
+    {
+      "logical_id": 10,
+      "null_output": false,
+      "return_code": "0x9c82",
+      "native_bytes_match": true
+    },
+    {
+      "logical_id": 1,
+      "null_output": true,
+      "return_code": "0x9c81",
+      "native_bytes_match": true
+    }
+  ],
+  "native_metadata_entry": "0x604e65dc",
+  "metadata_row_bytes": 16,
+  "metadata_rows": 9,
+  "callback": "0x604e2d3e",
+  "callback_binding_instruction": "0x604e6710",
+  "allocation_wrapper": "0x60482b37",
+  "backend": "0x6050bcc7",
+  "cases": [
+    {
+      "format_code": 2,
+      "initial_fill": 165,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 815,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 165,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 820,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 4,
+      "initial_fill": 165,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 822,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 2,
+      "initial_fill": 90,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 815,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 90,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 820,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 4,
+      "initial_fill": 90,
+      "condition": "active",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 822,
+      "backend_reached": true,
+      "backend_size": 2360320,
+      "backend_class": 3,
+      "stop_before": "0x60088483",
+      "caller_return": "0x6050c134",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 165,
+      "condition": "missing_callback",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 298,
+      "backend_reached": false,
+      "wrapper_return_code": "0x9ec3",
+      "native_return_code": "0x9ec3",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 165,
+      "condition": "missing_metadata",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 414,
+      "backend_reached": false,
+      "wrapper_return_code": "0x9e01",
+      "native_return_code": "0x9ec3",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 165,
+      "condition": "inactive_metadata",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": true
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 420,
+      "backend_reached": false,
+      "wrapper_return_code": "0x9e01",
+      "native_return_code": "0x9ec3",
+      "allocation_completed": false
+    },
+    {
+      "format_code": 3,
+      "initial_fill": 165,
+      "condition": "missing_log_flag",
+      "initialization": {
+        "constructor_instructions": 16385,
+        "history_init_instructions": 1835,
+        "btrace_set_instructions": 13,
+        "lock_flag_init_instructions": 38,
+        "callback_pair_is_explicit_job_fixture": true,
+        "registered_metadata_owner_pointer": 0,
+        "diagnostic_flag_zero_is_fixture": false
+      },
+      "source_allocation": {
+        "bytes": 2360320,
+        "tag": "0x11100",
+        "pointer_still_zero": true
+      },
+      "native_builder_client_instructions": 314,
+      "backend_reached": false,
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1615702672,
+        "map": 0,
+        "address": 1636363910,
+        "size": 2,
+        "access": "read"
+      },
+      "allocation_completed": false
+    }
+  ],
+  "resource_directory_provenance": {
+    "excerpt": [
+      "0x60297835",
+      "0x602978c7"
+    ],
+    "reads": [
+      {
+        "source": "0x43160000",
+        "destination": "0xa1c601f0",
+        "bytes": 1024,
+        "sha256": "3d785e126fdd5dd28268edf39098d39224a0a1702959b0896deac5d7388893de"
+      },
+      {
+        "source": "0x43160400",
+        "destination": "0xa1c60600",
+        "bytes": 1024,
+        "sha256": "0157298877af78dee0b776aad023e7f445c29635845106b6ecf67c0431ec06d2"
+      },
+      {
+        "source": "0x43960000",
+        "destination": "0xa1c60a10",
+        "bytes": 3072,
+        "sha256": "dddd721b7dce6c3ce451f7557f725e60ba2c1d034b654545d06fea68277c0af5"
+      },
+      {
+        "source": "0x43a60000",
+        "destination": "0xa1c61640",
+        "bytes": 3072,
+        "sha256": "726c70030f554a544fa55b83efbc97e0c388ee8cc3fb571f47871c32ed5dff07"
+      },
+      {
+        "source": "0x43ae0000",
+        "destination": "0xa1c62270",
+        "bytes": 3072,
+        "sha256": "0622c488178a56d2c1df2a24e33c06a3337edd9d9814a45d540ef65a56093679"
+      },
+      {
+        "source": "0x43b60000",
+        "destination": "0xa1c62ea0",
+        "bytes": 2048,
+        "sha256": "f1bbde47404e164d11541266fe1cf2816668c2e5e9daa2563f109ceb1b5755ec"
+      },
+      {
+        "source": "0x43e60000",
+        "destination": "0xa1c636c0",
+        "bytes": 1024,
+        "sha256": "38e7d41a84e108e46b5803490e5223b0862af3aed679843391a33f890cc17385"
+      },
+      {
+        "source": "0x44360000",
+        "destination": "0xa1c63ad0",
+        "bytes": 1024,
+        "sha256": "5e6d6434efbed66aadd3d44e84ad0ca321efd5857ec1ecaed950fb4c921ade5c"
+      }
+    ],
+    "instructions": 333,
+    "asset_table": "0xa1c60620",
+    "asset_address": "0x43160800",
+    "asset_bytes": 2359296,
+    "native_size_query_instructions": 48
+  },
+  "limits": [
+    "No allocator return, successful buffer address, pixel job or free is modeled.",
+    "Constructor/history/metadata and callback prefix execute natively; backend exclusion is an explicit stop.",
+    "The job header callback pair is supplied from the reviewed binding; full job construction/ownership lifecycle is not executed.",
+    "The registered metadata owner pointer is an explicit zero fixture, not a real capture owner.",
+    "Resource-directory bytes come from the existing exact-package transfer model; physical storage is not executed.",
+    "CPU0, cleared resource flags and a zero diagnostic output flag remain explicit scenarios, not a complete boot/DMA proof.",
+    "Only the first source-texture allocation is covered; destination allocation, pixels and independent grain-size semantics remain open."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_allocation_client.py": "65dce8013ac31c2404a4fd1b86bdaf01b6df9582b8a156897b4812977d3aa839",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "e120_lab/section3_initializers.py": "ae947ccda9a2b2418cb676acfc12999351cffc34578ec3a1e6c98e6e6af85afb",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

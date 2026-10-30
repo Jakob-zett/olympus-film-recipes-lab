@@ -258,3 +258,8 @@ Die [Cache-Probe](GRAIN-CACHE.md) führt inzwischen Treffer, Miss bis zum
 Builder-Einstieg, volle Belegung, Warten sowie Referenzfreigaben nativ aus.
 Vorbereitete Slots bleiben explizite Fixtures; Builder-Completion, echte
 Nebenläufigkeit und vollständige letzte Freigabe sind nicht behauptet.
+
+Die [Allokations-Client-Probe](GRAIN-ALLOCATION-CLIENT.md) verfolgt inzwischen
+den ersten Quelltextur-Antrag durch den originalen Callback bis vor den
+kritischen Abschnitt des Speicher-Backends. Sie liefert noch keinen
+erfolgreichen Allokationszeiger; die älteren Modellgrenzen bleiben kenntlich.

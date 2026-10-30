@@ -57,6 +57,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Native Abschnitt-3-Initialisierung mit platziertem Code](e120_lab/SECTION3-INITIALIZERS.md)
 - [Grainy-Film-Varianten und unterschiedliche Schluss-Tonkurven](e120_lab/GRAIN-VARIANTS.md)
 - [Korntextur-Cache, Schlüssel, Größenwahl und Referenzlebensdauer](e120_lab/GRAIN-CACHE.md)
+- [Nativer Reservierungs-Callback und Fehlerpfade der Kornvorbereitung](e120_lab/GRAIN-ALLOCATION-CLIENT.md)
 - [Native Modusauswahl und Grenzen zusätzlicher Profilspeicher](e120_lab/SETTINGS-SCHEMA.md)
 - [Bank-Kopien, Record-Längen und geschützte Randbereiche](e120_lab/SETTINGS-BANKS.md)
 - [Native Settings-Prüfsumme und Typprüfung](e120_lab/evidence/settings-checksum.json)
@@ -91,7 +92,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-section3-initializers.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-allocation-client.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
