@@ -38,3 +38,8 @@ python3 -m e120_lab.grain_constant \
 Die [anschließende Variantenprobe](GRAIN-VARIANTS.md) findet in der späteren
 Kind-3-Stufe `0x0101` unterschiedliche Tonkurven für I/II. Der Variantenwechsel
 ist deshalb ebenfalls nicht als unabhängiger Kornstärke-/Größenregler belegt.
+
+Die [begrenzte Emulator-Injektion](GRAIN-ISOLATED.md) verändert inzwischen
+nur den Selektor-1-Zweig und prüft drei rohe Mischerwörter einschließlich
+Pufferwiederverwendung. Dies löst die numerische Isolation in den geprüften
+Fällen, nicht die noch unbekannte Bedeutung als Kornstärke.

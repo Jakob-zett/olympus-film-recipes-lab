@@ -213,3 +213,9 @@ und Geometrie mit Wiederverwendung, neuer Vorbereitung und Referenzgrenzen.
 Sie belegt auch einen veralteten Cache-Treffer bei absichtlich inkonsistentem
 abgeleitetem Schlüssel. Unabhängige Stärke-/Größensemantik und Pixelwirkung
 bleiben offen; Cache-Einträge sind keine zusätzlichen Profilplätze.
+
+Eine [34-Byte-Emulator-Injektion](GRAIN-ISOLATED.md) begrenzt die Variation
+der Mischerwörter 68/112/152 auf Selektor 1. Andere geprüfte Pfade und
+wiederverwendete Puffer bleiben korrekt; der verlegte Hilfsaufruf verändert
+den MDR-Rücksprungwert wie dokumentiert. Kameracodeplatz, Profilbindung und
+Kornstärke-/Pixelbedeutung sind damit nicht qualifiziert.
