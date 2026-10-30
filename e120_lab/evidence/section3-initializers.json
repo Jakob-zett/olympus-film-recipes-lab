@@ -1,0 +1,656 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "negative_controls": [
+    {
+      "omitted": "descriptor_arena",
+      "fault": {
+        "kind": 1,
+        "pc": 1615905435,
+        "map": 1,
+        "address": 2713880328,
+        "size": 4,
+        "access": "write"
+      },
+      "completed": false
+    },
+    {
+      "omitted": "internal_descriptors",
+      "fault": {
+        "kind": 1,
+        "pc": 1615905435,
+        "map": 1,
+        "address": 2414870964,
+        "size": 4,
+        "access": "write"
+      },
+      "completed": false
+    },
+    {
+      "omitted": "helpers",
+      "fault": {
+        "kind": 1,
+        "pc": 1191189911,
+        "map": 2,
+        "address": 1191189911,
+        "size": 1,
+        "access": "execute"
+      },
+      "completed": false
+    }
+  ],
+  "cases": [
+    {
+      "raw_value": 0,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 512,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 1024,
+      "changed_configuration_offsets": [],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 0,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 512,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 1024,
+      "changed_configuration_offsets": [],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 0,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 512,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 1024,
+      "changed_configuration_offsets": [],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 0,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 0,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "da6e8168148e624d654e6c4d5639ad24021cae9354dee7926dd00de47bbd2e4f",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 512,
+      "changed_configuration_offsets": [
+        6125,
+        6169,
+        6209
+      ],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "33c251f894fbaa909da34872420c2c6e609136fa90367f61591707ace3416b92",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "raw_value": 1024,
+      "changed_configuration_offsets": [],
+      "all_three_return_register_snapshots_equal": true,
+      "constructor_ram_equals_stock": true,
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16904,
+      "bank": 1,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    }
+  ],
+  "stock_runs": [
+    {
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16901,
+      "bank": 0,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16901,
+      "bank": 1,
+      "initial_fill": 90,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "10b5984bf7b1882fc5f632c51657d048bb1a21ef070ee7f2b485edbc777d9ba3",
+        "internal_descriptors": "bef19ebfb9f72a5846954ce2299d3c01ec9a9edc0b04460471023efc5db47bdb"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16901,
+      "bank": 0,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    },
+    {
+      "constructor_entries": [
+        "0x6050a0b9",
+        "0x6050a253",
+        "0x6050a3f5",
+        "0x6050a5a6",
+        "0x6050a746",
+        "0x6050a8ee",
+        "0x6050aa9e",
+        "0x6050b5b2",
+        "0x6050bb4a",
+        "0x6050bb8e",
+        "0x6050bf81"
+      ],
+      "native_constructor_instructions": 16385,
+      "total_native_instructions": 16901,
+      "bank": 1,
+      "initial_fill": 165,
+      "modeled_services": 0,
+      "descriptors_sha256": {
+        "descriptor_arena": "3ecabb0b14382bd93ef47ed15f43c233922698a7c359691377536bebe75329fc",
+        "internal_descriptors": "221f74a9b729d5cff0df308153ba1f67cf812cb498057a2ee0aa2c572685a7a3"
+      },
+      "guards_preserved": true,
+      "candidate_bytes_preserved": true,
+      "unselected_bank_unchanged": true,
+      "register_output_sha256": "ed5716d404ea212f6850f3d49c7d5faf6ef4bc73ca22202236ff460394a2375a",
+      "no_register_reset_between_three_calls": true
+    }
+  ],
+  "fill_comparison": [
+    {
+      "region": "descriptor_arena",
+      "bytes": 12332,
+      "equal_across_fills": 11479,
+      "initial_fill_retained_bytes": 853,
+      "limit": "Equal bytes and retained input markers only; retained bytes are not declared initialized."
+    },
+    {
+      "region": "internal_descriptors",
+      "bytes": 576,
+      "equal_across_fills": 567,
+      "initial_fill_retained_bytes": 9,
+      "limit": "Equal bytes and retained input markers only; retained bytes are not declared initialized."
+    }
+  ],
+  "descriptor_extents": [
+    {
+      "start": "0xa1c28708",
+      "bytes": 12332
+    },
+    {
+      "start": "0x8ff001b4",
+      "bytes": 576
+    }
+  ],
+  "bounds_bindings": [
+    {
+      "instruction": "0x6050a0cd",
+      "target": "0xa1c28708"
+    },
+    {
+      "instruction": "0x6050c081",
+      "target": "0xa1c2b6e0"
+    },
+    {
+      "instruction": "0x6050a20f",
+      "target": "0x8ff001b4"
+    },
+    {
+      "instruction": "0x6050a988",
+      "target": "0x8ff003b4"
+    }
+  ],
+  "limits": [
+    "The eleven section-3 initialization functions execute, not a whole camera boot or all runtime consumers.",
+    "Only descriptor RAM is supplied; stored image-buffer addresses do not imply allocated or initialized pixels.",
+    "Input-marker bytes remain in parts of the descriptor extents; later module initialization is still required.",
+    "Helper code is supplied from the previously qualified file-byte relocation; no physical storage or cache operations.",
+    "Identical constructor results are bounded evidence against this placement conflict, not general unused-space proof.",
+    "No native scheduling, recovery, grain-strength units, additional profiles or hardware loading established."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/section3_initializers.py": "ae947ccda9a2b2418cb676acfc12999351cffc34578ec3a1e6c98e6e6af85afb",
+    "e120_lab/grain_placement.py": "57a3804ba11fa245289e0d13e41cd83741a2bc449ace100e27014ecf7ca5f1e4",
+    "e120_lab/grain_detour.py": "fa38ed26805683f43e81a921cf3acc41097b6c3cd8b387c93f5ec6ebd53a6b48",
+    "e120_lab/grain_isolated.py": "a2df11771bf60f41f12d2ea7de191080d94fef6e233b7a3b092f22ab61be58b8",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

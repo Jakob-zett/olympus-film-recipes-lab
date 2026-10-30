@@ -96,3 +96,8 @@ python3 -m e120_lab.grain_placement \
 Der Bericht hält Codebytes, Main-/Abschnitt-Hashes, native Ladeparameter,
 Listenbegrenzung, Negativkontrolle und Ausführungsergebnisse fest. Die
 [allgemeinen Offline-Tests](evidence/checks-grain-placement.json) sind separat.
+
+Die [nachfolgende Initialisierungsprobe](SECTION3-INITIALIZERS.md) führt
+alle elf Funktionen der Liste vollständig aus und vergleicht Stock und
+Kandidat. Die Ergebnisdaten sind identisch; der hier dokumentierte reine
+Präfix-/Ladeversuch bleibt als eigene Etappe erhalten.

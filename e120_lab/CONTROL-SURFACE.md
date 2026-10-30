@@ -231,3 +231,9 @@ Endbereich hinter der begrenzten Abschnitt-3-Initialisierungsliste. Der
 18-Byte-Code funktioniert dort nach modelliertem Transfer der nativ
 angeforderten Dateibytes. Andere indirekte Nutzer und physische Lade-/
 Cacheeigenschaften bleiben unqualifiziert; es gibt keine Ladefreigabe.
+
+Die [Abschnitt-3-Initialisierer](SECTION3-INITIALIZERS.md) laufen mit dem
+platzierten Code vollständig und ohne modellierte Service-Ergebnisse durch.
+Descriptor-Daten und Rücksprungregister entsprechen Stock. Verbleibende
+Anfangsmuster, andere Laufzeitverbraucher und Hardwareeigenschaften verhindern
+weiterhin eine allgemeine Speicher- oder Ladefreigabe.
