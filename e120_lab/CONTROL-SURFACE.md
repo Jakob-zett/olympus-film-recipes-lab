@@ -171,3 +171,10 @@ Die [Modus-Rücklaufprobe](EDIT-ROUNDTRIP.md) prüft bestehende öffentliche Mod
 Parameter-Refresh kehren zurück; ausschließlich geprüfte Semaphor-100-Paare
 werden als konfliktfrei modelliert. Das ist noch keine Registrierung neuer
 Profile und kein nativ reproduzierter Kamerastart.
+
+Die [Parameterquellen-Probe](MODE-PARAMETERS.md) ergänzt die Rückläufe um
+verschiedene gespeicherte Werte, aktive und inaktive Quell-Edits sowie
+Wiederherstellung beim Moduswechsel. Sie belegt für bestehende Modi getrennte
+Quellen; direkte Änderungen gemeinsamer Ausgabewerte werden beim nächsten
+Wechsel aus diesen Quellen ersetzt. Zusätzliche Profilplätze entstehen dadurch
+nicht.
