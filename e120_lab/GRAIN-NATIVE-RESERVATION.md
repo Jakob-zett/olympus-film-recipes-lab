@@ -115,3 +115,8 @@ Der Bericht enthält die Headergrenzen, nativen Rückgaben, Modelleingriffe,
 Negativfälle und Quell-/Emulator-Hashes. Die
 [allgemeinen Offline-/Host-Tests](evidence/checks-grain-native-reservation.json)
 stehen separat von den nativen Reservierungsfällen.
+
+Die [Lebensdauerprobe](GRAIN-RESERVATION-LIFETIME.md) ergänzt native Freigabe,
+zwei gehaltene Quellreservierungen, Bereichszusammenführung und Wiederverwendung.
+Die Bedingungen des Exklusionsmodells gelten weiter; Zieltextur und Pixel
+bleiben außerhalb dieser Prüfungen.

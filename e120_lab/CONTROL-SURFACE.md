@@ -248,3 +248,9 @@ Die [erste native Korn-Quellreservierung](GRAIN-NATIVE-RESERVATION.md)
 liefert unter enger Exklusionsannahme ihren Zeiger selbst. Nur nativ gewählte
 Headerbereiche werden bereitgestellt; Pixel bleiben ungemappt. Zielreservierung,
 Freigabe, Wiederverwendung und echte Nebenläufigkeit sind noch offen.
+
+Die [Quellpuffer-Lebensdauer](GRAIN-RESERVATION-LIFETIME.md) ist für zwei
+serielle Clients geprüft: Freigabe erhält den anderen Descriptor, freie
+Bereiche werden zusammengeführt und wiederverwendet. Ein fehlender Callback
+leert zwar den Descriptor, gibt aber keine Blöcke zurück. Vollständige
+Bildjobs, Zieltextur und echte Nebenläufigkeit bleiben offen.
