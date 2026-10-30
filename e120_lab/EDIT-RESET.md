@@ -33,6 +33,9 @@ ob an der Kamera ein Gerät angeschlossen ist.
 
 ## Fortsetzung
 
+Dieser Bericht hält die damalige Grenze fest. Die [neuere Refresh-Probe](EDIT-REFRESH.md)
+überwindet sie mit nativen Initialisierern und erreicht den Parameter-Callback.
+
 Beide bisherigen Query-Bit-Szenarien passieren diese Grenze und halten nun
 beim selben Objektzugriff: `0x60548d88` liest `0xa1c46794`. Dieser weitere
 Objektzustand bleibt ungemappt. Die Kohärenz aller Module nach einem echten

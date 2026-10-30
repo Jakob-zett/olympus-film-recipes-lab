@@ -1,0 +1,899 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "cases": [
+    {
+      "public_mode_fixture": 1,
+      "compound_mode": [
+        2,
+        0
+      ],
+      "query_bit9_fixture": 0,
+      "initialization": {
+        "registries": [
+          {
+            "name": "callbacks",
+            "entries": 311,
+            "distinct_keys": 311,
+            "native_instructions": 10216
+          },
+          {
+            "name": "rules",
+            "entries": 221,
+            "distinct_keys": 221,
+            "native_instructions": 8606
+          }
+        ],
+        "domains": [
+          {
+            "domain": "parameters",
+            "source": "0x600b0758",
+            "source_binding_instruction": "0x60076195",
+            "parsed_records": 453,
+            "allocated_payload_bytes": 4964,
+            "required_record": {
+              "record": "0x7b62",
+              "count": 1,
+              "width": 2,
+              "stock_payload": "0x600b1774",
+              "fixture_payload": "0x19a00b4e",
+              "stock_bytes": "0000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          },
+          {
+            "domain": "store35",
+            "source": "0x600f8314",
+            "source_binding_instruction": "0x6007628a",
+            "parsed_records": 95,
+            "allocated_payload_bytes": 11384,
+            "required_record": {
+              "record": "0x63a4",
+              "count": 1,
+              "width": 4,
+              "stock_payload": "0x600f8e44",
+              "fixture_payload": "0x19c00a24",
+              "stock_bytes": "00000000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          }
+        ],
+        "runtime_reset": {
+          "module_label": "STB_EXTERNAL",
+          "object_status_initializer": "0x60146478",
+          "state_initializer": "0x602b2d5e",
+          "enclosing_excerpt": [
+            "0x602b27d5",
+            "0x602b27dc"
+          ],
+          "native_instructions": 953,
+          "state_byte_61869538": 0,
+          "state_halfword_618696fc": 0,
+          "fallback_parameter_record": "0x63a4",
+          "fallback_value": "0x0",
+          "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+        },
+        "empty_runtime_lists": {
+          "list_initializer": "0x60548ae2",
+          "status_reset": "0x6054915a",
+          "list_pointers": [
+            "0xa1c3d5ac",
+            "0xa1c3d5fc",
+            "0xa1c3d5d4",
+            "0xa1c3d5c0",
+            "0xa1c3d5e8"
+          ],
+          "status_address": "0xa1c4678c",
+          "status_bytes": 52,
+          "native_instructions": 278,
+          "scope": "Native empty software-list/status scenario; no actual card or filesystem state, catalog loading or persistent deletion."
+        },
+        "edit_controls": {
+          "control_initializer": "0x6029d4f8",
+          "contexts_initializer": "0x6029d745",
+          "native_instructions": 246,
+          "control_word": 1,
+          "contexts": 2,
+          "scope": "Native reset values only; neither full MCON startup nor transaction completion is asserted."
+        },
+        "caches": {
+          "entry": "0x602cb509",
+          "stop_before": "0x602cb5d4",
+          "native_instructions": 12966,
+          "cleared_pointer_counts": [
+            1028,
+            19,
+            23,
+            22,
+            120,
+            263
+          ],
+          "bank_pointers": [
+            "0x196002ec",
+            "0x19613520",
+            "0x19612508"
+          ],
+          "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+        }
+      },
+      "dependency_prefix_instructions": 189119,
+      "refresh_vector_instructions": 6555,
+      "total_edit_prefix_instructions": 248902,
+      "parameter_vector": [
+        {
+          "property": 8,
+          "value": 0
+        },
+        {
+          "property": 7,
+          "value": 0
+        },
+        {
+          "property": 59,
+          "value": 0
+        },
+        {
+          "property": 130,
+          "value": 0
+        },
+        {
+          "property": 131,
+          "value": 0
+        },
+        {
+          "property": 105,
+          "value": 1
+        },
+        {
+          "property": 967,
+          "value": 0
+        },
+        {
+          "property": 307,
+          "value": 0
+        },
+        {
+          "property": 362,
+          "value": 0
+        },
+        {
+          "property": 394,
+          "value": 0
+        },
+        {
+          "property": 395,
+          "value": 0
+        },
+        {
+          "property": 396,
+          "value": 0
+        },
+        {
+          "property": 424,
+          "value": 0
+        },
+        {
+          "property": 425,
+          "value": 0
+        },
+        {
+          "property": 593,
+          "value": 0
+        },
+        {
+          "property": 594,
+          "value": 0
+        },
+        {
+          "property": 666,
+          "value": 0
+        },
+        {
+          "property": 667,
+          "value": 0
+        },
+        {
+          "property": 397,
+          "value": 0
+        }
+      ],
+      "refresh_entry_reached": true,
+      "first_dispatch": {
+        "context": 0,
+        "channel": 2,
+        "property": 8,
+        "value": 0
+      },
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1615895359,
+        "map": 0,
+        "address": 2713880308,
+        "size": 2,
+        "access": "read"
+      },
+      "saved_and_active_banks_unchanged": true,
+      "modeled_services": 0,
+      "parameter_refresh_completed": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode_fixture": 1,
+      "compound_mode": [
+        2,
+        0
+      ],
+      "query_bit9_fixture": 1,
+      "initialization": {
+        "registries": [
+          {
+            "name": "callbacks",
+            "entries": 311,
+            "distinct_keys": 311,
+            "native_instructions": 10216
+          },
+          {
+            "name": "rules",
+            "entries": 221,
+            "distinct_keys": 221,
+            "native_instructions": 8606
+          }
+        ],
+        "domains": [
+          {
+            "domain": "parameters",
+            "source": "0x600b0758",
+            "source_binding_instruction": "0x60076195",
+            "parsed_records": 453,
+            "allocated_payload_bytes": 4964,
+            "required_record": {
+              "record": "0x7b62",
+              "count": 1,
+              "width": 2,
+              "stock_payload": "0x600b1774",
+              "fixture_payload": "0x19a00b4e",
+              "stock_bytes": "0000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          },
+          {
+            "domain": "store35",
+            "source": "0x600f8314",
+            "source_binding_instruction": "0x6007628a",
+            "parsed_records": 95,
+            "allocated_payload_bytes": 11384,
+            "required_record": {
+              "record": "0x63a4",
+              "count": 1,
+              "width": 4,
+              "stock_payload": "0x600f8e44",
+              "fixture_payload": "0x19c00a24",
+              "stock_bytes": "00000000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          }
+        ],
+        "runtime_reset": {
+          "module_label": "STB_EXTERNAL",
+          "object_status_initializer": "0x60146478",
+          "state_initializer": "0x602b2d5e",
+          "enclosing_excerpt": [
+            "0x602b27d5",
+            "0x602b27dc"
+          ],
+          "native_instructions": 953,
+          "state_byte_61869538": 0,
+          "state_halfword_618696fc": 0,
+          "fallback_parameter_record": "0x63a4",
+          "fallback_value": "0x0",
+          "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+        },
+        "empty_runtime_lists": {
+          "list_initializer": "0x60548ae2",
+          "status_reset": "0x6054915a",
+          "list_pointers": [
+            "0xa1c3d5ac",
+            "0xa1c3d5fc",
+            "0xa1c3d5d4",
+            "0xa1c3d5c0",
+            "0xa1c3d5e8"
+          ],
+          "status_address": "0xa1c4678c",
+          "status_bytes": 52,
+          "native_instructions": 278,
+          "scope": "Native empty software-list/status scenario; no actual card or filesystem state, catalog loading or persistent deletion."
+        },
+        "edit_controls": {
+          "control_initializer": "0x6029d4f8",
+          "contexts_initializer": "0x6029d745",
+          "native_instructions": 246,
+          "control_word": 1,
+          "contexts": 2,
+          "scope": "Native reset values only; neither full MCON startup nor transaction completion is asserted."
+        },
+        "caches": {
+          "entry": "0x602cb509",
+          "stop_before": "0x602cb5d4",
+          "native_instructions": 12966,
+          "cleared_pointer_counts": [
+            1028,
+            19,
+            23,
+            22,
+            120,
+            263
+          ],
+          "bank_pointers": [
+            "0x196002ec",
+            "0x19613520",
+            "0x19612508"
+          ],
+          "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+        }
+      },
+      "dependency_prefix_instructions": 189326,
+      "refresh_vector_instructions": 6555,
+      "total_edit_prefix_instructions": 249109,
+      "parameter_vector": [
+        {
+          "property": 8,
+          "value": 0
+        },
+        {
+          "property": 7,
+          "value": 0
+        },
+        {
+          "property": 59,
+          "value": 0
+        },
+        {
+          "property": 130,
+          "value": 0
+        },
+        {
+          "property": 131,
+          "value": 0
+        },
+        {
+          "property": 105,
+          "value": 1
+        },
+        {
+          "property": 967,
+          "value": 0
+        },
+        {
+          "property": 307,
+          "value": 0
+        },
+        {
+          "property": 362,
+          "value": 0
+        },
+        {
+          "property": 394,
+          "value": 0
+        },
+        {
+          "property": 395,
+          "value": 0
+        },
+        {
+          "property": 396,
+          "value": 0
+        },
+        {
+          "property": 424,
+          "value": 0
+        },
+        {
+          "property": 425,
+          "value": 0
+        },
+        {
+          "property": 593,
+          "value": 0
+        },
+        {
+          "property": 594,
+          "value": 0
+        },
+        {
+          "property": 666,
+          "value": 0
+        },
+        {
+          "property": 667,
+          "value": 0
+        },
+        {
+          "property": 397,
+          "value": 0
+        }
+      ],
+      "refresh_entry_reached": true,
+      "first_dispatch": {
+        "context": 0,
+        "channel": 2,
+        "property": 8,
+        "value": 0
+      },
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1615895359,
+        "map": 0,
+        "address": 2713880308,
+        "size": 2,
+        "access": "read"
+      },
+      "saved_and_active_banks_unchanged": true,
+      "modeled_services": 0,
+      "parameter_refresh_completed": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode_fixture": 3,
+      "compound_mode": [
+        5,
+        1
+      ],
+      "query_bit9_fixture": 0,
+      "initialization": {
+        "registries": [
+          {
+            "name": "callbacks",
+            "entries": 311,
+            "distinct_keys": 311,
+            "native_instructions": 10216
+          },
+          {
+            "name": "rules",
+            "entries": 221,
+            "distinct_keys": 221,
+            "native_instructions": 8606
+          }
+        ],
+        "domains": [
+          {
+            "domain": "parameters",
+            "source": "0x600b0758",
+            "source_binding_instruction": "0x60076195",
+            "parsed_records": 453,
+            "allocated_payload_bytes": 4964,
+            "required_record": {
+              "record": "0x7b62",
+              "count": 1,
+              "width": 2,
+              "stock_payload": "0x600b1774",
+              "fixture_payload": "0x19a00b4e",
+              "stock_bytes": "0000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          },
+          {
+            "domain": "store35",
+            "source": "0x600f8314",
+            "source_binding_instruction": "0x6007628a",
+            "parsed_records": 95,
+            "allocated_payload_bytes": 11384,
+            "required_record": {
+              "record": "0x63a4",
+              "count": 1,
+              "width": 4,
+              "stock_payload": "0x600f8e44",
+              "fixture_payload": "0x19c00a24",
+              "stock_bytes": "00000000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          }
+        ],
+        "runtime_reset": {
+          "module_label": "STB_EXTERNAL",
+          "object_status_initializer": "0x60146478",
+          "state_initializer": "0x602b2d5e",
+          "enclosing_excerpt": [
+            "0x602b27d5",
+            "0x602b27dc"
+          ],
+          "native_instructions": 953,
+          "state_byte_61869538": 0,
+          "state_halfword_618696fc": 0,
+          "fallback_parameter_record": "0x63a4",
+          "fallback_value": "0x0",
+          "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+        },
+        "empty_runtime_lists": {
+          "list_initializer": "0x60548ae2",
+          "status_reset": "0x6054915a",
+          "list_pointers": [
+            "0xa1c3d5ac",
+            "0xa1c3d5fc",
+            "0xa1c3d5d4",
+            "0xa1c3d5c0",
+            "0xa1c3d5e8"
+          ],
+          "status_address": "0xa1c4678c",
+          "status_bytes": 52,
+          "native_instructions": 278,
+          "scope": "Native empty software-list/status scenario; no actual card or filesystem state, catalog loading or persistent deletion."
+        },
+        "edit_controls": {
+          "control_initializer": "0x6029d4f8",
+          "contexts_initializer": "0x6029d745",
+          "native_instructions": 246,
+          "control_word": 1,
+          "contexts": 2,
+          "scope": "Native reset values only; neither full MCON startup nor transaction completion is asserted."
+        },
+        "caches": {
+          "entry": "0x602cb509",
+          "stop_before": "0x602cb5d4",
+          "native_instructions": 12966,
+          "cleared_pointer_counts": [
+            1028,
+            19,
+            23,
+            22,
+            120,
+            263
+          ],
+          "bank_pointers": [
+            "0x196002ec",
+            "0x19613520",
+            "0x19612508"
+          ],
+          "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+        }
+      },
+      "dependency_prefix_instructions": 189155,
+      "refresh_vector_instructions": 6838,
+      "total_edit_prefix_instructions": 249221,
+      "parameter_vector": [
+        {
+          "property": 8,
+          "value": 0
+        },
+        {
+          "property": 7,
+          "value": 0
+        },
+        {
+          "property": 59,
+          "value": 0
+        },
+        {
+          "property": 130,
+          "value": 0
+        },
+        {
+          "property": 131,
+          "value": 0
+        },
+        {
+          "property": 105,
+          "value": 1
+        },
+        {
+          "property": 967,
+          "value": 0
+        },
+        {
+          "property": 307,
+          "value": 0
+        },
+        {
+          "property": 362,
+          "value": 0
+        },
+        {
+          "property": 394,
+          "value": 0
+        },
+        {
+          "property": 395,
+          "value": 0
+        },
+        {
+          "property": 396,
+          "value": 0
+        },
+        {
+          "property": 424,
+          "value": 0
+        },
+        {
+          "property": 425,
+          "value": 0
+        },
+        {
+          "property": 593,
+          "value": 0
+        },
+        {
+          "property": 594,
+          "value": 0
+        },
+        {
+          "property": 666,
+          "value": 0
+        },
+        {
+          "property": 667,
+          "value": 0
+        },
+        {
+          "property": 397,
+          "value": 0
+        }
+      ],
+      "refresh_entry_reached": true,
+      "first_dispatch": {
+        "context": 0,
+        "channel": 2,
+        "property": 8,
+        "value": 0
+      },
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1615895359,
+        "map": 0,
+        "address": 2713880308,
+        "size": 2,
+        "access": "read"
+      },
+      "saved_and_active_banks_unchanged": true,
+      "modeled_services": 0,
+      "parameter_refresh_completed": false,
+      "transaction_completed": false
+    },
+    {
+      "public_mode_fixture": 3,
+      "compound_mode": [
+        5,
+        1
+      ],
+      "query_bit9_fixture": 1,
+      "initialization": {
+        "registries": [
+          {
+            "name": "callbacks",
+            "entries": 311,
+            "distinct_keys": 311,
+            "native_instructions": 10216
+          },
+          {
+            "name": "rules",
+            "entries": 221,
+            "distinct_keys": 221,
+            "native_instructions": 8606
+          }
+        ],
+        "domains": [
+          {
+            "domain": "parameters",
+            "source": "0x600b0758",
+            "source_binding_instruction": "0x60076195",
+            "parsed_records": 453,
+            "allocated_payload_bytes": 4964,
+            "required_record": {
+              "record": "0x7b62",
+              "count": 1,
+              "width": 2,
+              "stock_payload": "0x600b1774",
+              "fixture_payload": "0x19a00b4e",
+              "stock_bytes": "0000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          },
+          {
+            "domain": "store35",
+            "source": "0x600f8314",
+            "source_binding_instruction": "0x6007628a",
+            "parsed_records": 95,
+            "allocated_payload_bytes": 11384,
+            "required_record": {
+              "record": "0x63a4",
+              "count": 1,
+              "width": 4,
+              "stock_payload": "0x600f8e44",
+              "fixture_payload": "0x19c00a24",
+              "stock_bytes": "00000000"
+            },
+            "existing_descriptors_preserved": true,
+            "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+          }
+        ],
+        "runtime_reset": {
+          "module_label": "STB_EXTERNAL",
+          "object_status_initializer": "0x60146478",
+          "state_initializer": "0x602b2d5e",
+          "enclosing_excerpt": [
+            "0x602b27d5",
+            "0x602b27dc"
+          ],
+          "native_instructions": 953,
+          "state_byte_61869538": 0,
+          "state_halfword_618696fc": 0,
+          "fallback_parameter_record": "0x63a4",
+          "fallback_value": "0x0",
+          "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+        },
+        "empty_runtime_lists": {
+          "list_initializer": "0x60548ae2",
+          "status_reset": "0x6054915a",
+          "list_pointers": [
+            "0xa1c3d5ac",
+            "0xa1c3d5fc",
+            "0xa1c3d5d4",
+            "0xa1c3d5c0",
+            "0xa1c3d5e8"
+          ],
+          "status_address": "0xa1c4678c",
+          "status_bytes": 52,
+          "native_instructions": 278,
+          "scope": "Native empty software-list/status scenario; no actual card or filesystem state, catalog loading or persistent deletion."
+        },
+        "edit_controls": {
+          "control_initializer": "0x6029d4f8",
+          "contexts_initializer": "0x6029d745",
+          "native_instructions": 246,
+          "control_word": 1,
+          "contexts": 2,
+          "scope": "Native reset values only; neither full MCON startup nor transaction completion is asserted."
+        },
+        "caches": {
+          "entry": "0x602cb509",
+          "stop_before": "0x602cb5d4",
+          "native_instructions": 12966,
+          "cleared_pointer_counts": [
+            1028,
+            19,
+            23,
+            22,
+            120,
+            263
+          ],
+          "bank_pointers": [
+            "0x196002ec",
+            "0x19613520",
+            "0x19612508"
+          ],
+          "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+        }
+      },
+      "dependency_prefix_instructions": 189362,
+      "refresh_vector_instructions": 6838,
+      "total_edit_prefix_instructions": 249428,
+      "parameter_vector": [
+        {
+          "property": 8,
+          "value": 0
+        },
+        {
+          "property": 7,
+          "value": 0
+        },
+        {
+          "property": 59,
+          "value": 0
+        },
+        {
+          "property": 130,
+          "value": 0
+        },
+        {
+          "property": 131,
+          "value": 0
+        },
+        {
+          "property": 105,
+          "value": 1
+        },
+        {
+          "property": 967,
+          "value": 0
+        },
+        {
+          "property": 307,
+          "value": 0
+        },
+        {
+          "property": 362,
+          "value": 0
+        },
+        {
+          "property": 394,
+          "value": 0
+        },
+        {
+          "property": 395,
+          "value": 0
+        },
+        {
+          "property": 396,
+          "value": 0
+        },
+        {
+          "property": 424,
+          "value": 0
+        },
+        {
+          "property": 425,
+          "value": 0
+        },
+        {
+          "property": 593,
+          "value": 0
+        },
+        {
+          "property": 594,
+          "value": 0
+        },
+        {
+          "property": 666,
+          "value": 0
+        },
+        {
+          "property": 667,
+          "value": 0
+        },
+        {
+          "property": 397,
+          "value": 0
+        }
+      ],
+      "refresh_entry_reached": true,
+      "first_dispatch": {
+        "context": 0,
+        "channel": 2,
+        "property": 8,
+        "value": 0
+      },
+      "unqualified_read": {
+        "kind": 1,
+        "pc": 1615895359,
+        "map": 0,
+        "address": 2713880308,
+        "size": 2,
+        "access": "read"
+      },
+      "saved_and_active_banks_unchanged": true,
+      "modeled_services": 0,
+      "parameter_refresh_completed": false,
+      "transaction_completed": false
+    }
+  ],
+  "limits": [
+    "Exact stock defaults and native reset routines do not reproduce full boot or saved user settings.",
+    "Idle recursion, cache enable, query selector/flag and empty-list states remain explicit fixtures.",
+    "Cache initializer stops before command 3505; pending prefix frame is discarded before edit entry.",
+    "The 19-word source vector is prepared, but the first dispatch still stops on unqualified runtime state.",
+    "No completed refresh, GUI selection, new profile, persistence, ISP output or visual equivalence."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/edit_refresh.py": "8bc95c8c5f9c76b95776dfbaf00f3a6c8d661da9aa1ded073e06d748a42313a6",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/runtime_catalog.py": "b895eb361027ae7c6be70dc296b439ba1ae68632273c19ec709de5db8a2d9ac2",
+    "e120_lab/runtime_state.py": "274098f82a87d9ef60353be5071c8ebf3f33a39b8594122e834fcf030d9e2588",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/record_domains.py": "c2d20a810d1049d68175c1a4ca4fec8be7c9d1d5420180215681ff4b164cf28c",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd"
+  }
+}
