@@ -60,6 +60,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Nativer Reservierungs-Callback und Fehlerpfade der Kornvorbereitung](e120_lab/GRAIN-ALLOCATION-CLIENT.md)
 - [Native Quelltextur-Reservierung unter begrenzter Sperrannahme](e120_lab/GRAIN-NATIVE-RESERVATION.md)
 - [Native Freigabe, Zwei-Puffer-Isolation und Wiederverwendung](e120_lab/GRAIN-RESERVATION-LIFETIME.md)
+- [Native Quell-/Zielpuffer und Originaltextur bis zum Pixelauftrag](e120_lab/GRAIN-NATIVE-BUFFERS.md)
 - [Native Modusauswahl und Grenzen zusätzlicher Profilspeicher](e120_lab/SETTINGS-SCHEMA.md)
 - [Bank-Kopien, Record-Längen und geschützte Randbereiche](e120_lab/SETTINGS-BANKS.md)
 - [Native Settings-Prüfsumme und Typprüfung](e120_lab/evidence/settings-checksum.json)
@@ -94,7 +95,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-reservation-lifetime.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-native-buffers.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
