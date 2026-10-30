@@ -1,0 +1,667 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "final_stage_callback": "0x6048c4f4",
+  "callback_cases": [
+    {
+      "variant": 1,
+      "kind": 0,
+      "format": "0x304",
+      "native_instructions": 9,
+      "before_stage": "0x100",
+      "after_stage": "0x100",
+      "only_stage_word_changed": false,
+      "terminal_callback_slot_empty": true
+    },
+    {
+      "variant": 1,
+      "kind": 3,
+      "format": "0x304",
+      "native_instructions": 22,
+      "before_stage": "0x100",
+      "after_stage": "0x101",
+      "only_stage_word_changed": true,
+      "terminal_callback_slot_empty": true
+    },
+    {
+      "variant": 2,
+      "kind": 0,
+      "format": "0x304",
+      "native_instructions": 9,
+      "before_stage": "0x100",
+      "after_stage": "0x100",
+      "only_stage_word_changed": false,
+      "terminal_callback_slot_empty": true
+    },
+    {
+      "variant": 2,
+      "kind": 3,
+      "format": "0x304",
+      "native_instructions": 22,
+      "before_stage": "0x100",
+      "after_stage": "0x101",
+      "only_stage_word_changed": true,
+      "terminal_callback_slot_empty": true
+    }
+  ],
+  "selector_cases": [
+    {
+      "variant": 1,
+      "stage": "0x0",
+      "request_halfword_576": 0,
+      "curve": "0x0"
+    },
+    {
+      "variant": 1,
+      "stage": "0x0",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    },
+    {
+      "variant": 1,
+      "stage": "0x100",
+      "request_halfword_576": 0,
+      "curve": "0x0"
+    },
+    {
+      "variant": 1,
+      "stage": "0x100",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    },
+    {
+      "variant": 1,
+      "stage": "0x101",
+      "request_halfword_576": 0,
+      "curve": "0x605e1f4e"
+    },
+    {
+      "variant": 1,
+      "stage": "0x101",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    },
+    {
+      "variant": 2,
+      "stage": "0x0",
+      "request_halfword_576": 0,
+      "curve": "0x0"
+    },
+    {
+      "variant": 2,
+      "stage": "0x0",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    },
+    {
+      "variant": 2,
+      "stage": "0x100",
+      "request_halfword_576": 0,
+      "curve": "0x0"
+    },
+    {
+      "variant": 2,
+      "stage": "0x100",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    },
+    {
+      "variant": 2,
+      "stage": "0x101",
+      "request_halfword_576": 0,
+      "curve": "0x605e2f4e"
+    },
+    {
+      "variant": 2,
+      "stage": "0x101",
+      "request_halfword_576": 257,
+      "curve": "0x605e4d4e"
+    }
+  ],
+  "configuration_pairs": [
+    {
+      "format": "0x300",
+      "initial_fill": 0,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 410,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "5b47780d90bc84a865c72433105c3b726ee8ec3a672517aae78c4c2ea8ccc670"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 423,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "f313794ed10554dbf34dc7c351f346f1f151be5fb4c008e4a98c8bbd7576c791"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x300",
+      "initial_fill": 0,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 403,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "755a648b6c4133230c530bcada9f1a1b9673268bbe167454eebe55d87861db8b"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 414,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "755a648b6c4133230c530bcada9f1a1b9673268bbe167454eebe55d87861db8b"
+        }
+      ],
+      "changed_configuration_offsets": []
+    },
+    {
+      "format": "0x300",
+      "initial_fill": 165,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 410,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "c985da606878d1e538a62a61490bddf224c87b35b30c1f00850a01668acc73d9"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 423,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "a9ccc31a09375a559ee21bfa5ce8541b33aebc04ab9001433e61c85f06f400e5"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x300",
+      "initial_fill": 165,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 403,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "854cb55a4e52247265109f177a108de0af3cd3647861aacf61c7bc616acfc76a"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x300",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 414,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "854cb55a4e52247265109f177a108de0af3cd3647861aacf61c7bc616acfc76a"
+        }
+      ],
+      "changed_configuration_offsets": []
+    },
+    {
+      "format": "0x304",
+      "initial_fill": 0,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 174,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "056fb5765808d28293fc213bdf21f322b25571ae5e2936cf698ccbf02825d203"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 176,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "f6f0e70570334bb282d95c3da82cb122c0d3222215acdfcbe90300e0befebf63"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x304",
+      "initial_fill": 0,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 167,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "d8501c3c0ccdbafae0b24594206f8daf8f3827ab4364c28de5dcd9d5bed74753"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 167,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "d8501c3c0ccdbafae0b24594206f8daf8f3827ab4364c28de5dcd9d5bed74753"
+        }
+      ],
+      "changed_configuration_offsets": []
+    },
+    {
+      "format": "0x304",
+      "initial_fill": 165,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 174,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "492660e919c19df3b928db66c41af71e20e60dc50733b928bf21050d927f0fda"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 176,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "3122476f13217ce96da1dc3f8bc93cc64a6b9b37211b1b3abe9c7999dd7bca96"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x304",
+      "initial_fill": 165,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 167,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "e2a9b2de2df739a4ed42e5e0612117c6cef9116d79831a716b07996a737ef6d8"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x304",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 167,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "e2a9b2de2df739a4ed42e5e0612117c6cef9116d79831a716b07996a737ef6d8"
+        }
+      ],
+      "changed_configuration_offsets": []
+    },
+    {
+      "format": "0x400",
+      "initial_fill": 0,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 403,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "16426ea32305d6e7fc83c1f6930ead9dd7162a6accc8d9076813ef6a06afe432"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 416,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "0f8f01d001d66faf9d93c3e9aee7fcc592f8c43424c18e0dd22cb63bd2afa4d3"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x400",
+      "initial_fill": 0,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 396,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "081fcd0eaa3a7a86e1a42d0975b4f8d38c29641a0cdd55597e1ee9c609862b75"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 407,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "081fcd0eaa3a7a86e1a42d0975b4f8d38c29641a0cdd55597e1ee9c609862b75"
+        }
+      ],
+      "changed_configuration_offsets": []
+    },
+    {
+      "format": "0x400",
+      "initial_fill": 165,
+      "request_halfword_576": 0,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 403,
+          "curve": "0x605e1f4e",
+          "configuration_sha256": "db976852e49660404bae355cba7076a2a0a5df2bf2e304e9dcb2f01ac11303aa"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 416,
+          "curve": "0x605e2f4e",
+          "configuration_sha256": "72df8587778c28424af475d8b53bb74e4ceb46fe9287a2f4935f57cd93a2868b"
+        }
+      ],
+      "changed_configuration_offsets": [
+        5181
+      ]
+    },
+    {
+      "format": "0x400",
+      "initial_fill": 165,
+      "request_halfword_576": 257,
+      "variants": [
+        {
+          "variant": 1,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 396,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "6199aba6b408feba2709e9b481aad4ec2149f31a4572285e24f7573590047edd"
+        },
+        {
+          "variant": 2,
+          "callback": {
+            "kind": 3,
+            "format": "0x400",
+            "native_instructions": 22,
+            "before_stage": "0x100",
+            "after_stage": "0x101",
+            "only_stage_word_changed": true,
+            "terminal_callback_slot_empty": true
+          },
+          "native_config_instructions": 407,
+          "curve": "0x605e4d4e",
+          "configuration_sha256": "6199aba6b408feba2709e9b481aad4ec2149f31a4572285e24f7573590047edd"
+        }
+      ],
+      "changed_configuration_offsets": []
+    }
+  ],
+  "tone_tables": {
+    "0x605e1f4e": {
+      "bytes": 512,
+      "sha256": "82287d41096679c01014b4122cd04546995fa75a5c28976f93012b2394002b20",
+      "minimum": 0,
+      "maximum": 1023,
+      "monotonic": true,
+      "samples": {
+        "0": 0,
+        "16": 0,
+        "32": 0,
+        "64": 22,
+        "128": 429,
+        "192": 965,
+        "224": 1008,
+        "255": 1023
+      }
+    },
+    "0x605e2f4e": {
+      "bytes": 512,
+      "sha256": "88653c87b38e8d41035c3a5693992a1acbf65bf20e299fddb4dcdebe6b9b1cd5",
+      "minimum": 0,
+      "maximum": 1023,
+      "monotonic": true,
+      "samples": {
+        "0": 0,
+        "16": 0,
+        "32": 0,
+        "64": 60,
+        "128": 446,
+        "192": 870,
+        "224": 974,
+        "255": 1023
+      }
+    },
+    "0x605e4d4e": {
+      "bytes": 512,
+      "sha256": "d979b38706b7c2884affdf26270bc8809324a37fbf93bca9ec7ebeee4bac3e00",
+      "minimum": 0,
+      "maximum": 1023,
+      "monotonic": true,
+      "samples": {
+        "0": 0,
+        "16": 0,
+        "32": 0,
+        "64": 0,
+        "128": 0,
+        "192": 0,
+        "224": 0,
+        "255": 1023
+      }
+    }
+  },
+  "variant_table_different_samples": 220,
+  "grain_mixer_stage100_equal": true,
+  "independent_grain_strength_or_size_proved": false,
+  "decision": "Variant I/II selection changes a final-stage tone table in the reviewed route; it is not qualified as an isolated grain-strength/size control.",
+  "limits": [
+    "Complete final callback uses an explicit empty continuation slot; preceding image jobs and completion are not executed.",
+    "Kind-3 descriptors/formats and override halfword are controlled fixtures, not proved camera route eligibility.",
+    "Configuration comparison covers these inputs, not every ART parameter combination or other stages.",
+    "Raw table samples are not a rendered photograph or proof of perceptual contrast/grain intensity.",
+    "Equal mixer blocks plus different tone tables do not prove the entire I/II pipeline differs only by tone.",
+    "No patch, added profile, grain strength/size calibration, camera access or firmware export."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_variants.py": "200e467a55f690e3ae5cdd878f059f264f639b402421fcf52315806f9861b558",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

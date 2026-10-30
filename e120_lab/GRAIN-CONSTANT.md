@@ -34,3 +34,7 @@ python3 -m e120_lab.grain_constant \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/grain-constant-new.json
 ```
+
+Die [anschließende Variantenprobe](GRAIN-VARIANTS.md) findet in der späteren
+Kind-3-Stufe `0x0101` unterschiedliche Tonkurven für I/II. Der Variantenwechsel
+ist deshalb ebenfalls nicht als unabhängiger Kornstärke-/Größenregler belegt.

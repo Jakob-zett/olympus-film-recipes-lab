@@ -202,3 +202,8 @@ vollständig aus und prüft alte gegenüber nachträglich geänderten Modus-/WB-
 Werten samt 19-Werte-Vektoren. Die Kopiergrenzen, ein ausgelassener Bereich
 und die Gegenrichtung der LIVE-Wiederherstellung sind belegt. Der umschließende
 Übergang, Atomizität und der tatsächliche Aufnahmezeitpunkt bleiben offen.
+
+Der [Grainy-Film-Variantenvergleich](GRAIN-VARIANTS.md) belegt unterschiedliche
+Tonkurven in Stufe `0x0101`, während der geprüfte Kornmischer in Stufe `0x0100`
+gleich bleibt. I/II ist daher kein nachgewiesener isolierter Kornstärke-/
+Größenregler; tatsächliche Pixelmischung und Skalierung bleiben offen.

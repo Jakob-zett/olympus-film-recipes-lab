@@ -51,6 +51,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Weißabgleich: Quellparameter und berechnete Gains](e120_lab/WB-TRANSPORT.md)
 - [75 native WB-Shift-Fälle bis zum Bildauftrag](e120_lab/evidence/wb-shift.json)
 - [Prüfung einer geteilten Körnungs-Mischer-Konstante](e120_lab/GRAIN-CONSTANT.md)
+- [Grainy-Film-Varianten und unterschiedliche Schluss-Tonkurven](e120_lab/GRAIN-VARIANTS.md)
 - [Native Modusauswahl und Grenzen zusätzlicher Profilspeicher](e120_lab/SETTINGS-SCHEMA.md)
 - [Bank-Kopien, Record-Längen und geschützte Randbereiche](e120_lab/SETTINGS-BANKS.md)
 - [Native Settings-Prüfsumme und Typprüfung](e120_lab/evidence/settings-checksum.json)
@@ -85,7 +86,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-staged-settings.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-variants.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
