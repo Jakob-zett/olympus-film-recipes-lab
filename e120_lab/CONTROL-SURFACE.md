@@ -178,3 +178,9 @@ Wiederherstellung beim Moduswechsel. Sie belegt für bestehende Modi getrennte
 Quellen; direkte Änderungen gemeinsamer Ausgabewerte werden beim nächsten
 Wechsel aus diesen Quellen ersetzt. Zusätzliche Profilplätze entstehen dadurch
 nicht.
+
+Die [Settings-zu-Request-Probe](SETTINGS-REQUEST.md) verbindet bestehende
+Modusquellen mit Schärfe (Property 7), Kontrast (8) und Sättigung (59) bis zu
+den nativen Request-Bytes 1058, 1059 und 1061. Die Verbindung nutzt geprüfte
+Producer-/Consumer-Ausschnitte mit expliziten Objekt-/Stack-Fixtures; ein
+vollständiger Aufnahme-Snapshot und andere Überschreibpfade bleiben offen.

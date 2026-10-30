@@ -64,6 +64,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Diagnoseschalter und Parameterübergabe bis zur Betriebssystemgrenze](e120_lab/EDIT-TRACE.md)
 - [Rücklauf des Modus-Setters unter begrenzter Sperrannahme](e120_lab/EDIT-ROUNDTRIP.md)
 - [Getrennte Parameterquellen, aktive/inaktive Edits und Wiederherstellung](e120_lab/MODE-PARAMETERS.md)
+- [Modusparameter über Metadaten bis zum nativen Bildauftrag](e120_lab/SETTINGS-REQUEST.md)
 - [Bedienung und Reproduktion](e120_lab/README.md)
 - [Aktuelle Paketvorbereitung](e120_lab/DELIVERY.md)
 - [Hinweise zum Review-Paket](e120_lab/REVIEW-PACKAGE.md)
@@ -81,7 +82,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-mode-parameters.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-settings-request.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 
