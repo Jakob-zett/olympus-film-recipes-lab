@@ -32,6 +32,11 @@ reproduzierbare Farbparameterwirkung. Der gespeicherte T-Block stimmt vollständ
 mit einem Block der geprüften Firmware 1.4 überein. Interner Rendererpfad,
 Kameragleichheit und Fuji-Abstimmung bleiben gesondert zu belegen.
 
+**Fuji-Zielreferenzen:** [Offizielle Farb-LUTs und echte Kornvergleiche](e120_lab/FUJI-REFERENCES.md)
+sind lokal geprüft. Jakob-zett priorisiert einen sehr ähnlichen, überzeugenden Look;
+identische Fuji-Pixel oder sämtliche interne Fuji-Algorithmen sind nicht nötig.
+Die Referenzen ersetzen noch keine passende Olympus-Eingangsaufbereitung.
+
 **Früherer technischer Kandidat:** Ein vorhandener Lightness-Koeffizient in Record 2 wird
 von −64 auf −39 geändert. Vollständige Farbkonfiguration, Koeffizienten-/LUT-
 Uploads, alle 56 Selector-Schlüssel und die native Update-Annahme sind in der
@@ -115,7 +120,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-daylight-orf.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-fuji-references.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

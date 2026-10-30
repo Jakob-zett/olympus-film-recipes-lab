@@ -17,6 +17,12 @@ Bildwirkung und Machbarkeit haben Vorrang vor der bloßen Vollständigkeit
 einer Reglerliste. Alle Grenzen zwischen Transport, Pixelwirkung und visueller
 Ähnlichkeit bleiben kenntlich.
 
+**Weitere Präzisierung am 30.10.:** Sehr nah am Look genügt; eine 1:1-
+Reproduktion ist ausdrücklich nicht erforderlich. Die verfügbaren
+[Fuji-Referenzen](FUJI-REFERENCES.md) sollen die sichtbare Abstimmung unterstützen.
+Eine abweichende, aber überzeugende Olympus-Kornstruktur ist möglich. Das
+erlaubt keine unbelegten Aussagen über direkt auf der Kamera verfügbare Regler.
+
 ## Was „Zugriff auf die Parameter“ hier bedeutet
 
 Ein lesbares Wort im Firmwareabbild ist noch kein nutzbarer Profilregler.
