@@ -243,3 +243,8 @@ Quelltextur-Größe unverändert bis zum tatsächlichen Speicher-Backend durch.
 Registrierung und fehlende/inaktive Callback-Metadaten sind geprüft. Die
 Reservierung selbst stoppt noch vor der Exklusion und ist nicht als erfolgreich
 modelliert.
+
+Die [erste native Korn-Quellreservierung](GRAIN-NATIVE-RESERVATION.md)
+liefert unter enger Exklusionsannahme ihren Zeiger selbst. Nur nativ gewählte
+Headerbereiche werden bereitgestellt; Pixel bleiben ungemappt. Zielreservierung,
+Freigabe, Wiederverwendung und echte Nebenläufigkeit sind noch offen.

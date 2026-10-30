@@ -113,3 +113,7 @@ Fünf Registrierungsfälle, sechs native Allokationsgrenzen und vier Gegenproben
 sind im Bericht mit Quell-/Emulator-Hashes festgehalten. Die
 [allgemeinen Offline-Tests](evidence/checks-grain-allocation-client.json) stehen
 separat.
+
+Die [nachfolgende Reservierungsprobe](GRAIN-NATIVE-RESERVATION.md) modelliert
+nur die geprüfte Exklusionsmechanik und lässt Pool-/Header-/Adresswahl nativ
+laufen. Der hier beschriebene strengere Stopp vor der Exklusion bleibt erhalten.
