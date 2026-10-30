@@ -52,6 +52,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [75 native WB-Shift-Fälle bis zum Bildauftrag](e120_lab/evidence/wb-shift.json)
 - [Prüfung einer geteilten Körnungs-Mischer-Konstante](e120_lab/GRAIN-CONSTANT.md)
 - [Begrenzte Koeffizientenvariation im Emulator](e120_lab/GRAIN-ISOLATED.md)
+- [18-Byte-Eingriff mit identischem Rücksprungzustand](e120_lab/GRAIN-DETOUR.md)
 - [Grainy-Film-Varianten und unterschiedliche Schluss-Tonkurven](e120_lab/GRAIN-VARIANTS.md)
 - [Korntextur-Cache, Schlüssel, Größenwahl und Referenzlebensdauer](e120_lab/GRAIN-CACHE.md)
 - [Native Modusauswahl und Grenzen zusätzlicher Profilspeicher](e120_lab/SETTINGS-SCHEMA.md)
@@ -88,7 +89,7 @@ Programmierung und unabhängige Wiederherstellung sind nicht kameraseitig geprü
 - [Extrahierte E120-Quellenbelege](e120_lab/evidence/catalog/report.json)
 - [Ausgeführter Lightness-PoC](e120_lab/evidence/lightness/report.json)
 - [Ausgeführter Hue-PoC](e120_lab/evidence/hue/report.json)
-- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-isolated.json)
+- [Aktuelles Testprotokoll](e120_lab/evidence/checks-grain-detour.json)
 - [Qualifikation des Emulators](e120_lab/evidence/engine-qualification.json)
 - [Testprotokoll der ersten synthetischen Etappe](e120_lab/evidence/checks.json)
 

@@ -219,3 +219,9 @@ der Mischerwörter 68/112/152 auf Selektor 1. Andere geprüfte Pfade und
 wiederverwendete Puffer bleiben korrekt; der verlegte Hilfsaufruf verändert
 den MDR-Rücksprungwert wie dokumentiert. Kameracodeplatz, Profilbindung und
 Kornstärke-/Pixelbedeutung sind damit nicht qualifiziert.
+
+Die [18-Byte-Weiterentwicklung](GRAIN-DETOUR.md) belässt den ursprünglichen
+Hilfsaufruf und erreicht in den geprüften Fällen vollständige Registergleichheit
+einschließlich MDR. Builder und Writer sind zusätzlich ohne Register-Reset
+zwischen den Aufrufen zusammengesetzt geprüft. Kameraplatzierung, Kornstärke-
+Semantik und Profilintegration bleiben offen.

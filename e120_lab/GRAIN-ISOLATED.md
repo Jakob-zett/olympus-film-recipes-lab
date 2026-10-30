@@ -1,5 +1,9 @@
 # E120: begrenzte Mischer-Koeffizientenvariation im Emulator
 
+Die [neuere 18-Byte-Variante](GRAIN-DETOUR.md) belässt den Hilfsaufruf an
+seiner Originaladresse und prüft vollständige Registergleichheit einschließlich
+MDR. Dieser Bericht dokumentiert weiterhin den früheren 34-Byte-Versuch.
+
 [Implementierung](grain_isolated.py), [Prüfbericht](evidence/grain-isolated.json).
 
 Ein 34-Byte-Code-Block verändert jetzt ausschließlich im geprüften
