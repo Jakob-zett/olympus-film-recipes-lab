@@ -184,3 +184,9 @@ Modusquellen mit Schärfe (Property 7), Kontrast (8) und Sättigung (59) bis zu
 den nativen Request-Bytes 1058, 1059 und 1061. Die Verbindung nutzt geprüfte
 Producer-/Consumer-Ausschnitte mit expliziten Objekt-/Stack-Fixtures; ein
 vollständiger Aufnahme-Snapshot und andere Überschreibpfade bleiben offen.
+
+Die [Tonwert-/NR-/Mono-Anbindung](SETTINGS-TONE-MONO.md) verbindet weitere
+öffentliche Edits mit Current-Records, Metadaten und Request-Feldern. Zwei
+Consumer-Wege behandeln das Tonwertflag und Mono-Parameter unterschiedlich;
+die Befunde gelten deshalb pfadbezogen. Die vollständige Pfadauswahl ist
+noch nicht qualifiziert.

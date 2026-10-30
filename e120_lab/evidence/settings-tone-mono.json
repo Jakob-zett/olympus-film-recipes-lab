@@ -1,0 +1,1813 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "scenarios": [
+    {
+      "query_bit9_fixture": 0,
+      "metadata_initial_fill": 165,
+      "cases": [
+        {
+          "public_inputs": {
+            "tone": 0,
+            "noise_filter": -2,
+            "mono_filter": 0,
+            "mono_tint": 4
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 0,
+              "return_d0": 316,
+              "native_instructions": 64142,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 4294967294,
+              "return_d0": 143,
+              "native_instructions": 2526,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 0,
+              "return_d0": 128,
+              "native_instructions": 60289,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 4,
+              "return_d0": 129,
+              "native_instructions": 60331,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            4294967295,
+            0,
+            4294967294,
+            0,
+            4
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                0
+              ],
+              "request_sha256": "4da317543b6166738e12958e9ef9a65d28c27c13f641f370fb5797a986c85612",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                4
+              ],
+              "request_sha256": "0c0857fbb378ee62db3d046d5d1964821d15b2e22c6bf794bdde51282ab0f936",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                0
+              ],
+              "request_sha256": "4da317543b6166738e12958e9ef9a65d28c27c13f641f370fb5797a986c85612",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 1,
+            "noise_filter": -1,
+            "mono_filter": 1,
+            "mono_tint": 3
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 1,
+              "return_d0": 316,
+              "native_instructions": 64094,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 4294967295,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 1,
+              "return_d0": 128,
+              "native_instructions": 61657,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 3,
+              "return_d0": 129,
+              "native_instructions": 61699,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            0,
+            0,
+            4294967295,
+            1,
+            3
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                0,
+                255,
+                0,
+                0
+              ],
+              "request_sha256": "8bdd14c0513b0cd5e24eb37bcc9433d2708e2bb181399bc69c6d7bed6b5569b3",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                0,
+                255,
+                1,
+                3
+              ],
+              "request_sha256": "632878663241c07cd370e2c311669059300b22d0e614ae0ab65f1833786974e2",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                0,
+                255,
+                0,
+                0
+              ],
+              "request_sha256": "8bdd14c0513b0cd5e24eb37bcc9433d2708e2bb181399bc69c6d7bed6b5569b3",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 2,
+            "noise_filter": 0,
+            "mono_filter": 2,
+            "mono_tint": 2
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 2,
+              "return_d0": 316,
+              "native_instructions": 64802,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 0,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 2,
+              "return_d0": 128,
+              "native_instructions": 61645,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 2,
+              "return_d0": 129,
+              "native_instructions": 61687,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "request_sha256": "0d2d19af4304f448c6c02111e387af4efc2ddf1db4782c23f24381d00c8c4fc8",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                1,
+                0,
+                2,
+                2
+              ],
+              "request_sha256": "c2b373392974062135b7a642b47988fad9070d42a79d8c190b19159a1f7b94ba",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "request_sha256": "0d2d19af4304f448c6c02111e387af4efc2ddf1db4782c23f24381d00c8c4fc8",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 3,
+            "noise_filter": 1,
+            "mono_filter": 4,
+            "mono_tint": 1
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 3,
+              "return_d0": 316,
+              "native_instructions": 64678,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 1,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 4,
+              "return_d0": 128,
+              "native_instructions": 61493,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 1,
+              "return_d0": 129,
+              "native_instructions": 61535,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            0,
+            1,
+            1,
+            4,
+            1
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 20,
+              "packed_control_bytes": [
+                2,
+                1,
+                0,
+                0
+              ],
+              "request_sha256": "8d268ed515c759225082cf3e1a17f5cd659bb22d35d70b3172684c44fc88aab4",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                0,
+                1,
+                4,
+                1
+              ],
+              "request_sha256": "1a48b8505dfa74b996d93af73679db76b3e955854683cd429d06473a803bb062",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "request_sha256": "e1d7377aee7bf41966e21a6a3a8643e5d7dbc8bb0545cee90f3d53e104c7658a",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        }
+      ],
+      "mode_switches": [
+        {
+          "edit": {
+            "property": 111,
+            "requested_public": 1,
+            "return_d0": 111,
+            "native_instructions": 220191,
+            "model_events": [
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              }
+            ]
+          },
+          "current_u32": [
+            4294967295,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edit": {
+            "property": 111,
+            "requested_public": 3,
+            "return_d0": 111,
+            "native_instructions": 220299,
+            "model_events": [
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              }
+            ]
+          },
+          "current_u32": [
+            0,
+            1,
+            1,
+            4,
+            1
+          ]
+        }
+      ],
+      "saved_and_active_banks_unchanged": true
+    },
+    {
+      "query_bit9_fixture": 1,
+      "metadata_initial_fill": 90,
+      "cases": [
+        {
+          "public_inputs": {
+            "tone": 0,
+            "noise_filter": -2,
+            "mono_filter": 0,
+            "mono_tint": 4
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 0,
+              "return_d0": 316,
+              "native_instructions": 64142,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 4294967294,
+              "return_d0": 143,
+              "native_instructions": 2526,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 0,
+              "return_d0": 128,
+              "native_instructions": 60289,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 4,
+              "return_d0": 129,
+              "native_instructions": 60331,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            4294967295,
+            0,
+            4294967294,
+            0,
+            4
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                0
+              ],
+              "request_sha256": "4da317543b6166738e12958e9ef9a65d28c27c13f641f370fb5797a986c85612",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                4
+              ],
+              "request_sha256": "0c0857fbb378ee62db3d046d5d1964821d15b2e22c6bf794bdde51282ab0f936",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                255,
+                254,
+                0,
+                0
+              ],
+              "request_sha256": "4da317543b6166738e12958e9ef9a65d28c27c13f641f370fb5797a986c85612",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 1,
+            "noise_filter": -1,
+            "mono_filter": 1,
+            "mono_tint": 3
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 1,
+              "return_d0": 316,
+              "native_instructions": 64094,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 4294967295,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 1,
+              "return_d0": 128,
+              "native_instructions": 61657,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 3,
+              "return_d0": 129,
+              "native_instructions": 61699,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            0,
+            0,
+            4294967295,
+            1,
+            3
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                0,
+                255,
+                0,
+                0
+              ],
+              "request_sha256": "8bdd14c0513b0cd5e24eb37bcc9433d2708e2bb181399bc69c6d7bed6b5569b3",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                0,
+                255,
+                1,
+                3
+              ],
+              "request_sha256": "632878663241c07cd370e2c311669059300b22d0e614ae0ab65f1833786974e2",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                0,
+                255,
+                0,
+                0
+              ],
+              "request_sha256": "8bdd14c0513b0cd5e24eb37bcc9433d2708e2bb181399bc69c6d7bed6b5569b3",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 2,
+            "noise_filter": 0,
+            "mono_filter": 2,
+            "mono_tint": 2
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 2,
+              "return_d0": 316,
+              "native_instructions": 64802,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 0,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 2,
+              "return_d0": 128,
+              "native_instructions": 61645,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 2,
+              "return_d0": 129,
+              "native_instructions": 61687,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 21,
+              "packed_control_bytes": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "request_sha256": "0d2d19af4304f448c6c02111e387af4efc2ddf1db4782c23f24381d00c8c4fc8",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                1,
+                0,
+                2,
+                2
+              ],
+              "request_sha256": "c2b373392974062135b7a642b47988fad9070d42a79d8c190b19159a1f7b94ba",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "request_sha256": "0d2d19af4304f448c6c02111e387af4efc2ddf1db4782c23f24381d00c8c4fc8",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        },
+        {
+          "public_inputs": {
+            "tone": 3,
+            "noise_filter": 1,
+            "mono_filter": 4,
+            "mono_tint": 1
+          },
+          "public_edits": [
+            {
+              "property": 316,
+              "requested_public": 3,
+              "return_d0": 316,
+              "native_instructions": 64678,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 143,
+              "requested_public": 1,
+              "return_d0": 143,
+              "native_instructions": 2491,
+              "model_events": []
+            },
+            {
+              "property": 128,
+              "requested_public": 4,
+              "return_d0": 128,
+              "native_instructions": 61493,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            },
+            {
+              "property": 129,
+              "requested_public": 1,
+              "return_d0": 129,
+              "native_instructions": 61535,
+              "model_events": [
+                {
+                  "entry": "0x60069606",
+                  "caller_return": "0x604fa161",
+                  "semaphore": 100,
+                  "operation": "wait",
+                  "modeled_result": 0
+                },
+                {
+                  "entry": "0x600696f9",
+                  "caller_return": "0x604fa201",
+                  "semaphore": 100,
+                  "operation": "release",
+                  "modeled_result": 0
+                }
+              ]
+            }
+          ],
+          "current_u32": [
+            0,
+            1,
+            1,
+            4,
+            1
+          ],
+          "capture": {
+            "native_instructions": 299,
+            "only_declared_metadata_fields_written": true
+          },
+          "routes": [
+            {
+              "route": "flag_aware_clear_mono",
+              "excerpts": [
+                [
+                  "0x604e3151",
+                  "0x604e316f"
+                ],
+                [
+                  "0x604e317d",
+                  "0x604e318c"
+                ],
+                [
+                  "0x604e319a",
+                  "0x604e31a7"
+                ]
+              ],
+              "native_consumer_instructions": 20,
+              "packed_control_bytes": [
+                2,
+                1,
+                0,
+                0
+              ],
+              "request_sha256": "8d268ed515c759225082cf3e1a17f5cd659bb22d35d70b3172684c44fc88aab4",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_copy_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 82,
+              "packed_control_bytes": [
+                0,
+                1,
+                4,
+                1
+              ],
+              "request_sha256": "1a48b8505dfa74b996d93af73679db76b3e955854683cd429d06473a803bb062",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 0,
+                "kind": 0,
+                "subkind": 0
+              }
+            },
+            {
+              "route": "direct_suppress_mono",
+              "excerpts": [
+                [
+                  "0x604f15de",
+                  "0x604f15ea"
+                ],
+                [
+                  "0x604f15f6",
+                  "0x604f1602"
+                ],
+                [
+                  "0x604f160e",
+                  "0x604f1698"
+                ]
+              ],
+              "native_consumer_instructions": 73,
+              "packed_control_bytes": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "request_sha256": "e1d7377aee7bf41966e21a6a3a8643e5d7dbc8bb0545cee90f3d53e104c7658a",
+              "metadata_unchanged": true,
+              "only_four_job_bytes_written": true,
+              "classifier_fixture": {
+                "format": 4099,
+                "kind": 9,
+                "subkind": 1
+              }
+            }
+          ]
+        }
+      ],
+      "mode_switches": [
+        {
+          "edit": {
+            "property": 111,
+            "requested_public": 1,
+            "return_d0": 111,
+            "native_instructions": 220380,
+            "model_events": [
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              }
+            ]
+          },
+          "current_u32": [
+            4294967295,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edit": {
+            "property": 111,
+            "requested_public": 3,
+            "return_d0": 111,
+            "native_instructions": 220488,
+            "model_events": [
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x60069606",
+                "caller_return": "0x604fa161",
+                "semaphore": 100,
+                "operation": "wait",
+                "modeled_result": 0
+              },
+              {
+                "entry": "0x600696f9",
+                "caller_return": "0x604fa201",
+                "semaphore": 100,
+                "operation": "release",
+                "modeled_result": 0
+              }
+            ]
+          },
+          "current_u32": [
+            0,
+            1,
+            1,
+            4,
+            1
+          ]
+        }
+      ],
+      "saved_and_active_banks_unchanged": true
+    }
+  ],
+  "source_properties": {
+    "mono_tone": 316,
+    "color_mode1_tone": 313,
+    "mono_filter": 128,
+    "mono_tint": 129,
+    "noise_filter": 143
+  },
+  "current_properties": [
+    105,
+    159,
+    143,
+    130,
+    131
+  ],
+  "current_records": [
+    "0x8eb9",
+    "0x9961",
+    "0x9719",
+    "0x9651",
+    "0x9661"
+  ],
+  "producer_excerpts": [
+    [
+      "0x60237196",
+      "0x602371c2"
+    ],
+    [
+      "0x602371f0",
+      "0x60237206"
+    ],
+    [
+      "0x602372f8",
+      "0x60237324"
+    ]
+  ],
+  "request_offsets": [
+    1060,
+    1062,
+    1065,
+    1066
+  ],
+  "limits": [
+    "Routes are distinct original excerpts; the enclosing callers and route eligibility are not executed.",
+    "The raw-mode-5 job, metadata mode byte and object-classifier fields are explicit independent fixtures.",
+    "A raw tone plus flag is not interpreted as a universal GUI name or universal processing behavior.",
+    "Four joint input combinations per query bit; not a full Cartesian interaction matrix.",
+    "Uncontended semaphore modeling remains; native scheduling, capture ownership and pixel behavior are unproven.",
+    "Other modes, WB, full snapshots, persistent storage and three new profiles remain outside this probe."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/settings_tone_mono.py": "b55f2b6353132f2bc548f4b415753c21e5ad58a6132f00bee250a023b6a533ae",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/settings_request.py": "15097d06d3d5f06c526dc89a5dd7a463b7b71f5126f0522f37a5994391cd8cd1",
+    "e120_lab/mode_parameters.py": "c085d19f72e2cec6a459d40cfadd039cdaa78339a24b5dc8db2aaa663c2a4a2f",
+    "e120_lab/rec_mem_lock.py": "667359649f6230772ebd8bcf561ab93a3379484d13a0b1d3ec16eeb1cb4ac7ba",
+    "e120_lab/edit_refresh.py": "8bc95c8c5f9c76b95776dfbaf00f3a6c8d661da9aa1ded073e06d748a42313a6",
+    "e120_lab/trace_control.py": "38b83a8d47175f0f0fab854712aa0101f8e3daf935dfcc69796ddd54926d2b18",
+    "e120_lab/runtime_catalog.py": "b895eb361027ae7c6be70dc296b439ba1ae68632273c19ec709de5db8a2d9ac2",
+    "e120_lab/runtime_state.py": "274098f82a87d9ef60353be5071c8ebf3f33a39b8594122e834fcf030d9e2588",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/registered_edit.py": "b8d43a09a65d19c7ad223a15a1671daa3022951c633d5931af3f8de8cfa77c69",
+    "e120_lab/record_domains.py": "c2d20a810d1049d68175c1a4ca4fec8be7c9d1d5420180215681ff4b164cf28c",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/runtime_query.py": "d752f7d7cbe2a96b1ca433120f227dfcddab9e998a3a1e9817fade85fdc989ec",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/settings_schema.py": "e562a287c8e6a0184061e74a09ace40a0e58230cf0a39cc98afadbf6c6948884",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb"
+  }
+}
