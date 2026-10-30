@@ -225,3 +225,9 @@ Hilfsaufruf und erreicht in den geprüften Fällen vollständige Registergleichh
 einschließlich MDR. Builder und Writer sind zusätzlich ohne Register-Reset
 zwischen den Aufrufen zusammengesetzt geprüft. Kameraplatzierung, Kornstärke-
 Semantik und Profilintegration bleiben offen.
+
+Die [Platzierungsprobe](GRAIN-PLACEMENT.md) untersucht einen 52-Byte-
+Endbereich hinter der begrenzten Abschnitt-3-Initialisierungsliste. Der
+18-Byte-Code funktioniert dort nach modelliertem Transfer der nativ
+angeforderten Dateibytes. Andere indirekte Nutzer und physische Lade-/
+Cacheeigenschaften bleiben unqualifiziert; es gibt keine Ladefreigabe.

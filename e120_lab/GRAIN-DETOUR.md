@@ -74,3 +74,8 @@ python3 -m e120_lab.grain_detour \
 Der Bericht enthält Codebytes, Hashes, Byteänderungen und direkte sowie
 zusammengesetzte Registerprüfungen. Die
 [allgemeinen Offline-Tests](evidence/checks-grain-detour.json) stehen separat.
+
+Die [Platzierungsprobe](GRAIN-PLACEMENT.md) führt den Code inzwischen
+zusätzlich in einem begrenzten Abschnitt-3-Kandidaten aus und prüft dessen
+native Ladeanforderung. Allgemein ungenutzter Kameraspeicher und eine
+physische Ladefreigabe sind auch dort nicht behauptet.
