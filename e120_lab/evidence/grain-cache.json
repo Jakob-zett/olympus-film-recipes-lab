@@ -1,0 +1,324 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cache_slots": 4,
+  "slot_bytes": 100,
+  "key_bytes": 6,
+  "native_key_excerpt": [
+    "0x6048a41d",
+    "0x6048a447"
+  ],
+  "comparisons": [
+    {
+      "case": "same",
+      "left_key": "030000000300",
+      "right_key": "030000000300",
+      "matches": true
+    },
+    {
+      "case": "format",
+      "left_key": "040000000300",
+      "right_key": "030000000300",
+      "matches": false
+    },
+    {
+      "case": "field2",
+      "left_key": "030001000300",
+      "right_key": "030000000300",
+      "matches": false
+    },
+    {
+      "case": "field3_ignored_for_format3",
+      "left_key": "030000020300",
+      "right_key": "030000000300",
+      "matches": true
+    },
+    {
+      "case": "field5_ignored_for_format3",
+      "left_key": "03000000030c",
+      "right_key": "030000000300",
+      "matches": true
+    },
+    {
+      "case": "raw_derived_field4_counterexample",
+      "left_key": "030000000200",
+      "right_key": "030000000300",
+      "matches": false
+    },
+    {
+      "case": "field3_compared_for_format33",
+      "field5": 0,
+      "left_key": "330000000100",
+      "right_key": "330000020100",
+      "matches": false
+    },
+    {
+      "case": "field3_compared_for_format33",
+      "field5": 12,
+      "left_key": "33000000030c",
+      "right_key": "33000002030c",
+      "matches": false
+    },
+    {
+      "case": "stale_derived_field4_false_reuse_counterexample",
+      "old_key": "330000000100",
+      "native_new_key": "33000000030c",
+      "inconsistent_key": "33000000010c",
+      "native_new_matches": false,
+      "inconsistent_matches": true,
+      "inconsistent_key_is_host_counterfactual": true
+    }
+  ],
+  "geometry_cases": [
+    {
+      "format_code": "0x2",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        640,
+        896,
+        480
+      ],
+      "instructions": 43
+    },
+    {
+      "format_code": "0x3",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        1280,
+        1536,
+        720
+      ],
+      "instructions": 48
+    },
+    {
+      "format_code": "0x4",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        1920,
+        2176,
+        1080
+      ],
+      "instructions": 50
+    },
+    {
+      "format_code": "0x3",
+      "fields": [
+        0,
+        2,
+        12
+      ],
+      "accepted": true,
+      "dimensions": [
+        1280,
+        1536,
+        720
+      ],
+      "instructions": 48
+    },
+    {
+      "format_code": "0x33",
+      "fields": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        640,
+        896,
+        480
+      ],
+      "instructions": 64
+    },
+    {
+      "format_code": "0x33",
+      "fields": [
+        0,
+        2,
+        0
+      ],
+      "accepted": true,
+      "dimensions": [
+        800,
+        1056,
+        600
+      ],
+      "instructions": 64
+    },
+    {
+      "format_code": "0x33",
+      "fields": [
+        0,
+        0,
+        12
+      ],
+      "accepted": true,
+      "dimensions": [
+        640,
+        896,
+        360
+      ],
+      "instructions": 125
+    },
+    {
+      "format_code": "0x33",
+      "fields": [
+        0,
+        2,
+        12
+      ],
+      "accepted": true,
+      "dimensions": [
+        800,
+        1056,
+        450
+      ],
+      "instructions": 125
+    }
+  ],
+  "cache_cases": [
+    {
+      "case": "ready_hit",
+      "stop": "0x18000007",
+      "native_instructions": 87,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049bac2",
+          "modeled": true
+        },
+        {
+          "entry": "0x6049c547",
+          "caller_return": "0x6049bb07",
+          "modeled": true
+        }
+      ],
+      "lock_held": false,
+      "only_reference_incremented": true
+    },
+    {
+      "case": "different_key_prepare_next_slot",
+      "stop": "0x6049ce75",
+      "native_instructions": 255,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049bac2",
+          "modeled": true
+        },
+        {
+          "entry": "0x6049c547",
+          "caller_return": "0x6049bb76",
+          "modeled": true
+        }
+      ],
+      "lock_held": false,
+      "existing_ready_slot_preserved": true,
+      "builder_entered": false,
+      "pixels_prepared": false
+    },
+    {
+      "case": "full_cache_no_eviction",
+      "stop": "0x18000007",
+      "native_instructions": 196,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049bac2",
+          "modeled": true
+        },
+        {
+          "entry": "0x6049c547",
+          "caller_return": "0x6049bb60",
+          "modeled": true
+        }
+      ],
+      "lock_held": false
+    },
+    {
+      "case": "pending_entry_wait",
+      "stop": "0x6003172b",
+      "native_instructions": 86,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049bac2",
+          "modeled": true
+        },
+        {
+          "entry": "0x6049c547",
+          "caller_return": "0x6049bb07",
+          "modeled": true
+        }
+      ],
+      "lock_held": false,
+      "wait_executed": false,
+      "completion_modeled": false
+    },
+    {
+      "case": "release_retains_shared_entry",
+      "stop": "0x18000007",
+      "native_instructions": 16,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049c313",
+          "modeled": true
+        },
+        {
+          "entry": "0x6049c547",
+          "caller_return": "0x6049c338",
+          "modeled": true
+        }
+      ],
+      "lock_held": false
+    },
+    {
+      "case": "last_reference_free_boundary",
+      "stop": "0x60482b6f",
+      "native_instructions": 14,
+      "lock_events": [
+        {
+          "entry": "0x6049c52b",
+          "caller_return": "0x6049c313",
+          "modeled": true
+        }
+      ],
+      "lock_held": true,
+      "free_executed": false,
+      "release_completed": false
+    }
+  ],
+  "limits": [
+    "Ready/pending cache slots are synthetic state fixtures, not products of successful texture rendering.",
+    "Only cache lock wrappers are modeled as uncontended; builder, delay and free are explicit stops.",
+    "Matching fields are native identity rules; their camera UI meaning is not inferred.",
+    "Geometry differences do not establish independent grain-size units or pixel scaling behavior.",
+    "No actual concurrent wait, completed allocation/free, grain-strength control or new profile implemented."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_cache.py": "8d5bf4a086158696e82ee13ba727bbcf87fd3ace49c7576526c66f2bddd0dd4a",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "e120_lab/pipeline_probe.py": "1908ec98182d2bfdeffd2d905729548e648da40b84d5570e63e0820117a245fd",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -251,3 +251,10 @@ Erst diese beiden Ergebnisse könnten einen getrennten Größen-/Stärkeregler
 begründen. Anschließend folgen Cache-Schlüssel, Speicherlebensdauer und die
 Einbindung in zusätzliche Profile. Die bisherigen Befunde rechtfertigen noch
 keinen Kameratest oder Firmware-Upload.
+
+## Ergänzung: Cache-Akquisition und Referenzgrenzen
+
+Die [Cache-Probe](GRAIN-CACHE.md) führt inzwischen Treffer, Miss bis zum
+Builder-Einstieg, volle Belegung, Warten sowie Referenzfreigaben nativ aus.
+Vorbereitete Slots bleiben explizite Fixtures; Builder-Completion, echte
+Nebenläufigkeit und vollständige letzte Freigabe sind nicht behauptet.

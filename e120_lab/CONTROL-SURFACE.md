@@ -207,3 +207,9 @@ Der [Grainy-Film-Variantenvergleich](GRAIN-VARIANTS.md) belegt unterschiedliche
 Tonkurven in Stufe `0x0101`, während der geprüfte Kornmischer in Stufe `0x0100`
 gleich bleibt. I/II ist daher kein nachgewiesener isolierter Kornstärke-/
 Größenregler; tatsächliche Pixelmischung und Skalierung bleiben offen.
+
+Die [Korn-Cache-Probe](GRAIN-CACHE.md) verbindet native Schlüsselbildung
+und Geometrie mit Wiederverwendung, neuer Vorbereitung und Referenzgrenzen.
+Sie belegt auch einen veralteten Cache-Treffer bei absichtlich inkonsistentem
+abgeleitetem Schlüssel. Unabhängige Stärke-/Größensemantik und Pixelwirkung
+bleiben offen; Cache-Einträge sind keine zusätzlichen Profilplätze.
