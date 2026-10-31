@@ -3,6 +3,9 @@
 **Stand: unvollständig erschlossen.** Drei zusätzliche Profile und die gewünschten
 Looks sind noch nicht angelegt. Seit dem 31.10. liegt der Schwerpunkt auf der
 kameraseitigen Integration: [private Farb-/Tonwertblöcke und WB im Bildauftrag](PRESET-TRANSPORT.md).
+Die [native Besitzer- und Umschaltprobe](PRESET-PUBLICATION.md) ergänzt
+Arbeitsblockauswahl, Referenzen und wartende Veröffentlichung für zwei offene
+Aufträge. Sie implementiert noch keine gemeinsame Menüauswahl sämtlicher Werte.
 Das folgende Raster unterscheidet vorhandene Kamerafunktionen, native Befunde
 und tatsächlich qualifizierte neue Profilregler.
 

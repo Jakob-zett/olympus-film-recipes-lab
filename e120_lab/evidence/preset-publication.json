@@ -1,0 +1,920 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "ownership_scenarios": [
+    {
+      "initial_fill": 165,
+      "events": [
+        {
+          "event": "native_constructor",
+          "allocation_size": 14672,
+          "initialized_current": 0,
+          "initialized_users": 0,
+          "slots": [
+            "0x1c000668",
+            "0x1c0016c0",
+            "0x1c002718"
+          ],
+          "fill": 165,
+          "allocated_address_is_model": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c000668",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3616
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x0",
+          "pending_before": "0x1c000668",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_job_binding",
+          "job": 0,
+          "preset": "owner-A",
+          "block": "0x1c000668",
+          "users": 1
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_job_binding",
+          "job": 1,
+          "preset": "owner-A",
+          "block": "0x1c000668",
+          "users": 2
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c0016c0",
+          "host_supplied_payload": true,
+          "users": 2,
+          "changed_bytes": 3616
+        },
+        {
+          "event": "publication_wait",
+          "users": 2,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_release",
+          "job": 0,
+          "users": 1,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        },
+        {
+          "event": "publication_wait",
+          "users": 1,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_release",
+          "job": 1,
+          "users": 0,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c0016c0",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_job_binding",
+          "job": 2,
+          "preset": "owner-B",
+          "block": "0x1c0016c0",
+          "users": 1
+        },
+        {
+          "event": "native_configuration",
+          "job": 2,
+          "preset": "owner-B",
+          "config_sha256": "09ef9d95d93547ee5b2155e29e23a0b9d358532cf9472096ebdab22d3ace2e57"
+        },
+        {
+          "event": "native_configuration",
+          "job": 2,
+          "preset": "owner-B",
+          "config_sha256": "09ef9d95d93547ee5b2155e29e23a0b9d358532cf9472096ebdab22d3ace2e57"
+        },
+        {
+          "event": "native_release",
+          "job": 2,
+          "users": 0,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        }
+      ],
+      "old_jobs_unchanged": true,
+      "old_slot_reusable": true,
+      "all_references_released": true,
+      "modeled_services": [
+        {
+          "kind": "model",
+          "name": "Explicit emulator allocation result; physical allocator not run",
+          "entry": "0x600233df",
+          "result": 0
+        }
+      ]
+    },
+    {
+      "initial_fill": 90,
+      "events": [
+        {
+          "event": "native_constructor",
+          "allocation_size": 14672,
+          "initialized_current": 0,
+          "initialized_users": 0,
+          "slots": [
+            "0x1c000668",
+            "0x1c0016c0",
+            "0x1c002718"
+          ],
+          "fill": 90,
+          "allocated_address_is_model": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c000668",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3617
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x0",
+          "pending_before": "0x1c000668",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_job_binding",
+          "job": 0,
+          "preset": "owner-A",
+          "block": "0x1c000668",
+          "users": 1
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_job_binding",
+          "job": 1,
+          "preset": "owner-A",
+          "block": "0x1c000668",
+          "users": 2
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c0016c0",
+          "host_supplied_payload": true,
+          "users": 2,
+          "changed_bytes": 3617
+        },
+        {
+          "event": "publication_wait",
+          "users": 2,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_release",
+          "job": 0,
+          "users": 1,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        },
+        {
+          "event": "publication_wait",
+          "users": 1,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "owner-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "native_release",
+          "job": 1,
+          "users": 0,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c0016c0",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_job_binding",
+          "job": 2,
+          "preset": "owner-B",
+          "block": "0x1c0016c0",
+          "users": 1
+        },
+        {
+          "event": "native_configuration",
+          "job": 2,
+          "preset": "owner-B",
+          "config_sha256": "09ef9d95d93547ee5b2155e29e23a0b9d358532cf9472096ebdab22d3ace2e57"
+        },
+        {
+          "event": "native_configuration",
+          "job": 2,
+          "preset": "owner-B",
+          "config_sha256": "09ef9d95d93547ee5b2155e29e23a0b9d358532cf9472096ebdab22d3ace2e57"
+        },
+        {
+          "event": "native_release",
+          "job": 2,
+          "users": 0,
+          "job_pointer_cleared": true,
+          "scope": "Test relinquishes ownership; no actual image completion is claimed"
+        }
+      ],
+      "old_jobs_unchanged": true,
+      "old_slot_reusable": true,
+      "all_references_released": true,
+      "modeled_services": [
+        {
+          "kind": "model",
+          "name": "Explicit emulator allocation result; physical allocator not run",
+          "entry": "0x600233df",
+          "result": 0
+        }
+      ]
+    }
+  ],
+  "slot_selection_cases": [
+    {
+      "occupied_roles": [
+        null,
+        null,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        null,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        null,
+        null,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        null,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        0,
+        null
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        null,
+        0,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        null,
+        0,
+        1
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        null,
+        0,
+        2
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        null,
+        1,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        1,
+        0
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        null,
+        1,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        1,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        2,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        2,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        null,
+        2,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        null,
+        2,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        0,
+        null,
+        null
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        null,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        null,
+        1
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        0,
+        null,
+        2
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        0,
+        null
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        0,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        0,
+        1
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        0,
+        0,
+        2
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        1,
+        null
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        0,
+        1,
+        0
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        0,
+        1,
+        1
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        0,
+        1,
+        2
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        0,
+        2,
+        null
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        2,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        0,
+        2,
+        1
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        0,
+        2,
+        2
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        1,
+        null,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        null,
+        0
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        1,
+        null,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        null,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        0,
+        null
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        1,
+        0,
+        0
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        1,
+        0,
+        1
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        1,
+        0,
+        2
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        1,
+        1,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        1,
+        0
+      ],
+      "selected_slot": 2
+    },
+    {
+      "occupied_roles": [
+        1,
+        1,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        1,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        2,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        2,
+        0
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        1,
+        2,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        1,
+        2,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        null,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        null,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        2,
+        null,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        null,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        0,
+        null
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        2,
+        0,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        2,
+        0,
+        1
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        2,
+        0,
+        2
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        2,
+        1,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        1,
+        0
+      ],
+      "selected_slot": null
+    },
+    {
+      "occupied_roles": [
+        2,
+        1,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        1,
+        2
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        2,
+        null
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        2,
+        0
+      ],
+      "selected_slot": 1
+    },
+    {
+      "occupied_roles": [
+        2,
+        2,
+        1
+      ],
+      "selected_slot": 0
+    },
+    {
+      "occupied_roles": [
+        2,
+        2,
+        2
+      ],
+      "selected_slot": 0
+    }
+  ],
+  "constructor_failure_preserves_memory": true,
+  "conditional_publication_cases": [
+    {
+      "current_initially_present": false,
+      "current": "0x1c000668",
+      "stage": "0x1c000668",
+      "staged_pointer_retained": true
+    },
+    {
+      "current_initially_present": true,
+      "current": "0x1c000668",
+      "stage": "0x1c0016c0",
+      "staged_pointer_retained": true
+    }
+  ],
+  "counter_negative_controls": [
+    {
+      "invalid_case": "release_without_acquire",
+      "before": 0,
+      "after": 65535,
+      "not_safe_caller_usage": true
+    },
+    {
+      "invalid_case": "acquire_at_counter_limit",
+      "before": 65535,
+      "after": 0,
+      "not_safe_caller_usage": true
+    }
+  ],
+  "native_interrupt_control": {
+    "disable_wrapper": "0x60088500",
+    "disable_primitive": "0x6006d517",
+    "enable_wrapper": "0x6008850a",
+    "enable_primitive": "0x6006d510",
+    "executed_not_stubbed": true,
+    "mask_bit": "0x800",
+    "limit": "CPU-local PSW behavior, not RTOS or cross-CPU exclusion proof"
+  },
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "actual_pixel_jobs_completed": false,
+  "limits": [
+    "14672-byte allocation address is the only modeled service result; real heap behavior not qualified.",
+    "Host compiler populates only natively selected inactive slots. Original payload producer and GUI settings bridge remain open.",
+    "Three native working slots are not three saved user presets. No nonvolatile storage or new menu IDs.",
+    "Waiting publisher stops before RTOS delay and is retried with a fresh frame after native releases; no real task scheduling.",
+    "Configuration executes on preserved job/request/owner memory, but original outer capture and sensor/ISP processing are absent.",
+    "WB inputs are prepared separately from the published color/tone block; atomic whole-recipe selection still unproved.",
+    "Original low-level reference counter can wrap under invalid callers; actual admission and cleanup paths need qualification.",
+    "Grain, cache invalidation across real hardware processing, menu choice and recovery remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/qualification.py": "b9d4803996a4c5f5d55b797a79587c71d0524935b592950ac4cca12389f2c5df",
+    "e120_lab/profile_audit.py": "684f0845e396251d8d19ebfdfc492c95fa23580adb717467ba197f67b533139a",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

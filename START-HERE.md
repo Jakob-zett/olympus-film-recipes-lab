@@ -20,6 +20,13 @@ untersuchte Farbkonfiguration, beide Registerbänke und der Rückwechsel zu Stoc
 geprüft. Menüauswahl, dauerhafte Speicherung und die Verbindung mit Körnung
 fehlen noch; das ist kein fertiges oder installierbares Kamerapreset.
 
+**Fortsetzung:** Die [native Veröffentlichung und Lebensdauer](e120_lab/PRESET-PUBLICATION.md)
+prüft jetzt den originalen Besitzer-Konstruktor, zwei offene Bildaufträge und
+einen ausstehenden Wechsel. Alte Aufträge behalten ihren Block; erst nach der
+letzten Freigabe kann der neue veröffentlicht werden. Die 64 Slot-Gegenproben
+prüfen die Belegungsauswahl. Diese Arbeitsblöcke sind keine gespeicherten
+Benutzerprofile. Die gemeinsame Auswahl aller Rezeptparameter bleibt offen.
+
 **Priorisierung vom 30.10.:** Der Ausbau lohnt für Jakob-zett nur bei überzeugender
 Nähe zu den Fuji-Vorbildern. Aktuell werden deshalb gezielte Farbänderungen
 und kontrollierbare Körnung geprüft; zusätzliche Profilplätze allein sind
