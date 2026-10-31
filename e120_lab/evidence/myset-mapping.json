@@ -1,0 +1,800 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "original_table": [
+    {
+      "key": 1,
+      "bank": 0,
+      "mode": 3,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 2,
+      "bank": 0,
+      "mode": 4,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 3,
+      "bank": 0,
+      "mode": 5,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 4,
+      "bank": 0,
+      "mode": 6,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 45,
+      "bank": 0,
+      "mode": 36,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 46,
+      "bank": 0,
+      "mode": 37,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 52,
+      "bank": 0,
+      "mode": 101,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 12,
+      "bank": 0,
+      "mode": 8,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 29,
+      "bank": 0,
+      "mode": 24,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 49,
+      "bank": 0,
+      "mode": 7,
+      "aux": 2,
+      "reserved": 0
+    },
+    {
+      "key": 10,
+      "bank": 0,
+      "mode": 255,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 39,
+      "bank": 0,
+      "mode": 2,
+      "aux": 1,
+      "reserved": 0
+    },
+    {
+      "key": 42,
+      "bank": 0,
+      "mode": 2,
+      "aux": 1,
+      "reserved": 0
+    },
+    {
+      "key": 51,
+      "bank": 0,
+      "mode": 254,
+      "aux": 1,
+      "reserved": 0
+    },
+    {
+      "key": 50,
+      "bank": 0,
+      "mode": 67,
+      "aux": 1,
+      "reserved": 0
+    },
+    {
+      "key": 20,
+      "bank": 0,
+      "mode": 14,
+      "aux": 1,
+      "reserved": 0
+    },
+    {
+      "key": 57,
+      "bank": 0,
+      "mode": 253,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 19,
+      "bank": 1,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 53,
+      "bank": 1,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 54,
+      "bank": 2,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 55,
+      "bank": 3,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 56,
+      "bank": 4,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    },
+    {
+      "key": 0,
+      "bank": 0,
+      "mode": 1,
+      "aux": 0,
+      "reserved": 0
+    }
+  ],
+  "cases": [
+    {
+      "mode_key": 1,
+      "style": 1,
+      "result": [
+        0,
+        3,
+        0,
+        0
+      ],
+      "instructions": 25
+    },
+    {
+      "mode_key": 2,
+      "style": 1,
+      "result": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "instructions": 38
+    },
+    {
+      "mode_key": 3,
+      "style": 1,
+      "result": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "instructions": 51
+    },
+    {
+      "mode_key": 4,
+      "style": 1,
+      "result": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "instructions": 64
+    },
+    {
+      "mode_key": 45,
+      "style": 1,
+      "result": [
+        0,
+        36,
+        0,
+        0
+      ],
+      "instructions": 77
+    },
+    {
+      "mode_key": 46,
+      "style": 1,
+      "result": [
+        0,
+        37,
+        0,
+        0
+      ],
+      "instructions": 90
+    },
+    {
+      "mode_key": 52,
+      "style": 1,
+      "result": [
+        0,
+        101,
+        0,
+        0
+      ],
+      "instructions": 103
+    },
+    {
+      "mode_key": 12,
+      "style": 1,
+      "result": [
+        0,
+        8,
+        0,
+        0
+      ],
+      "instructions": 116
+    },
+    {
+      "mode_key": 29,
+      "style": 1,
+      "result": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "instructions": 129
+    },
+    {
+      "mode_key": 49,
+      "style": 1,
+      "result": [
+        0,
+        7,
+        2,
+        0
+      ],
+      "instructions": 142
+    },
+    {
+      "mode_key": 10,
+      "style": 1,
+      "result": [
+        0,
+        255,
+        0,
+        0
+      ],
+      "instructions": 155
+    },
+    {
+      "mode_key": 39,
+      "style": 1,
+      "result": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "instructions": 168
+    },
+    {
+      "mode_key": 42,
+      "style": 1,
+      "result": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "instructions": 181
+    },
+    {
+      "mode_key": 51,
+      "style": 1,
+      "result": [
+        0,
+        254,
+        1,
+        0
+      ],
+      "instructions": 194
+    },
+    {
+      "mode_key": 50,
+      "style": 1,
+      "result": [
+        0,
+        67,
+        1,
+        0
+      ],
+      "instructions": 207
+    },
+    {
+      "mode_key": 20,
+      "style": 1,
+      "result": [
+        0,
+        14,
+        1,
+        0
+      ],
+      "instructions": 220
+    },
+    {
+      "mode_key": 57,
+      "style": 1,
+      "result": [
+        0,
+        253,
+        0,
+        0
+      ],
+      "instructions": 233
+    },
+    {
+      "mode_key": 19,
+      "style": 1,
+      "result": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "instructions": 254
+    },
+    {
+      "mode_key": 53,
+      "style": 1,
+      "result": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "instructions": 267
+    },
+    {
+      "mode_key": 54,
+      "style": 1,
+      "result": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "instructions": 280
+    },
+    {
+      "mode_key": 55,
+      "style": 1,
+      "result": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "instructions": 293
+    },
+    {
+      "mode_key": 56,
+      "style": 1,
+      "result": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "instructions": 306
+    },
+    {
+      "mode_key": 0,
+      "style": 1,
+      "result": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "instructions": 308
+    },
+    {
+      "mode_key": 65535,
+      "style": 1,
+      "result": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "instructions": 308
+    },
+    {
+      "mode_key": 1,
+      "style": 2,
+      "result": [
+        0,
+        3,
+        0,
+        0
+      ],
+      "instructions": 25
+    },
+    {
+      "mode_key": 2,
+      "style": 2,
+      "result": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "instructions": 38
+    },
+    {
+      "mode_key": 3,
+      "style": 2,
+      "result": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "instructions": 51
+    },
+    {
+      "mode_key": 4,
+      "style": 2,
+      "result": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "instructions": 64
+    },
+    {
+      "mode_key": 45,
+      "style": 2,
+      "result": [
+        0,
+        36,
+        0,
+        0
+      ],
+      "instructions": 77
+    },
+    {
+      "mode_key": 46,
+      "style": 2,
+      "result": [
+        0,
+        37,
+        0,
+        0
+      ],
+      "instructions": 90
+    },
+    {
+      "mode_key": 52,
+      "style": 2,
+      "result": [
+        0,
+        101,
+        0,
+        0
+      ],
+      "instructions": 103
+    },
+    {
+      "mode_key": 12,
+      "style": 2,
+      "result": [
+        0,
+        8,
+        0,
+        0
+      ],
+      "instructions": 116
+    },
+    {
+      "mode_key": 29,
+      "style": 2,
+      "result": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "instructions": 129
+    },
+    {
+      "mode_key": 49,
+      "style": 2,
+      "result": [
+        0,
+        7,
+        2,
+        0
+      ],
+      "instructions": 142
+    },
+    {
+      "mode_key": 10,
+      "style": 2,
+      "result": [
+        0,
+        255,
+        0,
+        0
+      ],
+      "instructions": 155
+    },
+    {
+      "mode_key": 39,
+      "style": 2,
+      "result": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "instructions": 168
+    },
+    {
+      "mode_key": 42,
+      "style": 2,
+      "result": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "instructions": 181
+    },
+    {
+      "mode_key": 51,
+      "style": 2,
+      "result": [
+        0,
+        254,
+        1,
+        0
+      ],
+      "instructions": 194
+    },
+    {
+      "mode_key": 50,
+      "style": 2,
+      "result": [
+        0,
+        67,
+        1,
+        0
+      ],
+      "instructions": 207
+    },
+    {
+      "mode_key": 20,
+      "style": 2,
+      "result": [
+        0,
+        14,
+        1,
+        0
+      ],
+      "instructions": 220
+    },
+    {
+      "mode_key": 57,
+      "style": 2,
+      "result": [
+        0,
+        253,
+        0,
+        0
+      ],
+      "instructions": 233
+    },
+    {
+      "mode_key": 19,
+      "style": 2,
+      "result": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "instructions": 260
+    },
+    {
+      "mode_key": 53,
+      "style": 2,
+      "result": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "instructions": 273
+    },
+    {
+      "mode_key": 54,
+      "style": 2,
+      "result": [
+        6,
+        1,
+        0,
+        0
+      ],
+      "instructions": 288
+    },
+    {
+      "mode_key": 55,
+      "style": 2,
+      "result": [
+        7,
+        1,
+        0,
+        0
+      ],
+      "instructions": 303
+    },
+    {
+      "mode_key": 56,
+      "style": 2,
+      "result": [
+        8,
+        1,
+        0,
+        0
+      ],
+      "instructions": 317
+    },
+    {
+      "mode_key": 0,
+      "style": 2,
+      "result": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "instructions": 308
+    },
+    {
+      "mode_key": 65535,
+      "style": 2,
+      "result": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "instructions": 308
+    }
+  ],
+  "myset_mode_keys": [
+    53,
+    54,
+    55,
+    56
+  ],
+  "styles": {
+    "1": "bank 1..4; used by core 0x602992e7",
+    "2": "bank 5..8; used by core 0x60299225"
+  },
+  "unknown_key_falls_back_without_error": true,
+  "camera_accessed": false,
+  "recall_executed": false,
+  "startup_table_provenance": {
+    "passed": true,
+    "native_end_initializer": "0x6002119b..0x600211bf",
+    "native_read_request": "0x600211eb\u21920x600224fb",
+    "source_flash": "0x404af000",
+    "destination_alias": "0xa15dc540",
+    "runtime_start": "0x615dc540",
+    "source_flat_start": "0x601d0000",
+    "source_flat_end": "0x601ef4cc",
+    "bytes": 128204,
+    "runtime_sha256": "f27167a7c1a582f67a7b56c5d40578a970a2b792946fba0ab0e12924f19fec0e",
+    "pointer_table_runtime": "0x615dff78",
+    "mapped_code_bytes": [
+      36,
+      37
+    ],
+    "pointer_table_flat_source": "0x601d3a38",
+    "pointers": [
+      "0x605ed1fe",
+      "0x605ed202",
+      "0x605ed206",
+      "0x605ed20a",
+      "0x605ed20e",
+      "0x605ed212",
+      "0x605ed216",
+      "0x605ed21a",
+      "0x605ed21e",
+      "0x605ed222",
+      "0x605ed226"
+    ],
+    "coefficient_pairs": [
+      [
+        141,
+        141
+      ],
+      [
+        169,
+        169
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        226,
+        226
+      ],
+      [
+        253,
+        253
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        310,
+        310
+      ],
+      [
+        338,
+        338
+      ],
+      [
+        366,
+        366
+      ],
+      [
+        394,
+        394
+      ],
+      [
+        422,
+        422
+      ]
+    ],
+    "storage_service_executed": false,
+    "scope": "Native request proves source/destination/extent; flash read represented by exact verified source bytes."
+  },
+  "limits": [
+    "The table maps mode keys, not user-facing button IDs. The UI-to-core conversion still needs qualification.",
+    "Style 1 versus 2 is established by original call operands; full menu, shortcut, return and failed-recall behavior remains open.",
+    "Unknown keys use the terminating fallback row. A hook must not infer a recipe ID merely from a successful resolver return."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_mapping.py": "2fa7b78efbbe3aa102a0ee1fa170e488bb52efcdd90f7d79a73e7f424366786a",
+    "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

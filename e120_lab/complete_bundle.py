@@ -20,14 +20,15 @@ from penf_code_space_audit import pointer_candidates
 
 START,EXTENSION,END,NEXT = 0x603F0000,0x60662000,0x60664000,0x60673000
 REGISTRY,REGISTRY_BYTES = 0x60663E00,480
+RUNTIME_STORAGE,RUNTIME_BYTES = 0x60663FE0,32
 GATE_START,GATE_LIMIT = 0x603D7B10,0x603D8000
 CTOR_TABLE,CTOR_APPEND,CTOR_COUNT = 0x60661FA0,0x60661FCC,0x6006DA5C
 LOADED_FLAGS,SELECTED = 0xA1C18044,0xA1C1803C
 SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
            selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s',
-           ROOT/'e120_lab/asm/preset_baseline.s')
+           ROOT/'e120_lab/asm/preset_baseline.s',ROOT/'e120_lab/asm/preset_runtime.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
-CODE_SHA = '844f7449d7ceb2123352e8113e6a6027aaf68b8d2cb3fcfde4edbde9b44a30b7'
+CODE_SHA = '058dd62b8c0485c76a907cbe91e83dee602a5636d7d31700d390babbaff8c008'
 GATES_SHA = '83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),
@@ -57,7 +58,8 @@ def build(image,directory):
         native_select=0x604831B5,native_publish=0x60483209,native_open=0x60564829,native_close=0x60564832,
         native_read=0x605649BB,native_seek=0x60564AB4,native_tell=0x60564A4A,
         native_main_end=BASE+len(image),native_rgb_select=0x604B8098,native_hsl_select=0x604B8F1A,
-        native_extra_select=0x604B4B24,native_control_select=0x604B8B8E,native_tone_select=0x604B9E61)
+        native_extra_select=0x604B4B24,native_control_select=0x604B8B8E,native_tone_select=0x604B9E61,runtime_storage=RUNTIME_STORAGE,
+        native_owner_create=0x60482F13,native_owner_destroy=0x60483148)
     subprocess.run([str(build_tools.LD),f'-Ttext={EXTENSION:#x}','--entry=preset_registry_constructor',
         *[f'--defsym={k}={v:#x}' for k,v in defs.items()],
         '--defsym=owned_snapshot_get=snapshot_get','--defsym=prior_auto_prepare=auto_prepare',
@@ -87,6 +89,8 @@ def build(image,directory):
 def candidate(image,built):
     require(sha(image)==MAIN_SHA,'Exact original E120 main required')
     code,symbols,gates,gate_symbols=built
+    require(REGISTRY+REGISTRY_BYTES==RUNTIME_STORAGE and RUNTIME_STORAGE+RUNTIME_BYTES<=END,
+            'Runtime record overlaps registry or exceeds section')
     require(sha(code)==CODE_SHA and sha(gates)==GATES_SHA,'Unknown linked code')
     require(image[EXTENSION-BASE:NEXT-BASE]==b'\xff'*(NEXT-EXTENSION) and
             image[GATE_START-BASE:GATE_LIMIT-BASE]==b'\xff'*(GATE_LIMIT-GATE_START),
@@ -117,6 +121,7 @@ def candidate(image,built):
     out[GATE_START-BASE:GATE_START-BASE+len(gates)]=gates
     out[EXTENSION-BASE:EXTENSION-BASE+len(code)]=code
     out[REGISTRY-BASE:REGISTRY-BASE+REGISTRY_BYTES]=bytes(REGISTRY_BYTES)
+    out[RUNTIME_STORAGE-BASE:RUNTIME_STORAGE-BASE+RUNTIME_BYTES]=bytes(RUNTIME_BYTES)
     require(out[CTOR_TABLE-BASE:CTOR_APPEND-BASE]==image[CTOR_TABLE-BASE:CTOR_APPEND-BASE] and
             out[END-BASE:]==image[END-BASE:] and len(out)==len(image),'Candidate changed protected original areas')
     return bytes(out)
@@ -202,7 +207,7 @@ def boot_probe(image,modified,built):
     require(s.read(START,END-START)==expected,'Initialization changed code or undeclared section bytes')
     return dict(loader_request=request,constructor_order=list(map(hex,visited)),
         own_registry_ready_before_flag=True,native_ready_flag_published=True,
-        loaded_code_unchanged=True,only_declared_registry_magic_changed=True,
+        loaded_code_unchanged=True,only_declared_registry_magic_changed=True,runtime_state_zero_at_boot=s.read(RUNTIME_STORAGE,RUNTIME_BYTES)==bytes(RUNTIME_BYTES),
         storage_transfer_modeled=True,loader_callback_executed=False,native_instructions=s.steps)
 
 
@@ -222,6 +227,7 @@ def run(stock,directory):
     return dict(passed=True,main_sha256=sha(image),stock_sha256=sha(stock),
         code_bytes=len(built[0]),code_sha256=sha(built[0]),gates_bytes=len(built[2]),gates_sha256=sha(built[2]),
         code_start=hex(EXTENSION),data_start=hex(REGISTRY),data_bytes=REGISTRY_BYTES,section_end=hex(END),
+        runtime_state_start=hex(RUNTIME_STORAGE),runtime_state_bytes=RUNTIME_BYTES,
         gate_start=hex(GATE_START),gates=gates,boot=boot,raw_reference_candidates=refs,
         native_source_prefixes_guarded=True,original_eleven_constructor_entries_preserved=True,
         physical_space_proven_unused=False,camera_accessed=False,firmware_exported=False,

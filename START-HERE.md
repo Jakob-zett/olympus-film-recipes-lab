@@ -4,6 +4,13 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Neue Verwaltung / Bedienrichtung:** Der [native Start-/Stop-Lebenszyklus](e120_lab/PRESET-RUNTIME.md)
+legt beide Arbeits-Owner an, erzeugt die Grundlage, wählt Bankrezepte und räumt
+bei Fehlern oder Stop auf. Bereits erfasste Bilder werden nach Zerstörung beider
+Owner weiterhin mit ihren eigenen Werten verarbeitet. Die Bedienung soll an
+[Mysets](e120_lab/MYSET-INTEGRATION.md) anschließen; 48 originale Zuordnungsfälle
+sind geprüft, ein tatsächlicher Myset-Wechsel mit Rezeptaktivierung aber noch nicht.
+
 **Neue kameraseitige Grundlage:** Der [native Basisaufbau](e120_lab/NATIVE-BASELINE.md)
 erzeugt jetzt den kompletten 4184-Byte-Ausgangsblock über Originalselektoren,
 eigene Kopierroutinen und native Veröffentlichung. Python liefert diesen
@@ -13,7 +20,7 @@ Ein tatsächlicher Aufnahmeauftrag, Task-/Startanschluss und vollständige
 Owner-Lebensdauer auf der Kamera müssen noch angeschlossen werden.
 
 **Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
-verlinkt die eigenen Routinen in einen 6287-Byte-Codeblock mit expliziter Registry.
+verlinkt die eigenen Routinen in einen 6776-Byte-Codeblock mit expliziter Registry.
 Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
 Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten

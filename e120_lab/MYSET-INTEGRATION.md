@@ -65,3 +65,19 @@ mit dem vorhandenen Record-/Settings-Labor verbinden, bevor ein Eingriff an
 UI-Callbacks erfolgt. Die laufende Arbeit am nativen Start-/Stop-Lebenszyklus
 bleibt dafür notwendig: Mysets liefern die Bedienung, nicht automatisch die
 Verwaltung und Verarbeitung der zusätzlichen Rezeptparameter.
+
+## Erster nativer Zuordnungsnachweis
+
+[`myset_mapping.py`](myset_mapping.py), [48 Fälle](evidence/myset-mapping.json).
+Die originale 23-zeilige Initialisierungstabelle bei `0x615dd294` und der
+Resolver `0x60299123` laufen ohne andere Main-Routinen. Mode-Kennungen 53..56
+werden bei Stil 1 auf Bank 1..4 abgebildet, bei Stil 2 auf Bank 5..8. Die
+Original-Callsites verwenden Stil 1 in `0x602992e7` und Stil 2 in `0x60299225`.
+Auch die übrigen Tabellenkennungen und unbekannte Kennung 65535 sind geprüft.
+
+Unbekannte Kennungen liefern die Abschlusszeile (Bank 0, Modusbyte 1) ohne
+Fehlerstatus. Ein erfolgreicher Resolver-Rücklauf genügt daher nicht, um einen
+Look auszuwählen. Die UI-Tastennummern sind außerdem nicht diese Mode-Kennungen:
+Der beobachtete direkte UI-Zweig verwendet eigene Werte 3..6 und 15..18. Ihre
+vollständige Umwandlung sowie der eigentliche Bankabruf, Callback-Refresh,
+Fehlschlag und Rückkehr sind noch zu qualifizieren. Kein Myset-Hook installiert.

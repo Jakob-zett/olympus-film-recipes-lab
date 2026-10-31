@@ -1,0 +1,431 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_sha256": "058dd62b8c0485c76a907cbe91e83dee602a5636d7d31700d390babbaff8c008",
+  "native_instructions": 1554041,
+  "allocation_failures": [
+    {
+      "case": "owner_allocation_1",
+      "status": "0x9ec3",
+      "no_live_allocations": true
+    },
+    {
+      "case": "owner_allocation_2",
+      "status": "0x9ec3",
+      "no_live_allocations": true
+    },
+    {
+      "case": "baseline_rejected",
+      "status": "0x9ec2",
+      "no_live_allocations": true
+    }
+  ],
+  "reentrant_start_rejected": true,
+  "non_cpu0_rejected": true,
+  "reader_blocks_stop": true,
+  "captures_survive_owner_destruction": true,
+  "processing_after_stop": [
+    {
+      "private_id": 1,
+      "result": {
+        "wb_gains": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "6c314211b68ace7449bdac9dffea66369136af52261f020d70fc0afbbbd4c27d",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              256,
+              0,
+              0
+            ],
+            "color_sha256": "4cd2b854b06d494e4cafc793e325e7ecaa0bc23f505a7f2af12c4f5aaeeb3e5f",
+            "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": false,
+          "owners_already_unmapped": true
+        }
+      }
+    },
+    {
+      "private_id": 2,
+      "result": {
+        "wb_gains": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "4eea45404c5bfeefd28ac98444130e2b4dfdffc685727e460dedd525045f55bc",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              768,
+              0,
+              0
+            ],
+            "color_sha256": "4cd2b854b06d494e4cafc793e325e7ecaa0bc23f505a7f2af12c4f5aaeeb3e5f",
+            "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": false,
+          "owners_already_unmapped": true
+        }
+      }
+    }
+  ],
+  "restart_and_third_choice": true,
+  "final_live_allocations": 0,
+  "heap_events": [
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 1,
+      "pointer": "0x0",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 1,
+      "pointer": "0x1c000000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 2,
+      "pointer": "0x0",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c000000"
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 1,
+      "pointer": "0x1c000000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 2,
+      "pointer": "0x1c040000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c040000"
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c000000"
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 1,
+      "pointer": "0x1c000000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 2,
+      "pointer": "0x1c040000",
+      "requested": 14672
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x60662a7d",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e110000",
+      "caller_return": "0x60662a7d",
+      "modeled": true
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c040000"
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c000000"
+    },
+    {
+      "operation": "malloc",
+      "requested": 14920,
+      "pointer": "0x1d000000",
+      "caller_return": "0x60662007",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 5624,
+      "pointer": "0x1d010000",
+      "caller_return": "0x60476cc1",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4184,
+      "pointer": "0x1e000000",
+      "caller_return": "0x60662ce9",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1d010000",
+      "caller_return": "0x60476cda",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e000000",
+      "caller_return": "0x60662327",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1d000000",
+      "caller_return": "0x60662379",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x606629bf",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 14920,
+      "pointer": "0x1d000000",
+      "caller_return": "0x60662007",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 5624,
+      "pointer": "0x1d010000",
+      "caller_return": "0x60476cc1",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4184,
+      "pointer": "0x1e000000",
+      "caller_return": "0x60662ce9",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1d010000",
+      "caller_return": "0x60476cda",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e000000",
+      "caller_return": "0x60662327",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1d000000",
+      "caller_return": "0x60662379",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e110000",
+      "caller_return": "0x606629bf",
+      "modeled": true
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 1,
+      "pointer": "0x1c000000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_malloc",
+      "attempt": 2,
+      "pointer": "0x1c040000",
+      "requested": 14672
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c040000"
+    },
+    {
+      "operation": "managed_owner_free",
+      "pointer": "0x1c000000"
+    }
+  ],
+  "camera_accessed": false,
+  "automatic_camera_event": false,
+  "limits": [
+    "Explicit CPU0 task API. No Myset/UI callback or automatic startup event is connected yet.",
+    "Allocation results, source request, records, locks and cache/pixel fixtures remain declared models; original constructors/destructors and processing execute.",
+    "Local IRQ exclusion and deliberate same-core reentry do not prove inter-CPU safety or real RTOS scheduling.",
+    "Run reaches the original buffer error; successful JPEGs, durable storage and physical placement/recovery are not qualified."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_runtime.py": "99b3068ce48f307751158a495ee32af92ffc50487d0473fb7543629f8cb44b47",
+    "e120_lab/asm/preset_runtime.s": "67bb1b763ecce71673d76a05dce328e55a5afbcc723398c779d25b6901430568",
+    "e120_lab/complete_bundle.py": "943285476a17195de6252315913ac8b5549e125cd179e967bed2f3d5bc006718",
+    "e120_lab/complete_bundle_functional.py": "610ec0eddc06fc01cfb1fba2a0c72a33a2794f283f61039653c062eab4799345",
+    "e120_lab/recipe_bank_native.py": "e3ce87a48ef2057bcbcae897795468c2bf0c98049d4e53c802dcb3e8a57c85a2",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

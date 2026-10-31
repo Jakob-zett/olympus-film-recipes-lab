@@ -26,10 +26,17 @@ Vier Format-/Farbraumfälle und 17 Eingangs-/ABI-Fälle sind zusätzlich geprüf
 Der Host schreibt den Basis-Payload in den verbundenen Läufen nicht mehr;
 Auftragserzeugung und der tatsächliche Kamera-Taskanschluss bleiben offen.
 
+Der [Start-/Stop-Lebenszyklus](PRESET-RUNTIME.md) ist jetzt im Modul enthalten
+und nativ geprüft. Er schafft und zerstört beide Owner selbst; zwei erfasste
+Bildrezepte bleiben nach ihrem Entfernen verarbeitbar. Der frühere Import- und
+Drei-Preset-Bericht oben qualifiziert den jeweils dort gehashten Code; der
+neue Runtime-Bericht und Ladebericht beziehen sich auf den aktuellen Stand.
+
 ## Aufbau
 
-- Eigener Code: 6287 Bytes ab `0x60662000`.
+- Eigener Code: 6776 Bytes ab `0x60662000`.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
+- Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192
   Bytes mehr als ursprünglich. Der nächste Abschnitt bleibt unverändert.
 - Vier Bereitschaftsprüfungen: zusammen 342 Bytes ab `0x603d7b10` im zweiten
