@@ -80,6 +80,14 @@ nur der letzte wächst von 4096 auf 8192 Bytes. Die Daten werden unabhängig
 vom Rückgabewert geprüft. NAND-Transfers, RTOS-Zustellung und physische
 Cache-/Boot-Eigenschaften bleiben ausdrücklich unqualifiziert.
 
+**Auswahl und Erfassung:** Die [neue Modus-Brücke](e120_lab/MODE-CAPTURE.md)
+verfolgt bestehende öffentliche Auswahlwerte bis zum erfassten nativen
+Verarbeitungsschlüssel, einschließlich des Grainy-Film-I-Wegs. Spätere
+Current-Änderungen verändern den alten Metadatenpuffer nicht. Die zweite
+Komponente der Moduswahl wird an diesem Producer jedoch nicht übernommen;
+eine private Presetkennung braucht deshalb einen eigenen qualifizierten
+Übergabekanal. Neue Menüeinträge oder freie Speicher-IDs sind noch nicht angelegt.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
