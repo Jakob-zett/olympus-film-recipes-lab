@@ -1,0 +1,377 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "selection_code_bytes": 694,
+  "selection_code_sha256": "99d1ef8e13ec06243e32c98775a705faa31b514424f420ef6201cbf23c112ca2",
+  "native_instructions": 1761296,
+  "captures": [
+    {
+      "handle": 1,
+      "raw_mode": 104,
+      "variant": {
+        "captured_variant": 1,
+        "only_metadata_byte_19170_changed": true
+      },
+      "association": [
+        3182908352,
+        504365072,
+        1,
+        104
+      ],
+      "explicit_bind_call": false
+    },
+    {
+      "handle": 2,
+      "raw_mode": 104,
+      "variant": {
+        "captured_variant": 1,
+        "only_metadata_byte_19170_changed": true
+      },
+      "association": [
+        3182950336,
+        504430608,
+        1,
+        104
+      ],
+      "explicit_bind_call": false
+    }
+  ],
+  "cycles": [
+    {
+      "wb_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1be00240",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "43eff576c35da0ff6745b05b30fcf8d394ee8cb0bff0c55b6ea4b523c25cf4df",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x1be00240",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            256,
+            0,
+            0
+          ],
+          "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+          "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1e000d20",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ],
+      "internal_prepare_kept_recipe": true,
+      "job_source_owner_zero": true,
+      "run_failure": {
+        "run_result": "0x9ec3",
+        "native_worker_excerpt": [
+          "0x604f27e4",
+          "0x604f27f6"
+        ],
+        "original_allocator_executed": true,
+        "successful_pixels_modeled": false,
+        "finish_called": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1e000000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": true
+      }
+    },
+    {
+      "wb_gains": [
+        532,
+        382,
+        256,
+        256
+      ],
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1be00240",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "58aa0c6a663b8caa6fde493cbde7b17ed7e603ee52416af0b1358aa8ea21f4b5",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x1be00240",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            768,
+            0,
+            0
+          ],
+          "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+          "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1e000d20",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ],
+      "internal_prepare_kept_recipe": true,
+      "job_source_owner_zero": true,
+      "run_failure": {
+        "run_result": "0x9ec3",
+        "native_worker_excerpt": [
+          "0x604f27e4",
+          "0x604f27f6"
+        ],
+        "original_allocator_executed": true,
+        "successful_pixels_modeled": false,
+        "finish_called": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1e000000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": true
+      }
+    }
+  ],
+  "failure_cases": [
+    {
+      "case": "allocation_failure",
+      "latched_error": "0x9ec3",
+      "capture": {
+        "handle": 1,
+        "raw_mode": 104,
+        "variant": {
+          "captured_variant": 1,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182908352,
+          0,
+          2,
+          40643
+        ],
+        "explicit_bind_call": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": true
+      }
+    },
+    {
+      "case": "invalid_source",
+      "latched_error": "0x9ec2",
+      "capture": {
+        "handle": 1,
+        "raw_mode": 104,
+        "variant": {
+          "captured_variant": 1,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182908352,
+          0,
+          3,
+          40642
+        ],
+        "explicit_bind_call": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": true
+      }
+    },
+    {
+      "case": "unsupported_settings",
+      "latched_error": "0x9ec2",
+      "capture": {
+        "handle": 1,
+        "raw_mode": 104,
+        "variant": {
+          "captured_variant": 1,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182908352,
+          0,
+          4,
+          40642
+        ],
+        "explicit_bind_call": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": true
+      }
+    }
+  ],
+  "stock_edits_disarm": true,
+  "unselected_capture": {
+    "handle": 1,
+    "raw_mode": 104,
+    "variant": {
+      "captured_variant": 1,
+      "only_metadata_byte_19170_changed": true
+    },
+    "association": [
+      3182908352,
+      0,
+      5,
+      0
+    ],
+    "explicit_bind_call": false
+  },
+  "ordinary_capture": {
+    "handle": 1,
+    "raw_mode": 3,
+    "variant": {
+      "captured_variant": 0,
+      "only_metadata_byte_19170_changed": true
+    },
+    "association": [
+      3182908352,
+      504365072,
+      6,
+      3
+    ],
+    "explicit_bind_call": false
+  },
+  "direct_per_image_bind_calls": false,
+  "selected_source_pinned_between_captures": true,
+  "rejected_selections": [
+    "unpublished_source",
+    "invalid_wb",
+    "full_source_counter",
+    "irq_disabled"
+  ],
+  "rejected_selections_keep_mode_and_variant": true,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "extra_menu_entries": false,
+  "persistent_bank": false,
+  "limits": [
+    "Selection is an explicit native API over a laboratory-authored source owner; no new menu or persistent user bank is implemented.",
+    "The real producer entry hook plus separate mode/variant excerpts execute. The intervening producer body and all five full callers do not.",
+    "Only settings byte +1806 equal to zero is admitted for a new selected capture; other contexts are latched as errors.",
+    "Only public setter edits of properties 111 and 362 disarm. Myset/restore/raw-record paths and concurrent mode edits remain unqualified.",
+    "The caller must retain the native image during metadata production. Same-core interrupt models and all prior heap/cache/pixel fixtures remain explicit.",
+    "Selected capture errors are rejected at job preparation. The outer error logging/abort flow and full shutter path are not executed.",
+    "No successful pixels/JPEG, physical code placement, boot/recovery or calibrated Fuji look is claimed."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_selection.py": "8ab5da1b2a6bfe9b9e5a6e3e085cab2c9fef1c7c994d10ca2515b99ce4b4e2d1",
+    "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
+    "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
+    "e120_lab/image_job_bridge.py": "88db7733b7f5516e06e9a4fbec7b9d7e35b8001d7dada7fa78ad855f8fae158d",
+    "e120_lab/art_variant.py": "f9855f27fad22ff2dab983d2a1ec35629c5cec1c1a8473022e14466d03e60e6d",
+    "e120_lab/asm/capture_recipe.s": "b844364051201601ada4abddba60a89702a01b96bdcdd341277c474dc4b0d08c",
+    "e120_lab/capture_recipe.py": "2a51ff234a82a0ef0a3d7593a104dff59097d782d310efe60426df1baba4b6a8",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

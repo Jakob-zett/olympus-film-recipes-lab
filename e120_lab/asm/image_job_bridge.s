@@ -28,10 +28,15 @@ find_loop:
     bne find_next
     mov (4,a2),d0
     cmp 0,d0
+    bne find_candidate
+    mov (12,a2),d0
+    cmp 0,d0
     beq find_next
+find_candidate:
     cmp 0,d3
     bne find_bad
     mov d2,d3
+    mov a2,(8,sp)
 find_next:
     add 16,a2
     add 1,d2
@@ -39,6 +44,15 @@ find_next:
     bne find_loop
     cmp 0,d3
     beq find_none
+    mov (8,sp),a0
+    mov (12,a0),d0
+    cmp 0x9ec2,d0
+    beq find_capture_error
+    cmp 0x9ec3,d0
+    beq find_capture_error
+    mov (4,a0),d0
+    cmp 0,d0
+    beq find_bad
     mov d3,d0
     mov a3,a1
     call image_recipe_acquire,[d2,d3,a2,a3],32
@@ -46,6 +60,22 @@ find_next:
     bne find_restore
     cmp 0,a0
     beq find_bad
+    bra find_restore
+find_capture_error:
+    mov d0,(12,sp)
+    mov d3,d0
+    call image_registry_entry,[],4
+    cmp 0,d0
+    bne find_bad
+    movhu (a1),d0
+    btst 4,d0
+    beq find_bad
+    mov (12,a1),d0
+    mov a3,d1
+    cmp d0,d1
+    bne find_bad
+    mov (12,sp),d0
+    mov 0,a0
     bra find_restore
 find_none:
     mov 0,a0

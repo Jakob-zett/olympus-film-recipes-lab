@@ -4,7 +4,16 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Aktueller Gesamtstand:** Die [bildgebundene Rezeptkopie](e120_lab/CAPTURE-RECIPE.md)
+**Neuester Anschluss:** Die [native Auswahl und automatische Erfassung](e120_lab/PRESET-SELECTION.md)
+hält eine gewählte Rezeptquelle und übernimmt sie am originalen Producer-Eingang
+ohne ausdrücklichen Bind-Aufruf pro Bild. A/B, normale Olympus-Moduswechsel,
+Auswahl- und Capture-Fehler sowie der gewöhnliche Weg ohne Korn sind geprüft;
+181 Werkzeug-/Unit-Tests sind zusätzlich bestanden. Die Auswahl wird noch über
+eine Labor-API aufgerufen. Zusätzliche Menüeinträge, dauerhafte Benutzerprofile,
+vollständiger Auslösevorgang, weitere Restore-Wege, physische Platzierung und
+Kameratest-Freigabe fehlen weiterhin.
+
+**Vorangegangener Verarbeitungsnachweis:** Die [bildgebundene Rezeptkopie](e120_lab/CAPTURE-RECIPE.md)
 ist über den [neuen Prepare-Anschluss](e120_lab/IMAGE-JOB-BRIDGE.md) mit der
 ursprünglichen Verarbeitung verbunden und im Emulator geprüft. Die
 ursprüngliche Metadatenvergabe und endgültige Freigabe verwalten ihre Zuordnung
@@ -20,15 +29,16 @@ physischer Lade-/Wiederherstellungsnachweis fehlen weiterhin. Es gibt kein
 installierbares Kamerapreset. Die folgenden Abschnitte dokumentieren die
 einzelnen Entwicklungsetappen und deren jeweiligen Prüfungsumfang.
 
-**Aktuelle Absicherung vor dem Capture-Anschluss:** Ein bestätigter
+**Absicherung des Capture-Anschlusses:** Ein bestätigter
 [Fehler bei der Prepare-Fehlerweitergabe](e120_lab/PREPARE-ERRORS.md) ist
 korrigiert: Der ursprüngliche Fehlercode überlebt jetzt die Bereinigung.
 15 gezielte native Grenzfälle prüfen Einzeladapter, verlinktes Bundle und
 Bild-zu-Job-Caller einschließlich reproduzierter Gegenproben des alten Codes.
 Die [ART-Variante](e120_lab/ART-VARIANT.md) wird außerdem über Property 362
 und ihren originalen Capture-Producer übernommen; der aktualisierte
-Bild-zu-Job-Verbund besteht damit erneut für beide Rezepte. Automatische
-Rezeptwahl beim Erfassen, Menü, Speicherung und physische Erprobung bleiben offen.
+Bild-zu-Job-Verbund besteht damit erneut für beide Rezepte. Die danach ergänzte
+automatische Erfassung ist oben verlinkt; Menü, Speicherung und physische
+Erprobung bleiben offen.
 
 **Wichtiger aktueller Integrationsbefund:** Der [äußere Firmware-Aufrufweg](e120_lab/CAPTURE-ORDER.md)
 zeigt, dass normale Bildjobs den früheren Körnungseinstieg umgehen. Ein neuer

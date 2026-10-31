@@ -48,7 +48,9 @@ wird sein Rückgaberegister nicht als Fehlerstatus ausgewertet. Ein neuer
 Capture-Fehler darf daher nicht bloß als zusätzlicher Rückgabecode eingeschoben
 werden. Ein ausgewähltes, aber fehlgeschlagenes Preset muss vom absichtlich
 ungebundenen Stock-Fall unterscheidbar bleiben und vor der Verarbeitung
-abgewiesen werden. Diese automatische Fehlerkennzeichnung ist noch zu bauen.
+abgewiesen werden. Der nachfolgende [Auswahl-/Capture-Anschluss](PRESET-SELECTION.md)
+implementiert diese Kennzeichnung für den erklärten Eingabefall und prüft die
+Ablehnung vor Prepare. Die vollständigen Producer-/Abbruchketten bleiben offen.
 
 Ein weiterer ursprünglicher Schreiber bei `0x604ef109` übernimmt das
 Variantenbyte aus einem Modusblock; derselbe Abschnitt schreibt auch Rohmodus,

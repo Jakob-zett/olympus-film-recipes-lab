@@ -11,6 +11,10 @@ und endgültigen Freigeben der Metadaten automatisch verwaltet. Das Übernehmen
 des Rezepts ist zunächst eine ausdrückliche native API; Menüauswahl und
 automatischer Rezeptproducer sind damit noch nicht verbunden.
 
+Der spätere [Auswahl-/Capture-Adapter](PRESET-SELECTION.md) ruft diese API
+inzwischen automatisch am ursprünglichen Producer-Eingang auf. Der hier
+beschriebene Bausteintest behält seine ausdrücklichen API-Aufrufe und Grenzen.
+
 Der aktuelle Lauf mit Leserreferenzen besteht mit 285.753 ausgeführten
 Instruktionen im Emulator; der Zusatzcode umfasst jetzt 869 Bytes. Der erste
 Lauf ohne Leserreferenzen hatte 264.841 Instruktionen und 646 Bytes Zusatzcode.

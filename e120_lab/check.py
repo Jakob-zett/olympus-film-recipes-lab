@@ -23,6 +23,7 @@ def main():
     commands[1].insert(-1, "e120_lab.test_capture_handles")
     commands[1].insert(-1, "e120_lab.test_capture_recipe")
     commands[1].insert(-1, "e120_lab.test_image_job_bridge")
+    commands[1].insert(-1, "e120_lab.test_preset_selection")
     runs = []
     for command in commands:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)

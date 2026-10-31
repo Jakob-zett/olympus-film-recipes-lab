@@ -9,6 +9,13 @@ und die [Jobkopie](JOB-OWNED-PRESET.md) in einem gemeinsamen Emulatorzustand
 zusammen. Die Rezeptwahl ist weiterhin ein ausdrücklicher Laboraufruf;
 zusätzliche Menüeinträge und permanente Speicherung sind nicht implementiert.
 
+Der nachfolgende [Auswahl-/Capture-Anschluss](PRESET-SELECTION.md) erfasst die
+gewählte Quelle inzwischen am originalen Producer-Eingang. Dafür erkennt der
+aktuelle Jobadapter auch markierte Capture-Fehler ohne Rezeptzeiger und weist
+sie vor Prepare ab. Sein Code wächst dabei von 500 auf 575 Bytes. Der frühere
+Verbundbericht unten beschreibt weiterhin den damaligen 500-Byte-Stand; der
+neue gemeinsame Nachweis steht im Auswahl-/Capture-Bericht.
+
 Der gespeicherte Lauf besteht mit zwei Rezepten, jeweils drei nativen
 Konfigurationsstufen, beiden Fehlerfällen und bytegleichem ungebundenem
 Legacy-Job. Der zusätzliche Prepare-Adapter umfasst 500 Bytes; die

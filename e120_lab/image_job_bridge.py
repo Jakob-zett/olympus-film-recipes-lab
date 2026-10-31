@@ -21,7 +21,7 @@ from e120_lab import art_variant
 
 CODE = 0x1C840000
 ASM = ROOT/'e120_lab/asm/image_job_bridge.s'
-CODE_SHA = '7e06ad9630e674a7fa7032af5d19fd197d9ed1b5120cd80a347112a58608eb80'
+CODE_SHA = '60a32cd4476bcb8eb647cf1c5e3fce9f40ed8489b0bfc25c323e4b70aba1d823'
 
 
 def build(image,directory):
@@ -32,6 +32,7 @@ def build(image,directory):
     defs = dict(capture_registry=capture.REGISTRY,
         image_recipe_acquire=captured[2]['image_recipe_acquire'],
         image_recipe_release=captured[2]['image_recipe_release'],
+        image_registry_entry=captured[2]['registry_entry'],
         prior_auto_prepare=cycle.HOOK,native_malloc=life.MALLOC,native_free=life.FREE,
         native_rgb_generation=0x6047B80C,native_tone_generation=0x6047B83A,native_hsl_generation=0x6047B7DE)
     for command in ([str(build_tools.AS),'-o','bridge.o',str(ASM)],
