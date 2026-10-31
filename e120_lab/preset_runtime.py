@@ -16,12 +16,33 @@ from e120_lab.grain_cache import CACHE
 from e120_lab.baseline_admission import REQUEST
 
 OWNERS=(pub.OWNER,native.DESTINATION)
+BANK_STORAGE=0x1C980000
 
 
 class ManagedHeap(native.DestinationHeap):
     def __call__(self):
         h,s=self.h,self.h.s
-        if s.regs['pc']==life.MALLOC and s.regs['mdr']==0x60482F1E:
+        if s.regs['pc']==life.MALLOC and s.regs['mdr']==h.symbols['runtime_bank_malloc_return']:
+            require(s.regs['d0']==bank.SIZE and BANK_STORAGE not in h.live,'Unexpected bank allocation')
+            if h.mutate_bank:
+                value=s.read(native.BANK+200,1)[0]^1
+                s.write(native.BANK+200,bytes((value,)))
+            if not h.fail_bank:
+                s.ram('runtime_owned_bank',BANK_STORAGE,b'\xa5'*bank.SIZE,aliases=False)
+                h.live[BANK_STORAGE]=bank.SIZE
+            h.heap_events.append(dict(operation='owned_bank_malloc',failed=h.fail_bank,
+                                     input_changed_after_first_validation=h.mutate_bank))
+            s.skip_service('Exact owned-bank allocation result',0)
+            s.regs['a0']=0 if h.fail_bank else BANK_STORAGE
+        elif s.regs['pc']==life.FREE and s.regs['mdr'] in (
+                h.symbols['runtime_bank_free_return'],h.symbols['runtime_bank_discard_return']):
+            require(s.regs['a0']==BANK_STORAGE and h.live.get(BANK_STORAGE)==bank.SIZE,
+                    'Unknown or repeated owned-bank free')
+            h.live.pop(BANK_STORAGE)
+            s.skip_service('Owned bank free with immediate unmap',0)
+            s.regions=[r for r in s.regions if r.address!=BANK_STORAGE]
+            h.heap_events.append(dict(operation='owned_bank_free'))
+        elif s.regs['pc']==life.MALLOC and s.regs['mdr']==0x60482F1E:
             require(s.regs['d0']==pub.OWNER_SIZE,'Unexpected owner allocation size')
             h.owner_attempts+=1
             if h.reenter_start and h.owner_attempts==1:
@@ -61,6 +82,7 @@ class Harness(linked.LinkedBankHarness):
         super().__init__(image,previous,data,code)
         self.owner_attempts=0;self.fail_owner_at=None
         self.reenter_start=False;self.reentrant_checked=False
+        self.fail_bank=False;self.mutate_bank=False
         self.heap=ManagedHeap(self.heap)
         # Remove the inherited setup fixtures through the real destructor.
         # The tested start begins with no live owners; no host writes a payload.
@@ -85,6 +107,13 @@ class Harness(linked.LinkedBankHarness):
 
     def choose_runtime(self,identifier):
         return self.runtime('choose',{'a0':native.BANK,'d0':bank.SIZE,'d1':identifier})
+
+    def choose_owned(self,identifier):
+        return self.runtime('choose_owned',{'d0':identifier})
+
+    def install(self,data):
+        self.s.write(native.BANK,data)
+        return self.runtime('install_bank',{'a0':native.BANK,'d0':len(data)})
 
     def cleanup_job(self):
         if pub.OWNER in self.live:return super().cleanup_job()
@@ -139,10 +168,37 @@ def run(stock,directory):
         s.write(0x8050,struct.pack('<I',cpu))
         require(h.runtime('stop')==0x9EC2 and h.root()==state,'Non-CPU0 runtime mutation was admitted')
     s.write(0x8050,bytes(4))
-    print('Managed constructors, rollback and reentrant start cases passed.',flush=True)
+    bank_failures=[]
+    bad_data=bytearray(data);bad_data[200]^=1
+    events=len(h.heap_events)
+    require(h.install(bytes(bad_data))==0x9EC2 and h.root()[3]==0 and len(h.heap_events)==events,
+            'Malformed bank reached allocation or publication')
+    bank_failures.append('invalid_crc_before_allocation')
+    h.fail_bank=True
+    try:require(h.install(data)==0x9EC3 and BANK_STORAGE not in h.live and h.root()[3]==0,
+                'Failed bank allocation changed runtime')
+    finally:h.fail_bank=False
+    bank_failures.append('bank_allocation_failure')
+    h.mutate_bank=True
+    try:require(h.install(data)==0x9EC2 and BANK_STORAGE not in h.live and h.root()[3]==0,
+                'Changed input bank escaped post-copy validation or leaked')
+    finally:h.mutate_bank=False
+    bank_failures.append('input_changed_after_validation')
+    s.write(native.BANK,data)
+    require(h.choose_runtime(3)==0,'Legacy unowned selection failed')
+    selected=h.selection()
+    require(h.install(data)==0x9EC2 and h.selection()==selected and h.root()[3]==0,
+            'Installing a bank silently rebound an active selection')
+    bank_failures.append('active_selection_blocks_install')
+    require(h.select_source(0)==0,'Cannot release legacy selection')
+    require(h.install(data)==0 and h.root()[3]==BANK_STORAGE and s.read(BANK_STORAGE,bank.SIZE)==data,
+            'Runtime did not own an exact private bank copy')
+    require(h.install(data)==0x9EC2 and s.read(BANK_STORAGE,bank.SIZE)==data,
+            'Immutable installed bank was overwritten')
+    print('Managed lifecycle and immutable bank ownership cases passed.',flush=True)
     captures=[]
     for recipe in recipes[:2]:
-        require(h.choose_runtime(recipe.identifier)==0,'Managed choice failed')
+        require(h.choose_owned(recipe.identifier)==0,'Owned-bank choice failed')
         row=h.allocate();h.capture_selected(row)
         body=h.association(row['handle'])[1]
         require(s.read(body,layout.SIZE)==native.expected_payload(template,recipe,body),'Managed capture differs')
@@ -152,8 +208,8 @@ def run(stock,directory):
     require(h.runtime('stop')==0x9EC2 and h.root()==state and h.selection()==selected,
             'Stop invalidated an outstanding source reader')
     h.call(0x604831AB,0,4,{'d0':native.DESTINATION})
-    require(h.runtime('stop')==0 and h.root()[:3]==(0,0,0) and h.selection()==(0,0,0) and
-            all(p not in h.live for p in OWNERS),'Stop failed to release selection and both owners')
+    require(h.runtime('stop')==0 and h.root()[:4]==(0,0,0,0) and h.selection()==(0,0,0) and
+            all(p not in h.live for p in (*OWNERS,BANK_STORAGE)),'Stop failed to release selection and both owners')
     processed=[]
     for recipe,row,body,saved in captures:
         require(s.read(body,layout.SIZE)==saved,'Stopping runtime changed captured image data')
@@ -162,15 +218,24 @@ def run(stock,directory):
         result=bridge.check_processing(h,dict(baseline,tone=struct.pack('<256H',*recipe.tone)),witness,recipe.grain)
         h.release(row);processed.append(dict(private_id=recipe.identifier,result=result))
     require(not h.live and h.runtime('stop')==0x9EC2,'Post-stop lifecycle leaked or double-freed')
-    require(h.start(baseline['base_request'])==0 and h.choose_runtime(3)==0,'Clean restart/third choice failed')
+    require(h.start(baseline['base_request'])==0 and h.choose_owned(3)==0x9EC2,
+            'Clean restart accepted an absent owned bank')
+    require(h.install(data)==0 and h.choose_owned(3)==0,'Restart/third owned choice failed')
     before=h.selection();bad_data=bytearray(data);bad_data[-1]^=1;s.write(native.BANK,bad_data)
     require(h.choose_runtime(1)==0x9EC2 and h.selection()==before and h.root()[0]==2,
-            'Invalid bank corrupted runtime selection or kept it locked')
-    s.write(native.BANK,data)
-    require(h.runtime('stop')==0 and not h.live,'Final runtime teardown leaked')
+            'External bank was accepted after installing a private bank')
+    require(s.read(BANK_STORAGE,bank.SIZE)==data and h.choose_owned(1)==0,
+            'Changing the original input buffer changed the owned definitions')
+    before=h.selection()
+    require(h.choose_owned(4)==0x9EC2 and h.selection()==before and h.root()[0]==2,
+            'Invalid owned ID changed selection or kept runtime locked')
+    require(h.runtime('stop')==0 and not h.live and h.root()[:4]==(0,0,0,0),
+            'Final runtime teardown leaked the bank or owners')
     return dict(passed=True,stock_sha256=sha(stock),code_sha256=sha(code[0]),
         native_instructions=s.steps-h.start_steps,allocation_failures=failures,
         reentrant_start_rejected=True,non_cpu0_rejected=True,reader_blocks_stop=True,
+        bank_install_failure_cases=bank_failures,owned_bank_input_independent=True,
+        bank_and_owners_unmapped_before_image_processing=True,
         captures_survive_owner_destruction=True,processing_after_stop=processed,
         restart_and_third_choice=True,final_live_allocations=0,heap_events=h.heap_events,
         camera_accessed=False,automatic_camera_event=False,

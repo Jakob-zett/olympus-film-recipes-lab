@@ -28,7 +28,7 @@ SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
            selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s',
            ROOT/'e120_lab/asm/preset_baseline.s',ROOT/'e120_lab/asm/preset_runtime.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
-CODE_SHA = '058dd62b8c0485c76a907cbe91e83dee602a5636d7d31700d390babbaff8c008'
+CODE_SHA = 'd637d65d91171493e1b2d6a2738e739212da45ebcfb5aeac9b6d0f59ac15a72e'
 GATES_SHA = '83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),
@@ -129,9 +129,10 @@ def candidate(image,built):
 
 def without_section3(image,entry,mask,frame,regs=None):
     s=E120State(image,entry,mask,frame,regs)
+    # Later sections are not prerequisites of these early gates/initializers.
+    # Keep them unmapped so the test detects hidden late-code dependencies.
     s.regions=[r for r in s.regions if r.name!='main']+[
-        Region('before_section3',BASE,image[:START-BASE],'rx'),
-        Region('after_section3',END,image[END-BASE:],'rx')]
+        Region('before_section3',BASE,image[:START-BASE],'rx')]
     return s
 
 
@@ -207,7 +208,7 @@ def boot_probe(image,modified,built):
     require(s.read(START,END-START)==expected,'Initialization changed code or undeclared section bytes')
     return dict(loader_request=request,constructor_order=list(map(hex,visited)),
         own_registry_ready_before_flag=True,native_ready_flag_published=True,
-        loaded_code_unchanged=True,only_declared_registry_magic_changed=True,runtime_state_zero_at_boot=s.read(RUNTIME_STORAGE,RUNTIME_BYTES)==bytes(RUNTIME_BYTES),
+        loaded_code_unchanged=True,only_declared_registry_magic_changed=True,later_sections_unmapped=True,runtime_state_zero_at_boot=s.read(RUNTIME_STORAGE,RUNTIME_BYTES)==bytes(RUNTIME_BYTES),
         storage_transfer_modeled=True,loader_callback_executed=False,native_instructions=s.steps)
 
 

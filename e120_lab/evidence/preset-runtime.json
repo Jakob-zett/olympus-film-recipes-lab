@@ -1,8 +1,8 @@
 {
   "passed": true,
   "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
-  "code_sha256": "058dd62b8c0485c76a907cbe91e83dee602a5636d7d31700d390babbaff8c008",
-  "native_instructions": 1554041,
+  "code_sha256": "d637d65d91171493e1b2d6a2738e739212da45ebcfb5aeac9b6d0f59ac15a72e",
+  "native_instructions": 3661084,
   "allocation_failures": [
     {
       "case": "owner_allocation_1",
@@ -23,6 +23,14 @@
   "reentrant_start_rejected": true,
   "non_cpu0_rejected": true,
   "reader_blocks_stop": true,
+  "bank_install_failure_cases": [
+    "invalid_crc_before_allocation",
+    "bank_allocation_failure",
+    "input_changed_after_validation",
+    "active_selection_blocks_install"
+  ],
+  "owned_bank_input_independent": true,
+  "bank_and_owners_unmapped_before_image_processing": true,
   "captures_survive_owner_destruction": true,
   "processing_after_stop": [
     {
@@ -280,6 +288,24 @@
       "requested": 14672
     },
     {
+      "operation": "owned_bank_malloc",
+      "failed": true,
+      "input_changed_after_first_validation": false
+    },
+    {
+      "operation": "owned_bank_malloc",
+      "failed": false,
+      "input_changed_after_first_validation": true
+    },
+    {
+      "operation": "owned_bank_free"
+    },
+    {
+      "operation": "owned_bank_malloc",
+      "failed": false,
+      "input_changed_after_first_validation": false
+    },
+    {
       "operation": "malloc",
       "requested": 4200,
       "pointer": "0x1e100000",
@@ -292,6 +318,9 @@
       "pointer": "0x1e110000",
       "caller_return": "0x60662a7d",
       "modeled": true
+    },
+    {
+      "operation": "owned_bank_free"
     },
     {
       "operation": "managed_owner_free",
@@ -404,6 +433,14 @@
       "requested": 14672
     },
     {
+      "operation": "owned_bank_malloc",
+      "failed": false,
+      "input_changed_after_first_validation": false
+    },
+    {
+      "operation": "owned_bank_free"
+    },
+    {
       "operation": "managed_owner_free",
       "pointer": "0x1c040000"
     },
@@ -421,9 +458,9 @@
     "Run reaches the original buffer error; successful JPEGs, durable storage and physical placement/recovery are not qualified."
   ],
   "source_sha256": {
-    "e120_lab/preset_runtime.py": "99b3068ce48f307751158a495ee32af92ffc50487d0473fb7543629f8cb44b47",
-    "e120_lab/asm/preset_runtime.s": "67bb1b763ecce71673d76a05dce328e55a5afbcc723398c779d25b6901430568",
-    "e120_lab/complete_bundle.py": "943285476a17195de6252315913ac8b5549e125cd179e967bed2f3d5bc006718",
+    "e120_lab/preset_runtime.py": "559e1209ece9d1d957ff033982688dc5eedcc8278d123c785da1d79b02373035",
+    "e120_lab/asm/preset_runtime.s": "2b3427bb5897950c630551dd7cf93fb2495d5ef93fd189abaa2daa52e46454df",
+    "e120_lab/complete_bundle.py": "71fffae37559052f64328792b41f798ec58460d1cdfdc532064e17ce8faad6d2",
     "e120_lab/complete_bundle_functional.py": "610ec0eddc06fc01cfb1fba2a0c72a33a2794f283f61039653c062eab4799345",
     "e120_lab/recipe_bank_native.py": "e3ce87a48ef2057bcbcae897795468c2bf0c98049d4e53c802dcb3e8a57c85a2",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"

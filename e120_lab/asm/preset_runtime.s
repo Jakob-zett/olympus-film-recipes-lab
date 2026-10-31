@@ -1,11 +1,13 @@
 /* SPDX-License-Identifier: MIT
  * Explicit CPU0 task API. No implicit boot/file/menu event is claimed here.
- * Runtime record: state, base owner, destination owner, reserved, last status,
+ * Runtime record: state, base owner, destination owner, owned bank, last status,
  * last successful private ID, reserved, reserved (32 bytes, initially zero).
- * States: 0 idle, 1 starting, 2 ready, 3 stopping, 4 selecting.
+ * States: 0 idle, 1 starting, 2 ready, 3 stopping, 4 selecting, 5 installing.
  */
 .text
 .globl preset_runtime_start,preset_runtime_choose,preset_runtime_stop,runtime_end
+.globl preset_runtime_install_bank,preset_runtime_choose_owned
+.globl runtime_bank_malloc_return,runtime_bank_free_return,runtime_bank_discard_return
 
 /* d0 expected state, d1 desired state. CPU0 local exclusion only. */
 runtime_claim:
@@ -54,6 +56,8 @@ preset_runtime_start:
     mov runtime_storage,a3
     mov (4,a3),d0
     mov (8,a3),d1
+    or d1,d0
+    mov (12,a3),d1
     or d1,d0
     cmp 0,d0
     bne runtime_start_corrupt
@@ -123,6 +127,30 @@ preset_runtime_choose:
     cmp 0,d0
     bne runtime_return
     mov runtime_storage,a3
+    mov (12,a3),d0
+    cmp 0,d0
+    beq runtime_choose_locked
+    mov (4,sp),d1
+    cmp d1,d0
+    bne runtime_choose_bad
+    bra runtime_choose_locked
+
+/* d0 private ID; the source bank remains owned until runtime_stop. */
+preset_runtime_choose_owned:
+    mov d0,(12,sp)
+    mov 2,d0
+    mov 4,d1
+    call runtime_claim,[d2,d3],12
+    cmp 0,d0
+    bne runtime_return
+    mov runtime_storage,a3
+    mov (12,a3),d0
+    cmp 0,d0
+    beq runtime_choose_bad
+    mov d0,(4,sp)
+    mov 1984,d0
+    mov d0,(8,sp)
+runtime_choose_locked:
     mov (4,a3),d0
     mov d0,(16,sp)
     mov (8,a3),d0
@@ -130,12 +158,83 @@ preset_runtime_choose:
     mov sp,a0
     add 4,a0
     call bank_select,[d2,d3,a2,a3],96
+runtime_choose_result:
     mov d0,(16,a3)
     cmp 0,d0
     bne runtime_choose_done
     mov (12,sp),d1
     mov d1,(20,a3)
 runtime_choose_done:
+    mov 2,d1
+    mov d1,(a3)
+    bra runtime_return
+runtime_choose_bad:
+    mov 0x9ec2,d0
+    bra runtime_choose_result
+
+/* a0 immutable input bank, d0 length. One install per runtime lifetime.
+ * No active selection may be silently rebound to different definitions. */
+preset_runtime_install_bank:
+    mov a0,(4,sp)
+    mov d0,(8,sp)
+    mov 2,d0
+    mov 5,d1
+    call runtime_claim,[d2,d3],12
+    cmp 0,d0
+    bne runtime_return
+    mov runtime_storage,a3
+    mov (12,a3),d0
+    cmp 0,d0
+    bne runtime_bank_bad
+    mov capture_registry,a0
+    mov (4,a0),d0
+    cmp 0,d0
+    bne runtime_bank_bad
+    mov (4,sp),a0
+    mov (8,sp),d0
+    call bank_validate,[d2,d3,a2,a3],80
+    cmp 0,d0
+    bne runtime_bank_finish
+    mov 1984,d0
+    call native_malloc,[],4
+runtime_bank_malloc_return:
+    cmp 0,a0
+    beq runtime_bank_nomem
+    mov a0,(12,sp)
+    mov (4,sp),a1
+    mov 496,d2
+runtime_bank_copy:
+    mov (a1),d0
+    mov d0,(a0)
+    inc4 a1
+    inc4 a0
+    add -1,d2
+    cmp 0,d2
+    bne runtime_bank_copy
+    mov (12,sp),a0
+    mov 1984,d0
+    call bank_validate,[d2,d3,a2,a3],80
+    cmp 0,d0
+    bne runtime_bank_discard
+    mov (12,sp),d1
+    mov d1,(12,a3)
+    mov 0,d1
+    mov d1,(20,a3)
+    bra runtime_bank_finish
+runtime_bank_discard:
+    mov d0,(16,sp)
+    mov (12,sp),a0
+    call native_free,[],4
+runtime_bank_discard_return:
+    mov (16,sp),d0
+    bra runtime_bank_finish
+runtime_bank_nomem:
+    mov 0x9ec3,d0
+    bra runtime_bank_finish
+runtime_bank_bad:
+    mov 0x9ec2,d0
+runtime_bank_finish:
+    mov d0,(16,a3)
     mov 2,d1
     mov d1,(a3)
     bra runtime_return
@@ -174,6 +273,12 @@ runtime_stop_selected:
 runtime_stop_unpinned:
     mov (4,sp),d0
     mov d0,psw
+    mov (12,a3),a0
+    cmp 0,a0
+    beq runtime_stop_owners
+    call native_free,[],4
+runtime_bank_free_return:
+runtime_stop_owners:
     mov (12,sp),d0
     call native_owner_destroy,[d2,a2,a3],16
     mov (8,sp),d0
@@ -181,6 +286,7 @@ runtime_stop_unpinned:
     mov 0,d0
     mov d0,(4,a3)
     mov d0,(8,a3)
+    mov d0,(12,a3)
     mov d0,(16,a3)
     mov d0,(20,a3)
     mov d0,(a3)

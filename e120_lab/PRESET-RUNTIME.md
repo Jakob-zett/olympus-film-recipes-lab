@@ -9,9 +9,13 @@ auswählt und die Verwaltung wieder beendet. Die Anwendung ruft nicht mehr
 zwischen diesen Schritten einzelne Konstruktoren aus Python auf.
 Die Heap-Ergebnisse bleiben ausdrücklich modelliert; kein Kamerazugriff.
 
+Die Verwaltung besitzt inzwischen auch eine [eigene unveränderliche Rezeptbank](OWNED-RECIPE-BANK.md).
+Sie wird einmal pro Laufzeit installiert, unabhängig vom Lesepuffer ausgewählt
+und beim Stop zusammen mit den Ownern freigegeben.
+
 ## Vertrag
 
-Alle drei APIs verwenden Caller-Frame 64 und `[d2,d3,a2,a3]`.
+Alle Laufzeit-APIs verwenden Caller-Frame 64 und `[d2,d3,a2,a3]`.
 
 | API | Eingabe | Verhalten |
 | --- | --- | --- |
@@ -22,14 +26,14 @@ Alle drei APIs verwenden Caller-Frame 64 und `[d2,d3,a2,a3]`.
 Ein zusätzlicher 32-Byte-Datensatz liegt bei `0x60663fe0`, direkt hinter der
 480-Byte-Bildregistry und noch innerhalb des bisherigen Abschnittsendes
 `0x60664000`. Der Kandidat liefert ihn anfangs ausdrücklich als null. Die
-Lade-/Konstruktorprobe bestätigt diesen Zustand. Das Modul umfasst 6776 Bytes;
+Lade-/Konstruktorprobe bestätigt diesen Zustand. Das Modul umfasst 7020 Bytes;
 Ladebereich und frühe Gates wurden nicht vergrößert.
 
-Der Datensatz enthält Zustand, Basis-/Ziel-Owner, Reserve, letztes Start-/
-Auswahlergebnis, zuletzt erfolgreich gewählte ID und zwei Reservewörter.
+Der Datensatz enthält Zustand, Basis-/Ziel-Owner, eigene Rezeptbank, letztes Start-/
+Auswahl-/Installergebnis, zuletzt erfolgreich gewählte ID und zwei Reservewörter.
 Die letzte ID ist **kein** Beweis einer aktuell wirksamen Auswahl: normale
 Olympus-Moduswechsel können die eigene Auswahl inzwischen deaktiviert haben.
-Zustände sind idle=0, starting=1, ready=2, stopping=3, selecting=4.
+Zustände sind idle=0, starting=1, ready=2, stopping=3, selecting=4, installing=5.
 
 Die Zustandsübernahme sperrt lokal Interrupts und lehnt CPU1/CPU2 sowie bereits
 deaktivierte Interrupts ab. Sie ist kein Nachweis einer allgemeinen
@@ -40,7 +44,7 @@ ursprünglichen Preview-/Owner-Updateweg übergeben.
 
 ## Bestätigte Fälle
 
-Der native Lauf führt 1.554.041 Instruktionen aus und bestätigt:
+Der native Lauf führt 3.661.084 Instruktionen aus und bestätigt:
 
 - Fehler der ersten oder zweiten Owner-Allokation: `0x9ec3`, keine verbleibende
   Allokation, keine Veröffentlichung eines halbfertigen Zustands.

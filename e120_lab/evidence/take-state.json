@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "reset": {
+    "native_excerpt": [
+      "0x601c78d0",
+      "0x601c790d"
+    ],
+    "native_instructions": 11,
+    "flags_word": 0,
+    "preceding_initialization_and_later_writes_executed": false,
+    "scope": "Exact reset stores only; not a measured idle/ready state or full Take subsystem startup."
+  },
+  "query_cases": [
+    {
+      "flags": "0x0",
+      "query": 10,
+      "result": 0,
+      "instructions": 21
+    },
+    {
+      "flags": "0x8",
+      "query": 10,
+      "result": 1,
+      "instructions": 24
+    },
+    {
+      "flags": "0xfffffff7",
+      "query": 10,
+      "result": 0,
+      "instructions": 21
+    },
+    {
+      "flags": "0xffffffff",
+      "query": 10,
+      "result": 1,
+      "instructions": 24
+    }
+  ],
+  "camera_accessed": false,
+  "real_camera_state_known": false,
+  "limits": [
+    "Zero is derived from the original reset stores, not selected to force recall success.",
+    "The later live value and meaning of this flag in an operating camera remain unqualified.",
+    "Only query 10 and four explicit flag patterns are executed; other query IDs or Take fields are not supplied."
+  ],
+  "source_sha256": {
+    "e120_lab/take_state.py": "5cbd3053e018890cad337182361b12a026639a5bb1907c5d7ca930a6f02762ef",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

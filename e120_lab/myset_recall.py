@@ -37,14 +37,20 @@ def setup(image):
     return s,records,lock,dict(initial=initial,domains=domains,native_layout=layout)
 
 
-def run(stock):
+def run(stock,*,take_reset=False,only_case=None):
     _,blocks=select_e120(stock);image=blocks[0].payload
     s,records,lock,initialization=setup(image)
+    if take_reset:
+        from e120_lab.take_state import attach_reset_flags
+        initialization['declared_take_reset']=attach_reset_flags(s,image)
     base=list(s.regions);rows=[]
     scenarios=[('normal_1',NORMAL,53,0,0),('normal_4',NORMAL,56,0,0),
                ('shortcut_first',SHORTCUT,53,0,0),('shortcut_switch',SHORTCUT,54,5,0),
                ('shortcut_return',SHORTCUT,0,5,0),('normal_inhibited',NORMAL,53,0,1),
                ('shortcut_inhibited',SHORTCUT,53,0,1)]
+    if only_case is not None:
+        scenarios=[case for case in scenarios if case[0]==only_case]
+        require(bool(scenarios),'Unknown recall case')
     for name,entry,key,current,inhibit in scenarios:
         s.regions=list(base);lock.held=None;lock.events=[]
         invoke(s,SET,0xC0,12,{'d0':41,'d1':current})
@@ -103,7 +109,7 @@ def run(stock):
             if entry==NORMAL:
                 require(result['status']=='breakpoint' and s.regs['pc']==EXPOSURE[0],
                         'Normal Myset exposure boundary changed')
-            else:
+            elif not take_reset:
                 require(result['status']=='memory_fault' and result['fault']==
                         dict(kind=1,pc=0x6021ED2A,map=0,address=0x61844144,size=4,access='read'),
                         'Shortcut state-query frontier changed')
@@ -114,7 +120,7 @@ def run(stock):
             require([(r['operation'],r['bank']) for r in copies]==expected_calls,
                     'Original Myset save/restore ordering differs')
         row=dict(case=name,entry=hex(entry),mode_key=key,previous_bank=current,inhibited=bool(inhibit),
-            result_status=result['status'],stop_pc=hex(s.regs['pc']),fault=result.get('fault'),
+            result_status=result['status'],stop_pc=hex(s.regs['pc']),fault=result.get('fault'),boundary_registers={k:hex(s.regs[k]) for k in ('d0','d1','a0','a1','mdr')},
             native_instructions=s.steps-begin,core_returned=returned,
             stopped_before_exposure=s.regs['pc'] in EXPOSURE,
             current_before=before_current,current_after={k:scalar(s,image,records,k) for k in before_current},
@@ -126,7 +132,7 @@ def run(stock):
         print(json.dumps({k:row[k] for k in ('case','result_status','stop_pc','native_instructions','core_returned')}),flush=True)
     return dict(passed=True,stock_sha256=sha(stock),main_sha256=sha(image),initialization=initialization,cases=rows,
         full_recall_qualified=all(r['core_returned'] for r in rows),custom_recipe_hook_installed=False,
-        camera_accessed=False,storage_backend_executed=False,
+        camera_accessed=False,storage_backend_executed=False,declared_take_reset=take_reset,
         limits=['Original core callers, mode/shortcut resolver, record access, bank copies and callbacks run until the recorded boundary.',
                 'Exposure entries stop before executing the exposure subsystem. Faults and bounded instruction limits are reported, not converted into successful recalls.',
                 'Defaults, idle runtime state, initial free descriptors and the previously reviewed uncontended rec_mem semaphore remain fixtures.',
@@ -139,8 +145,10 @@ def run(stock):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stock',type=Path,required=True);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--take-reset',action='store_true',help='Declare only the flags produced by the original reset excerpt')
+    parser.add_argument('--case',help='Run one named scenario')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
-    report=run(args.stock.read_bytes())
+    report=run(args.stock.read_bytes(),take_reset=args.take_reset,only_case=args.case)
     args.out.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(dict(cases=len(report['cases']),full_recall_qualified=report['full_recall_qualified'])))
 

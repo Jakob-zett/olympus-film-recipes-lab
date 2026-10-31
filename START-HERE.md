@@ -4,6 +4,15 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Eigene Rezeptbank im RAM:** Die [Laufzeitbank](e120_lab/OWNED-RECIPE-BANK.md)
+wird vor und nach dem Kopieren geprüft und bis zum Stop selbst gehalten.
+Auswahl bleibt nach Änderung des Eingabepuffers korrekt; erfasste Bilder bleiben
+nach dem Freigeben von Bank und Ownern verarbeitbar. Der native Lauf besteht.
+Das ist noch keine dauerhafte Kamera-Speicherung oder automatische Importkette.
+Der [originale Take-Reset und Query 10](e120_lab/TAKE-STATE.md) sind separat
+geprüft; der deklarierte Resetwert führt den Myset-Rückweg bis zur weiterhin
+offenen Belichtungs-Neuberechnung, nicht bis zu einem vollständigen Abruf.
+
 **Myset-Abruf weiter verfolgt:** Die [originalen Recall-Wege](e120_lab/MYSET-RECALL.md)
 sichern den Rückkehrzustand in Bank 0, erhalten ihn beim Shortcut-Wechsel
 und laden ihn beim Zurückschalten. Kopien und Grenzen sind bytegenau geprüft.
@@ -28,7 +37,7 @@ Ein tatsächlicher Aufnahmeauftrag, Task-/Startanschluss und vollständige
 Owner-Lebensdauer auf der Kamera müssen noch angeschlossen werden.
 
 **Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
-verlinkt die eigenen Routinen in einen 6776-Byte-Codeblock mit expliziter Registry.
+verlinkt die eigenen Routinen in einen 7020-Byte-Codeblock mit expliziter Registry.
 Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
 Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten

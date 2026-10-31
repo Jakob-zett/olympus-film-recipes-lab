@@ -32,9 +32,14 @@ Bildrezepte bleiben nach ihrem Entfernen verarbeitbar. Der frühere Import- und
 Drei-Preset-Bericht oben qualifiziert den jeweils dort gehashten Code; der
 neue Runtime-Bericht und Ladebericht beziehen sich auf den aktuellen Stand.
 
+Die [eigene RAM-Rezeptbank](OWNED-RECIPE-BANK.md) löst die Auswahl jetzt von
+der Lebensdauer des Eingabepuffers. Der aktuelle Runtime-Bericht qualifiziert
+Installation, Auswahl, Fehler und Freigabe mit dem neuen Code. Die Startprüfung
+lässt zusätzlich alle späteren Firmwareabschnitte ungemappt.
+
 ## Aufbau
 
-- Eigener Code: 6776 Bytes ab `0x60662000`.
+- Eigener Code: 7020 Bytes ab `0x60662000`.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
 - Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192
