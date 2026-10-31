@@ -1,0 +1,321 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_bytes": 5672,
+  "code_sha256": "9fcf28d845b06c570bd03dcc73e71ad6377a049afb9a3a4c471e66798a20ddde",
+  "gates_bytes": 342,
+  "gates_sha256": "83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0",
+  "code_start": "0x60662000",
+  "data_start": "0x60663e00",
+  "data_bytes": 480,
+  "section_end": "0x60664000",
+  "gate_start": "0x603d7b10",
+  "gates": [
+    {
+      "site": "0x6029c270",
+      "flags": "0x0",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6029c270",
+      "flags": "0x1",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6029c270",
+      "flags": "0x2",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6029c270",
+      "flags": "0xfb",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6029c270",
+      "flags": "0x4",
+      "missing_loaded_code_fault": {
+        "kind": 1,
+        "pc": 1617309763,
+        "map": 2,
+        "address": 1617309763,
+        "size": 1,
+        "access": "execute"
+      },
+      "caller_registers_preserved": true
+    },
+    {
+      "site": "0x60237ce2",
+      "flags": "0x0",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x60237ce2",
+      "flags": "0x1",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x60237ce2",
+      "flags": "0x2",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x60237ce2",
+      "flags": "0xfb",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x60237ce2",
+      "flags": "0x4",
+      "missing_loaded_code_fault": {
+        "kind": 1,
+        "pc": 1617309803,
+        "map": 2,
+        "address": 1617309803,
+        "size": 1,
+        "access": "execute"
+      },
+      "caller_registers_preserved": true
+    },
+    {
+      "site": "0x6022e17a",
+      "flags": "0x0",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e17a",
+      "flags": "0x1",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e17a",
+      "flags": "0x2",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e17a",
+      "flags": "0xfb",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e17a",
+      "flags": "0x4",
+      "missing_loaded_code_fault": {
+        "kind": 1,
+        "pc": 1617308514,
+        "map": 2,
+        "address": 1617308514,
+        "size": 1,
+        "access": "execute"
+      },
+      "caller_registers_preserved": true
+    },
+    {
+      "site": "0x6022e754",
+      "flags": "0x0",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e754",
+      "flags": "0x1",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e754",
+      "flags": "0x2",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e754",
+      "flags": "0xfb",
+      "original_prefix_state_preserved": true,
+      "section3_unmapped": true
+    },
+    {
+      "site": "0x6022e754",
+      "flags": "0x4",
+      "missing_loaded_code_fault": {
+        "kind": 1,
+        "pc": 1617308544,
+        "map": 2,
+        "address": 1617308544,
+        "size": 1,
+        "access": "execute"
+      },
+      "caller_registers_preserved": true
+    }
+  ],
+  "boot": {
+    "loader_request": {
+      "a0": "0xa03f0000",
+      "a1": "0x806cf000",
+      "d0": "0x274000",
+      "d1": "0x101"
+    },
+    "constructor_order": [
+      "0x6050a0b9",
+      "0x6050a253",
+      "0x6050a3f5",
+      "0x6050a5a6",
+      "0x6050a746",
+      "0x6050a8ee",
+      "0x6050aa9e",
+      "0x6050b5b2",
+      "0x6050bb4a",
+      "0x6050bb8e",
+      "0x6050bf81",
+      "0x6066361b"
+    ],
+    "own_registry_ready_before_flag": true,
+    "native_ready_flag_published": true,
+    "loaded_code_unchanged": true,
+    "only_declared_registry_magic_changed": true,
+    "storage_transfer_modeled": true,
+    "loader_callback_executed": false,
+    "native_instructions": 17092
+  },
+  "raw_reference_candidates": [
+    {
+      "area": "section2_gates",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0x490f74",
+      "value": "0xa03d7c01"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x21021",
+      "value": "0x60662000"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x4bb01b",
+      "value": "0x606631dc"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x9407d5",
+      "value": "0x60662c08"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x31ac47",
+      "value": "0x60662872"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x494dd5",
+      "value": "0x606628bb"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x4f32dc",
+      "value": "0x60662c3c"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x54a284",
+      "value": "0x606624dd"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x56472c",
+      "value": "0x6066379a"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x5aa1ac",
+      "value": "0x6066299c"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x68ae67",
+      "value": "0x60663b0b"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "uncached",
+      "component": "0x100",
+      "offset": "0x421814",
+      "value": "0xa0663ccd"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xb28cce",
+      "value": "0xa0662375"
+    },
+    {
+      "area": "section3_extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xbe1f8f",
+      "value": "0xa06630d6"
+    }
+  ],
+  "native_source_prefixes_guarded": true,
+  "original_eleven_constructor_entries_preserved": true,
+  "physical_space_proven_unused": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Original section request and post-wait constructor/ready tail execute; storage transfer is an exact host copy, not full boot or NAND execution.",
+    "Section-2 gates use the original section-3 ready getter. Every false-bit case runs with section 3 unmapped; ready-with-missing-code is a deliberate fault control.",
+    "Candidate fill and constructor extent are not proof of physical free space, cache/MPU permissions, DMA safety or runtime reload safety.",
+    "The new registry is initialized; baseline/destination owners, filesystem readiness, menu entry and persistent bank lifecycle are not boot-initialized by this constructor.",
+    "Functional selection/processing of the newly linked full bundle still needs its own replay; prior host-address proofs do not qualify these new addresses."
+  ],
+  "source_sha256": {
+    "e120_lab/complete_bundle.py": "d6c9817123080bc62d717ca3e5d4e0c1bb07a8264480fecd988a94d740b01205",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/preset_auto_prepare.s": "6e5bb721e68bee3a0e228ed8075c8c5fb3c3ec55bcbd527b9185670b12d2c448",
+    "e120_lab/asm/capture_recipe.s": "29715b6db7182db8da321808adb63df3f14d262829b713d8309fb052cbd57214",
+    "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
+    "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
+    "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
+    "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
+    "e120_lab/asm/preset_boot.s": "2d870b8d59a93cf5a63c1b08a30a89d47d563ee0fe1b7921de6487e8c1a5161d",
+    "e120_lab/asm/preset_load_gates.s": "40a5e63f2d8300c36010aab2b0612ebd4ad89935921bb21f83288c2f50780d08",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

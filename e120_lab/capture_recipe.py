@@ -149,14 +149,18 @@ class Harness(handles.Harness):
                 if pointer not in self.blocks:
                     s.ram(f'native_metadata_{pointer:x}', pointer, b'\xa5'*handles.BLOCK_BYTES)
                     self.blocks.add(pointer)
-                result = s.run(set(), limit=1)
-                require(result['status'] == 'instruction_limit' and s.regs['pc'] == self.symbols['image_metadata_new_hook'],
-                        'Allocator did not enter lifecycle hook')
+                self.enter_metadata_hook()
             elif pc in (life.MALLOC, life.FREE): self.heap()
             elif pc in self.memory.hooks: self.memory.handle(s)
             elif s.regs['d0'] == 25: self.lock.handle(s)
             else: self.rec.handle(s)
         raise ValueError('Capture recipe service budget exhausted')
+
+    def enter_metadata_hook(self):
+        result = self.state.run(set(), limit=1)
+        require(result['status'] == 'instruction_limit' and
+                self.state.regs['pc'] == self.symbols['image_metadata_new_hook'],
+                'Allocator did not enter lifecycle hook')
 
     def call(self, entry, mask, frame, registers, stops=(), psw=0x800):
         self.state.write(CALLER, b'\xdd'+struct.pack('<i',entry-CALLER)+bytes((mask,frame)))
@@ -168,7 +172,7 @@ class Harness(handles.Harness):
         return self.state.regs['d0'], self.state.regs['a0']
 
     def association(self, handle):
-        return struct.unpack('<4I', self.state.read(REGISTRY+16+handle*16,16))
+        return struct.unpack('<4I', self.state.read(getattr(self,'registry',REGISTRY)+16+handle*16,16))
 
     def stage(self, binding, preset, gain):
         self.call(pub.SELECT, 0xF0, 24, {'a0': pub.OWNER, 'a1': pub.OWNER+pub.STAGE})

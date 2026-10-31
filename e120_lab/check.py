@@ -26,6 +26,7 @@ def main():
     commands[1].insert(-1, "e120_lab.test_preset_selection")
     commands[1].insert(-1, "e120_lab.test_recipe_bank")
     commands[1].insert(-1, "e120_lab.test_bank_import")
+    commands[1].insert(-1, "e120_lab.test_complete_bundle")
     runs = []
     for command in commands:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)

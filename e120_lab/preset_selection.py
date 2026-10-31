@@ -69,7 +69,7 @@ class Harness(bridge.Harness):
         self.s.ram('ordinary_settings_guard',SETTINGS+1806,b'\x00',aliases=False)
 
     def selection(self):
-        return struct.unpack('<3I',self.s.read(capture.REGISTRY+4,12))
+        return struct.unpack('<3I',self.s.read(getattr(self,'registry',capture.REGISTRY)+4,12))
 
     def select_source(self,owner=pub.OWNER):
         self.call(self.selection_symbols['preset_select'],0xF0,64,{'a0':owner})

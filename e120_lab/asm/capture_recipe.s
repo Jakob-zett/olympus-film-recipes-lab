@@ -10,6 +10,8 @@
 .globl image_recipe_malloc_return, image_recipe_drop_free_return
 .globl image_recipe_discard_return, image_metadata_new_hook, image_metadata_free_hook
 .globl image_recipe_end
+.globl image_registry_entry
+.set image_registry_entry, registry_entry
 
 /* Startup only. Loader/caller supplies a new zero-header reserved registry. */
 image_recipe_init:

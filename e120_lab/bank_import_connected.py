@@ -54,11 +54,11 @@ class Harness(native.Harness):
         return self.s.regs['d0']
 
 
-def run(stock,directory):
+def run(stock,directory,*,harness_factory=Harness):
     _,blocks=select_e120(stock);image=blocks[0].payload
     built=loader.build(image,directory)
     original,initial=loader.examples()
-    h=Harness(image,built,initial);s=h.s
+    h=harness_factory(image,built,initial);s=h.s
     helpers,_=p.load_helpers(image);runtime,_=startup_data(image)
     neutral=pt.WitnessPreset('import baseline',(),(0,0))
     baseline=preset=pt.prepare(image,helpers,runtime,neutral,0,0x200,0)

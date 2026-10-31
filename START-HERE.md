@@ -4,7 +4,17 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Neuester Anschluss:** Der [Read-only-Import](e120_lab/BANK-IMPORT.md) verbindet
+**Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
+verlinkt die eigenen Routinen in einen 5672-Byte-Codeblock mit expliziter Registry.
+Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
+Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
+Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten
+Labor-Codeblöcke und bestätigt Import, Auswahl, Bildzuordnung, Prepare und erste
+Farbstufe sowie fünf Importfehler ausschließlich am neuen verlinkten Code.
+Physischer Speicher, vollständiger Boot, Menü, dauerhafte Speicherung und JPEG-
+Ausgabe bleiben unqualifiziert. Es wird kein Firmware-Container exportiert.
+
+**Vorangegangener Anschluss:** Der [Read-only-Import](e120_lab/BANK-IMPORT.md) verbindet
 die originalen Datei-Wrapper und den FILECLBK-Router mit Bankprüfung,
 Auswahl, Capture und erster Farbstufe in einem gemeinsamen Emulatorzustand.
 Die gelesenen Staging-Bytes werden direkt weiterverwendet. Dateiinhalt und

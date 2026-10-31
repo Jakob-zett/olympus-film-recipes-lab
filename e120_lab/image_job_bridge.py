@@ -74,7 +74,7 @@ class ProcessingHeap:
     def __call__(self):
         h,s = self.h,self.h.s
         pc,ret = s.regs['pc'],s.regs['mdr']
-        allocations = {life.HOOK+7:(life.JOB,life.JOB_BYTES+32),
+        allocations = {getattr(h,'allocation_hook',life.HOOK)+7:(life.JOB,life.JOB_BYTES+32),
                        0x60476CC1:(life.COMPANION,life.COMPANION_BYTES),
                        h.bridge_symbols['image_job_malloc_return']:(own.SNAPSHOT,layout.SIZE)}
         if pc == life.MALLOC and ret in allocations:
