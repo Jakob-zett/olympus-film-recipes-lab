@@ -80,7 +80,7 @@ mit beliebigen privaten Erweiterungen kompatibel wäre.
 
 Die älteren WB-/Grain-Einzelprototypen verwenden weiterhin ihre historische
 v1-Struktur. Sie sind **nicht** mit dem neuen Snapshot zusammen ladbar und
-dürfen nicht als bereits integrierte Erweiterung ausgegeben werden. Die
-Kornkonfiguration muss auf die eigene v2-Kopie und ihren echten Aufnahmezyklus
-umgestellt werden. Menü, Speicherung, Codeplatzierung und Wiederherstellung
+dürfen nicht als bereits integrierte Erweiterung ausgegeben werden. Die [neue Körnungskonfiguration](JOB-OWNED-GRAIN.md) verwendet inzwischen die
+eigene v2-Kopie innerhalb des originalen ART-Jobtyps. Ihr automatischer
+Aufnahmezyklus bleibt noch anzubinden. Menü, Speicherung, Codeplatzierung und Wiederherstellung
 bleiben offen. Kein Kamerazugriff, Firmware-Export oder Ladebeleg.

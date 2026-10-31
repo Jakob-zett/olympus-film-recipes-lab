@@ -37,10 +37,19 @@ Die absichtliche Wiederverwendung alter Kennungen erzeugt dagegen nachweislich
 alte HSL-Werte. Beide Ausgabebänke sind geprüft. Das verbindet weiterhin nur
 die gewöhnlichen Farbverarbeitungsgrenzen, keinen vollständigen Aufnahmeweg.
 Die [korrigierte Struktur v2](e120_lab/PRESET-LAYOUT.md) bewahrt außerdem die
-99 nativen Zusatzparameter ab Descriptor +29 und verschiebt unsere Header
+99 Bytes mit nativen Zusatzparametern ab Descriptor +29 und verschiebt unsere Header
 nach +128/+140. Die alte Aufteilung überschnitt sich mit einem weiteren
-Verbraucher und wird deshalb abgewiesen. Die älteren Korn-/WB-Einzelprototypen
-müssen noch auf diese Struktur und den gemeinsamen Aufnahmezyklus umgestellt werden.
+Verbraucher und wird deshalb abgewiesen. Die neue Körnungskonfiguration verwendet diese Struktur; der gemeinsame
+automatische Aufnahmezyklus bleibt noch anzubinden.
+
+**Körnung an der eigenen v2-Kopie:** Die [neue Integration](e120_lab/JOB-OWNED-GRAIN.md)
+verwendet direkt den originalen Grainy-Film-I-Konstruktor und dessen Hilfsressourcen.
+Farbe, Zwischen-/Schluss-Tonkurve und Korn-Gain werden in den drei geprüften
+Konfigurationsstufen aus der privaten Kopie übernommen. Globales Umschalten
+ändert laufende A-Daten nicht; nach dem ausdrücklichen Zykluswechsel kommen
+B-Daten an. Der echte native Run ist durch seinen Allokationsfehler und
+anschließendes Finish/Destroy geprüft. Ein erfolgreicher vollständiger
+Pixelauftrag, automatische Zyklusbindung und Benutzer-Auswahl bleiben offen.
 
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi

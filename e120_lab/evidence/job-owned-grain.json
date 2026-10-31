@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "grain_code_bytes": 1088,
+  "grain_code_sha256": "00479583d39be97648a810911bddaec3af67127913b8c93067ee371e10f3b90a",
+  "stages": [
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "tone": "0x1be00240",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "43eff576c35da0ff6745b05b30fcf8d394ee8cb0bff0c55b6ea4b523c25cf4df",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 0,
+      "tone": "0x1be00240",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        256,
+        0,
+        0
+      ],
+      "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+      "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1e000d20",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 1,
+      "tone": "0x1be00240",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "58aa0c6a663b8caa6fde493cbde7b17ed7e603ee52416af0b1358aa8ea21f4b5",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 1,
+      "tone": "0x1be00240",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        768,
+        0,
+        0
+      ],
+      "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+      "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 1,
+      "tone": "0x1e000d20",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    }
+  ],
+  "unowned_controls": [
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "configuration_and_mixer_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x100",
+      "configuration_and_mixer_unchanged": true
+    },
+    {
+      "kind": 3,
+      "stage": "0x101",
+      "configuration_and_mixer_unchanged": true
+    }
+  ],
+  "lifecycle": {
+    "requested_bytes": 31850496,
+    "tag": "0x1010",
+    "run_result": "0x9ec3",
+    "original_allocator_executed": true,
+    "pixel_success_modeled": false,
+    "original_finish_and_destroy_executed": true,
+    "shared_cache_references_restored": true,
+    "owned_copy_freed": true
+  },
+  "private_layout_version": 2,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "pixels_executed": false,
+  "limits": [
+    "The original Grainy Film constructor/list is used. No automatic ordinary-to-ART reroute or menu selection is implemented.",
+    "A ready grain-cache entry and intermediate descriptors are explicit scenarios with unmapped pixels; cold texture generation/ISP completion remains open.",
+    "Snapshot take/apply/drop are still explicit processing-cycle boundaries; global selection is not yet wired to camera capture.",
+    "Heap and processing context ID/task fixtures are inherited; host code addresses are not camera placement.",
+    "Each configuration stage is a separate diagnostic boundary, not a successful full image run. Native Run is qualified only through its allocation failure/abort path."
+  ],
+  "source_sha256": {
+    "e120_lab/job_owned_grain.py": "d5a26f760ef9614b911faf8d9b16d4cc3b0b827afbf399242cd802958e72c636",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/job_owned_preset.py": "1dcf59abd747acc1d976c45fba3001243832ea828ef7984fb99183d9f1c9b072",
+    "e120_lab/asm/job_owned_preset.s": "8804ce7431561d58d176efae5f60f91ebcc3aefb38ff04c65f22395af31a2d3b",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/preset_cache.py": "cfa38469fc09f87893c11ea5658f0a1b26e0a5919a98350d038020a287051051",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

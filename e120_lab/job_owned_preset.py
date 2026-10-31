@@ -81,9 +81,9 @@ class SnapshotHeap(life.Heap):
 
 
 class Harness:
-    def __init__(self,image,helpers,runtime,allocation,code,symbols):
+    def __init__(self,image,helpers,runtime,allocation,code,symbols,*,key=3):
         self.image=image;self.symbols=symbols
-        self.s,heap,r=life.construct(image,helpers,runtime,allocation,extended=True)
+        self.s,heap,r=life.construct(image,helpers,runtime,allocation,extended=True,key=key)
         life.completed(self.s,r)
         self.heap=SnapshotHeap(heap,symbols)
         self.s.write(BASE,candidate(image,symbols))
@@ -109,14 +109,14 @@ class Harness:
         require(result['status']=='breakpoint' and self.s.regs['pc']==stop and self.s.regs['sp']==SP,
                 f'Native excerpt failed: {result.get("fault")}')
 
-    def stage(self,binding,preset):
+    def stage(self,binding,preset,*,grain=0):
         self.invoke(pub.SELECT,0xF0,24,{'a0':pub.OWNER,'a1':pub.OWNER+pub.STAGE})
         require(self.s.regs['d0']==1,'No native stage slot')
         slot=pub.word(self.s,pub.OWNER+pub.STAGE)
         require(slot!=pub.word(self.s,pub.OWNER+pt.SOURCE_CURRENT),'Selected live source slot')
         extra,_=layout.native_extra(self.image,binding['base_request'])
         data=layout.compile_payload(slot,binding['extras'][0].data,extra,binding['extras'][1].data,
-                                    binding['tone'],preset.wb)
+                                    binding['tone'],preset.wb,grain)
         self.s.write(slot,data)
         return slot
 
