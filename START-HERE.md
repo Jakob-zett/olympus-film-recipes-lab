@@ -4,7 +4,17 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Neuester Stand:** Eine [separate Bank für drei Definitionen](e120_lab/RECIPE-BANK.md)
+**Neuester Anschluss:** Der [Read-only-Import](e120_lab/BANK-IMPORT.md) verbindet
+die originalen Datei-Wrapper und den FILECLBK-Router mit Bankprüfung,
+Auswahl, Capture und erster Farbstufe in einem gemeinsamen Emulatorzustand.
+Die gelesenen Staging-Bytes werden direkt weiterverwendet. Dateiinhalt und
+RTOS-Zustellung bleiben Modelle; kein Kameramedium wurde angesprochen.
+188 Werkzeug-/Unit-Tests und die nativen Import-/Fehlerfälle bestehen.
+Ein unklarer Close-Ausgang wird festgehalten und blockiert erneuten Import;
+seine physische Recovery bleibt offen. Menü, Start-/Reload-Ereignis,
+physische SD-Zuordnung, dauerhafte Writes und Kamera-Testfreigabe fehlen.
+
+**Rezeptbank:** Eine [separate Bank für drei Definitionen](e120_lab/RECIPE-BANK.md)
 enthält private IDs, Namen und die bisherigen begrenzten Rezeptwerte in einem
 1984-Byte-Format ohne RAM-Zeiger. Firmware-Code prüft die Daten, materialisiert
 die gewählte Definition und verbindet sie mit der automatischen Erfassung.

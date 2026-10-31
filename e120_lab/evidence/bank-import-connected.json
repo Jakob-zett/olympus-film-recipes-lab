@@ -1,0 +1,695 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "imported_revision": 12,
+  "selected_private_id": 2,
+  "staging_bytes_used_directly": true,
+  "imported_bank_sha256": "19e5ebfe3843df690a35900a84138ecbdd9290ee55920d461004573d831556f4",
+  "native_instructions": 1405188,
+  "first_color_stage": {
+    "kind": 0,
+    "stage": "0x0",
+    "bank": 0,
+    "tone": "0x1be00240",
+    "mono": 0,
+    "source0": [
+      1024,
+      1024,
+      1024
+    ],
+    "source1": [
+      1024,
+      1024,
+      1024
+    ],
+    "color_sha256": "58aa0c6a663b8caa6fde493cbde7b17ed7e603ee52416af0b1358aa8ea21f4b5",
+    "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+    "selected_tone_written": true,
+    "other_bank_unchanged": true
+  },
+  "failures": [
+    {
+      "case": "missing",
+      "status": "0x9ec2",
+      "active_selection_unchanged": true,
+      "unresolved_close_token": "0x0"
+    },
+    {
+      "case": "bad_crc",
+      "status": "0x9ec2",
+      "active_selection_unchanged": true,
+      "unresolved_close_token": "0x0"
+    },
+    {
+      "case": "short_read",
+      "status": "0x9ec2",
+      "active_selection_unchanged": true,
+      "unresolved_close_token": "0x0"
+    },
+    {
+      "case": "grows_during_read",
+      "status": "0x9ec2",
+      "active_selection_unchanged": true,
+      "unresolved_close_token": "0x0"
+    },
+    {
+      "case": "close_transport_failure",
+      "status": "0x9ec2",
+      "active_selection_unchanged": true,
+      "unresolved_close_token": "0x1ca22000"
+    }
+  ],
+  "file_requests": [
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "000000000000a01c3d01941c0000041c",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "read",
+      "queue": 34,
+      "command": "0x10005",
+      "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "close",
+      "queue": 34,
+      "command": "0x10002",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "787f01180000a01c3d01941c00000000",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "000000000000a01c3d01941c00000000",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "read",
+      "queue": 34,
+      "command": "0x10005",
+      "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "close",
+      "queue": 34,
+      "command": "0x10002",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "0020a21c0000a01c3d01941c00007766",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "read",
+      "queue": 34,
+      "command": "0x10005",
+      "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "close",
+      "queue": 34,
+      "command": "0x10002",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "0000a11c0000a01c3d01941c00007766",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "read",
+      "queue": 34,
+      "command": "0x10005",
+      "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "close",
+      "queue": 34,
+      "command": "0x10002",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "open",
+      "queue": 34,
+      "command": "0x10001",
+      "parameter_bytes": "0020a21c0000a01c3d01941c00007766",
+      "packet_on_stack": true
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "read",
+      "queue": 34,
+      "command": "0x10005",
+      "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "seek",
+      "queue": 34,
+      "command": "0x10008",
+      "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "tell",
+      "queue": 34,
+      "command": "0x10007",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    },
+    {
+      "operation": "close",
+      "queue": 34,
+      "command": "0x10002",
+      "parameter_bytes": "a5a5a5a50020a21c",
+      "packet_on_stack": false
+    }
+  ],
+  "file_routing": [
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": true
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "read",
+      "backend_modeled": true,
+      "requested": 1984,
+      "bytes_returned": 1984,
+      "offset": 0
+    },
+    {
+      "command": "0x10005",
+      "lower_entries": [
+        "0x60571fb1"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10002",
+      "lower_entries": [
+        "0x60571318"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": false
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": true
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "read",
+      "backend_modeled": true,
+      "requested": 1984,
+      "bytes_returned": 1984,
+      "offset": 0
+    },
+    {
+      "command": "0x10005",
+      "lower_entries": [
+        "0x60571fb1"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10002",
+      "lower_entries": [
+        "0x60571318"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": true
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "read",
+      "backend_modeled": true,
+      "requested": 1984,
+      "bytes_returned": 1983,
+      "offset": 0
+    },
+    {
+      "command": "0x10005",
+      "lower_entries": [
+        "0x60571fb1"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10002",
+      "lower_entries": [
+        "0x60571318"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": true
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "read",
+      "backend_modeled": true,
+      "requested": 1984,
+      "bytes_returned": 1984,
+      "offset": 0
+    },
+    {
+      "command": "0x10005",
+      "lower_entries": [
+        "0x60571fb1"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10002",
+      "lower_entries": [
+        "0x60571318"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "open",
+      "backend_modeled": true,
+      "found": true
+    },
+    {
+      "command": "0x10001",
+      "lower_entries": [
+        "0x60570dc0"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "operation": "read",
+      "backend_modeled": true,
+      "requested": 1984,
+      "bytes_returned": 1984,
+      "offset": 0
+    },
+    {
+      "command": "0x10005",
+      "lower_entries": [
+        "0x60571fb1"
+      ],
+      "native_seek_tell_or_close": false
+    },
+    {
+      "command": "0x10008",
+      "lower_entries": [
+        "0x605722a1"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10007",
+      "lower_entries": [
+        "0x6057226d"
+      ],
+      "native_seek_tell_or_close": true
+    },
+    {
+      "command": "0x10002",
+      "transport_rejected_before_delivery": true,
+      "physical_completion_known": false
+    }
+  ],
+  "unresolved_close_retained": true,
+  "camera_accessed": false,
+  "physical_storage_accessed": false,
+  "limits": [
+    "Original wrappers/router, bank validation, materialization, selection, capture and first color stage share one emulator state.",
+    "Media open/data and synchronous message delivery remain models; C: is a declared test path, not a qualified physical SD mapping.",
+    "The final close-transport failure intentionally retains an unresolved token. Physical ambiguous completion/recovery remains open and no blind retry is provided.",
+    "The full capture trigger, menu, startup/reload event, camera writes, full image output and physical placement/recovery remain unimplemented or unqualified."
+  ],
+  "source_sha256": {
+    "e120_lab/bank_import_connected.py": "02bd23ecaeac1f0d8990678348c8224c55ffa807b77c92401298dbafe381a659",
+    "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
+    "e120_lab/bank_import.py": "31f2badfbe912728a83bd4a0f659f0cb5b182eb62b1beba1e53057561378d336",
+    "e120_lab/file_access.py": "b63310265f8af9e977077178e019bcf179f82e2b7446c449f014ed5d55ac8480",
+    "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
+    "e120_lab/recipe_bank_native.py": "5ab6de2c1b1983fcee634fc2e56c216218fca5721e8ca9c8b30219f7d4c2ca48",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

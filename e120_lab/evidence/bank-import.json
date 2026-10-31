@@ -1,0 +1,1071 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_bytes": 319,
+  "code_sha256": "22d819a69b500c6d9754a29208af489031c50a155bbc37cb17e269abc67989c7",
+  "cases": [
+    {
+      "case": "valid",
+      "status": "0x0",
+      "returned_buffer": "0x1ca01000",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "operation": "read",
+          "backend_modeled": true,
+          "requested": 1984,
+          "bytes_returned": 1984,
+          "offset": 0
+        },
+        {
+          "command": "0x10005",
+          "lower_entries": [
+            "0x60571fb1"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 168474
+    },
+    {
+      "case": "missing",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": false
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 133
+    },
+    {
+      "case": "short_file",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 883
+    },
+    {
+      "case": "long_file",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 883
+    },
+    {
+      "case": "bad_crc",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "operation": "read",
+          "backend_modeled": true,
+          "requested": 1984,
+          "bytes_returned": 1984,
+          "offset": 0
+        },
+        {
+          "command": "0x10005",
+          "lower_entries": [
+            "0x60571fb1"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 158473
+    },
+    {
+      "case": "short_read",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "operation": "read",
+          "backend_modeled": true,
+          "requested": 1984,
+          "bytes_returned": 1983,
+          "offset": 0
+        },
+        {
+          "command": "0x10005",
+          "lower_entries": [
+            "0x60571fb1"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 1216
+    },
+    {
+      "case": "grows_during_read",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "operation": "read",
+          "backend_modeled": true,
+          "requested": 1984,
+          "bytes_returned": 1984,
+          "offset": 0
+        },
+        {
+          "command": "0x10005",
+          "lower_entries": [
+            "0x60571fb1"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 1635
+    },
+    {
+      "case": "open_transport_failure",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        }
+      ],
+      "routing": [
+        {
+          "command": "0x10001",
+          "transport_rejected_before_delivery": true,
+          "physical_completion_known": false
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 73
+    },
+    {
+      "case": "seek_transport_failure",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "transport_rejected_before_delivery": true,
+          "physical_completion_known": false
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 525
+    },
+    {
+      "case": "read_transport_failure",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10005",
+          "transport_rejected_before_delivery": true,
+          "physical_completion_known": false
+        },
+        {
+          "command": "0x10002",
+          "lower_entries": [
+            "0x60571318"
+          ],
+          "native_seek_tell_or_close": true
+        }
+      ],
+      "unresolved_close_token": "0x0",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 1162
+    },
+    {
+      "case": "close_transport_failure",
+      "status": "0x9ec2",
+      "returned_buffer": "0x0",
+      "requests": [
+        {
+          "operation": "open",
+          "queue": 34,
+          "command": "0x10001",
+          "parameter_bytes": "000000000000a01c3d01941c00000000",
+          "packet_on_stack": true
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000002000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "read",
+          "queue": 34,
+          "command": "0x10005",
+          "parameter_bytes": "a5a5a5a50010a01c01000000c00700000020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "seek",
+          "queue": 34,
+          "command": "0x10008",
+          "parameter_bytes": "a5a5a5a50020a21c0000000001000000",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "tell",
+          "queue": 34,
+          "command": "0x10007",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        },
+        {
+          "operation": "close",
+          "queue": 34,
+          "command": "0x10002",
+          "parameter_bytes": "a5a5a5a50020a21c",
+          "packet_on_stack": false
+        }
+      ],
+      "routing": [
+        {
+          "operation": "open",
+          "backend_modeled": true,
+          "found": true
+        },
+        {
+          "command": "0x10001",
+          "lower_entries": [
+            "0x60570dc0"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "operation": "read",
+          "backend_modeled": true,
+          "requested": 1984,
+          "bytes_returned": 1984,
+          "offset": 0
+        },
+        {
+          "command": "0x10005",
+          "lower_entries": [
+            "0x60571fb1"
+          ],
+          "native_seek_tell_or_close": false
+        },
+        {
+          "command": "0x10008",
+          "lower_entries": [
+            "0x605722a1"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10007",
+          "lower_entries": [
+            "0x6057226d"
+          ],
+          "native_seek_tell_or_close": true
+        },
+        {
+          "command": "0x10002",
+          "transport_rejected_before_delivery": true,
+          "physical_completion_known": false
+        }
+      ],
+      "unresolved_close_token": "0x1ca22000",
+      "request_packets_freed": true,
+      "staging_bounds_preserved": true,
+      "native_instructions": 1364
+    }
+  ],
+  "request_guards": [
+    {
+      "field_offset": 8,
+      "value": "0x7bf",
+      "rejected_before_io": true
+    },
+    {
+      "field_offset": 4,
+      "value": "0x1ca01001",
+      "rejected_before_io": true
+    },
+    {
+      "field_offset": 0,
+      "value": "0x0",
+      "rejected_before_io": true
+    },
+    {
+      "field_offset": 12,
+      "value": "0x1ca22000",
+      "rejected_before_io": true
+    }
+  ],
+  "native_file_seek_tell_close": true,
+  "bank_validator_executed": true,
+  "readonly_commands_only": true,
+  "camera_accessed": false,
+  "physical_storage_accessed": false,
+  "active_recipe_selection_changed": false,
+  "limits": [
+    "This returns validated staging bytes to a caller. It does not automatically replace the active bank, register menus or persist settings.",
+    "File open/data and queue delivery are models; native wrappers, router, handle validation, seek/tell and clean read-only close execute.",
+    "A rejected close retains an unresolved token and blocks reuse. Physical ambiguous completion/handle-generation recovery is not qualified; the token must not be blindly retried as an owned live handle.",
+    "The caller supplies valid private staging memory and an immutable path. The C: test path does not establish the physical SD volume.",
+    "Before/after file size and bank CRC guard the modeled read; concurrent physical writers, mounts, power loss and camera I/O remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/bank_import.py": "31f2badfbe912728a83bd4a0f659f0cb5b182eb62b1beba1e53057561378d336",
+    "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
+    "e120_lab/file_access.py": "b63310265f8af9e977077178e019bcf179f82e2b7446c449f014ed5d55ac8480",
+    "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
+    "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -18,6 +18,11 @@ wiederverwendet. Das neue Bankformat hält dagegen drei getrennte Definitionen
 mit stabilen privaten IDs 1..3. Diese IDs gehören nur zur Bank-API und werden
 nicht als neue Olympus-Property-Werte verwendet.
 
+Der nachfolgende [Read-only-Import](BANK-IMPORT.md) verbindet inzwischen die
+originalen Datei-Anfragen und den nativen Router mit dieser Bankprüfung und
+Auswahl. Medieninhalt und RTOS-Zustellung bleiben Modelle; physischer
+Kamera-Dateizugriff und dauerhafte Speicherung sind damit nicht freigegeben.
+
 ## Pointerfreies Dateiformat
 
 `E1BK`, Version 1, hat genau 1984 Bytes: einen Header von 64 Bytes und drei
