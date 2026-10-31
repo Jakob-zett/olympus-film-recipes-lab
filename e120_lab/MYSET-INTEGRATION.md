@@ -81,3 +81,12 @@ Look auszuwählen. Die UI-Tastennummern sind außerdem nicht diese Mode-Kennunge
 Der beobachtete direkte UI-Zweig verwendet eigene Werte 3..6 und 15..18. Ihre
 vollständige Umwandlung sowie der eigentliche Bankabruf, Callback-Refresh,
 Fehlschlag und Rückkehr sind noch zu qualifizieren. Kein Myset-Hook installiert.
+
+## Originaler Abruf inzwischen weiter verfolgt
+
+Die [Recall-Probe](MYSET-RECALL.md) bestätigt inzwischen die vollständigen
+Bankkopien innerhalb der Originalaufrufe: erstmaliges Sichern nach Bank 0,
+Laden der Shortcut-Bänke 5/6, Erhalten von Bank 0 beim Wechsel und Laden von
+Bank 0 bei Rückkehr. Der adressabhängige Settings-Store-Aufbau wurde dafür
+korrigiert. Die ungesperrten Abläufe enden weiterhin vor Belichtungsberechnung
+bzw. an einer ungemappten Aufnahmezustandsabfrage; kein fertiger Myset-Hook.

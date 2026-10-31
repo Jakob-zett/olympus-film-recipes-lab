@@ -4,6 +4,14 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Myset-Abruf weiter verfolgt:** Die [originalen Recall-Wege](e120_lab/MYSET-RECALL.md)
+sichern den Rückkehrzustand in Bank 0, erhalten ihn beim Shortcut-Wechsel
+und laden ihn beim Zurückschalten. Kopien und Grenzen sind bytegenau geprüft.
+Der Testaufbau verwendet dafür jetzt originale Settings-Arbeitsbereiche:
+freie Hostadressen hatten einen Store-Klassifizierer verfälscht. Vollständige
+Rückkehr, Aufnahmezustands-/Belichtungs-Callbacks und die Rezeptanbindung
+sind noch offen; Property 41 allein ist kein Abschlussereignis.
+
 **Neue Verwaltung / Bedienrichtung:** Der [native Start-/Stop-Lebenszyklus](e120_lab/PRESET-RUNTIME.md)
 legt beide Arbeits-Owner an, erzeugt die Grundlage, wählt Bankrezepte und räumt
 bei Fehlern oder Stop auf. Bereits erfasste Bilder werden nach Zerstörung beider
