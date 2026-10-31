@@ -24,9 +24,10 @@ GATE_START,GATE_LIMIT = 0x603D7B10,0x603D8000
 CTOR_TABLE,CTOR_APPEND,CTOR_COUNT = 0x60661FA0,0x60661FCC,0x6006DA5C
 LOADED_FLAGS,SELECTED = 0xA1C18044,0xA1C1803C
 SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
-           selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s')
+           selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s',
+           ROOT/'e120_lab/asm/preset_baseline.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
-CODE_SHA = '9fcf28d845b06c570bd03dcc73e71ad6377a049afb9a3a4c471e66798a20ddde'
+CODE_SHA = '844f7449d7ceb2123352e8113e6a6027aaf68b8d2cb3fcfde4edbde9b44a30b7'
 GATES_SHA = '83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),
@@ -54,7 +55,9 @@ def build(image,directory):
         native_public_set=0x6029C270,native_public_get=0x6029C1EF,native_metadata_get=0x6022E4A7,
         native_record_get=0x60076B84,native_setter_resume=0x6029C275,native_producer_resume=0x60237CE7,
         native_select=0x604831B5,native_publish=0x60483209,native_open=0x60564829,native_close=0x60564832,
-        native_read=0x605649BB,native_seek=0x60564AB4,native_tell=0x60564A4A)
+        native_read=0x605649BB,native_seek=0x60564AB4,native_tell=0x60564A4A,
+        native_main_end=BASE+len(image),native_rgb_select=0x604B8098,native_hsl_select=0x604B8F1A,
+        native_extra_select=0x604B4B24,native_control_select=0x604B8B8E,native_tone_select=0x604B9E61)
     subprocess.run([str(build_tools.LD),f'-Ttext={EXTENSION:#x}','--entry=preset_registry_constructor',
         *[f'--defsym={k}={v:#x}' for k,v in defs.items()],
         '--defsym=owned_snapshot_get=snapshot_get','--defsym=prior_auto_prepare=auto_prepare',

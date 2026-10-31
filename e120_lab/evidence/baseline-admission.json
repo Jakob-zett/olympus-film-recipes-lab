@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_sha256": "844f7449d7ceb2123352e8113e6a6027aaf68b8d2cb3fcfde4edbde9b44a30b7",
+  "cases": [
+    {
+      "case": "extent",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 7
+    },
+    {
+      "case": "null_owner",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 12
+    },
+    {
+      "case": "null_request",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 14
+    },
+    {
+      "case": "unaligned_owner",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 20
+    },
+    {
+      "case": "unaligned_request",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 20
+    },
+    {
+      "case": "irq_disabled",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 10
+    },
+    {
+      "case": "current",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 25
+    },
+    {
+      "case": "staging",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 28
+    },
+    {
+      "case": "auxiliary",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 31
+    },
+    {
+      "case": "users",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 34
+    },
+    {
+      "case": "mode_prefix",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 37
+    },
+    {
+      "case": "mode",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 40
+    },
+    {
+      "case": "kind",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 43
+    },
+    {
+      "case": "format",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 51
+    },
+    {
+      "case": "color_space",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 54
+    },
+    {
+      "case": "private_pointer",
+      "status": "0x9ec2",
+      "abi_preserved": true,
+      "owner_and_request_unchanged": true,
+      "native_instructions": 46
+    },
+    {
+      "case": "valid_requires_native",
+      "expected_fault": {
+        "kind": 1,
+        "pc": 1615560856,
+        "map": 2,
+        "address": 1615560856,
+        "size": 1,
+        "access": "execute"
+      },
+      "owner_and_request_unchanged": true,
+      "native_instructions": 58
+    }
+  ],
+  "original_code_mapped": false,
+  "camera_accessed": false,
+  "scope": "Admission/ABI only; successful native construction and processing are covered by complete_bundle_functional.",
+  "source_sha256": {
+    "e120_lab/baseline_admission.py": "a5cbbd5ee8298ca9d0200e631ef9c80372e5c1177fdafdd1d5c52a074875593b",
+    "e120_lab/asm/preset_baseline.s": "c8d8c2534c4ccb8b0f0945412dd8c14752df3d8a66d84a8448fc42c90f0f339a",
+    "e120_lab/complete_bundle.py": "d54ce583727b95f24bc431b13c69510ac2bb6c6dc287ca9659b43b630db5188a",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

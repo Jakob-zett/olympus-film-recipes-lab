@@ -7,13 +7,14 @@ This is not full startup, physical media, or complete image rendering.
 import argparse
 from dataclasses import replace
 import json
+import struct
 from pathlib import Path
 
 from e120_lab.lab import ROOT, require, select_e120, sha
 from e120_lab.native_probe import BASE, ENGINE
 from e120_lab import complete_bundle as bundle, bank_import_connected as connected
 from e120_lab import capture_recipe as capture, preset_publication as pub
-from e120_lab import recipe_bank_native as bank
+from e120_lab import recipe_bank_native as bank, preset_layout as layout, preset_transport as pt
 
 
 class LinkedExtension:
@@ -53,6 +54,49 @@ class LinkedExtension:
                 b'E2CR'+bytes(bundle.REGISTRY_BYTES-4), 'Linked registry init differs')
         self.replay_start = self.s.steps
 
+    def stage(self, binding, preset, gain):
+        require(not preset.edits and preset.wb == (0,0) and preset.tone is None and gain == 0,
+                'Native baseline only accepts neutral authoring input')
+        request_address = 0x1C960000
+        request = binding['base_request']
+        self.s.ram('native_baseline_request', request_address, request, aliases=False)
+        before = self.s.read(pub.OWNER, pub.OWNER_SIZE)
+        failures = []
+        for name, offset, value in (
+            ('mode',10,b'\x05\x00'),('kind',16,b'\x03'),('format',28,b'\x02\x03'),
+            ('color_space',1063,b'\x02'),('private_pointer',960,b'\x00\x00\x00\x43')):
+            bad = bytearray(request);bad[offset:offset+len(value)] = value
+            self.s.write(request_address,bad)
+            self.call(self.symbols['preset_baseline'],0xF0,96,
+                      {'a0':pub.OWNER,'a1':request_address,'d0':len(request)})
+            require(self.s.regs['d0']==0x9EC2 and self.s.read(pub.OWNER,pub.OWNER_SIZE)==before,
+                    f'Rejected baseline request changed owner: {name}')
+            failures.append(name)
+        self.s.write(request_address,request)
+        self.call(self.symbols['preset_baseline'],0xF0,96,
+                  {'a0':pub.OWNER,'a1':request_address,'d0':len(request)})
+        require(self.s.regs['d0']==0, 'Native baseline selectors failed')
+        slot=self.s.regs['a0']
+        require(pub.word(self.s,pub.OWNER+pt.SOURCE_CURRENT)==slot and
+                pub.word(self.s,pub.OWNER+pub.STAGE)==0, 'Native baseline not published')
+        actual=self.s.read(slot,layout.SIZE)
+        # Host-derived data is an independent oracle only; never written to the owner.
+        extra,_=layout.native_extra(self.image,request)
+        expected=layout.compile_payload(slot,binding['extras'][0].data,extra,
+            binding['extras'][1].data,binding['tone'],(0,0),0)
+        require(actual==expected, 'Native baseline differs from stock-derived oracle')
+        require(self.s.read(request_address,len(request))==request, 'Baseline mutated the request')
+        protected=self.s.read(pub.OWNER,pub.OWNER_SIZE)
+        self.call(self.symbols['preset_baseline'],0xF0,96,
+                  {'a0':pub.OWNER,'a1':request_address,'d0':len(request)})
+        require(self.s.regs['d0']==0x9EC2 and self.s.read(pub.OWNER,pub.OWNER_SIZE)==protected,
+                'Repeated baseline creation overwrote published data')
+        self.baseline_evidence=dict(native_selectors=True,host_payload_written=False,
+            payload_sha256=sha(actual),request_sha256=sha(request),invalid_requests=failures,
+            existing_owner_preserved=True,stock_oracle_byte_equal=True)
+        print('Native selectors constructed and published the complete baseline.',flush=True)
+        return slot,actual
+
     def enter_metadata_hook(self):
         # Follow the real section-2 readiness gate; stop before the own hook.
         result = self.s.run({self.symbols['image_metadata_new_hook']}, limit=1000)
@@ -88,7 +132,8 @@ def run(stock, directory, *, three_profiles=False):
                   removed_legacy_extensions=h.removed_extensions,
                   linked_replay_instructions=h.s.steps-h.replay_start,
                   linked_registry=hex(bundle.REGISTRY), full_boot_replayed=False,
-                  replay_kind='three_profiles' if three_profiles else 'file_import')
+                  replay_kind='three_profiles' if three_profiles else 'file_import',
+                  native_baseline=h.baseline_evidence)
     result['limits'].append('Owner/cache/record/heap and file fixtures are preconstructed. '
         'The linked registry is initialized separately; boot registration is qualified by complete_bundle. '
         'No legacy extension remains executable during this replay.')

@@ -12,7 +12,7 @@
   ],
   "code_bytes": 1100,
   "code_sha256": "ffb6d98e15afbedcfa3b0616866ca3d00fef3de86ca46b6194952d3f2adc8fe4",
-  "native_instructions": 5162066,
+  "native_instructions": 5177931,
   "malformed_cases": [
     {
       "case": "truncated",
@@ -489,12 +489,12 @@
     "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
     "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
-    "e120_lab/complete_bundle_functional.py": "d7b6ba5e488ec730410cfee580a498bda010ee3082e739cdc7eced6338e5d2cc",
-    "e120_lab/complete_bundle.py": "d6c9817123080bc62d717ca3e5d4e0c1bb07a8264480fecd988a94d740b01205",
+    "e120_lab/complete_bundle_functional.py": "610ec0eddc06fc01cfb1fba2a0c72a33a2794f283f61039653c062eab4799345",
+    "e120_lab/complete_bundle.py": "d54ce583727b95f24bc431b13c69510ac2bb6c6dc287ca9659b43b630db5188a",
     "e120_lab/bank_import_connected.py": "8f0f6d5ecdba0fc6c637c28e9a362d0308a195a7c9ac2644d741798baf15fb85",
     "e120_lab/capture_recipe.py": "93da9927affb3d8c72b0ce7eb4043ee3467107eb4c5601ea08993283a8f4149d"
   },
-  "linked_code_sha256": "9fcf28d845b06c570bd03dcc73e71ad6377a049afb9a3a4c471e66798a20ddde",
+  "linked_code_sha256": "844f7449d7ceb2123352e8113e6a6027aaf68b8d2cb3fcfde4edbde9b44a30b7",
   "gates_sha256": "83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0",
   "removed_legacy_extensions": [
     "shared_source_validation",
@@ -506,8 +506,23 @@
     "selection_and_capture_code",
     "native_bank_code"
   ],
-  "linked_replay_instructions": 4952138,
+  "linked_replay_instructions": 4968003,
   "linked_registry": "0x60663e00",
   "full_boot_replayed": false,
-  "replay_kind": "three_profiles"
+  "replay_kind": "three_profiles",
+  "native_baseline": {
+    "native_selectors": true,
+    "host_payload_written": false,
+    "payload_sha256": "6294103236b3d54fba789c5344d16a3f27801d2723a504002c0d8fea45bd3485",
+    "request_sha256": "0424ce7be1734763a769bff5dae74e3c854534d4ba1dfd30d55ac35c7cc437fb",
+    "invalid_requests": [
+      "mode",
+      "kind",
+      "format",
+      "color_space",
+      "private_pointer"
+    ],
+    "existing_owner_preserved": true,
+    "stock_oracle_byte_equal": true
+  }
 }

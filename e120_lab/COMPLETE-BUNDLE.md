@@ -7,11 +7,11 @@ gemeinsam verlinkten Codebereich. **Kein ladbares Firmware-Release.**
 Prüfberichte: [Laden/Start und 20 Gate-Fälle](evidence/complete-bundle.json),
 [verbundener Funktionslauf](evidence/complete-bundle-functional.json).
 Beide Läufe bestehen. Der Funktionslauf führt nach Umstellung auf den neuen
-Code 1.197.280 native Instruktionen aus; alle fünf Importfehler erhalten die
+Code 1.213.145 native Instruktionen aus; alle fünf Importfehler erhalten die
 aktive Auswahl unverändert.
 
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
-führt 4.952.138 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
+führt 4.968.003 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
 alle drei Rezepte und verarbeitet danach die älteren Bilder: Kornwerte 256
 und 768 sowie jeweils eigene WB-/Farb-/Tonwerte erreichen die drei Stufen;
 das dritte Rezept verwendet den gewöhnlichen Weg ohne Korn. Wiederholtes
@@ -21,9 +21,14 @@ ungültige IDs, Koeffizientenüberlauf und belegte Arbeitszustände werden gepr�
 Die vollständige Run-Funktion endet weiterhin am echten Pufferfehler `0x9ec3`;
 erfolgreiche Pixel-/JPEG-Verarbeitung wird nicht modelliert oder behauptet.
 
+Die neutrale Grundlage entsteht inzwischen [direkt durch Firmware-Code](NATIVE-BASELINE.md).
+Vier Format-/Farbraumfälle und 17 Eingangs-/ABI-Fälle sind zusätzlich geprüft.
+Der Host schreibt den Basis-Payload in den verbundenen Läufen nicht mehr;
+Auftragserzeugung und der tatsächliche Kamera-Taskanschluss bleiben offen.
+
 ## Aufbau
 
-- Eigener Code: 5672 Bytes ab `0x60662000`.
+- Eigener Code: 6287 Bytes ab `0x60662000`.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192
   Bytes mehr als ursprünglich. Der nächste Abschnitt bleibt unverändert.
@@ -127,5 +132,6 @@ Daten liegen. Ihre Einordnung und die Prüfung tatsächlicher freier RAM- und
 Speicherbereiche bleiben offen. Ebenso fehlen Cache-/MPU-/DMA-Nachweise,
 Reload-Verhalten, vollständiger Boot, Start der Preset-Owner, Medienbereitschaft,
 Menüeinträge und dauerhafte Auswahl/Speicherung. Der Konstruktor öffnet keine
-Datei und legt keine Owner an. Die durchgehende JPEG-Ausgabe sowie abgestimmte
+Datei und legt keine Owner an. Die neue Basis-API wird bislang ausdrücklich
+aus dem Labor aufgerufen und liefert noch keinen automatischen Startanschluss. Die durchgehende JPEG-Ausgabe sowie abgestimmte
 Fuji-Looks und die physische Lade-/Recovery-Freigabe sind nicht nachgewiesen.
