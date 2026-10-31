@@ -1,0 +1,723 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "allocated": [
+    {
+      "handle": 1,
+      "flags": 5,
+      "pointer": 3182908352,
+      "resource": 5377
+    },
+    {
+      "handle": 2,
+      "flags": 5,
+      "pointer": 3182950336,
+      "resource": 5378
+    }
+  ],
+  "released": {
+    "handle": 1,
+    "flags": 0,
+    "pointer": 3182908352,
+    "resource": 5377
+  },
+  "reused": {
+    "handle": 1,
+    "flags": 5,
+    "pointer": 3182908352,
+    "resource": 5377
+  },
+  "captured_modes": [
+    {
+      "handle": 1,
+      "metadata_pointer": "0xbdb753c0",
+      "captured_raw_mode": 2,
+      "edit": {
+        "public_mode": 1,
+        "readback": 1,
+        "native_instructions": 252171,
+        "rec_mem_models": [
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          }
+        ],
+        "memory_exclusion_models": []
+      },
+      "excerpts": [
+        [
+          "0x60237ce2",
+          "0x60237cf1"
+        ],
+        [
+          "0x60237db8",
+          "0x60237de7"
+        ]
+      ],
+      "middle_producer_executed": false,
+      "only_mode_byte_changed": true
+    },
+    {
+      "handle": 2,
+      "metadata_pointer": "0xbdb7f7c0",
+      "captured_raw_mode": 104,
+      "edit": {
+        "public_mode": 12,
+        "readback": 12,
+        "native_instructions": 190750,
+        "rec_mem_models": [
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          }
+        ],
+        "memory_exclusion_models": [
+          {
+            "phase": 0,
+            "entry": "0x60088483",
+            "caller_return": "0x6050c134",
+            "argument": "0x0",
+            "modeled_result": "0x2400"
+          },
+          {
+            "phase": 1,
+            "entry": "0x6007265b",
+            "caller_return": "0x6050c143",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x1e"
+          },
+          {
+            "phase": 2,
+            "entry": "0x6007274e",
+            "caller_return": "0x6050c171",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 3,
+            "entry": "0x600884cc",
+            "caller_return": "0x6050c179",
+            "argument": "0x2400",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 0,
+            "entry": "0x60088483",
+            "caller_return": "0x6050c134",
+            "argument": "0x0",
+            "modeled_result": "0x2400"
+          },
+          {
+            "phase": 1,
+            "entry": "0x6007265b",
+            "caller_return": "0x6050c143",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x1e"
+          },
+          {
+            "phase": 2,
+            "entry": "0x6007274e",
+            "caller_return": "0x6050c171",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 3,
+            "entry": "0x600884cc",
+            "caller_return": "0x6050c179",
+            "argument": "0x2400",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 0,
+            "entry": "0x60088483",
+            "caller_return": "0x6050c134",
+            "argument": "0x0",
+            "modeled_result": "0x2400"
+          },
+          {
+            "phase": 1,
+            "entry": "0x6007265b",
+            "caller_return": "0x6050c143",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x1e"
+          },
+          {
+            "phase": 2,
+            "entry": "0x6007274e",
+            "caller_return": "0x6050c171",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 3,
+            "entry": "0x600884cc",
+            "caller_return": "0x6050c179",
+            "argument": "0x2400",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 0,
+            "entry": "0x60088483",
+            "caller_return": "0x6050c134",
+            "argument": "0x0",
+            "modeled_result": "0x2400"
+          },
+          {
+            "phase": 1,
+            "entry": "0x6007265b",
+            "caller_return": "0x6050c143",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x1e"
+          },
+          {
+            "phase": 2,
+            "entry": "0x6007274e",
+            "caller_return": "0x6050c171",
+            "argument": "0x1e18001e",
+            "modeled_result": "0x0"
+          },
+          {
+            "phase": 3,
+            "entry": "0x600884cc",
+            "caller_return": "0x6050c179",
+            "argument": "0x2400",
+            "modeled_result": "0x0"
+          }
+        ]
+      },
+      "excerpts": [
+        [
+          "0x60237ce2",
+          "0x60237cf1"
+        ],
+        [
+          "0x60237db8",
+          "0x60237de7"
+        ]
+      ],
+      "middle_producer_executed": false,
+      "only_mode_byte_changed": true
+    }
+  ],
+  "partial_cleanup": {
+    "entry": "0x6022e23d",
+    "before": {
+      "handle": 2,
+      "flags": 5,
+      "pointer": 3182950336,
+      "resource": 5378
+    },
+    "after": {
+      "handle": 2,
+      "flags": 4,
+      "pointer": 3182950336,
+      "resource": 5378
+    },
+    "complete_metadata_bytes_and_pool_unchanged": true,
+    "native_getter_still_valid": true
+  },
+  "same_handle_pointer_and_resource_reused": true,
+  "old_payload_survives_reallocation": true,
+  "released_getter_reaches_invalid_branch": true,
+  "other_live_image_preserved": true,
+  "final_pool_byte_identical": true,
+  "all_slot_validity_cleared": true,
+  "native_instructions": 656779,
+  "capture_lock_models": [
+    {
+      "operation": "wait",
+      "caller_return": "0x6022dfaf",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022dfc4",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022dfaf",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022dfc4",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022e2a6",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022e2e7",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022e214",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022e23a",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022dfaf",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022dfc4",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022e214",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022e23a",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "wait",
+      "caller_return": "0x6022e214",
+      "semaphore": 25,
+      "modeled_result": 0
+    },
+    {
+      "operation": "release",
+      "caller_return": "0x6022e23a",
+      "semaphore": 25,
+      "modeled_result": 0
+    }
+  ],
+  "memory_exclusion_models": [
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 0,
+      "entry": "0x60088483",
+      "caller_return": "0x6050c134",
+      "argument": "0x0",
+      "modeled_result": "0x2400"
+    },
+    {
+      "phase": 1,
+      "entry": "0x6007265b",
+      "caller_return": "0x6050c143",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x1e"
+    },
+    {
+      "phase": 2,
+      "entry": "0x6007274e",
+      "caller_return": "0x6050c171",
+      "argument": "0x1e18001e",
+      "modeled_result": "0x0"
+    },
+    {
+      "phase": 3,
+      "entry": "0x600884cc",
+      "caller_return": "0x6050c179",
+      "argument": "0x2400",
+      "modeled_result": "0x0"
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "preset_association_implemented": false,
+  "limits": [
+    "Native section-3 and slot initializers execute in bounded host memory; this is not full boot or capture.",
+    "Only allocation argument 0 with stock default records and idle activity is exercised.",
+    "Allocation trace is explicitly disabled. RTOS semaphore-25/100 and memory exclusion use checked uncontended models.",
+    "Metadata backing is mapped after native allocation selects it; no pixels or processing success are supplied.",
+    "Invalid getter stops before its diagnostic path, which is not executed or suppressed.",
+    "Mode capture executes two separated original excerpts: handle lookup and mode-record write. The intervening producer, actual trigger and GUI are not executed.",
+    "Slot +18 retains initialization poison in this scenario; active/queued images and other release paths remain unqualified.",
+    "Partial cleanup is tested with nested metadata resource +19764 equal to zero; nested-resource release is not exercised.",
+    "Sentinel bytes expose retained payload only. No metadata padding is declared free for presets.",
+    "Capture IDs 1..28 are transient image handles, not preset IDs. New association storage, selection and persistence remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/capture_handles.py": "65543d49e34a67af08e594e2156a5ad7766a870bdc5894b4b19d095bc833e154",
+    "e120_lab/mode_capture.py": "84d1d90454c9b5988b8505c95a6ffb7706d56890611fd075f06b61d2e1e4ec9f",
+    "e120_lab/rec_mem_lock.py": "667359649f6230772ebd8bcf561ab93a3379484d13a0b1d3ec16eeb1cb4ac7ba",
+    "e120_lab/memory_exclusion.py": "df543e3b9c6de124be1d0456b704fd83167f54047c78fb209a5660ac1432df96",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

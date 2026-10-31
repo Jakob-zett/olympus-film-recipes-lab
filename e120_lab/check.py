@@ -20,6 +20,7 @@ def main():
         [sys.executable, "tools/run_checks.py"],
         [sys.executable, "-m", "unittest", "e120_lab.test_lab", "e120_lab.test_research", "e120_lab.test_release", "e120_lab.test_control_surface", "e120_lab.test_grain_source", "e120_lab.test_instructions", "e120_lab.test_wb_shift", "e120_lab.test_rec_mem_lock", "e120_lab.test_memory_exclusion", "e120_lab.test_workspace_match", "e120_lab.test_fuji_reference_audit", "e120_lab.test_grain_color", "e120_lab.test_preset_transport", "e120_lab.test_preset_publication", "e120_lab.test_preset_bind", "e120_lab.test_preset_grain_bind", "e120_lab.test_preset_capture_order", "e120_lab.test_job_lifecycle", "e120_lab.test_job_owned_preset", "e120_lab.test_preset_layout", "e120_lab.test_preset_cycle", "e120_lab.test_firmware_bundle", "-v"],
     ]
+    commands[1].insert(-1, "e120_lab.test_capture_handles")
     runs = []
     for command in commands:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)

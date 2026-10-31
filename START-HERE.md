@@ -88,6 +88,17 @@ Komponente der Moduswahl wird an diesem Producer jedoch nicht übernommen;
 eine private Presetkennung braucht deshalb einen eigenen qualifizierten
 Übergabekanal. Neue Menüeinträge oder freie Speicher-IDs sind noch nicht angelegt.
 
+**Lebensdauer des aufgenommenen Bildes:** Die [neue Handle-Probe](e120_lab/CAPTURE-HANDLES.md)
+vergibt zwei Bildobjekte über die originale Speicherverwaltung und erfasst darin
+getrennte Moduswerte. Teilweises Aufräumen erhält Metadaten und Gültigkeit;
+vollständige Freigabe löscht die Gültigkeit. Bei erneuter Vergabe werden
+Bildnummer, Metadatenadresse und Ressourcenkennung wiederverwendet, während
+alte Nutzdaten im Speicher bleiben. Die zusätzliche Presetzuordnung muss diesen
+Lebenszyklus deshalb ausdrücklich berücksichtigen. Eigene Zuordnungsdaten,
+Rezeptproducer, Menüauswahl und dauerhafte Speicherung bleiben zu implementieren.
+Der native Ablauf und die [175 Werkzeug-/Unit-Tests](e120_lab/evidence/checks-capture-handles.json)
+sind getrennt protokolliert; beides ist weiterhin keine Kameratest-Freigabe.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
