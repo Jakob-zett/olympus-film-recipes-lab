@@ -1,0 +1,710 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "build": {
+    "previous": {
+      "wb": {
+        "code_bytes": 450,
+        "code_sha256": "6f77ff1b4822bc879ac7ada461ccbbb738df711e1779c45adc76083c314c0115",
+        "copied_native_extent": [
+          "0x60486294",
+          "0x6048631d"
+        ],
+        "rebased_calls": [
+          {
+            "old_call": "0x604862d9",
+            "new_call": "0x1b80015a",
+            "target": "0x604bde9d"
+          },
+          {
+            "old_call": "0x60486309",
+            "new_call": "0x1b80018a",
+            "target": "0x604bde9d"
+          },
+          {
+            "old_call": "0x60486316",
+            "new_call": "0x1b800197",
+            "target": "0x6047723e"
+          }
+        ],
+        "symbols": {
+          "hook_start": "0x1b800000",
+          "first_wb_copied": "0x1b800105",
+          "wb_values_copied": "0x1b80010c",
+          "wb_excerpt": "0x1b800115",
+          "hook_end": "0x1b8001c2"
+        },
+        "tools_sha256": {
+          "toolchains/mn103-preset-build/gas/as-new": "049a79ccf397bf3bef7533db734087c90a00913f72e8bc1b7cf6e291898a2bd7",
+          "toolchains/mn103-preset-build/ld/ld-new": "b4343b79042e8507a6654f32377da62a5c6bce4d7a2d84565172bcd1cf4b2e03",
+          "toolchains/mn103-disasm-build/binutils/objcopy": "468e0e7bee79307c41d6f700028ea189aeff4d35a3b858ace2b6e9c51084de90",
+          "toolchains/mn103-disasm-build/binutils/nm-new": "bbc86c1a123fb02d5b0d2a19e5b6cac9c3a55c7132ef49d74af5ab8d503d3908"
+        },
+        "gnu_source": {
+          "revision": "87ffb882e0f4d73401a0746177ffabb8e8bbe4ac",
+          "archive_sha256": "afec66cf3187901df8faef4c970178f6791ceacb2de5ba5d96f0a2e1317169f8"
+        },
+        "physical_placement_qualified": false
+      },
+      "grain_code_bytes": 1254,
+      "grain_code_sha256": "fe09a2419f1d5aa785d0310ea6c92ae91b2d13231b6f7d1638ee9f7cd50a96a6",
+      "symbols": {
+        "route_hook": "0x1b90013c",
+        "config_hook": "0x1b9001c1",
+        "mixer_hook": "0x1b900251",
+        "lookup_job": "0x1b900000",
+        "lookup_context": "0x1b900080",
+        "linear_tone": "0x1b9002e6",
+        "grain_code_end": "0x1b9004e6"
+      },
+      "physical_placement_qualified": false
+    },
+    "outer_bytes": 129,
+    "outer_sha256": "17678d0fcfb391327f91338ea6e156720ddba45e21c79d3b4a0457b2a66aac31"
+  },
+  "previous_candidate_failure_witnesses": [
+    {
+      "preset_prebound": false,
+      "events": [
+        {
+          "pc": "0x60498dc3",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a6aa",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x18000007",
+          "held": "0x0",
+          "references": 0
+        }
+      ],
+      "count": 3,
+      "entries": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x60487fde",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "key": "0x3",
+      "held": "0x0",
+      "references": 0
+    },
+    {
+      "preset_prebound": true,
+      "events": [
+        {
+          "pc": "0x60498dc3",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x6049a6aa",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x18000007",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "count": 3,
+      "entries": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x60487fde",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "key": "0x3",
+      "held": "0x1c000668",
+      "references": 1
+    }
+  ],
+  "constructor": {
+    "excerpt": [
+      "0x60485d95",
+      "0x60485da1"
+    ],
+    "bound_field_cleared": true,
+    "reference_not_acquired": true
+  },
+  "corrected_outer_cases": [
+    {
+      "append_tail": false,
+      "events": [
+        {
+          "pc": "0x6048815f",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x604892ee",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x18000007",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "count": 3,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "key": "0x1010068",
+      "held": "0x1c000668",
+      "references": 1
+    },
+    {
+      "append_tail": true,
+      "events": [
+        {
+          "pc": "0x6048815f",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x604892ee",
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x18000007",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "count": 4,
+      "entries": [
+        [
+          "0x60488920",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6048c10a",
+          "0x6048c091",
+          "0x0"
+        ],
+        [
+          "0x6048c483",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x60487fde",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "key": "0x1010068",
+      "held": "0x1c000668",
+      "references": 1
+    }
+  ],
+  "native_dispatch_boundaries": [
+    {
+      "events": [
+        {
+          "pc": "0x60488920",
+          "stage_index": 0,
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x6048c10a",
+          "stage_index": 1,
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x604826c0",
+          "stage_index": 1,
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "stopped_before_allocator": true,
+      "requested_bytes": 31850496,
+      "format": "0x302",
+      "dimensions_and_stride": [
+        4608,
+        4608,
+        3456,
+        0,
+        0
+      ],
+      "tag": "0x1010",
+      "acquisition_during_dispatch": false,
+      "pixel_job_completed": false
+    },
+    {
+      "events": [
+        {
+          "pc": "0x60488920",
+          "stage_index": 0,
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x6048c10a",
+          "stage_index": 1,
+          "held": "0x1c000668",
+          "references": 1
+        },
+        {
+          "pc": "0x604826c0",
+          "stage_index": 1,
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "stopped_before_allocator": true,
+      "requested_bytes": 31850496,
+      "format": "0x302",
+      "dimensions_and_stride": [
+        4608,
+        4608,
+        3456,
+        0,
+        0
+      ],
+      "tag": "0x1010",
+      "acquisition_during_dispatch": false,
+      "pixel_job_completed": false
+    }
+  ],
+  "guard_controls": [
+    {
+      "prebound": false,
+      "raw_gain": 512,
+      "key": "0x3",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": true,
+      "raw_gain": 0,
+      "key": "0x3",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": false,
+      "raw_gain": 512,
+      "key": "0x2",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": false,
+      "raw_gain": 512,
+      "key": "0x5",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": false,
+      "raw_gain": 512,
+      "key": "0x1010068",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": false,
+      "raw_gain": 512,
+      "key": "0x1020068",
+      "format_bits": "0x0",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": true,
+      "raw_gain": 512,
+      "key": "0x3",
+      "format_bits": "0x10",
+      "selection_unchanged": true
+    },
+    {
+      "prebound": true,
+      "raw_gain": 512,
+      "key": "0x3",
+      "format_bits": "0x1000",
+      "selection_unchanged": true
+    }
+  ],
+  "ordinary_native_binding": [
+    {
+      "candidate": "previous",
+      "trace": [
+        {
+          "pc": "0x6049a171",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a1d1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x604831a1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a21f",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "shifts": [
+        6,
+        -6
+      ],
+      "main_gains": [
+        640,
+        376,
+        256,
+        256
+      ],
+      "native_binding": true,
+      "job_byte_23": 0,
+      "native_dimensions": null,
+      "invalid_zero_dimension_selector": true,
+      "old_special_hook_not_reached": true,
+      "request_list": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x60487fde",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "continuation": {
+        "status": "memory_fault",
+        "pc": "0x604877c2",
+        "fault": {
+          "kind": 1,
+          "pc": 1615361986,
+          "map": 0,
+          "address": 0,
+          "size": 2,
+          "access": "read"
+        },
+        "reference_count": 1,
+        "held": "0x1c000668",
+        "failure_injection": null
+      }
+    },
+    {
+      "candidate": "corrected",
+      "trace": [
+        {
+          "pc": "0x6049a171",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a1d1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x604831a1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a21f",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "shifts": [
+        -2,
+        3
+      ],
+      "main_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "native_binding": true,
+      "job_byte_23": 0,
+      "native_dimensions": null,
+      "invalid_zero_dimension_selector": true,
+      "old_special_hook_not_reached": true,
+      "request_list": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x60487fde",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "continuation": {
+        "status": "memory_fault",
+        "pc": "0x604877c2",
+        "fault": {
+          "kind": 1,
+          "pc": 1615361986,
+          "map": 0,
+          "address": 0,
+          "size": 2,
+          "access": "read"
+        },
+        "reference_count": 1,
+        "held": "0x1c000668",
+        "failure_injection": null
+      }
+    },
+    {
+      "candidate": "previous",
+      "trace": [
+        {
+          "pc": "0x6049a171",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a1d1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x604831a1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a21f",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "shifts": [
+        6,
+        -6
+      ],
+      "main_gains": [
+        640,
+        376,
+        256,
+        256
+      ],
+      "native_binding": true,
+      "job_byte_23": 1,
+      "native_dimensions": [
+        4608,
+        3456,
+        772
+      ],
+      "invalid_zero_dimension_selector": false,
+      "old_special_hook_not_reached": true,
+      "request_list": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "continuation": {
+        "status": "breakpoint",
+        "pc": "0x18000007",
+        "fault": null,
+        "reference_count": 0,
+        "held": "0x0",
+        "failure_injection": {
+          "service": "0x60482c79",
+          "caller_return": "0x60487ced",
+          "result": 0,
+          "meaning": "Explicit token-reservation failure, not successful processing"
+        },
+        "native_error_code": "0x9ec6",
+        "native_release_and_clear": true
+      }
+    },
+    {
+      "candidate": "corrected",
+      "trace": [
+        {
+          "pc": "0x6049a171",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a1d1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x604831a1",
+          "held": "0x0",
+          "references": 0
+        },
+        {
+          "pc": "0x6049a21f",
+          "held": "0x1c000668",
+          "references": 1
+        }
+      ],
+      "shifts": [
+        -2,
+        3
+      ],
+      "main_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "native_binding": true,
+      "job_byte_23": 1,
+      "native_dimensions": [
+        4608,
+        3456,
+        772
+      ],
+      "invalid_zero_dimension_selector": false,
+      "old_special_hook_not_reached": true,
+      "request_list": [
+        [
+          "0x6049a171",
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x6049a1d1",
+          "0x0",
+          "0x0"
+        ]
+      ],
+      "continuation": {
+        "status": "breakpoint",
+        "pc": "0x18000007",
+        "fault": null,
+        "reference_count": 0,
+        "held": "0x0",
+        "failure_injection": {
+          "service": "0x60482c79",
+          "caller_return": "0x60487ced",
+          "result": 0,
+          "meaning": "Explicit token-reservation failure, not successful processing"
+        },
+        "native_error_code": "0x9ec6",
+        "native_release_and_clear": true
+      }
+    }
+  ],
+  "wb_hook_relocated_from": "0x60498d9a",
+  "wb_hook_relocated_to": "0x6049a214",
+  "original_addresses": {
+    "constructor_clear": "0x60485d9d",
+    "constructor_classifier_call": "0x60486043",
+    "ordinary_selector_call": "0x60486a4b",
+    "art_selector_call": "0x60486a3a",
+    "normal_stage_acquire": "0x6049a214",
+    "normal_stage_release": "0x6049a24c",
+    "old_wb_acquire_hook": "0x60498d9a",
+    "iteration_call": "0x60486478"
+  },
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "full_capture_qualified": false,
+  "blocking_integration_findings": [
+    "The previous inner hook is bypassed by ordinary group-0 mode 3, even with a retained preset.",
+    "The native constructor clears job+13332 before classification; the previous patched acquisition is a later special subpath, not a proved whole-job capture boundary.",
+    "The earlier correction routes correctly only if a preset was already retained. It deliberately does nothing for an unbound job.",
+    "The corrected WB hook runs in the real ordinary list, but this per-stage acquisition still occurs after the grain-versus-normal classification.",
+    "A real acquisition/snapshot before classification, matching whole-job release on success/error/cancellation, and interplay with later per-stage acquire/clear wrappers remain unresolved."
+  ],
+  "limits": [
+    "Explicit input job/owner and source dimensions, not a camera boot or actual sensor-frame capture.",
+    "The trace executes complete outer classification and native list iteration; preparation fields before iteration are explicit test preconditions.",
+    "Execution stops before the real intermediate allocation function; no allocation success, texture production, ISP completion or JPEG is fabricated.",
+    "The ordinary-path continuation injects only a failed operation-token reservation (0) at its native boundary; resulting error cleanup is distinguished from real RTOS execution.",
+    "The constructor clear excerpt is a separate native witness, not execution of the complete constructor.",
+    "Current mask excludes nonzero format bits. Their real camera meanings and broader support remain unqualified.",
+    "Router code lives only in emulator memory; no qualified placement, menu/storage, physical test or recovery."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_capture_order.py": "8facdf28eb2b2c6555d2437a0d90bc0f27229b71a0cf8d665000b64420508132",
+    "e120_lab/asm/preset_outer_route.s": "2184c329392a35461f64cf1ae25ced9c7b182fd45948ad3436fdfaa106020382",
+    "e120_lab/preset_grain_bind.py": "01ffc432f45f2af3ea044a0c282ffd0fa2524b5c743f4ed5a18591a9f669250a",
+    "e120_lab/asm/preset_grain_bind.s": "efe298f7a10a5a3d73adbc0e302628f7d81b7594fc3496e28ed7a0f16766ec9d",
+    "e120_lab/preset_bind.py": "83c0aa7e54edacc6dc7db9756d863650cbb4a022b4f41e5a8a00fad8d868796f",
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

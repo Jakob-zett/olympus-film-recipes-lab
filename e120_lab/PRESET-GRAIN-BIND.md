@@ -4,6 +4,12 @@ Stand: 31.10.2026. [Maschinencode](asm/preset_grain_bind.s),
 [Integration und native Tests](preset_grain_bind.py),
 [Prüfbericht](evidence/preset-grain-bind.json).
 
+**Nachfolgende Integrationsprüfung:** Der [echte äußere Klassifikator](CAPTURE-ORDER.md)
+umgeht den hier getesteten inneren Routing-Hook bei normalen Bildmodi.
+Die Baustein-/Mischerbelege unten bleiben gültig; die vorausgesetzte Reihenfolge
+war aber keine belegte Aufnahmekette. Der korrigierte frühere Einstieg benötigt
+weiterhin eine tatsächlich vorab gehaltene Presetbindung.
+
 ## Ergebnis und Grenze
 
 Der Emulator-Prototyp verbindet jetzt den gehaltenen Farb-/Tonwert-/WB-Block

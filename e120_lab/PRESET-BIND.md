@@ -3,6 +3,11 @@
 Stand: 31.10.2026. [Maschinencode-Quelle](asm/preset_wb_bind.s),
 [Builder und native Probe](preset_bind.py), [Ergebnisse](evidence/preset-bind.json).
 
+**Aktueller Integrationsstand:** Die [Caller-Prüfung](CAPTURE-ORDER.md) zeigt,
+dass der ursprüngliche Hook einen speziellen Pfad betraf. Für den nachgewiesenen
+normalen Jobplan wird derselbe Code inzwischen vom Erwerbs-Call `0x6049a214`
+aus aufgerufen. Die damaligen Tests unten bleiben begrenzte Bausteinbelege.
+
 ## Was jetzt implementiert ist
 
 Ein **450-Byte-Eingriff in Kamera-Maschinencode** erweitert den untersuchten

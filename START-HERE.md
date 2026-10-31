@@ -4,6 +4,14 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Wichtiger aktueller Integrationsbefund:** Der [äußere Firmware-Aufrufweg](e120_lab/CAPTURE-ORDER.md)
+zeigt, dass normale Bildjobs den früheren Körnungseinstieg umgehen. Ein neuer
+129-Byte-Prototyp korrigiert die Verzweigungsposition für bereits gehaltene
+Presets; die WB-Erweiterung ist an den tatsächlich benutzten normalen Erwerbsweg
+verlegt und dort geprüft. Eine frühere, über alle Teilaufträge gültige
+Presetbindung bleibt für Körnung erforderlich. Die bisherigen Bausteintests
+sind daher weiterhin kein durchgehender Kamerapreset- oder Ladebeleg.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind

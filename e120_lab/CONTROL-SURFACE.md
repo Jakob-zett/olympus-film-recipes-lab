@@ -1,5 +1,11 @@
 # E120-Reglerinventar
 
+**Integrationsgrenze:** Die [Prüfung des äußeren Aufrufwegs](CAPTURE-ORDER.md)
+hat eine zu späte Körnungseinbindung nachgewiesen. Auswahlposition und normaler
+WB-Einstieg sind korrigiert; die vollständige frühe Presetbindung mit allen
+Freigabepfaden bleibt offen. Die Fähigkeiten unten sind Labor-/Teilpfadbelege,
+keine bereits auf der Kamera verfügbaren Presetregler.
+
 **Stand: unvollständig erschlossen.** Drei zusätzliche Profile und die gewünschten
 Looks sind noch nicht angelegt. Seit dem 31.10. liegt der Schwerpunkt auf der
 kameraseitigen Integration: [private Farb-/Tonwertblöcke und WB im Bildauftrag](PRESET-TRANSPORT.md).
