@@ -1,7 +1,8 @@
 # E120-Reglerinventar
 
 **Stand: unvollständig erschlossen.** Drei zusätzliche Profile und die gewünschten
-Looks sind zurückgestellt, bis der relevante Parameterumfang geklärt ist.
+Looks sind noch nicht angelegt. Seit dem 31.10. liegt der Schwerpunkt auf der
+kameraseitigen Integration: [private Farb-/Tonwertblöcke und WB im Bildauftrag](PRESET-TRANSPORT.md).
 Das folgende Raster unterscheidet vorhandene Kamerafunktionen, native Befunde
 und tatsächlich qualifizierte neue Profilregler.
 

@@ -1,5 +1,13 @@
 # Zielvorgabe: zusätzliche Profile erst nach Erschließung der Regler
 
+**Aktuelle Steuerung vom 31.10.2026:** Fokus auf dem Firmware-Hack und
+kameraseitig anwendbaren Presets mit möglichst vollständigen Bildparametern.
+Weitere Mac-Presetbearbeitung ist kein Arbeitsziel. Die Bausteine sollen jetzt
+in einen gemeinsamen, bildgebundenen Datenweg integriert werden; der Umfang
+verfügbarer Regler muss belegt bleiben. [Erster Integrationsnachweis](PRESET-TRANSPORT.md).
+Die folgenden früheren Priorisierungen dokumentieren die Vorgeschichte; sie
+begründen keinen erneuten Vorrang für Desktop-Lookarbeit.
+
 Jakob-zett hat den Umfang am 25.10.2026 präzisiert: Gewünscht sind drei **zusätzliche**
 Profile mit umfassender Feinabstimmung, einschließlich Körnung. Vorhandene
 Olympus-Bildmodi sollen dafür nicht ersetzt werden. Die Zielrichtungen bleiben

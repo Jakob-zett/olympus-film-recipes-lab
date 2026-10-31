@@ -19,7 +19,7 @@ LUT_BANKS = (0x9E00A400, 0x9E00CC00)
 LOCKS = {0x604BC2FB: "resource-4 lock acquired", 0x604BC31D: "resource-4 lock released"}
 
 
-def upload(image, request, config, context, owned_job, bank, warm=False):
+def upload(image, request, config, context, owned_job, bank, warm=False, *, extra_regions=()):
     config = bytearray(config)
     struct.pack_into("<I", config, 0, (8, 0x10000)[bank])
     context = bytearray(context)
@@ -28,7 +28,7 @@ def upload(image, request, config, context, owned_job, bank, warm=False):
     struct.pack_into("<I", context, 52, tag)
     struct.pack_into("<I", context, 100, 0 if warm else 0xFFFFFFFF)
     state = E120State(image, pipeline.BANK_DISPATCH, 0xF0, 24, {"a0": pipeline.CONTEXT},
-        [Region("configuration", pipeline.OUTPUT, config),
+        [*extra_regions, Region("configuration", pipeline.OUTPUT, config),
          Region("context", pipeline.CONTEXT, context, "rw", True),
          Region("job", pipeline.JOB, owned_job, "rw", True),
          Region("request", pipeline.REQUEST, request),

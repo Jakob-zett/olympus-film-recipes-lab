@@ -1,6 +1,6 @@
 # Olympus E-M10 II / E120 – Offline-Firmware-Labor
 
-Stand: 30. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
+Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
@@ -11,6 +11,14 @@ Zielrichtungen; es wurden noch keine entsprechenden Rezepte oder Menüeinträge
 angelegt. Das frühere Ein-Parameter-Paket ist nur technischer Vorlauf.
 Siehe [Anforderungen](e120_lab/PROFILE-REQUIREMENTS.md) und
 [Reglerinventar](e120_lab/CONTROL-SURFACE.md).
+
+**Aktueller Fokus vom 31.10.: Kameraseitige Presets.** Desktop-Lookarbeit ist
+zurückgestellt. Die [neue Integrationsprobe](e120_lab/PRESET-TRANSPORT.md)
+verbindet getrennte Farb-/Tonwertdaten und WB-Verschiebungen mit dem originalen
+E120-Bildauftrag. Im Emulator werden drei Testblöcke, die vollständige
+untersuchte Farbkonfiguration, beide Registerbänke und der Rückwechsel zu Stock
+geprüft. Menüauswahl, dauerhafte Speicherung und die Verbindung mit Körnung
+fehlen noch; das ist kein fertiges oder installierbares Kamerapreset.
 
 **Priorisierung vom 30.10.:** Der Ausbau lohnt für Jakob-zett nur bei überzeugender
 Nähe zu den Fuji-Vorbildern. Aktuell werden deshalb gezielte Farbänderungen
