@@ -21,6 +21,14 @@ bei der Konstruktion beginnende Texturvorbereitung zu berücksichtigen; kalte
 Caches werden nicht als erfolgreich verarbeitet ausgegeben. Die neue
 Speicherreserve enthält noch keine aktive Presetbindung.
 
+**Eigene Presetkopie:** Die [neue Snapshot-Etappe](e120_lab/JOB-OWNED-PRESET.md)
+nutzt den reservierten Tail für eine eigene 4184-Byte-Kopie. Globale Wechsel
+und Wiederverwendung des alten Arbeitsblocks verändern sie nicht. Packer- und
+Destruktoradapter sind nativ geprüft; neue Kopien erhalten originale Tabellen-
+Generationskennungen. Capture/Drop werden noch an expliziten Testgrenzen
+aufgerufen. Automatische Aufnahmebindung, tatsächliche Cache-Umschaltung und
+die Verbindung mit der vollständigen ART-Lebensdauer sind weiterhin offen.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
