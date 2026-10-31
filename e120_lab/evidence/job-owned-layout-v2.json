@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "snapshot_code_bytes": 838,
+  "snapshot_code_sha256": "af8ca4db8f98b147dc098ca41f0f207ebcf6be917deb7c54716013d87e9b4d91",
+  "lifecycle": {
+    "old_working_slot_reused": true,
+    "image_copy_unchanged": true,
+    "legacy_stage_saw_new_global": true,
+    "native_packer_kept_old_recipe": true,
+    "native_color_and_tone_use_old_snapshot": true,
+    "repeat_take_idempotent": true,
+    "repeat_drop_idempotent": true,
+    "next_cycle_reuses_address_with_new_data": true,
+    "destructor_freed_snapshot": true,
+    "heap_events": [
+      {
+        "operation": "malloc",
+        "requested": 14920,
+        "mapped": 14920,
+        "pointer": "0x1d000000"
+      },
+      {
+        "operation": "malloc",
+        "requested": 5624,
+        "mapped": 5624,
+        "pointer": "0x1d010000"
+      },
+      {
+        "operation": "malloc",
+        "requested": 14672,
+        "mapped": 14672,
+        "pointer": "0x1c000000"
+      },
+      {
+        "operation": "malloc",
+        "requested": 4184,
+        "mapped": 4184,
+        "pointer": "0x1e000000"
+      },
+      {
+        "operation": "free",
+        "pointer": "0x1e000000"
+      },
+      {
+        "operation": "malloc",
+        "requested": 4184,
+        "mapped": 4184,
+        "pointer": "0x1e000000"
+      },
+      {
+        "operation": "free",
+        "pointer": "0x1d010000"
+      },
+      {
+        "operation": "free",
+        "pointer": "0x1e000000"
+      },
+      {
+        "operation": "free",
+        "pointer": "0x1d000000"
+      }
+    ]
+  },
+  "copy_interleave": {
+    "copied_bytes_before_interleave": 160,
+    "native_publication_waited": true,
+    "source_unchanged_while_leased": true,
+    "source_released_after_copy": true,
+    "actual_rtos_scheduling": false
+  },
+  "allocation_failure_unwinds_source": true,
+  "negative_controls": [
+    {
+      "case": "bad_wb",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_tone_pointer",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_table_pointer",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_rgb_pointer",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "unaligned_rgb_pointer",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_version",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "old_v1_layout",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_grain_magic",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_grain_version",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "bad_grain_gain",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    },
+    {
+      "case": "reference_counter_full",
+      "source_reference_unchanged": true,
+      "no_snapshot_allocated": true
+    }
+  ],
+  "legacy_controls": [
+    {
+      "case": "no_source_owner",
+      "no_capture": true,
+      "packet_byte_identical": true
+    },
+    {
+      "case": "unmarked_source",
+      "no_capture": true,
+      "packet_byte_identical": true
+    }
+  ],
+  "native_generation_fields": {
+    "rgb": 4,
+    "tone": 12,
+    "hsl": 20
+  },
+  "native_generation_reference_tail": [
+    "0x60480020",
+    "0x6048003c"
+  ],
+  "generation_rollover_skips_zero": true,
+  "interrupt_disabled_capture_rejected": true,
+  "source_header_fixture": true,
+  "owning_snapshot_bytes": 4184,
+  "private_layout_version": 2,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "full_capture_qualified": false,
+  "limits": [
+    "Capture/apply/drop are native library operations invoked at explicit test boundaries; automatic complete capture-cycle integration is still open.",
+    "Malloc/free use bounded host heap results. No physical heap, code placement, cross-CPU or cache-coherency qualification.",
+    "The source owner is created/published natively, but compiled preset data and job source parameters are supplied fixtures; no camera menu or persistence.",
+    "Normal per-stage overwrite is countered by a real packer hook; ART configuration lookup still needs the owned-snapshot resolver.",
+    "Native nonzero generation IDs are assigned to each new copy. The separate preset_cache probe qualifies ordinary-kind-0 cache switching; full capture/ART remains open.",
+    "Destructor frees the private copy. Success/partial completion/abort and repeated native Prepare calls need an audited automatic boundary before camera testing.",
+    "No image rendering, ISP completion, physical JPEG or firmware update."
+  ],
+  "source_sha256": {
+    "e120_lab/job_owned_preset.py": "d6059b06e6a7d443914e8c1f39a5fa122bde013c31334829ccee30406e7774f5",
+    "e120_lab/asm/job_owned_preset.s": "8804ce7431561d58d176efae5f60f91ebcc3aefb38ff04c65f22395af31a2d3b",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/preset_bind.py": "83c0aa7e54edacc6dc7db9756d863650cbb4a022b4f41e5a8a00fad8d868796f",
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -36,9 +36,11 @@ derselben Speicheradresse wird über seine neuen Generationskennungen erkannt.
 Die absichtliche Wiederverwendung alter Kennungen erzeugt dagegen nachweislich
 alte HSL-Werte. Beide Ausgabebänke sind geprüft. Das verbindet weiterhin nur
 die gewöhnlichen Farbverarbeitungsgrenzen, keinen vollständigen Aufnahmeweg.
-Ein zusätzlicher Verbraucher ab Descriptor +29 überschneidet sich mit unseren
-privaten Headern bei +32/+44; diese Aufteilung muss vor der Einbindung weiterer
-Verarbeitungseinheiten überprüft und korrigiert werden.
+Die [korrigierte Struktur v2](e120_lab/PRESET-LAYOUT.md) bewahrt außerdem die
+99 nativen Zusatzparameter ab Descriptor +29 und verschiebt unsere Header
+nach +128/+140. Die alte Aufteilung überschnitt sich mit einem weiteren
+Verbraucher und wird deshalb abgewiesen. Die älteren Korn-/WB-Einzelprototypen
+müssen noch auf diese Struktur und den gemeinsamen Aufnahmezyklus umgestellt werden.
 
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi

@@ -15,6 +15,7 @@ from e120_lab import preset_transport as pt, pipeline_probe as p
 from e120_lab.lab import ROOT, require, select_e120, sha
 from e120_lab.native_probe import CALLER, ENGINE, Region
 from e120_lab.initialization_probe import startup_data
+from e120_lab import preset_layout as layout
 
 CTX, POOL = 0x1D040000, 0x6187DDA8
 REQUEST = life.JOB + 12212
@@ -195,6 +196,7 @@ def run(stock, directory):
     require(h.apply() == 0 and h.prepare() == 0, 'Initial native preparation failed')
     h.pack()
     report = exercise(h, binding, preset)
+    report['extended_layout_audit'] = layout.audit(h, CTX, own.SNAPSHOT)
     # No full capture completion is inferred from the separate cache save.
     h.destroy()
     report.update(passed=True, main_sha256=sha(image), stock_sha256=sha(stock),
@@ -207,7 +209,7 @@ def run(stock, directory):
             'No ART/grain stage, full capture scheduler, menu, persistent storage or camera code placement is qualified here.',
             'Bank selection is explicit; writes are captured in write-only memory, without peripheral status or execution.'],
         source_sha256={str(path.relative_to(ROOT)):sha(path.read_bytes()) for path in (
-            Path(__file__), ROOT/'e120_lab/job_owned_preset.py', own.ASM,
+            Path(__file__), ROOT/'e120_lab/job_owned_preset.py', own.ASM, ROOT/'e120_lab/preset_layout.py',
             ROOT/'e120_lab/job_lifecycle.py', ROOT/'e120_lab/preset_transport.py',
             ROOT/'e120_lab/preset_publication.py', ROOT/'e120_lab/runtime.py', ENGINE)})
     return report

@@ -14,13 +14,14 @@ from e120_lab.lab import ROOT,require,select_e120,sha
 from e120_lab.native_probe import BASE,MAIN_SHA,ENGINE,CALLER,SP,SAVED,Region
 from e120_lab import job_lifecycle as life,preset_bind as wb,preset_publication as pub,preset_transport as pt,pipeline_probe as p
 from e120_lab.initialization_probe import startup_data,DATA_RAM
+from e120_lab import preset_layout as layout
 
 HOOK=0x1BD00000
 ASM=ROOT/'e120_lab/asm/job_owned_preset.s'
 SNAPSHOT=0x1E000000
 SNAPSHOT_BYTES=4184
 TAIL_MAGIC=0x534A3145
-CODE_SHA='9e4bba9452f86c78c0ff5e38c74ef1f8b547af803c0cbe561a9f593c0a61c842'
+CODE_SHA='af8ca4db8f98b147dc098ca41f0f207ebcf6be917deb7c54716013d87e9b4d91'
 GENERATIONS=0xA1C21644
 GENERATION_SEED=(0x100,0x200,0x300) # Native HSL / RGB / tone counters.
 
@@ -113,9 +114,10 @@ class Harness:
         require(self.s.regs['d0']==1,'No native stage slot')
         slot=pub.word(self.s,pub.OWNER+pub.STAGE)
         require(slot!=pub.word(self.s,pub.OWNER+pt.SOURCE_CURRENT),'Selected live source slot')
-        for at,data in pub.checked_payload(slot,binding['extras'][0].data,binding['extras'][1].data,binding['tone']):
-            self.s.write(at,data)
-        self.s.write(slot+32,wb.header(preset.wb))
+        extra,_=layout.native_extra(self.image,binding['base_request'])
+        data=layout.compile_payload(slot,binding['extras'][0].data,extra,binding['extras'][1].data,
+                                    binding['tone'],preset.wb)
+        self.s.write(slot,data)
         return slot
 
     def publish(self):
@@ -130,8 +132,8 @@ class Harness:
         self.heap.stops.add(loop)
         r=life.invoke(s,self.heap,self.symbols['snapshot_take'],0xF0,64,{'a0':life.JOB})
         require(r['status']=='breakpoint' and s.regs['pc']==loop and pub.users(s)==1,'Copy did not retain source')
-        r=s.run(set(),limit=7*32)
-        require(r['status']=='instruction_limit' and s.regs['pc']==loop and s.regs['d2']==1046-32,
+        r=s.run(set(),limit=7*40)
+        require(r['status']=='instruction_limit' and s.regs['pc']==loop and s.regs['d2']==1046-40,
                 'Unexpected word-copy split point')
         require(s.regs['psw']&0x800,'Long copy left interrupts masked')
         regs=dict(s.regs);caller=s.read(CALLER,7);source=s.read(pub.OWNER,14672)
@@ -144,7 +146,7 @@ class Harness:
         s.write(CALLER,caller);s.regs=regs;self.heap.stops.remove(loop)
         r=self.heap.run(s);life.completed(s,r)
         require(s.regs['d0']==0 and s.regs['a0']==SNAPSHOT and pub.users(s)==0,'Interrupted copy did not finish/unpin')
-        return dict(copied_bytes_before_interleave=128,native_publication_waited=True,
+        return dict(copied_bytes_before_interleave=160,native_publication_waited=True,
                     source_unchanged_while_leased=True,source_released_after_copy=True,
                     actual_rtos_scheduling=False)
 
@@ -263,12 +265,16 @@ def run(stock,directory):
     fail.destroy()
     negative=[]
     for name,mutate in (
-        ('bad_wb',lambda s,slot:s.write(slot+40,b'\x08')),
+        ('bad_wb',lambda s,slot:s.write(slot+136,b'\x08')),
         ('bad_tone_pointer',lambda s,slot:s.write(slot+8,bytes(4))),
         ('bad_table_pointer',lambda s,slot:s.write(slot+16,bytes(4))),
         ('bad_rgb_pointer',lambda s,slot:s.write(slot,bytes(4))),
         ('unaligned_rgb_pointer',lambda s,slot:s.write(slot,struct.pack('<I',BASE+1))),
-        ('bad_version',lambda s,slot:s.write(slot+36,b'\x02\x00')),
+        ('bad_version',lambda s,slot:s.write(slot+132,b'\x03\x00')),
+        ('old_v1_layout',lambda s,slot:(s.write(slot+128,bytes(4)),s.write(slot+32,b'E1PR'))),
+        ('bad_grain_magic',lambda s,slot:s.write(slot+140,bytes(4))),
+        ('bad_grain_version',lambda s,slot:s.write(slot+144,b'\x01\x00')),
+        ('bad_grain_gain',lambda s,slot:s.write(slot+148,struct.pack('<H',1025))),
         ('reference_counter_full',lambda s,slot:s.write(pub.OWNER+pt.SOURCE_USERS,b'\xff\xff'))):
         case=Harness(image,helpers,runtime,allocation,code,symbols)
         slot=case.stage(bindings[0],presets[0]);case.publish();mutate(case.s,slot)
@@ -283,7 +289,7 @@ def run(stock,directory):
         case=Harness(image,helpers,runtime,allocation,code,symbols)
         slot=case.stage(bindings[0],presets[0]);case.publish()
         if name=='no_source_owner':case.s.write(life.JOB+pt.JOB_SOURCE,bytes(4))
-        else:case.s.write(slot+32,bytes(4))
+        else:case.s.write(slot+128,bytes(4))
         before=case.s.read(life.JOB,life.JOB_BYTES+32)
         require(case.take()==(0,0) and case.s.read(life.JOB,life.JOB_BYTES+32)==before and
                 case.heap.snapshot_allocations==0 and pub.users(case.s)==0,'Legacy source was captured or changed')
@@ -324,20 +330,20 @@ def run(stock,directory):
     irq.destroy()
     paths=(Path(__file__),ASM,ROOT/'e120_lab/job_lifecycle.py',ROOT/'e120_lab/asm/job_snapshot_allocation.s',
            ROOT/'e120_lab/preset_bind.py',ROOT/'e120_lab/preset_publication.py',ROOT/'e120_lab/preset_transport.py',
-           ROOT/'e120_lab/runtime.py',ROOT/'e120_lab/native_probe.py',ROOT/'e120_lab/pipeline_probe.py',
+           ROOT/'e120_lab/preset_layout.py',ROOT/'e120_lab/runtime.py',ROOT/'e120_lab/native_probe.py',ROOT/'e120_lab/pipeline_probe.py',
            ROOT/'e120_lab/initialization_probe.py',ROOT/'e120_lab/wb_shift.py',ENGINE)
     return dict(passed=True,stock_sha256=sha(stock),main_sha256=sha(image),snapshot_code_bytes=len(code),snapshot_code_sha256=sha(code),
         lifecycle=lifecycle,copy_interleave=interleave,allocation_failure_unwinds_source=True,negative_controls=negative,
         legacy_controls=legacy,
         native_generation_fields={'rgb':4,'tone':12,'hsl':20},native_generation_reference_tail=['0x60480020','0x6048003c'],
         generation_rollover_skips_zero=True,interrupt_disabled_capture_rejected=True,
-        source_header_fixture=True,owning_snapshot_bytes=SNAPSHOT_BYTES,
+        source_header_fixture=True,owning_snapshot_bytes=SNAPSHOT_BYTES,private_layout_version=layout.VERSION,
         camera_accessed=False,firmware_exported=False,full_capture_qualified=False,
         limits=['Capture/apply/drop are native library operations invoked at explicit test boundaries; automatic complete capture-cycle integration is still open.',
             'Malloc/free use bounded host heap results. No physical heap, code placement, cross-CPU or cache-coherency qualification.',
             'The source owner is created/published natively, but compiled preset data and job source parameters are supplied fixtures; no camera menu or persistence.',
             'Normal per-stage overwrite is countered by a real packer hook; ART configuration lookup still needs the owned-snapshot resolver.',
-            'Native nonzero generation IDs are assigned to each new copy. Actual warm-cache invalidation through the full processing-context builder remains to be tested.',
+            'Native nonzero generation IDs are assigned to each new copy. The separate preset_cache probe qualifies ordinary-kind-0 cache switching; full capture/ART remains open.',
             'Destructor frees the private copy. Success/partial completion/abort and repeated native Prepare calls need an audited automatic boundary before camera testing.',
             'No image rendering, ISP completion, physical JPEG or firmware update.'],
         source_sha256={str(x.relative_to(ROOT)):sha(x.read_bytes()) for x in paths})

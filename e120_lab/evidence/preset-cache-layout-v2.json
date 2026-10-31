@@ -1,0 +1,213 @@
+{
+  "cases": [
+    {
+      "label": "A_cold",
+      "bank": 0,
+      "comparison_mask": "0xffffffff",
+      "generation_mask": "0x1c000000",
+      "generations": [
+        513,
+        769,
+        257
+      ],
+      "companion_sha256": "120c256db62212b7525645c1d664f6237872e9f988518647109d6d8f6b960db0",
+      "native_instructions": 20479,
+      "table_update_mask": "0xffffffff",
+      "lut_sha256": "470c8dd5a709d58b42a3df376d04914f11d1dd3a3f5f4217a084cfd22a4b2b10",
+      "coefficients_sha256": "9bb56ecdca175ca902f51531d2bfa34f9137e9220c0dfd6fcf93949bacfb8d29",
+      "tone_samples_match": true,
+      "other_bank_unchanged": true,
+      "native_cache_save": true,
+      "occupied_pool_unchanged": true
+    },
+    {
+      "label": "A_unchanged",
+      "bank": 0,
+      "comparison_mask": "0xc0000000",
+      "generation_mask": "0x0",
+      "generations": [
+        513,
+        769,
+        257
+      ],
+      "companion_sha256": "120c256db62212b7525645c1d664f6237872e9f988518647109d6d8f6b960db0",
+      "native_instructions": 19167,
+      "table_update_mask": "0xffffffff",
+      "lut_sha256": "470c8dd5a709d58b42a3df376d04914f11d1dd3a3f5f4217a084cfd22a4b2b10",
+      "coefficients_sha256": "9bb56ecdca175ca902f51531d2bfa34f9137e9220c0dfd6fcf93949bacfb8d29",
+      "tone_samples_match": true,
+      "other_bank_unchanged": true,
+      "native_cache_save": true,
+      "occupied_pool_unchanged": true
+    },
+    {
+      "label": "B_deliberately_stale_identifiers",
+      "bank": 0,
+      "comparison_mask": "0xc0000000",
+      "generation_mask": "0x0",
+      "generations": [
+        513,
+        769,
+        257
+      ],
+      "companion_sha256": "120c256db62212b7525645c1d664f6237872e9f988518647109d6d8f6b960db0",
+      "native_instructions": 19167,
+      "table_update_mask": "0xffffffff",
+      "lut_sha256": "b2d255b7d0756c62d5341add2b28366cd2577ec42d4b4d76430c60d0979364a2",
+      "coefficients_sha256": "9bb56ecdca175ca902f51531d2bfa34f9137e9220c0dfd6fcf93949bacfb8d29",
+      "tone_samples_match": true,
+      "other_bank_unchanged": true,
+      "native_cache_save": true,
+      "occupied_pool_unchanged": true
+    },
+    {
+      "label": "B_fresh_identifiers_same_address",
+      "bank": 0,
+      "comparison_mask": "0xdc000000",
+      "generation_mask": "0x1c000000",
+      "generations": [
+        514,
+        770,
+        258
+      ],
+      "companion_sha256": "76d46a0f3a74b3db452cb878f8958949dcac5881af69aaeee8569683cdfbb301",
+      "native_instructions": 20280,
+      "table_update_mask": "0xffffffff",
+      "lut_sha256": "b2d255b7d0756c62d5341add2b28366cd2577ec42d4b4d76430c60d0979364a2",
+      "coefficients_sha256": "0bcfff2a54c1cc45a5f7338ef3bab11bce9cc3fcc30769b894f43368cb0c5fb7",
+      "tone_samples_match": true,
+      "other_bank_unchanged": true,
+      "native_cache_save": true,
+      "occupied_pool_unchanged": true
+    },
+    {
+      "label": "B_other_bank",
+      "bank": 1,
+      "comparison_mask": "0xc0000000",
+      "generation_mask": "0x0",
+      "generations": [
+        514,
+        770,
+        258
+      ],
+      "companion_sha256": "76d46a0f3a74b3db452cb878f8958949dcac5881af69aaeee8569683cdfbb301",
+      "native_instructions": 19157,
+      "table_update_mask": "0xffffffff",
+      "lut_sha256": "b2d255b7d0756c62d5341add2b28366cd2577ec42d4b4d76430c60d0979364a2",
+      "coefficients_sha256": "0bcfff2a54c1cc45a5f7338ef3bab11bce9cc3fcc30769b894f43368cb0c5fb7",
+      "tone_samples_match": true,
+      "other_bank_unchanged": true,
+      "native_cache_save": true,
+      "occupied_pool_unchanged": true
+    }
+  ],
+  "same_snapshot_address": true,
+  "stale_identifier_counterexample": true,
+  "native_context_binding": true,
+  "native_generation_comparison": true,
+  "native_color_configuration": true,
+  "native_cache_save": true,
+  "table_dirty_flags_forced": false,
+  "modeled_services": [
+    {
+      "entry": "0x60481024",
+      "result": 32769
+    },
+    {
+      "entry": "0x60031be2",
+      "result": 7
+    },
+    {
+      "entry": "0x60481024",
+      "result": 32770
+    },
+    {
+      "entry": "0x60031be2",
+      "result": 7
+    },
+    {
+      "entry": "0x60481024",
+      "result": 32771
+    },
+    {
+      "entry": "0x60031be2",
+      "result": 7
+    },
+    {
+      "entry": "0x60481024",
+      "result": 32772
+    },
+    {
+      "entry": "0x60031be2",
+      "result": 7
+    },
+    {
+      "entry": "0x60481024",
+      "result": 32773
+    },
+    {
+      "entry": "0x60031be2",
+      "result": 7
+    }
+  ],
+  "extended_layout_audit": {
+    "passed": true,
+    "native_consumer": "0x604b4d25",
+    "extra_table": {
+      "native_selector": "0x604b4b24",
+      "source": "0x605d4829",
+      "bytes": 99,
+      "sha256": "0f846d654dc269b35a8e3d84f7f0cef92b31eb81c3fcaa98494476c08bb519a2"
+    },
+    "stock_matches_v2": true,
+    "wb_and_grain_metadata_do_not_change_extra_configuration": true,
+    "old_header_overlap_changes_offsets": [
+      180,
+      184,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      224
+    ],
+    "output_sha256": {
+      "stock": "6d7f911db53f62b02cc2e3aafe972fc51c4489dddbc8d2c68376a9ab386b552e",
+      "v2": "6d7f911db53f62b02cc2e3aafe972fc51c4489dddbc8d2c68376a9ab386b552e",
+      "changed_wb": "6d7f911db53f62b02cc2e3aafe972fc51c4489dddbc8d2c68376a9ab386b552e",
+      "changed_grain": "6d7f911db53f62b02cc2e3aafe972fc51c4489dddbc8d2c68376a9ab386b552e",
+      "old_header_overlap": "49e08868ba5ebd689a31209754979d021daffe748003f4d766942740662f21aa"
+    },
+    "scope": "Additional builder with explicit full comparison flags; no scheduler or pixel execution"
+  },
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "owned_code_sha256": "af8ca4db8f98b147dc098ca41f0f207ebcf6be917deb7c54716013d87e9b4d91",
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "pixels_executed": false,
+  "scope": "Explicitly composed native ordinary-kind-0 processing boundaries",
+  "limits": [
+    "Source/destination descriptors and WB bases remain declared fixtures, with unmapped pixel pointers.",
+    "Heap, context IDs and current task are modeled. Native resource locks run with the inherited uncontended CPU0 gate fixture.",
+    "Native cache-save/release is explicitly invoked, not reached after actual ISP completion.",
+    "No ART/grain stage, full capture scheduler, menu, persistent storage or camera code placement is qualified here.",
+    "Bank selection is explicit; writes are captured in write-only memory, without peripheral status or execution."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_cache.py": "cfa38469fc09f87893c11ea5658f0a1b26e0a5919a98350d038020a287051051",
+    "e120_lab/job_owned_preset.py": "d6059b06e6a7d443914e8c1f39a5fa122bde013c31334829ccee30406e7774f5",
+    "e120_lab/asm/job_owned_preset.s": "8804ce7431561d58d176efae5f60f91ebcc3aefb38ff04c65f22395af31a2d3b",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

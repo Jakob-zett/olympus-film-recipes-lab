@@ -2,7 +2,7 @@
 
 Stand: 31.10.2026. [Native Implementierung](asm/job_owned_preset.s),
 [Probe und Adapter](job_owned_preset.py),
-[Prüfbericht](evidence/job-owned-preset.json).
+[Prüfbericht](evidence/job-owned-layout-v2.json).
 
 ## Was die neue Kopie löst
 
@@ -36,10 +36,10 @@ verbunden. Das ist kein fertiges Kamerapreset oder ladbares Paket.
   Drop gibt nichts doppelt frei.
 
 Die Quellenprüfung akzeptiert nur die bekannten Arbeitsblöcke des originalen
-Besitzers und den privaten `E1PR`-Header mit geprüften Shifts/Version/Länge.
+Besitzers und den privaten `E2PR`-Header mit geprüften Shifts/Version/Länge.
 Eigene HSL-/Tonzeiger müssen in diesem Block liegen; der gemeinsame RGB-Kurven-
-zeiger muss im geprüften ROM-Bereich liegen und ausgerichtet sein. Ein erkannter
-`E1GR`-Zusatz wird ebenfalls geprüft. Nicht markierte alte Quellen bleiben
+zeiger muss im geprüften ROM-Bereich liegen und ausgerichtet sein. Der obligatorische
+`E2GR`-Zusatz wird ebenfalls geprüft. Nicht markierte alte Quellen bleiben
 unverändert. Diese Prüfung ersetzt keine spätere vollständige Presetdatei-
 Validierung; die Quelle ist bislang ein vom Laborcompiler erzeugter Block.
 
@@ -52,7 +52,7 @@ ist das noch nicht.
 ## Tatsächlicher Test gegen einen gemischten Presetstand
 
 1. Der native Quellenbesitzer veröffentlicht A; B wird bereits vorbereitet.
-2. Die Kopie von A wird nach 128 Bytes angehalten — der WB-Header ist bereits
+2. Die Kopie von A wird nach 160 Bytes angehalten — der WB-Header ist bereits
    kopiert, die Farbtabellen noch nicht.
 3. Auf einem getrennten Teststack versucht der Original-Publisher B zu übernehmen.
    Er wartet wegen der gehaltenen Referenz; die Quelle bleibt bytegleich.
@@ -151,12 +151,12 @@ Menüauswahl, gespeicherte Definitionen, Aufnahmeintegration, Codeplatzierung un
 Wiederherstellung bleiben Teil des aktiven Gesamtziels. Kein Kamerazugriff,
 kein Firmware-Export und keine Ladefreigabe.
 
-**Zusätzliche Integrationsgrenze:** Die Aufteilung mit privaten Headern bei
-+32/+44 ist nur für die bisherigen Farb-/WB-Proben qualifiziert. Der native
-weitere Verbraucher `0x604b4b24` liefert Descriptor +29 an eine andere
-Konfigurationsstufe. Damit liegen die Header in einem dort gelesenen Bereich.
-Vor einem vollständigen Vorbereitungslauf muss dessen Struktur bewahrt und
-unser Zusatzformat entsprechend geändert werden; siehe [Cache-Probe](PRESET-CACHE.md).
+**Korrigierte Struktur v2:** Der weitere Verbraucher `0x604b4b24` liest ab
+Descriptor +29 noch 99 native Parameterbytes. Die neue [Aufteilung](PRESET-LAYOUT.md)
+erhält sie aus dem originalen Selektor und verschiebt `E2PR`/`E2GR` nach
++128/+140. Die ältere Aufteilung bei +32/+44 wird im neuen Snapshot abgewiesen.
+Die Zusatzkonfiguration wird gegen den Originalweg verglichen; weitere
+Verbraucher und ART brauchen weiterhin eine vollständige Integration.
 
 ```sh
 python3 -m e120_lab.job_owned_preset \

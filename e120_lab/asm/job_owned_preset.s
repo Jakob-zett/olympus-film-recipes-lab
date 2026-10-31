@@ -23,25 +23,30 @@ slot_loop:
     bne slot_loop
     bra legacy
 private_slot:
+    mov (128,a2),d0
+    cmp 0x52503245,d0
+    beq private_v2
     mov (32,a2),d0
     cmp 0x52503145,d0
-    bne legacy
-    movhu (36,a2),d0
-    cmp 1,d0
+    beq invalid
+    bra legacy
+private_v2:
+    movhu (132,a2),d0
+    cmp 2,d0
     bne invalid
-    movhu (38,a2),d0
+    movhu (134,a2),d0
     cmp 12,d0
     bne invalid
-    movhu (42,a2),d0
+    movhu (138,a2),d0
     cmp 0,d0
     bne invalid
-    movbu (40,a2),d0
+    movbu (136,a2),d0
     extb d0
     cmp -7,d0
     blt invalid
     cmp 7,d0
     bgt invalid
-    movbu (41,a2),d0
+    movbu (137,a2),d0
     extb d0
     cmp -7,d0
     blt invalid
@@ -65,19 +70,19 @@ private_slot:
     and 1,d0
     cmp 0,d0
     bne invalid
-    mov (44,a2),d0
-    cmp 0x52473145,d0
-    bne valid
-    movhu (48,a2),d0
-    cmp 1,d0
+    mov (140,a2),d0
+    cmp 0x52473245,d0
     bne invalid
-    movhu (50,a2),d0
+    movhu (144,a2),d0
+    cmp 2,d0
+    bne invalid
+    movhu (146,a2),d0
     cmp 12,d0
     bne invalid
-    movhu (52,a2),d0
+    movhu (148,a2),d0
     cmp 1024,d0
     bhi invalid
-    movhu (54,a2),d0
+    movhu (150,a2),d0
     cmp 0,d0
     bne invalid
 valid:
@@ -241,7 +246,7 @@ snapshot_apply_wb:
     call snapshot_get,[],0
     cmp 0,a0
     beq no_wb
-    movhu (40,a0),d0
+    movhu (136,a0),d0
     movhu d0,(5704,a2)
     movhu (14906,a2),d0
     or 1,d0

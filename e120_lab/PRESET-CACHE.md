@@ -1,7 +1,7 @@
 # E120: Presetwechsel mit dem originalen Verarbeitungscache
 
 Stand: 31.10.2026. [Implementierung](preset_cache.py),
-[nativer Prüfbericht](evidence/preset-cache.json).
+[nativer Prüfbericht](evidence/preset-cache-layout-v2.json).
 
 ## Welche Integrationslücke diese Probe untersucht
 
@@ -74,15 +74,12 @@ Das ist ein deutlich engerer Nachweis als ein kompletter Aufnahmeweg:
 - Körnungs-/ART-Kontexte, übrige Verarbeitungseinheiten und Menü/Speicherung
   benötigen weiterhin ihre eigene Verbindung mit derselben Presetkopie.
 
-Insbesondere ist vor der vollständigen Vorbereitung der **gesamte native
-Parameterblock** zu prüfen: Der weitere Verbraucher `0x604b4b24` liefert bei
-nichtnull Request +960 den Bereich **Descriptor +29**. Ein nachfolgender
-Konfigurationspfad liest daraus weitere Tabellenbytes. Die privaten Header
-bei +32/+44 liegen darin. Die bisher auf Farbkonfiguration begrenzte
-Snapshot-Struktur ist deshalb noch kein allgemein kompatibles Format für
-alle Verarbeitungseinheiten. Die Reichweite und Wirkung dieses zusätzlichen
-Verbrauchers müssen nativ geprüft und die Aufteilung korrigiert werden,
-bevor ein vollständiger Aufnahmelauf zugelassen wird.
+Die zusätzliche Untersuchung des nativen Parameterblocks hat eine
+Überschneidung der alten Header mit dem Bereich Descriptor +29..127 gefunden.
+Die [Struktur v2](PRESET-LAYOUT.md) bewahrt diese 99 Bytes und verschiebt die
+privaten Header nach +128/+140. Der neue Cache-Lauf enthält dafür einen
+zusätzlichen Vergleich gegen den Originalverbraucher. Das qualifiziert noch
+nicht sämtliche weiteren Verarbeitungseinheiten oder ART-Kontexte.
 
 ```sh
 python3 -m e120_lab.preset_cache \
