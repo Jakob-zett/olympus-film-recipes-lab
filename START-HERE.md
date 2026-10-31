@@ -59,6 +59,14 @@ dieselben Speicheradressen; die originale Kontextbereinigung löscht zuerst die
 Quelle und danach Job/Kopie. Private Rezeptauswahl, Metadatenherkunft, andere
 Aufnahmewege und erfolgreiche Pixelverarbeitung bleiben noch anzubinden.
 
+**Zusammenhängender Platzierungskandidat:** Der [neue Firmware-Bundle-Test](e120_lab/FIRMWARE-BUNDLE.md)
+linkt den gesamten bisherigen Zusatzcode in 2100 Bytes ab `0x60662000` und
+prüft eine Erweiterung der Abschnitt-3-Ladegrenze um 4096 Bytes. Der ursprüngliche
+Konstruktor scheitert zunächst ohne geladenen Abschnitt; nach dem erklärten
+Transfer der angeforderten Dateibytes laufen die Presetprüfungen an den neu
+verknüpften Adressen. Physische Speicherfreiheit, Cachepflege und Bootfähigkeit
+sind damit noch nicht freigegeben. Es wird keine Updatedatei ausgegeben.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind

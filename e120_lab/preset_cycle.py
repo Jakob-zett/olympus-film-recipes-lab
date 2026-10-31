@@ -181,16 +181,8 @@ class Harness(grain.Harness):
         self.set_context()
 
 
-def run(stock,directory):
-    _,blocks=select_e120(stock);image=blocks[0].payload
-    audit=callsite_audit(image);built=build(image,directory)
-    helpers,_=p.load_helpers(image);runtime,_=startup_data(image)
-    presets=(pt.WitnessPreset('auto-A',((0,'s',17),),(-2,3)),
-             pt.WitnessPreset('auto-B',((0,'s',-17),),(1,-1)))
-    bindings=[pt.prepare(image,helpers,runtime,x,0,0x200,i) for i,x in enumerate(presets)]
-    bindings[1]['tone']=struct.pack('<256H',*(v+min(v,1023-v)//16
-                             for v in struct.unpack('<256H',bindings[1]['tone'])))
-    h=Harness(image,helpers,runtime,built)
+def exercise(h,bindings,presets):
+    image=h.image
     cycles=[]
     for index in range(2):
         if index:h.recreate()
@@ -248,9 +240,23 @@ def run(stock,directory):
         legacy.append(h.s.read(life.JOB,life.JOB_BYTES+32))
         h.cleanup()
     require(legacy[0]==legacy[1],'Automatic hook changed unmarked job data')
+    return dict(cycles=cycles,failure_cases=failures,legacy_job_byte_identical=True,
+                recreated_in_same_state_and_addresses=True)
+
+
+def run(stock,directory):
+    _,blocks=select_e120(stock);image=blocks[0].payload
+    audit=callsite_audit(image);built=build(image,directory)
+    helpers,_=p.load_helpers(image);runtime,_=startup_data(image)
+    presets=(pt.WitnessPreset('auto-A',((0,'s',17),),(-2,3)),
+             pt.WitnessPreset('auto-B',((0,'s',-17),),(1,-1)))
+    bindings=[pt.prepare(image,helpers,runtime,x,0,0x200,i) for i,x in enumerate(presets)]
+    bindings[1]['tone']=struct.pack('<256H',*(v+min(v,1023-v)//16
+                             for v in struct.unpack('<256H',bindings[1]['tone'])))
+    h=Harness(image,helpers,runtime,built)
+    results=exercise(h,bindings,presets)
     return dict(passed=True,main_sha256=sha(image),stock_sha256=sha(stock),callsite_audit=audit,
-        auto_code_bytes=len(built[1]),auto_code_sha256=sha(built[1]),cycles=cycles,
-        failure_cases=failures,legacy_job_byte_identical=True,recreated_in_same_state_and_addresses=True,
+        auto_code_bytes=len(built[1]),auto_code_sha256=sha(built[1]),**results,
         camera_accessed=False,firmware_exported=False,pixels_executed=False,
         limits=['Only the converter Prepare call at 0x604f2db5 is patched. The seven full constructor/converter clients are statically identified, not fully executed.',
                 'Actual native caller excerpts start after metadata has been supplied as a fixture. GUI selection, native recipe producer and metadata capture are not implemented.',

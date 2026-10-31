@@ -5,7 +5,7 @@ Vorlauf. Jakob-zett möchte zuerst umfassende Profilregler einschließlich Körn
 und anschließend drei zusätzliche Profile. Es enthält keine der gewünschten
 Fuji-inspirierten Rezepturen. Aktuell: [Reglerinventar](CONTROL-SURFACE.md).
 
-Der aktuelle Kandidat ist ein **kleiner experimenteller Firmware-Testbuild**
+Der historische Kandidat dieser Etappe ist ein **kleiner experimenteller Firmware-Testbuild**
 für eine E-M10 Mark II auf Originalversion 1.4. Ein neuer HSL-Editor oder eine
 Filmrezept-Verwaltung sind nicht enthalten. Das Ziel dieser Etappe ist ein
 reproduzierbares, nativ geprüftes Paket für den ersten späteren Kameratest.
