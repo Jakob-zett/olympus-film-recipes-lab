@@ -5,6 +5,10 @@ hat eine zu späte Körnungseinbindung nachgewiesen. Auswahlposition und normale
 WB-Einstieg sind korrigiert; die vollständige frühe Presetbindung mit allen
 Freigabepfaden bleibt offen. Die Fähigkeiten unten sind Labor-/Teilpfadbelege,
 keine bereits auf der Kamera verfügbaren Presetregler.
+Der [Job-Lebenszyklus](JOB-LIFECYCLE.md) präzisiert die tatsächliche
+Allokationsgröße und schafft eine ausdrücklich reservierte Speichergrundlage
+für einen ganzen Bildauftrag. ART benötigt außerdem die originale
+Hilfsressourcen-Vorbereitung. Die langfristige Bindung ist noch nicht aktiv.
 
 **Stand: unvollständig erschlossen.** Drei zusätzliche Profile und die gewünschten
 Looks sind noch nicht angelegt. Seit dem 31.10. liegt der Schwerpunkt auf der

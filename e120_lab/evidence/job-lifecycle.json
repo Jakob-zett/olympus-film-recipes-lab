@@ -1,0 +1,882 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "native_job_bytes": 14888,
+  "legacy_fixture_bytes": 14912,
+  "legacy_fixture_extra_bytes": 24,
+  "extended_job_bytes": 14920,
+  "snapshot_tail_bytes": 32,
+  "adapter_bytes": 57,
+  "adapter_sha256": "491104468df0a7ca00f53013e505513662a34c7e31aafe26ad8f2901cc25b344",
+  "changed_main_offsets": [
+    4607190,
+    4607193,
+    4607194,
+    4607195,
+    4607196
+  ],
+  "lifecycle_cases": [
+    {
+      "key": "0x3",
+      "initial_fill": 165,
+      "extended": false,
+      "allocations": [
+        {
+          "bytes": 14888,
+          "return_pc": "0x60485cff",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x6049a171",
+        "0x6049a1d1"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": false,
+      "ready_cache_fixture": false,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14888,
+          "mapped": 14888,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x3",
+      "initial_fill": 165,
+      "extended": true,
+      "allocations": [
+        {
+          "bytes": 14920,
+          "return_pc": "0x1bc00007",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x6049a171",
+        "0x6049a1d1"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": true,
+      "ready_cache_fixture": false,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14920,
+          "mapped": 14920,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "initial_fill": 165,
+      "extended": false,
+      "allocations": [
+        {
+          "bytes": 14888,
+          "return_pc": "0x60485cff",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x60488920",
+        "0x6048c10a",
+        "0x6048c483"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": false,
+      "ready_cache_fixture": true,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14888,
+          "mapped": 14888,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "initial_fill": 165,
+      "extended": true,
+      "allocations": [
+        {
+          "bytes": 14920,
+          "return_pc": "0x1bc00007",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x60488920",
+        "0x6048c10a",
+        "0x6048c483"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": true,
+      "ready_cache_fixture": true,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14920,
+          "mapped": 14920,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x3",
+      "initial_fill": 90,
+      "extended": false,
+      "allocations": [
+        {
+          "bytes": 14888,
+          "return_pc": "0x60485cff",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x6049a171",
+        "0x6049a1d1"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": false,
+      "ready_cache_fixture": false,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14888,
+          "mapped": 14888,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x3",
+      "initial_fill": 90,
+      "extended": true,
+      "allocations": [
+        {
+          "bytes": 14920,
+          "return_pc": "0x1bc00007",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x6049a171",
+        "0x6049a1d1"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": true,
+      "ready_cache_fixture": false,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14920,
+          "mapped": 14920,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "initial_fill": 90,
+      "extended": false,
+      "allocations": [
+        {
+          "bytes": 14888,
+          "return_pc": "0x60485cff",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x60488920",
+        "0x6048c10a",
+        "0x6048c483"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": false,
+      "ready_cache_fixture": true,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14888,
+          "mapped": 14888,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "initial_fill": 90,
+      "extended": true,
+      "allocations": [
+        {
+          "bytes": 14920,
+          "return_pc": "0x1bc00007",
+          "failed": false
+        },
+        {
+          "bytes": 5624,
+          "return_pc": "0x60476cc1",
+          "failed": false
+        }
+      ],
+      "constructor_bytes": 14888,
+      "companion_bytes": 5624,
+      "selected_entries": [
+        "0x60488920",
+        "0x6048c10a",
+        "0x6048c483"
+      ],
+      "native_prepare": {
+        "complete_function_executed": true,
+        "changed_job_offsets": [
+          12180,
+          12190,
+          12191,
+          12192,
+          12193,
+          12194,
+          12195,
+          12196,
+          12197,
+          12198,
+          12199,
+          12200,
+          12201,
+          12202,
+          12203,
+          12204,
+          12205,
+          12206,
+          12207,
+          12208,
+          12209
+        ],
+        "resolved_main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "resolved_thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "native_free_order": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "input_header_read_only": true,
+      "snapshot_tail_zero": true,
+      "ready_cache_fixture": true,
+      "opaque_cache_descriptor_never_read": true,
+      "heap_model_events": [
+        {
+          "operation": "malloc",
+          "requested": 14920,
+          "mapped": 14920,
+          "pointer": "0x1d000000"
+        },
+        {
+          "operation": "malloc",
+          "requested": 5624,
+          "mapped": 5624,
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d010000"
+        },
+        {
+          "operation": "free",
+          "pointer": "0x1d000000"
+        }
+      ]
+    }
+  ],
+  "failure_cases": [
+    {
+      "case": "job_allocation",
+      "extended": false,
+      "status": "0x9ec3",
+      "freed": [],
+      "all_successful_allocations_released": true
+    },
+    {
+      "case": "companion_allocation",
+      "extended": false,
+      "status": "0x9ec4",
+      "freed": [
+        "0x1d000000"
+      ],
+      "all_successful_allocations_released": true
+    },
+    {
+      "case": "unsupported_header_group",
+      "extended": false,
+      "status": "0x9ec2",
+      "freed": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "all_successful_allocations_released": true
+    },
+    {
+      "case": "job_allocation",
+      "extended": true,
+      "status": "0x9ec3",
+      "freed": [],
+      "all_successful_allocations_released": true
+    },
+    {
+      "case": "companion_allocation",
+      "extended": true,
+      "status": "0x9ec4",
+      "freed": [
+        "0x1d000000"
+      ],
+      "all_successful_allocations_released": true
+    },
+    {
+      "case": "unsupported_header_group",
+      "extended": true,
+      "status": "0x9ec2",
+      "freed": [
+        "0x1d010000",
+        "0x1d000000"
+      ],
+      "all_successful_allocations_released": true
+    }
+  ],
+  "strict_allocation_boundaries": [
+    {
+      "extended": false,
+      "requested": 14888,
+      "mapped": 14887,
+      "fault": {
+        "kind": 1,
+        "pc": 1191189941,
+        "map": 1,
+        "address": 486554148,
+        "size": 4,
+        "access": "write"
+      }
+    },
+    {
+      "extended": true,
+      "requested": 14920,
+      "mapped": 14919,
+      "fault": {
+        "kind": 1,
+        "pc": 465567788,
+        "map": 1,
+        "address": 486554180,
+        "size": 4,
+        "access": "write"
+      }
+    }
+  ],
+  "cold_art_frontiers": [
+    {
+      "extended": false,
+      "stop_before": "0x6049ce75",
+      "native_key": "000000000100",
+      "client_handle": "job+4",
+      "texture_preparation_executed": false,
+      "constructor_completed": false
+    },
+    {
+      "extended": true,
+      "stop_before": "0x6049ce75",
+      "native_key": "000000000100",
+      "client_handle": "job+4",
+      "texture_preparation_executed": false,
+      "constructor_completed": false
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "complete_capture": false,
+  "snapshot_binding_implemented": false,
+  "limits": [
+    "Only exact malloc/free results are modeled; native constructor/companion initialization, classification, Prepare and destructor execute.",
+    "Input headers, CPU0 and post-construction WB bases/shifts are fixtures, not a whole real capture or metadata conversion.",
+    "Resource-lock state is initialized by native code; the hardware gate is an explicitly free test-RAM register, not cross-CPU hardware proof.",
+    "Complete ART cases assume an already prepared shared cache entry. Its descriptor is unreadable in this probe; no pixels or descriptor geometry are fabricated.",
+    "Cold-cache ART constructors stop at the real texture builder. They are not modeled as successfully completed.",
+    "32-byte extension is initialized owned storage only. No preset reference, snapshot, menu or storage behavior is implemented here.",
+    "Actual camera heap availability, all constructor consumers, copies and reuse require further qualification.",
+    "Companion initialization leaves native padding untouched. Original object bytes are compared without masking.",
+    "Original synthetic jobs were padded by 24 bytes; this probe uses the real allocation extent and catches short mappings.",
+    "No sensor/ISP image, successful physical frame, flash, code placement or recovery proof."
+  ],
+  "source_sha256": {
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "e120_lab/preset_bind.py": "83c0aa7e54edacc6dc7db9756d863650cbb4a022b4f41e5a8a00fad8d868796f",
+    "e120_lab/grain_cache.py": "8d5bf4a086158696e82ee13ba727bbcf87fd3ace49c7576526c66f2bddd0dd4a",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

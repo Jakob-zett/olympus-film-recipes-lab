@@ -12,6 +12,15 @@ verlegt und dort geprüft. Eine frühere, über alle Teilaufträge gültige
 Presetbindung bleibt für Körnung erforderlich. Die bisherigen Bausteintests
 sind daher weiterhin kein durchgehender Kamerapreset- oder Ladebeleg.
 
+**Aktuelle Grundlage für die Bildbindung:** Der [vollständige Job-Lebenszyklus](e120_lab/JOB-LIFECYCLE.md)
+bestätigt eine echte Jobgröße von 14888 Bytes; ältere isolierte Fixtures waren
+24 Bytes größer. Ein separater Kandidat reserviert und initialisiert nun
+ausdrücklich 32 zusätzliche Bytes. Constructor, Prepare und Destructor behalten
+ihre Originaldaten und geprüften Fehlerpfade. Für ART ist zusätzlich die bereits
+bei der Konstruktion beginnende Texturvorbereitung zu berücksichtigen; kalte
+Caches werden nicht als erfolgreich verarbeitet ausgegeben. Die neue
+Speicherreserve enthält noch keine aktive Presetbindung.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
