@@ -20,13 +20,17 @@ POINTER_TABLE = 0x615DFF78
 
 def startup_data(image):
     require(sha(image) == MAIN_SHA, "Startup mapping requires E120 1400")
-    constants = execute([Region("main", BASE, image, "rx"),
+    constants_start,constants_end = 0x6002119B,0x600211BF
+    request_start,request_end = 0x600211EB,0x60021210
+    constants = execute([Region("native_end_constants", constants_start,
+                                image[constants_start-BASE:constants_end-BASE], "rx"),
                          Region("boot_globals", 0x617FE384, b"\xa5" * 16, "rw", True)],
                         {"pc": 0x6002119B}, 0x600211BF, limit=100)
     require(constants["status"] == "returned", "Native source-end initialization failed")
     globals_data = memory(constants, "boot_globals")
     require(struct.unpack_from("<I", globals_data)[0] == DATA_END, "Wrong native source end")
-    request = execute([Region("main", BASE, image, "rx"),
+    request = execute([Region("native_data_request", request_start,
+                              image[request_start-BASE:request_end-BASE], "rx"),
                        Region("boot_globals", 0x617FE384, globals_data),
                        Region("stack", STACK, bytes(0x10000), "rw")],
                       {"pc": 0x600211EB, "sp": SP}, 0x600224FB, limit=100)
@@ -44,6 +48,7 @@ def startup_data(image):
         "destination_alias": hex(regs["a1"]), "runtime_start": hex(DATA_RAM),
         "source_flat_start": hex(DATA_SOURCE), "source_flat_end": hex(DATA_END), "bytes": len(runtime),
         "runtime_sha256": sha(runtime), "pointer_table_runtime": hex(POINTER_TABLE),
+        "mapped_code_bytes": [constants_end-constants_start,request_end-request_start],
         "pointer_table_flat_source": hex(DATA_SOURCE + POINTER_TABLE - DATA_RAM),
         "pointers": [hex(p) for p in pointers], "coefficient_pairs": pairs,
         "storage_service_executed": False,

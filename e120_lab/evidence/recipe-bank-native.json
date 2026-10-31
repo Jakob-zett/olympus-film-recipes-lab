@@ -1,0 +1,492 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "bank_bytes": 1984,
+  "bank_sha256": "64cbe91ce6b5ca97a42a2f588eb62105f9a6ff0cefd37b03c307ac773327f6bf",
+  "bank_revision": 7,
+  "private_ids": [
+    1,
+    2,
+    3
+  ],
+  "code_bytes": 1100,
+  "code_sha256": "ffb6d98e15afbedcfa3b0616866ca3d00fef3de86ca46b6194952d3f2adc8fe4",
+  "native_instructions": 5159182,
+  "malformed_cases": [
+    {
+      "case": "truncated",
+      "status": "0x9ec2",
+      "instructions": 6
+    },
+    {
+      "case": "appended",
+      "status": "0x9ec2",
+      "instructions": 6
+    },
+    {
+      "case": "magic",
+      "status": "0x9ec2",
+      "instructions": 14
+    },
+    {
+      "case": "version",
+      "status": "0x9ec2",
+      "instructions": 17
+    },
+    {
+      "case": "count",
+      "status": "0x9ec2",
+      "instructions": 20
+    },
+    {
+      "case": "record_size",
+      "status": "0x9ec2",
+      "instructions": 23
+    },
+    {
+      "case": "total_size",
+      "status": "0x9ec2",
+      "instructions": 26
+    },
+    {
+      "case": "revision",
+      "status": "0x9ec2",
+      "instructions": 29
+    },
+    {
+      "case": "flags",
+      "status": "0x9ec2",
+      "instructions": 32
+    },
+    {
+      "case": "firmware",
+      "status": "0x9ec2",
+      "instructions": 43
+    },
+    {
+      "case": "header_reserved",
+      "status": "0x9ec2",
+      "instructions": 35
+    },
+    {
+      "case": "duplicate_id",
+      "status": "0x9ec2",
+      "instructions": 160105
+    },
+    {
+      "case": "name",
+      "status": "0x9ec2",
+      "instructions": 156780
+    },
+    {
+      "case": "empty_name",
+      "status": "0x9ec2",
+      "instructions": 156849
+    },
+    {
+      "case": "name_unterminated",
+      "status": "0x9ec2",
+      "instructions": 157373
+    },
+    {
+      "case": "name_padding",
+      "status": "0x9ec2",
+      "instructions": 157014
+    },
+    {
+      "case": "duplicate_name",
+      "status": "0x9ec2",
+      "instructions": 166733
+    },
+    {
+      "case": "name_edge_space",
+      "status": "0x9ec2",
+      "instructions": 156751
+    },
+    {
+      "case": "wb",
+      "status": "0x9ec2",
+      "instructions": 157138
+    },
+    {
+      "case": "grain",
+      "status": "0x9ec2",
+      "instructions": 157266
+    },
+    {
+      "case": "hsl",
+      "status": "0x9ec2",
+      "instructions": 157194
+    },
+    {
+      "case": "tone_range",
+      "status": "0x9ec2",
+      "instructions": 157471
+    },
+    {
+      "case": "tone_order",
+      "status": "0x9ec2",
+      "instructions": 157339
+    },
+    {
+      "case": "short_reserved",
+      "status": "0x9ec2",
+      "instructions": 157438
+    },
+    {
+      "case": "reserved",
+      "status": "0x9ec2",
+      "instructions": 159982
+    },
+    {
+      "case": "crc",
+      "status": "0x9ec2",
+      "instructions": 156759
+    }
+  ],
+  "captures": [
+    {
+      "recipe_id": 1,
+      "name": "Test A",
+      "slot": "0x1c040668",
+      "row": {
+        "handle": 1,
+        "flags": 5,
+        "pointer": 3182908352,
+        "resource": 5377
+      },
+      "body": 504365072,
+      "capture": {
+        "handle": 1,
+        "raw_mode": 104,
+        "variant": {
+          "captured_variant": 1,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182908352,
+          504365072,
+          1,
+          104
+        ],
+        "explicit_bind_call": false
+      }
+    },
+    {
+      "recipe_id": 2,
+      "name": "Test B",
+      "slot": "0x1c0416c0",
+      "row": {
+        "handle": 2,
+        "flags": 5,
+        "pointer": 3182950336,
+        "resource": 5378
+      },
+      "body": 504430608,
+      "capture": {
+        "handle": 2,
+        "raw_mode": 104,
+        "variant": {
+          "captured_variant": 1,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182950336,
+          504430608,
+          1,
+          104
+        ],
+        "explicit_bind_call": false
+      }
+    },
+    {
+      "recipe_id": 3,
+      "name": "Test C",
+      "slot": "0x1c040668",
+      "row": {
+        "handle": 3,
+        "flags": 5,
+        "pointer": 3182992320,
+        "resource": 5379
+      },
+      "body": 504496144,
+      "capture": {
+        "handle": 3,
+        "raw_mode": 3,
+        "variant": {
+          "captured_variant": 0,
+          "only_metadata_byte_19170_changed": true
+        },
+        "association": [
+          3182992320,
+          504496144,
+          1,
+          3
+        ],
+        "explicit_bind_call": false
+      }
+    }
+  ],
+  "processing": [
+    {
+      "recipe_id": 1,
+      "result": {
+        "wb_gains": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x1be00240",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "43eff576c35da0ff6745b05b30fcf8d394ee8cb0bff0c55b6ea4b523c25cf4df",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x1be00240",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              256,
+              0,
+              0
+            ],
+            "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+            "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": true
+        }
+      }
+    },
+    {
+      "recipe_id": 2,
+      "result": {
+        "wb_gains": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x1be00240",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "58aa0c6a663b8caa6fde493cbde7b17ed7e603ee52416af0b1358aa8ea21f4b5",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x1be00240",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              768,
+              0,
+              0
+            ],
+            "color_sha256": "2528d24964f6b57daf6d85405ec0aadf4b34fe0279f2086f6843b11f57ddfb55",
+            "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": true
+        }
+      }
+    },
+    {
+      "recipe_id": 3,
+      "result": {
+        "stage": {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1e000d20",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "c205fb808786844a3d563e3984f92d00e91e7eeff9960caeea31190be178674a",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": true
+        }
+      }
+    }
+  ],
+  "baseline_unchanged": true,
+  "invalid_banks_and_ids_keep_selection": true,
+  "invalid_bank_rejected_before_owner_access": true,
+  "coefficient_overflow_rejected_before_destination_write": true,
+  "pending_stage_and_same_owner_rejected": true,
+  "local_file_roundtrip": true,
+  "camera_filesystem_used": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "The file is a local lab format, not an Olympus settings file, SD import feature or update container. Camera loading and durable writes remain unimplemented.",
+    "The caller supplies an immutable bank buffer and valid separate baseline/output SourceOwners. These pointers are never read from the bank file.",
+    "The stock-derived neutral baseline is constructed through the existing laboratory authoring path; boot-time baseline creation remains open.",
+    "Only the bounded v2 controls are encoded: HSL witness deltas -17/0/17, WB offsets, monotonic 10-bit tone and grain gain. These are not calibrated Fuji looks or all requested controls.",
+    "Source owners and processing allocation/cache/pixel fixtures retain their declared models. No successful JPEG, menu registration, physical placement or recovery is established.",
+    "Invalid inputs preserve existing selection; failures of the later original mode-setting transaction and physical storage replacement require separate qualification."
+  ],
+  "source_sha256": {
+    "e120_lab/recipe_bank_native.py": "5ab6de2c1b1983fcee634fc2e56c216218fca5721e8ca9c8b30219f7d4c2ca48",
+    "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
+    "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
+    "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
+    "e120_lab/preset_selection.py": "8ab5da1b2a6bfe9b9e5a6e3e085cab2c9fef1c7c994d10ca2515b99ce4b4e2d1",
+    "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
+    "e120_lab/image_job_bridge.py": "88db7733b7f5516e06e9a4fbec7b9d7e35b8001d7dada7fa78ad855f8fae158d",
+    "e120_lab/pipeline_probe.py": "3ebb27868e3e106a982831d0b87588646b4468cc46e1251f6a7368ec61b1f616",
+    "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

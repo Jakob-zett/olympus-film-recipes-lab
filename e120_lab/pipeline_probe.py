@@ -26,7 +26,12 @@ BANK_STOPS = (0x60478A6C, 0x60478A8E)  # Before LUT call, after coefficient writ
 def load_helpers(image):
     require(sha(image) == MAIN_SHA, "Requires exact E120 main before helper relocation")
     source = image[HELPER_SOURCE_OFFSET:HELPER_SOURCE_OFFSET + HELPER_SIZE]
-    result = execute([Region("main", BASE, image, "rx"),
+    # This original loop has no calls or data reads from the rest of Main.
+    # Map its exact 24 bytes instead of transferring 21 MiB to every process.
+    # Any unexpected instruction/data dependency now faults rather than hiding
+    # inside an unnecessarily broad executable mapping.
+    copy_start, copy_end = 0x60021285, 0x6002129D
+    result = execute([Region("native_helper_copy", copy_start, image[copy_start-BASE:copy_end-BASE], "rx"),
                       Region("supplied_flash_read_result", 0xA113E800, source),
                       Region("helper_destination", HELPER_ADDRESS, b"\xa5" * HELPER_SIZE, "rw", True)],
                      {"pc": 0x60021285}, 0x6002129D, limit=10000)
@@ -36,6 +41,7 @@ def load_helpers(image):
     return helpers, {"native_copy_start": "0x60021285", "stop": "0x6002129d",
                      "source_alias": "0xa113e800", "destination": hex(HELPER_ADDRESS),
                      "bytes": HELPER_SIZE, "sha256": sha(helpers), "instructions": result["completed"],
+                     "mapped_code_bytes": copy_end-copy_start,
                      "scope": "Native word-copy loop; source bytes supplied from verified file, flash service not executed"}
 
 

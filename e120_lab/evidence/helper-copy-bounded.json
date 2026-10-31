@@ -1,0 +1,15 @@
+{
+  "native_copy_start": "0x60021285",
+  "stop": "0x6002129d",
+  "source_alias": "0xa113e800",
+  "destination": "0x47001000",
+  "bytes": 4096,
+  "sha256": "288febdd54fe65550c2b7de8aa07a66c7ac5bfdb8635fee11265b6505639f5df",
+  "instructions": 7172,
+  "mapped_code_bytes": 24,
+  "scope": "Native word-copy loop; source bytes supplied from verified file, flash service not executed",
+  "source_sha256": {
+    "e120_lab/pipeline_probe.py": "3ebb27868e3e106a982831d0b87588646b4468cc46e1251f6a7368ec61b1f616",
+    "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32"
+  }
+}

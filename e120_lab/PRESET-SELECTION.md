@@ -8,6 +8,10 @@ Hook am ursprünglichen Metadatenproducer. Die Auswahl selbst ist zunächst eine
 native API über eine im Labor erzeugte Rezeptquelle. Zusätzliche Menüeinträge
 und permanente Profilspeicher sind damit noch nicht implementiert.
 
+Die spätere [Rezeptbank](RECIPE-BANK.md) ergänzt inzwischen drei unabhängige
+Definitionen und ihre native Auswahl über private IDs. Kamera-Dateizugriff,
+dauerhafte Speicherung auf der Kamera und Menüeinträge bleiben offen.
+
 Der erweiterte Lauf ist vollständig bestanden. Ein vorheriger Lauf mit
 denselben Prüfkriterien wurde vom 120-Sekunden-Limit eines lokalen
 Emulatoraufrufs beendet; nach Ende der parallelen Prüfungen bestand die

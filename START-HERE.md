@@ -4,7 +4,16 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Neuester Anschluss:** Die [native Auswahl und automatische Erfassung](e120_lab/PRESET-SELECTION.md)
+**Neuester Stand:** Eine [separate Bank für drei Definitionen](e120_lab/RECIPE-BANK.md)
+enthält private IDs, Namen und die bisherigen begrenzten Rezeptwerte in einem
+1984-Byte-Format ohne RAM-Zeiger. Firmware-Code prüft die Daten, materialisiert
+die gewählte Definition und verbindet sie mit der automatischen Erfassung.
+Alle drei Bildstände bleiben nach Auswahl der dritten Definition getrennt.
+186 Werkzeug-/Unit-Tests sowie der native Banklauf sind bestanden. Es handelt
+sich weiterhin um Testdefinitionen, keine abgestimmten Fuji-Looks. Kamera-
+Dateizugriff, dauerhafte Speicherung auf der Kamera und Menüintegration fehlen.
+
+**Capture-Anschluss:** Die [native Auswahl und automatische Erfassung](e120_lab/PRESET-SELECTION.md)
 hält eine gewählte Rezeptquelle und übernimmt sie am originalen Producer-Eingang
 ohne ausdrücklichen Bind-Aufruf pro Bild. A/B, normale Olympus-Moduswechsel,
 Auswahl- und Capture-Fehler sowie der gewöhnliche Weg ohne Korn sind geprüft;
