@@ -6,6 +6,7 @@
 .globl snapshot_take, snapshot_drop, snapshot_get, snapshot_apply_wb
 .globl snapshot_copy_loop, snapshot_copy_done, snapshot_malloc_return
 .globl packer_hook, job_free_hook, owned_code_end
+.globl validate_source
 
 /* a0 = source descriptor, a1 = source owner. d0: 0 legacy, 1 valid, 2 invalid. */
 validate_source:

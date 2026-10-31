@@ -4,6 +4,18 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Aktueller Gesamtstand:** Die [neue bildgebundene Rezeptkopie](e120_lab/CAPTURE-RECIPE.md)
+ist als eigener Maschinencode implementiert und im Emulator geprüft. Die
+ursprüngliche Metadatenvergabe und endgültige Freigabe verwalten ihre Zuordnung
+automatisch. Die vollständigen bisherigen v2-Farb-/Tonkurven-/WB-/Korn-Daten
+werden über einen ausdrücklichen Bind-Aufruf kopiert. Zwei Bilder, Änderungen
+der Quelle, teilweise Bereinigung, Speicherfehler und Freigabe/Wiederverwendung
+während des Kopierens sind geprüft. Automatische Rezeptwahl, Übergabe der
+Bildkopie an den Verarbeitungsjob, neue Menüeinträge, dauerhafte Speicherung und
+physischer Lade-/Wiederherstellungsnachweis fehlen weiterhin. Es gibt kein
+installierbares Kamerapreset. Die folgenden Abschnitte dokumentieren die
+einzelnen Entwicklungsetappen und deren jeweiligen Prüfungsumfang.
+
 **Wichtiger aktueller Integrationsbefund:** Der [äußere Firmware-Aufrufweg](e120_lab/CAPTURE-ORDER.md)
 zeigt, dass normale Bildjobs den früheren Körnungseinstieg umgehen. Ein neuer
 129-Byte-Prototyp korrigiert die Verzweigungsposition für bereits gehaltene

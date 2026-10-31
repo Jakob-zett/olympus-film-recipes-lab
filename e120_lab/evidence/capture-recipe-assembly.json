@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "artifacts": {
+    "capture_extension": {
+      "bytes": 646,
+      "sha256": "817061a731ea68b135467aac224a8eb8046e2a06f8d9c2d25ad4629539f2eac5"
+    },
+    "existing_snapshot_code": {
+      "bytes": 838,
+      "sha256": "af8ca4db8f98b147dc098ca41f0f207ebcf6be917deb7c54716013d87e9b4d91"
+    },
+    "existing_combined_extension": {
+      "bytes": 2100,
+      "sha256": "26cdf90e6178de896698708d091bfb91ff8078d8f1829d5afb9a8075e05d52b2"
+    }
+  },
+  "existing_snapshot_and_combined_bytes_unchanged": true,
+  "new_capture_code_added_to_combined_bundle": false,
+  "physical_placement_qualified": false,
+  "source_sha256": {
+    "e120_lab/asm/capture_recipe.s": "c241c0eac86c55efd56ba0caf29ad9e8eb0c87089d69b7476773b35e5d492b83",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/capture_recipe.py": "53fb4058aaf48b003c58b1bf9f77f878e3f40c5599c3dcc7fbddd6e43f3400a9",
+    "e120_lab/firmware_bundle.py": "b37e57d2c0f1941c660343ace65817015cee5cd66606df427d1497a6618da42b"
+  }
+}
