@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "scalar_cases": 240,
+  "native_desktop_calls": 960,
+  "examples": [
+    {
+      "raw_gain": 1,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        10007,
+        10000,
+        50000
+      ]
+    },
+    {
+      "raw_gain": 255,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        11983,
+        10000,
+        50000
+      ]
+    },
+    {
+      "raw_gain": 256,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        11991,
+        10000,
+        50000
+      ]
+    },
+    {
+      "raw_gain": 512,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        13983,
+        10000,
+        50000
+      ]
+    },
+    {
+      "raw_gain": 1023,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        17959,
+        10000,
+        50000
+      ]
+    },
+    {
+      "raw_gain": 1024,
+      "source": [
+        10000,
+        10000,
+        50000
+      ],
+      "texture": 7967,
+      "result": [
+        17967,
+        10000,
+        50000
+      ]
+    }
+  ],
+  "native_report_sha256": "2f6bb2cf0fccc4c3e48fbd257a7fbda64ee1f76d32694d4483ddf46007a1304c",
+  "desktop_library_sha256": "2fd0124a524fae7a5cff0ee30dd4d155ef9c79c3bdf193192a9600d5e84a7b05",
+  "camera_accessed": false,
+  "camera_pixel_equivalence": false,
+  "photographs_edited": false,
+  "scope": "Original desktop ICM arithmetic under the explicit normalized 8-to-16-bit bridge. No texture scaling, full image, final tone or physical grain-strength calibration.",
+  "source_sha256": {
+    "e120_lab/preset_grain_pixels.py": "a74ee8ed0889627b255c492a3a20ac0e9bbed6b40caab24498f3c85690f17b65",
+    "e120_lab/preset_grain_bind.py": "01ffc432f45f2af3ea044a0c282ffd0fa2524b5c743f4ed5a18591a9f669250a",
+    "e120_lab/grain_color_pixels.py": "5efc0fb9328a526c69b3653652f4cd73de86eabfdad538f12f325daf6c963af9",
+    "e120_lab/workspace_color_probe.py": "0e6aa2e5516694ce4f70107630c18c8baf9b6e86921f8e0a9b88778f8215cdfc"
+  }
+}

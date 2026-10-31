@@ -18,7 +18,7 @@ def main():
         parser.error("Report already exists; choose a new path")
     commands = [
         [sys.executable, "tools/run_checks.py"],
-        [sys.executable, "-m", "unittest", "e120_lab.test_lab", "e120_lab.test_research", "e120_lab.test_release", "e120_lab.test_control_surface", "e120_lab.test_grain_source", "e120_lab.test_instructions", "e120_lab.test_wb_shift", "e120_lab.test_rec_mem_lock", "e120_lab.test_memory_exclusion", "e120_lab.test_workspace_match", "e120_lab.test_fuji_reference_audit", "e120_lab.test_grain_color", "e120_lab.test_preset_transport", "e120_lab.test_preset_publication", "e120_lab.test_preset_bind", "-v"],
+        [sys.executable, "-m", "unittest", "e120_lab.test_lab", "e120_lab.test_research", "e120_lab.test_release", "e120_lab.test_control_surface", "e120_lab.test_grain_source", "e120_lab.test_instructions", "e120_lab.test_wb_shift", "e120_lab.test_rec_mem_lock", "e120_lab.test_memory_exclusion", "e120_lab.test_workspace_match", "e120_lab.test_fuji_reference_audit", "e120_lab.test_grain_color", "e120_lab.test_preset_transport", "e120_lab.test_preset_publication", "e120_lab.test_preset_bind", "e120_lab.test_preset_grain_bind", "-v"],
     ]
     runs = []
     for command in commands:

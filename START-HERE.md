@@ -34,6 +34,14 @@ gehaltenen Block wie Farbe und Tonkurve. Ein absichtlich mitten in der
 läuft nur im Emulator und betrifft bisher einen Verarbeitungsweg. Körnung,
 absolute WB-Auswahl, Menü/Speicherung und Kameraplatzierung bleiben offen.
 
+**Körnung am Presetstand:** Die [neue Körnungsintegration](e120_lab/PRESET-GRAIN-BIND.md)
+wählt im Emulator den ursprünglichen Drei-Job-Weg für nichtnull Korn-Gains,
+erhält Farbe im Mischer und wählt die Preset-Tonkurve in der Schlussstufe.
+Null bleibt im normalen Jobweg. Native Besitzerlinks und ein wartender
+Presetwechsel sind geprüft; 240 skalare Mischerproben bestätigen die Rechnung.
+Die tatsächliche äußere Aufnahme-Reihenfolge und Bild-/Masken-Lebensdauer sind
+noch offen. Kein Kamera-JPEG, keine freie Korngröße und kein ladbares Paket.
+
 **Priorisierung vom 30.10.:** Der Ausbau lohnt für Jakob-zett nur bei überzeugender
 Nähe zu den Fuji-Vorbildern. Aktuell werden deshalb gezielte Farbänderungen
 und kontrollierbare Körnung geprüft; zusätzliche Profilplätze allein sind

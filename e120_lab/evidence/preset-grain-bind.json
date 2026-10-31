@@ -1,0 +1,644 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "build": {
+    "wb": {
+      "code_bytes": 450,
+      "code_sha256": "6f77ff1b4822bc879ac7ada461ccbbb738df711e1779c45adc76083c314c0115",
+      "copied_native_extent": [
+        "0x60486294",
+        "0x6048631d"
+      ],
+      "rebased_calls": [
+        {
+          "old_call": "0x604862d9",
+          "new_call": "0x1b80015a",
+          "target": "0x604bde9d"
+        },
+        {
+          "old_call": "0x60486309",
+          "new_call": "0x1b80018a",
+          "target": "0x604bde9d"
+        },
+        {
+          "old_call": "0x60486316",
+          "new_call": "0x1b800197",
+          "target": "0x6047723e"
+        }
+      ],
+      "symbols": {
+        "hook_start": "0x1b800000",
+        "first_wb_copied": "0x1b800105",
+        "wb_values_copied": "0x1b80010c",
+        "wb_excerpt": "0x1b800115",
+        "hook_end": "0x1b8001c2"
+      },
+      "tools_sha256": {
+        "toolchains/mn103-preset-build/gas/as-new": "049a79ccf397bf3bef7533db734087c90a00913f72e8bc1b7cf6e291898a2bd7",
+        "toolchains/mn103-preset-build/ld/ld-new": "b4343b79042e8507a6654f32377da62a5c6bce4d7a2d84565172bcd1cf4b2e03",
+        "toolchains/mn103-disasm-build/binutils/objcopy": "468e0e7bee79307c41d6f700028ea189aeff4d35a3b858ace2b6e9c51084de90",
+        "toolchains/mn103-disasm-build/binutils/nm-new": "bbc86c1a123fb02d5b0d2a19e5b6cac9c3a55c7132ef49d74af5ab8d503d3908"
+      },
+      "gnu_source": {
+        "revision": "87ffb882e0f4d73401a0746177ffabb8e8bbe4ac",
+        "archive_sha256": "afec66cf3187901df8faef4c970178f6791ceacb2de5ba5d96f0a2e1317169f8"
+      },
+      "physical_placement_qualified": false
+    },
+    "grain_code_bytes": 1254,
+    "grain_code_sha256": "fe09a2419f1d5aa785d0310ea6c92ae91b2d13231b6f7d1638ee9f7cd50a96a6",
+    "symbols": {
+      "route_hook": "0x1b90013c",
+      "config_hook": "0x1b9001c1",
+      "mixer_hook": "0x1b900251",
+      "lookup_job": "0x1b900000",
+      "lookup_context": "0x1b900080",
+      "linear_tone": "0x1b9002e6",
+      "grain_code_end": "0x1b9004e6"
+    },
+    "physical_placement_qualified": false
+  },
+  "changed_main_offsets": [
+    4621006,
+    4621007,
+    4621008,
+    4621009,
+    4621010,
+    4621011,
+    4621012,
+    4621013,
+    4685179,
+    4685180,
+    4685181,
+    4685182,
+    4766743,
+    4766744,
+    4766745,
+    4766746,
+    4766747,
+    4766748,
+    4766749,
+    4800494,
+    4800495,
+    4800496,
+    4800497,
+    4800498,
+    4800499,
+    4800500
+  ],
+  "routing": {
+    "count": 3,
+    "entries": [
+      [
+        "0x60488920",
+        "0x0",
+        "0x0"
+      ],
+      [
+        "0x6048c10a",
+        "0x6048c091",
+        "0x0"
+      ],
+      [
+        "0x6048c483",
+        "0x0",
+        "0x0"
+      ]
+    ],
+    "key": "0x1010068",
+    "raw_header": "01016800"
+  },
+  "stages": [
+    {
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x0",
+      "tint": "0x0",
+      "tone": "0x1b9002e6",
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ]
+    },
+    {
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x0",
+      "tint": "0x0",
+      "tone": "0x1b9002e6",
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ]
+    },
+    {
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "tint": "0x0",
+      "tone": "0x1b9002e6",
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        512,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "tint": "0x0",
+      "tone": "0x1c001388",
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ]
+    }
+  ],
+  "mixer_bank_checks": [
+    {
+      "bank": 0,
+      "exact_copy": true
+    },
+    {
+      "bank": 1,
+      "exact_copy": true
+    }
+  ],
+  "tone_bank_checks": [
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 1,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 1,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 0,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 1,
+      "source": "0x1b9002e6",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "source": "0x1c001388",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    },
+    {
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 1,
+      "source": "0x1c001388",
+      "all_256_entries_exact": true,
+      "modeled_services": [
+        "resource-4 lock acquired",
+        "resource-4 lock released"
+      ]
+    }
+  ],
+  "raw_gain_cases": [
+    {
+      "raw_gain": 0,
+      "native_job_count": 1,
+      "native_key": "0x3",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1c0023e0",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          1024,
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "raw_gain": 1,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "raw_gain": 255,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          255,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "raw_gain": 256,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          256,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "raw_gain": 512,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          512,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "raw_gain": 1023,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          1023,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "raw_gain": 1024,
+      "native_job_count": 3,
+      "native_key": "0x1010068",
+      "configuration": {
+        "tint": "0x0",
+        "tone": "0x1b9002e6",
+        "source0": [
+          1024,
+          1024,
+          1024
+        ],
+        "source1": [
+          1024,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "mixer_blocks": {
+    "1": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00010000000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000",
+    "255": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00ff0000000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000",
+    "256": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00000100000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000",
+    "512": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00000200000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000",
+    "1023": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00ff0300000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000",
+    "1024": "000000000120ee0e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ff80ffffff00002a00000400040004000000000000000080ff80ffffffff007f007f00000000000000000080ff80ffffff00002a00000400000000000000000000000080ff80ffffffff007f007f000000000080008000000001000000000400000000000000000000"
+  },
+  "operation_slots": [
+    {
+      "index": 0,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 1,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 2,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 3,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 4,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 5,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 6,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 7,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 8,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 9,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 10,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 11,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 12,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 13,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 14,
+      "retained_preset_resolved": true
+    },
+    {
+      "index": 15,
+      "retained_preset_resolved": true
+    }
+  ],
+  "preset_switch": {
+    "old_raw_gain": 512,
+    "new_raw_gain": 256,
+    "old_slot": "0x1c000668",
+    "new_slot": "0x1c0016c0",
+    "old_final_tone_retained": true,
+    "publication_waited": true
+  },
+  "guard_controls": [
+    {
+      "case": "unmarked_grain",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "version",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "length",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "gain_overflow",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "reserved",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "no_reference",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "no_bound_preset",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "no_operation",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "wrong_callback",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "wrong_backlink",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "tone_override",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "texture_mono",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "texture_final",
+      "whole_configuration_unchanged": true
+    },
+    {
+      "case": "texture_prepare",
+      "whole_configuration_unchanged": true
+    }
+  ],
+  "legacy_controls": [
+    {
+      "key": "0x2",
+      "kind": 0,
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x3",
+      "kind": 0,
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 0,
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "stage": "0x100",
+      "unchanged": true
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "stage": "0x101",
+      "unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "stage": "0x100",
+      "unchanged": true
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "stage": "0x101",
+      "unchanged": true
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "sensor_or_isp_pixels_executed": false,
+  "full_capture_qualified": false,
+  "limits": [
+    "Executable/data extension lives only in emulator RAM; no physical placement or update package.",
+    "Order is explicitly composed: retained preset and WB first, then native list selection. The actual outer caller ordering is not qualified.",
+    "Native packers, source-descriptor copy, operation allocation/linking and callbacks execute; intermediate image/texture descriptors are explicit fixtures with unmapped pixels.",
+    "Tone bank checks force cold/dirty cache state and reuse the previously reviewed two resource-lock models. Real cache invalidation remains open.",
+    "No sensor frame, ISP image completion, DMA or JPEG is produced. Resource reservation/lifetime from earlier probes is not yet a single executed capture.",
+    "Raw gain scales the noise-source coefficient, not measured photographic Weak/Strong or calibrated grain size.",
+    "Early and intermediate tone pointers use a defined linear table; physical perceptual neutrality and all other tone stages remain unmeasured.",
+    "The original user modes are preserved in listed controls; all ART/preview/RAW paths and cross-CPU scheduling remain unqualified.",
+    "No menu/profile storage, complete producer, cache integration or recovery qualification."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_grain_bind.py": "01ffc432f45f2af3ea044a0c282ffd0fa2524b5c743f4ed5a18591a9f669250a",
+    "e120_lab/asm/preset_grain_bind.s": "efe298f7a10a5a3d73adbc0e302628f7d81b7594fc3496e28ed7a0f16766ec9d",
+    "e120_lab/preset_bind.py": "83c0aa7e54edacc6dc7db9756d863650cbb4a022b4f41e5a8a00fad8d868796f",
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "e120_lab/control_surface.py": "1b53aa9ab7f879f32ffd007668d0c3b5cdfd266dd15aefb8c1fb0696b1852bbb",
+    "e120_lab/grain_variants.py": "200e467a55f690e3ae5cdd878f059f264f639b402421fcf52315806f9861b558",
+    "e120_lab/qualification.py": "b9d4803996a4c5f5d55b797a79587c71d0524935b592950ac4cca12389f2c5df",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

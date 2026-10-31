@@ -10,6 +10,10 @@ Der [WB-Bindungsprototyp](PRESET-BIND.md) verbindet jetzt relative WB-Shifts
 per zusätzlichem Kamera-Maschinencode mit dem behaltenen Farb-/Tonwertblock.
 Das gilt für einen Emulatorpfad, noch nicht für alle Aufnahmen, absolute
 WB-Auswahl oder die Körnung.
+Die anschließende [Korn-Anbindung](PRESET-GRAIN-BIND.md) verbindet einen eigenen
+rohen Textur-Gain, Farberhalt und die Schlusskurve über native Operation-Records
+mit dem gehaltenen Preset. Ihre Aufnahme-Reihenfolge ist bislang eine explizite
+Testkomposition, kein vollständig ausgeführter Kamerapfad.
 Das folgende Raster unterscheidet vorhandene Kamerafunktionen, native Befunde
 und tatsächlich qualifizierte neue Profilregler.
 
@@ -33,10 +37,10 @@ kein physischer Kameratest, keine vollständige Aufnahme oder Profilintegration.
 | Sechsachsige Farbsteuerung | Eigenständiger E120-Builder `0x604b7aff`; unterschiedliche Stock-Vektoren nativ beobachtet | Achsensemantik, vollständiger Wertebereich und profilgebundene neue Vektoren |
 | Sättigung | Stock-Parameter wird nativ vom Job in den Request transportiert und in der Konfiguration geprüft | Visuelle Wirkung, Grenzen und Wechselwirkung mit HSL, Schwarzweiß und NR |
 | Kontrast | Stock-Parametertransport und Konfigurationsvariation geprüft | Eigene Kurven statt Stock-Stufen, Lichter-/Schatten-/Mitteltongates |
-| Tonkurven | 48 `chTone`-Fälle wählen vier identifizierte monotone Tabellen; LUT-Upload kartiert | Freie Kurven, Trennung geteilter Tabellen, weitere Eingaben und Pixelkennlinie |
+| Tonkurven | Stock-Auswahl und zusätzliche private 256-Werte-Kurven bis zum nativen LUT-Upload geprüft; eigene Schlusskurve im Korn-Prototyp | Tatsächlicher Aufnahmeweg, visuelle Kennlinie, Menü und Speicherung |
 | Schärfung | 50 Stock-Reglerszenarien und 100 Registerkopien geprüft; interner Gain-Nullversuch in 15 Fällen wirksam | Profilisolierter Gain, getrenntes Coring/Limits und räumliche Struktur; Pixelwirkung |
 | Schwarzweiß | 200 Filter-/Tonungskombinationen mit nichtleerer Testmatrix sowie 24 Wiederverwendungsfälle geprüft | GUI-Wertnamen, kalibrierte Matrix, Pixelwirkung, Kombination mit Körnung und Speicherung |
-| Körnung / ART | Originalquelle und native Puffer bis zum Pixelauftrag verfolgt; 72 Vergleiche trennen rohe Mischeränderung von Schluss-Tonkurvenauswahl | Sichtbare Stärke/Größe, Pixelwirkung, vollständige Bild-Lebensdauer und profilgebundene Textur; farberhaltende Körnung offen |
+| Körnung / ART | Quelle/Puffer bis zum Pixelauftrag verfolgt; eigener Preset-Gain, Farberhalt und Schlusskurve in zusammengesetzten nativen Stufen geprüft; skalare Mixer-Gegenprobe | Sichtbare Stärke und Korngröße, wirkliche äußere Reihenfolge, vollständige Bild-/Masken-Lebensdauer, physische Pixelwirkung |
 | PEN-F-MONO-Körnung | Exakter Vergleich mit PEN-F-Referenz möglich | E120 enthält keine bytegleichen Referenz-Gains/Maskentabelle; ein direkter Port ist nicht belegt |
 | Weißabgleich / Shift | 75 native Shift-Berechnungen für Hauptbild/Thumbnail samt nachfolgendem Packen geprüft | AWB-/Preset-Ausgangsgains, weitere ART/Live-Guide-Pfade, Kanal-/Pixelwirkung und profilgebundene Speicherung |
 | Rauschfilter / Langzeit-NR | `chNf` mit 48 nativen Transport-/Verbraucherfällen geprüft; Wert 1 verändert die frühe Konfiguration | Weitere Verbraucher, GUI-Zuordnung, Pixelwirkung und Interaktion mit Körnung; Langzeit-NR bleibt separat |
