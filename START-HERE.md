@@ -73,6 +73,13 @@ trennt Instruktions- und komprimierte Bildbytes von echten Adressfeldern.
 sieben Payload-Fälle bleiben offen. Das ist weiterhin keine Freigabe des
 Speicherbereichs gegen alle indirekten Zugriffe oder spätere Schreibvorgänge.
 
+**Ladefunktion bis zur Rückkehr:** Die [neue Ladeprüfung](e120_lab/LOADER-COMPLETION.md)
+führt Callback, Leseaufteilung, Leseindikator und Diagnosehistorie nativ aus.
+Original und Erweiterung verwenden dieselben ersten beiden Teilaufträge;
+nur der letzte wächst von 4096 auf 8192 Bytes. Die Daten werden unabhängig
+vom Rückgabewert geprüft. NAND-Transfers, RTOS-Zustellung und physische
+Cache-/Boot-Eigenschaften bleiben ausdrücklich unqualifiziert.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind

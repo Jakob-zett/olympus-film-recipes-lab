@@ -1,0 +1,429 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "candidate_memory_sha256": "54275a8948a7e54259b3d34bfd08a1f67aa7bca300aa4d5f91e339a566b86f6b",
+  "cases": [
+    {
+      "expanded": false,
+      "startup_mode_fixture": 0,
+      "omitted_tail_counterexample": false,
+      "callback_return": 0,
+      "callback_returned": true,
+      "stack_and_saved_registers_restored": true,
+      "reads": [
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x806cf000",
+          "destination_alias": "0xa03f0000",
+          "bytes": 69632,
+          "file_offset": "0x3cefe0",
+          "transferred": true,
+          "source_sha256": "9f7636fe6b3164dc9b7e884e603bc5e36c65d9303086b52f24b86d2833dd5329"
+        },
+        {
+          "entry": "0x60021d40",
+          "source_alias": "0x806e0000",
+          "destination_alias": "0xa0401000",
+          "bytes": 2490368,
+          "file_offset": "0x3dffe0",
+          "transferred": true,
+          "source_sha256": "971b3447bca1cbdc58f0ce273eaf8a6a6e55abfe81b577e0addcc866a4254bb7"
+        },
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x80940000",
+          "destination_alias": "0xa0661000",
+          "bytes": 4096,
+          "file_offset": "0x63ffe0",
+          "transferred": true,
+          "source_sha256": "eb23b406f6ddcbc115f3937fdda5333affc328ef3cd84c50acf4ae0b5fa4c543"
+        }
+      ],
+      "locks": [
+        {
+          "entry": "0x60069606",
+          "identifier": 114
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 114
+        }
+      ],
+      "indications": [
+        1,
+        0
+      ],
+      "completion_events": [
+        {
+          "identifier": 182,
+          "bits": 4
+        }
+      ],
+      "trace_messages": [
+        "FMEMWS1",
+        "FMEMSS13"
+      ],
+      "history_words": [
+        "0x6009ddae",
+        "0x806cf000",
+        "0xa03f0000",
+        "0x272000",
+        "0x0"
+      ],
+      "bytes_match": true,
+      "loaded_sha256": "88cdae7516e90938e3d40e8e630eb66a63e149817198682b38c9be32038a6b56",
+      "guards_preserved": true,
+      "native_instructions": 286,
+      "physical_nand_executed": false,
+      "actual_waiter_or_event_object_executed": false
+    },
+    {
+      "expanded": true,
+      "startup_mode_fixture": 0,
+      "omitted_tail_counterexample": false,
+      "callback_return": 0,
+      "callback_returned": true,
+      "stack_and_saved_registers_restored": true,
+      "reads": [
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x806cf000",
+          "destination_alias": "0xa03f0000",
+          "bytes": 69632,
+          "file_offset": "0x3cefe0",
+          "transferred": true,
+          "source_sha256": "9f7636fe6b3164dc9b7e884e603bc5e36c65d9303086b52f24b86d2833dd5329"
+        },
+        {
+          "entry": "0x60021d40",
+          "source_alias": "0x806e0000",
+          "destination_alias": "0xa0401000",
+          "bytes": 2490368,
+          "file_offset": "0x3dffe0",
+          "transferred": true,
+          "source_sha256": "d5b704d5483ed2f311a529e923414cf2a1ae089076ff39a9f1866546dcba9d2d"
+        },
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x80940000",
+          "destination_alias": "0xa0661000",
+          "bytes": 8192,
+          "file_offset": "0x63ffe0",
+          "transferred": true,
+          "source_sha256": "c169dfdff1c4f18534915500a7dcef1d6722d2935eb54dc60ff15e7af476d6ba"
+        }
+      ],
+      "locks": [
+        {
+          "entry": "0x60069606",
+          "identifier": 114
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 114
+        }
+      ],
+      "indications": [
+        1,
+        0
+      ],
+      "completion_events": [
+        {
+          "identifier": 182,
+          "bits": 4
+        }
+      ],
+      "trace_messages": [
+        "FMEMWS1",
+        "FMEMSS13"
+      ],
+      "history_words": [
+        "0x6009ddae",
+        "0x806cf000",
+        "0xa03f0000",
+        "0x273000",
+        "0x0"
+      ],
+      "bytes_match": true,
+      "loaded_sha256": "f809ae76795a568fc53a0e062be14a9d37f41e25a48b77ce87154cb1f3e810be",
+      "guards_preserved": true,
+      "native_instructions": 286,
+      "physical_nand_executed": false,
+      "actual_waiter_or_event_object_executed": false
+    },
+    {
+      "expanded": false,
+      "startup_mode_fixture": 7,
+      "omitted_tail_counterexample": false,
+      "callback_return": 0,
+      "callback_returned": true,
+      "stack_and_saved_registers_restored": true,
+      "reads": [
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x806cf000",
+          "destination_alias": "0xa03f0000",
+          "bytes": 69632,
+          "file_offset": "0x3cefe0",
+          "transferred": true,
+          "source_sha256": "9f7636fe6b3164dc9b7e884e603bc5e36c65d9303086b52f24b86d2833dd5329"
+        },
+        {
+          "entry": "0x60021d40",
+          "source_alias": "0x806e0000",
+          "destination_alias": "0xa0401000",
+          "bytes": 2490368,
+          "file_offset": "0x3dffe0",
+          "transferred": true,
+          "source_sha256": "971b3447bca1cbdc58f0ce273eaf8a6a6e55abfe81b577e0addcc866a4254bb7"
+        },
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x80940000",
+          "destination_alias": "0xa0661000",
+          "bytes": 4096,
+          "file_offset": "0x63ffe0",
+          "transferred": true,
+          "source_sha256": "eb23b406f6ddcbc115f3937fdda5333affc328ef3cd84c50acf4ae0b5fa4c543"
+        }
+      ],
+      "locks": [
+        {
+          "entry": "0x60069606",
+          "identifier": 114
+        },
+        {
+          "entry": "0x60069606",
+          "identifier": 95
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 95
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 114
+        }
+      ],
+      "indications": [
+        1,
+        0
+      ],
+      "completion_events": [
+        {
+          "identifier": 182,
+          "bits": 4
+        }
+      ],
+      "trace_messages": [
+        "FMEMWS1",
+        "FMEMS",
+        "FMEME",
+        "FMEMSS13"
+      ],
+      "history_words": [
+        "0x6009ddae",
+        "0x806cf000",
+        "0xa03f0000",
+        "0x272000",
+        "0x0"
+      ],
+      "bytes_match": true,
+      "loaded_sha256": "88cdae7516e90938e3d40e8e630eb66a63e149817198682b38c9be32038a6b56",
+      "guards_preserved": true,
+      "native_instructions": 299,
+      "physical_nand_executed": false,
+      "actual_waiter_or_event_object_executed": false
+    },
+    {
+      "expanded": true,
+      "startup_mode_fixture": 7,
+      "omitted_tail_counterexample": false,
+      "callback_return": 0,
+      "callback_returned": true,
+      "stack_and_saved_registers_restored": true,
+      "reads": [
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x806cf000",
+          "destination_alias": "0xa03f0000",
+          "bytes": 69632,
+          "file_offset": "0x3cefe0",
+          "transferred": true,
+          "source_sha256": "9f7636fe6b3164dc9b7e884e603bc5e36c65d9303086b52f24b86d2833dd5329"
+        },
+        {
+          "entry": "0x60021d40",
+          "source_alias": "0x806e0000",
+          "destination_alias": "0xa0401000",
+          "bytes": 2490368,
+          "file_offset": "0x3dffe0",
+          "transferred": true,
+          "source_sha256": "d5b704d5483ed2f311a529e923414cf2a1ae089076ff39a9f1866546dcba9d2d"
+        },
+        {
+          "entry": "0x600219cf",
+          "source_alias": "0x80940000",
+          "destination_alias": "0xa0661000",
+          "bytes": 8192,
+          "file_offset": "0x63ffe0",
+          "transferred": true,
+          "source_sha256": "c169dfdff1c4f18534915500a7dcef1d6722d2935eb54dc60ff15e7af476d6ba"
+        }
+      ],
+      "locks": [
+        {
+          "entry": "0x60069606",
+          "identifier": 114
+        },
+        {
+          "entry": "0x60069606",
+          "identifier": 95
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 95
+        },
+        {
+          "entry": "0x600696f9",
+          "identifier": 114
+        }
+      ],
+      "indications": [
+        1,
+        0
+      ],
+      "completion_events": [
+        {
+          "identifier": 182,
+          "bits": 4
+        }
+      ],
+      "trace_messages": [
+        "FMEMWS1",
+        "FMEMS",
+        "FMEME",
+        "FMEMSS13"
+      ],
+      "history_words": [
+        "0x6009ddae",
+        "0x806cf000",
+        "0xa03f0000",
+        "0x273000",
+        "0x0"
+      ],
+      "bytes_match": true,
+      "loaded_sha256": "f809ae76795a568fc53a0e062be14a9d37f41e25a48b77ce87154cb1f3e810be",
+      "guards_preserved": true,
+      "native_instructions": 299,
+      "physical_nand_executed": false,
+      "actual_waiter_or_event_object_executed": false
+    }
+  ],
+  "missing_transfer_control": {
+    "expanded": true,
+    "startup_mode_fixture": 7,
+    "omitted_tail_counterexample": true,
+    "callback_return": 0,
+    "callback_returned": true,
+    "stack_and_saved_registers_restored": true,
+    "reads": [
+      {
+        "entry": "0x600219cf",
+        "source_alias": "0x806cf000",
+        "destination_alias": "0xa03f0000",
+        "bytes": 69632,
+        "file_offset": "0x3cefe0",
+        "transferred": true,
+        "source_sha256": "9f7636fe6b3164dc9b7e884e603bc5e36c65d9303086b52f24b86d2833dd5329"
+      },
+      {
+        "entry": "0x60021d40",
+        "source_alias": "0x806e0000",
+        "destination_alias": "0xa0401000",
+        "bytes": 2490368,
+        "file_offset": "0x3dffe0",
+        "transferred": true,
+        "source_sha256": "d5b704d5483ed2f311a529e923414cf2a1ae089076ff39a9f1866546dcba9d2d"
+      },
+      {
+        "entry": "0x600219cf",
+        "source_alias": "0x80940000",
+        "destination_alias": "0xa0661000",
+        "bytes": 8192,
+        "file_offset": "0x63ffe0",
+        "transferred": false,
+        "source_sha256": "c169dfdff1c4f18534915500a7dcef1d6722d2935eb54dc60ff15e7af476d6ba"
+      }
+    ],
+    "locks": [
+      {
+        "entry": "0x60069606",
+        "identifier": 114
+      },
+      {
+        "entry": "0x60069606",
+        "identifier": 95
+      },
+      {
+        "entry": "0x600696f9",
+        "identifier": 95
+      },
+      {
+        "entry": "0x600696f9",
+        "identifier": 114
+      }
+    ],
+    "indications": [
+      1,
+      0
+    ],
+    "completion_events": [
+      {
+        "identifier": 182,
+        "bits": 4
+      }
+    ],
+    "trace_messages": [
+      "FMEMWS1",
+      "FMEMS",
+      "FMEME",
+      "FMEMSS13"
+    ],
+    "history_words": [
+      "0x6009ddae",
+      "0x806cf000",
+      "0xa03f0000",
+      "0x273000",
+      "0x0"
+    ],
+    "bytes_match": false,
+    "loaded_sha256": "7c416d28c001505b48f096b88ca2dcf774d19e343447cc06d040d9de2fdb872c",
+    "guards_preserved": true,
+    "native_instructions": 299,
+    "physical_nand_executed": false,
+    "actual_waiter_or_event_object_executed": false
+  },
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "physical_placement_approved": false,
+  "limits": [
+    "The complete native loader callback, storage wrapper, read splitter and native read-indicator/history stores execute.",
+    "The two NAND transfer routines are exact file-byte models; no controller, ECC, bad-block handling, cache maintenance or physical flash operation executes.",
+    "RTOS semaphores, diagnostic output and event delivery are modeled. Startup mode and frozen timer are explicit fixtures, not whole-boot evidence.",
+    "The deliberately omitted transfer returns success in the model. This tests the weakness of return/event-only validation and is not an actual NAND failure model or a diagnosis of a firmware bug.",
+    "Seven unresolved reference candidates, computed/DMA access, later RAM lifetime, boot/recovery, menu/persistence and successful image processing remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/loader_completion.py": "b7d02e30ff5c82f8c7a91f14181fe5ef0e531d30dafca14fcf82bc0afef48aed",
+    "e120_lab/firmware_bundle.py": "b37e57d2c0f1941c660343ace65817015cee5cd66606df427d1497a6618da42b",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/job_owned_preset.s": "8804ce7431561d58d176efae5f60f91ebcc3aefb38ff04c65f22395af31a2d3b",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/preset_auto_prepare.s": "4bc532a95f5622631d793834cacd75d8d11587cae2ad657b5ee9bc0433bc5963",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

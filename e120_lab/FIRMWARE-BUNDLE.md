@@ -75,6 +75,12 @@ Dieselbe native Ladeanforderung und dasselbe Dateibyte-Modell stellen ihn
 vollständig wieder her. Das prüft die Herkunft beim erneuten Laden, nicht die
 physische Instruktionscache-Kohärenz oder einen weiteren vollständigen Bildlauf.
 
+Die [nachfolgende Ladeprüfung](LOADER-COMPLETION.md) führt inzwischen auch
+Callback und Lese-Wrapper bis zur Rückkehr aus. Die drei Teilaufträge werden
+gegen ihre Dateibytes geprüft; die Erweiterung vergrößert ausschließlich den
+letzten von 4096 auf 8192 Bytes. Untere NAND-Transfers und RTOS-Zustellung
+bleiben Modelle, weshalb dies keine physische Ladefreigabe ist.
+
 ## Warum das noch keine Platzierungsfreigabe ist
 
 Das FF-Muster ist kein Beweis für generell freien RAM. Die Referenzinventur
