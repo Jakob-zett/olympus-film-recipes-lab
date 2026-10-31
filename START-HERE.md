@@ -51,6 +51,14 @@ B-Daten an. Der echte native Run ist durch seinen Allokationsfehler und
 anschließendes Finish/Destroy geprüft. Ein erfolgreicher vollständiger
 Pixelauftrag, automatische Zyklusbindung und Benutzer-Auswahl bleiben offen.
 
+**Automatische Übernahme an einem nativen Aufrufpunkt:** Der
+[neue Metadaten-Adapter](e120_lab/PRESET-CYCLE.md) übernimmt die v2-Kopie beim
+Prepare-Aufruf des Parameterkonverters. Interne erneute Prepare-Aufrufe behalten
+die bereits erfasste Auswahl. Zwei aufeinanderfolgende Jobs verwenden im Test
+dieselben Speicheradressen; die originale Kontextbereinigung löscht zuerst die
+Quelle und danach Job/Kopie. Private Rezeptauswahl, Metadatenherkunft, andere
+Aufnahmewege und erfolgreiche Pixelverarbeitung bleiben noch anzubinden.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
