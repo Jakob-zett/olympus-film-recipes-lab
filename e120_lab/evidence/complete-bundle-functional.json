@@ -689,10 +689,10 @@
     "e120_lab/bank_import.py": "31f2badfbe912728a83bd4a0f659f0cb5b182eb62b1beba1e53057561378d336",
     "e120_lab/file_access.py": "b63310265f8af9e977077178e019bcf179f82e2b7446c449f014ed5d55ac8480",
     "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
-    "e120_lab/recipe_bank_native.py": "5ab6de2c1b1983fcee634fc2e56c216218fca5721e8ca9c8b30219f7d4c2ca48",
+    "e120_lab/recipe_bank_native.py": "e3ce87a48ef2057bcbcae897795468c2bf0c98049d4e53c802dcb3e8a57c85a2",
     "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
-    "e120_lab/complete_bundle_functional.py": "144df03f77fb0ddb5019b6658702a2eef88f19e18383c44cebceadbb5de989fe",
+    "e120_lab/complete_bundle_functional.py": "d7b6ba5e488ec730410cfee580a498bda010ee3082e739cdc7eced6338e5d2cc",
     "e120_lab/complete_bundle.py": "d6c9817123080bc62d717ca3e5d4e0c1bb07a8264480fecd988a94d740b01205",
     "e120_lab/capture_recipe.py": "93da9927affb3d8c72b0ce7eb4043ee3467107eb4c5601ea08993283a8f4149d"
   },
@@ -711,5 +711,6 @@
   ],
   "linked_replay_instructions": 1197280,
   "linked_registry": "0x60663e00",
-  "full_boot_replayed": false
+  "full_boot_replayed": false,
+  "replay_kind": "file_import"
 }

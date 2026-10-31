@@ -8,8 +8,18 @@ Prüfberichte: [Laden/Start und 20 Gate-Fälle](evidence/complete-bundle.json),
 [verbundener Funktionslauf](evidence/complete-bundle-functional.json).
 Beide Läufe bestehen. Der Funktionslauf führt nach Umstellung auf den neuen
 Code 1.197.280 native Instruktionen aus; alle fünf Importfehler erhalten die
-aktive Auswahl unverändert. Dies qualifiziert die erste Farbstufe, noch nicht
-die gesamte Körnungs-/JPEG-Verarbeitung am neuen Ladeort.
+aktive Auswahl unverändert.
+
+Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
+führt 4.952.138 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
+alle drei Rezepte und verarbeitet danach die älteren Bilder: Kornwerte 256
+und 768 sowie jeweils eigene WB-/Farb-/Tonwerte erreichen die drei Stufen;
+das dritte Rezept verwendet den gewöhnlichen Weg ohne Korn. Wiederholtes
+Prepare erhält die Bildkopie. Originale Freigaben hinterlassen nur die beiden
+bewusst gehaltenen Autoren-Owner. 26 fehlerhafte Bankvarianten und zusätzliche
+ungültige IDs, Koeffizientenüberlauf und belegte Arbeitszustände werden geprüft.
+Die vollständige Run-Funktion endet weiterhin am echten Pufferfehler `0x9ec3`;
+erfolgreiche Pixel-/JPEG-Verarbeitung wird nicht modelliert oder behauptet.
 
 ## Aufbau
 
@@ -58,6 +68,9 @@ Codeblöcke. Import, Auswahl, Bildzuordnung, Prepare und Farbkonfiguration
 müssen ausschließlich mit dem neuen verlinkten Code laufen. Die Registry
 wird für diesen Lauf separat initialisiert; dies ist kein vollständiger Boot.
 Der Test übernimmt auch die Importfehler und prüft unveränderte aktive Auswahl.
+Mit `--three-profiles` verwendet derselbe Installationsweg die Drei-Rezept-
+Bankprüfung; hierbei werden acht alte Codeblöcke entfernt, da kein Dateiimport-
+Adapter zur ursprünglichen Fixture gehört.
 
 ## Reproduktion
 
@@ -74,6 +87,37 @@ PYTHONPATH=. python3 -m e120_lab.complete_bundle_functional \
 
 Die Ausgabeordner müssen neu sein. Es entstehen eigene Codeblöcke und
 Prüfberichte; ein modifiziertes Firmware-Containerfile wird nicht exportiert.
+
+## Erweiterte Speicherprüfung
+
+[`complete_bundle_space.py`](complete_bundle_space.py) scannt beide neuen
+Bereiche in allen drei Firmwarekomponenten, jeweils als Laufzeitadresse,
+ungecacheten Alias, logische Flashadresse und Flashalias, an jedem Byteoffset.
+Relative Sprung-/Aufrufmuster werden außerdem in Main und im bekannten
+relokierten Hilfscode gesucht. [Bericht](evidence/complete-bundle-space.json).
+
+47 Rohmuster ergeben 17 lokale MN103-Instruktionsfälle, 14 JPEG-Entropiefälle,
+einen GIF-Bilddatenfall und den originalen exklusiven Abschnitts-Endwert.
+Die 33 klassifizierten Fälle sind keine Belegung dieser Speicherbereiche.
+14 Fälle bleiben offen: vier Main-Payloadstellen, acht Ressourcen-Payloadstellen,
+ein Feld im CMIO-Tuningblock und ein Treffer in Komponente `0x101`.
+Es gibt keine rohen relativen Sprung-/Aufrufkandidaten in den zwei Bereichen.
+
+Vorhandene lokale Einordnungen werden ausdrücklich als ältere Belege mit
+identischem Firmware-Hash und festgehaltenem Berichtshash verwendet. Neue
+Instruktionsfälle laufen als begrenzte native Ausschnitte, während beide
+Kandidatenbereiche ungemappt sind. Ressourcen werden anhand ihrer Verzeichnisse
+abgegrenzt und JPEGs vollständig dekodiert; offene Payloads werden nicht durch
+plausibel wirkende Disassemblierung freigegeben.
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.complete_bundle_functional --three-profiles \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-complete-three-profiles
+PYTHONPATH=. python3 -m e120_lab.complete_bundle_space \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-complete-space.json
+```
 
 ## Noch nicht qualifiziert
 

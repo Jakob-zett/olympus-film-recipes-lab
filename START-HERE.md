@@ -11,6 +11,10 @@ Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten
 Labor-Codeblöcke und bestätigt Import, Auswahl, Bildzuordnung, Prepare und erste
 Farbstufe sowie fünf Importfehler ausschließlich am neuen verlinkten Code.
+Inzwischen besteht zusätzlich der Drei-Preset-Lauf am neuen Ladeort: beide
+Korn-Presets erreichen ihre drei Konfigurationsstufen, das dritte den Weg ohne
+Korn; zuvor erfasste Bilder behalten ihre eigenen Werte. Die erweiterte
+Speicherprüfung klassifiziert 33 von 47 Rohmustern; 14 bleiben offen.
 Physischer Speicher, vollständiger Boot, Menü, dauerhafte Speicherung und JPEG-
 Ausgabe bleiben unqualifiziert. Es wird kein Firmware-Container exportiert.
 

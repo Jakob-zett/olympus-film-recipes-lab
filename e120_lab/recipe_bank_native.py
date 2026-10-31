@@ -122,7 +122,7 @@ def invalid_banks(good):
     return cases
 
 
-def run(stock,directory):
+def run(stock,directory,*,harness_factory=Harness):
     _,blocks = select_e120(stock);image = blocks[0].payload
     built = build(image,directory/'build')
     helpers,_ = p.load_helpers(image);runtime,_ = startup_data(image)
@@ -148,7 +148,7 @@ def run(stock,directory):
         rejected.append(dict(case=name,status=hex(status),instructions=steps))
     require(validate_native(built[1],built[2],data,address=BANK+1)[0] == 0x9EC2,'Unaligned bank accepted')
     print('Native bank validation and malformed-input cases passed.',flush=True)
-    h = Harness(image,built,data);s = h.s
+    h = harness_factory(image,built,data);s = h.s
     _,template = h.stage(baseline,neutral,0)
     baseline_owner = s.read(pub.OWNER,pub.OWNER_SIZE)
     captures = []

@@ -1,0 +1,1291 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "areas": [
+    {
+      "name": "gates",
+      "start": "0x603d7b10",
+      "end_exclusive": "0x603d7c66"
+    },
+    {
+      "name": "extension",
+      "start": "0x60662000",
+      "end_exclusive": "0x60664000"
+    }
+  ],
+  "rows": [
+    {
+      "area": "gates",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0x490f74",
+      "value": "0xa03d7c01",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "offset_in_jpeg": 86356,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "gates",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x2cf9a",
+      "value": "0x806b6c13",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "6b00136a177001006ba0ff3f95cc6b00136c6b8012866b8012786b801380177001006ba0"
+    },
+    {
+      "area": "gates",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x31096",
+      "value": "0x806b6c13",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "133a79280001470679280002461e6b00136c6b8012866848a80346106b00085a4a020b50"
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x21021",
+      "value": "0x60662000",
+      "classification": "original_section_endpoint",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "runtime",
+        "offset": "0x21021",
+        "value": "0x60662000",
+        "runtime_site": "0x60042041",
+        "classification": "original_section_endpoint",
+        "resolved": true,
+        "native_getter": "0x6004200d",
+        "section": 3,
+        "result": "0x60662000",
+        "candidate_page_unmapped": true,
+        "meaning": "Exclusive boundary used by the loader; intentionally changed by the bundle."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x4bb01b",
+      "value": "0x606631dc",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x604dc03a",
+      "encoding": "fcdc31666060",
+      "observed_registers": {
+        "a0": "0x60606631"
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x100",
+      "offset": "0x9407d5",
+      "value": "0x60662c08",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "runtime",
+        "offset": "0x9407d5",
+        "value": "0x60662c08",
+        "runtime_site": "0x609617f5",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x609617f4",
+        "encoding": "5c082c6660",
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent address crosses a stack displacement, opcode and 16-bit immediate; the immediate is 0x6066."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x31ac47",
+      "value": "0x60662872",
+      "resource_path": [
+        0,
+        3
+      ],
+      "asset_start": "0x30dde0",
+      "asset_bytes": 361984,
+      "asset_sha256": "553f03dddac45615b4a5865bada436fd6f877059a31aab3b865ecc7b2a6a028e",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        2592,
+        3456
+      ],
+      "offset_in_jpeg": 52775,
+      "entropy_span": {
+        "start": 623,
+        "end": 361470
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x494dd5",
+      "value": "0x606628bb",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "offset_in_jpeg": 102325,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x4f32dc",
+      "value": "0x60662c3c",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "offset_in_jpeg": 488636,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x54a284",
+      "value": "0x606624dd",
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        2592
+      ],
+      "offset_in_jpeg": 101476,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x56472c",
+      "value": "0x6066379a",
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        2592
+      ],
+      "offset_in_jpeg": 209164,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x5aa1ac",
+      "value": "0x6066299c",
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        2592
+      ],
+      "offset_in_jpeg": 494476,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "runtime",
+      "component": "0x106",
+      "offset": "0x68ae67",
+      "value": "0x60663b0b",
+      "resource_path": [
+        0,
+        25
+      ],
+      "asset_start": "0x6853e0",
+      "asset_bytes": 55296,
+      "asset_sha256": "bea5827e16f4caaca94fbe0f25d299d8ead12e51ce89e100dd17be250703b42d",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        1024,
+        576
+      ],
+      "offset_in_jpeg": 23111,
+      "entropy_span": {
+        "start": 623,
+        "end": 54939
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "uncached",
+      "component": "0x100",
+      "offset": "0x421814",
+      "value": "0xa0663ccd",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x60442834",
+      "encoding": "cd3c66a018",
+      "target": "0x60448e70",
+      "frame": 24
+    },
+    {
+      "area": "extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xbe1f8f",
+      "value": "0xa06630d6",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "logical_flash",
+        "offset": "0x23961",
+        "value": "0x40941480",
+        "runtime_site": "0x60044981",
+        "classification": "opaque_main_payload",
+        "resolved": false,
+        "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
+        "meaning": "No qualified main-CPU instruction boundary or fully interpreted payload format."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0x65deb1",
+      "value": "0x40942c60",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x6067eed1",
+      "encoding": "602c9440",
+      "observed_registers": {
+        "d0": "0x4094"
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0x7a3942",
+      "value": "0x40942c04",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x607c4961",
+      "encoding": "f0042c9440",
+      "observed_registers": {
+        "a1": "0x13572468",
+        "d0": "0x4094"
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0x8c2578",
+      "value": "0x40942c04",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x608e3597",
+      "encoding": "f0042c9440",
+      "observed_registers": {
+        "a1": "0x13572468",
+        "d0": "0x4094"
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0xf1a8c9",
+      "value": "0x40941083",
+      "classification": "gif_image_data",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "logical_flash",
+        "offset": "0xf1a8c9",
+        "value": "0x40941083",
+        "runtime_site": "0x60f3b8e9",
+        "classification": "gif_image_data",
+        "resolved": true,
+        "start": "0x60f3b0ee",
+        "bytes": 12708,
+        "sha256": "a72239f5d99ba4bb828b0373ae0f2347b55852f2024c01e86186f7a54cf74c50",
+        "dimensions": [
+          638,
+          57
+        ],
+        "frames": 1,
+        "fully_decoded": true,
+        "compressed_subblock": {
+          "start": 1825,
+          "end": 2080
+        },
+        "offset_in_gif": 2043,
+        "native_selector_excerpt": [
+          "0x60e2e2ad",
+          "0x60e2e2bc"
+        ],
+        "meaning": "Compressed GIF image data inside the native pointer/length pair; no main-CPU pointer field."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0xf2d068",
+      "value": "0x409421f2",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "f32b5d58a8b6c76b045714dc4467fb97f2219440933064fffd21ba62cf495befaa4f8fc4"
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x101",
+      "offset": "0xea850b",
+      "value": "0x40942200",
+      "classification": "unclassified_component_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x106",
+      "offset": "0xa60ab0",
+      "value": "0x409429e6",
+      "resource_path": [
+        4,
+        0
+      ],
+      "asset_start": "0xa007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "27a709ceb293c750418e679b3036cd569d4017024de21abbe0ba4ee4cb700574",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "classification": "cmio_payload_unresolved",
+      "resolved": false,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x194097",
+        "value": "0x80941102",
+        "runtime_site": "0x601b50b7",
+        "classification": "cmio_payload_unresolved",
+        "resolved": false,
+        "block_start": "0x601ade40",
+        "block_bytes": 103552,
+        "block_sha256": "62db1127c17b51f309977f332f9efd4644c496880192a90c3cdb5fd81a2e902f",
+        "offset_in_block": "0x7277",
+        "native_copy_boundary": "0x6048387d",
+        "transfer_executed": false,
+        "field_semantics_known": false,
+        "meaning": "Inside the bounded tuning data, not a main-CPU instruction. Its precise field interpretation remains open."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x24d468",
+      "value": "0x80942ccd",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x6026e488",
+      "encoding": "cd2c948010",
+      "target": "0x602678b4",
+      "frame": 16
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x28340b",
+      "value": "0x809424cd",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x602a442b",
+      "encoding": "cd24948008",
+      "target": "0x6029d84f",
+      "frame": 8
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x3d9ddf",
+      "value": "0x80942821",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x603fadff",
+      "encoding": "2128948001",
+      "observed_registers": {
+        "a0": "0x18018028",
+        "a1": "0x18018028",
+        "d0": "0x1"
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x99eb8b",
+      "value": "0x809410c9",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x99eb8b",
+        "value": "0x809410c9",
+        "runtime_site": "0x609bfbab",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x609bfbab",
+        "encoding": "c910948001",
+        "branch_destinations": [
+          "0x609bfbbb",
+          "0x609bfbad"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 1
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x9a12e9",
+      "value": "0x809410b0",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x9a12e9",
+        "value": "0x809410b0",
+        "runtime_site": "0x609c2309",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x609c2308",
+        "encoding": "dfb010948001",
+        "candidate_page_unmapped": true,
+        "meaning": "The word spans the return save-mask/frame-size and subsequent move opcodes."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x106bc97",
+      "value": "0x809411c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x106bc97",
+        "value": "0x809411c8",
+        "runtime_site": "0x6108ccb7",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x6108ccb7",
+        "encoding": "c811948004",
+        "branch_destinations": [
+          "0x6108ccb9",
+          "0x6108ccc8"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 4
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x106dccb",
+      "value": "0x809411c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x106dccb",
+        "value": "0x809411c8",
+        "runtime_site": "0x6108eceb",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x6108eceb",
+        "encoding": "c811948004",
+        "branch_destinations": [
+          "0x6108eced",
+          "0x6108ecfc"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 4
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x106dfea",
+      "value": "0x809412c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x106dfea",
+        "value": "0x809412c8",
+        "runtime_site": "0x6108f00a",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x6108f00a",
+        "encoding": "c812948004",
+        "branch_destinations": [
+          "0x6108f00c",
+          "0x6108f01c"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 4
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x1070ca1",
+      "value": "0x809423c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "fresh_native_excerpt",
+      "both_candidate_ranges_unmapped": true,
+      "instruction_start": "0x61091cc1",
+      "branch_destinations": [
+        "0x61091cc3",
+        "0x61091ce4"
+      ]
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x10717f3",
+      "value": "0x809411c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x10717f3",
+        "value": "0x809411c8",
+        "runtime_site": "0x61092813",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x61092813",
+        "encoding": "c811948004",
+        "branch_destinations": [
+          "0x61092815",
+          "0x61092824"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 4
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x107696e",
+      "value": "0x809411c8",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x107696e",
+        "value": "0x809411c8",
+        "runtime_site": "0x6109798e",
+        "classification": "mn103_instruction_bytes",
+        "resolved": true,
+        "instruction_start": "0x6109798e",
+        "encoding": "c811948004",
+        "branch_destinations": [
+          "0x61097990",
+          "0x6109799f"
+        ],
+        "moves_result": {
+          "a0": "0x13572468",
+          "d0": 4
+        },
+        "candidate_page_unmapped": true,
+        "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x2c0297",
+      "value": "0x80941b65",
+      "resource_path": [
+        0,
+        1
+      ],
+      "asset_start": "0x2407e0",
+      "asset_bytes": 541184,
+      "asset_sha256": "5019e05b5224bb5b3daeb7fa8dcb4e24ee4dc819981f77b01b2ff5c363d534be",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        3072
+      ],
+      "offset_in_jpeg": 522871,
+      "entropy_span": {
+        "start": 623,
+        "end": 540849
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x39dd2b",
+      "value": "0x8094220a",
+      "resource_path": [
+        0,
+        5
+      ],
+      "asset_start": "0x3987e0",
+      "asset_bytes": 588800,
+      "asset_sha256": "3c1cb6303bc4ba3d5cafb9371d985fef7d0df2bc4b28d0cb5813b47986995ff5",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        3456
+      ],
+      "offset_in_jpeg": 21771,
+      "entropy_span": {
+        "start": 623,
+        "end": 588706
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x3a36eb",
+      "value": "0x80941bc0",
+      "resource_path": [
+        0,
+        5
+      ],
+      "asset_start": "0x3987e0",
+      "asset_bytes": 588800,
+      "asset_sha256": "3c1cb6303bc4ba3d5cafb9371d985fef7d0df2bc4b28d0cb5813b47986995ff5",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        4608,
+        3456
+      ],
+      "offset_in_jpeg": 44747,
+      "entropy_span": {
+        "start": 623,
+        "end": 588706
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x47f728",
+      "value": "0x80942566",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "offset_in_jpeg": 14600,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x4a8d99",
+      "value": "0x809411ee",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "offset_in_jpeg": 184185,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0x665b98",
+      "value": "0x80941f2b",
+      "resource_path": [
+        0,
+        21
+      ],
+      "asset_start": "0x660fe0",
+      "asset_bytes": 54272,
+      "asset_sha256": "4ff654da54fdde541a75a9432bbff8f56bf7470c815bb7dd0bac3ceb3981d7bb",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "offset_in_jpeg": 19320,
+      "entropy_span": {
+        "start": 623,
+        "end": 54083
+      },
+      "fully_decoded": true
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xb82f48",
+      "value": "0x80942eeb",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    }
+  ],
+  "classification_counts": {
+    "jpeg_entropy": 14,
+    "opaque_main_payload": 4,
+    "original_section_endpoint": 1,
+    "mn103_instruction_bytes": 17,
+    "opaque_resource_payload": 8,
+    "gif_image_data": 1,
+    "unclassified_component_payload": 1,
+    "cmio_payload_unresolved": 1
+  },
+  "resolved_count": 33,
+  "unresolved": [
+    {
+      "area": "gates",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x2cf9a",
+      "value": "0x806b6c13",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "6b00136a177001006ba0ff3f95cc6b00136c6b8012866b8012786b801380177001006ba0"
+    },
+    {
+      "area": "gates",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x31096",
+      "value": "0x806b6c13",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "133a79280001470679280002461e6b00136c6b8012866848a80346106b00085a4a020b50"
+    },
+    {
+      "area": "extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "uncached",
+      "component": "0x106",
+      "offset": "0xbe1f8f",
+      "value": "0xa06630d6",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "logical_flash",
+        "offset": "0x23961",
+        "value": "0x40941480",
+        "runtime_site": "0x60044981",
+        "classification": "opaque_main_payload",
+        "resolved": false,
+        "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
+        "meaning": "No qualified main-CPU instruction boundary or fully interpreted payload format."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x100",
+      "offset": "0xf2d068",
+      "value": "0x409421f2",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "f32b5d58a8b6c76b045714dc4467fb97f2219440933064fffd21ba62cf495befaa4f8fc4"
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x101",
+      "offset": "0xea850b",
+      "value": "0x40942200",
+      "classification": "unclassified_component_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash",
+      "component": "0x106",
+      "offset": "0xa60ab0",
+      "value": "0x409429e6",
+      "resource_path": [
+        4,
+        0
+      ],
+      "asset_start": "0xa007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "27a709ceb293c750418e679b3036cd569d4017024de21abbe0ba4ee4cb700574",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x100",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "classification": "cmio_payload_unresolved",
+      "resolved": false,
+      "evidence_kind": "prior_same_firmware_local_classification",
+      "prior_evidence": {
+        "component": "0x100",
+        "alias": "flash_alias",
+        "offset": "0x194097",
+        "value": "0x80941102",
+        "runtime_site": "0x601b50b7",
+        "classification": "cmio_payload_unresolved",
+        "resolved": false,
+        "block_start": "0x601ade40",
+        "block_bytes": 103552,
+        "block_sha256": "62db1127c17b51f309977f332f9efd4644c496880192a90c3cdb5fd81a2e902f",
+        "offset_in_block": "0x7277",
+        "native_copy_boundary": "0x6048387d",
+        "transfer_executed": false,
+        "field_semantics_known": false,
+        "meaning": "Inside the bounded tuning data, not a main-CPU instruction. Its precise field interpretation remains open."
+      }
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xb82f48",
+      "value": "0x80942eeb",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    },
+    {
+      "area": "extension",
+      "alias": "flash_alias",
+      "component": "0x106",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false
+    }
+  ],
+  "relative_main_candidates": [
+    [],
+    []
+  ],
+  "relative_relocated_helper_candidates": [
+    [],
+    []
+  ],
+  "unused_memory_proven": false,
+  "physical_placement_approved": false,
+  "camera_accessed": false,
+  "limits": [
+    "Every alignment, all three decoded components and four address forms are scanned.",
+    "Relative transfer scans cover Main and the relocated helper; matches are not inferred executable automatically.",
+    "Prior local classifications retain their original scope and are tied to identical firmware and the recorded evidence hash.",
+    "Unclassified payloads, computed accesses, DMA, cache/MPU permissions, later writes and reload lifetime remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/complete_bundle_space.py": "78fa980c70e0e9ddce2f2e081b1887d7926c097e3e0d981fdb77833fa8284ca0",
+    "e120_lab/evidence/bundle-references.json": "1e9b56373025b3b58b62db6656b583c4306107dc0a5f5ceafbadf5da6657be55",
+    "e120_lab/evidence/complete-bundle.json": "6bd4a5e71ef46d0f404be4730cbc2349f27a916b650d2a7e21b31327fa7af5ab",
+    "e120_lab/complete_bundle.py": "d6c9817123080bc62d717ca3e5d4e0c1bb07a8264480fecd988a94d740b01205",
+    "tools/penf_code_space_audit.py": "8a9c4fa9237526a3a0633a7d059e10d3e817a6d1919c1c0978ad57d923df1898",
+    "tools/penf_code_space_reference_audit.py": "ec3d2d716de2f5d073cf82932b2fb66d4a5337c5b11f36f02d95497a40440944",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
