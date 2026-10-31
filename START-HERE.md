@@ -27,6 +27,13 @@ letzten Freigabe kann der neue veröffentlicht werden. Die 64 Slot-Gegenproben
 prüfen die Belegungsauswahl. Diese Arbeitsblöcke sind keine gespeicherten
 Benutzerprofile. Die gemeinsame Auswahl aller Rezeptparameter bleibt offen.
 
+**Neuer Maschinencode-Prototyp:** [WB an den übernommenen Presetblock binden](e120_lab/PRESET-BIND.md).
+Eine 450-Byte-Erweiterung berechnet Hauptbild-/Thumbnail-WB aus demselben
+gehaltenen Block wie Farbe und Tonkurve. Ein absichtlich mitten in der
+Übernahme versuchter Wechsel bleibt bis zur Freigabe blockiert. Der Eingriff
+läuft nur im Emulator und betrifft bisher einen Verarbeitungsweg. Körnung,
+absolute WB-Auswahl, Menü/Speicherung und Kameraplatzierung bleiben offen.
+
 **Priorisierung vom 30.10.:** Der Ausbau lohnt für Jakob-zett nur bei überzeugender
 Nähe zu den Fuji-Vorbildern. Aktuell werden deshalb gezielte Farbänderungen
 und kontrollierbare Körnung geprüft; zusätzliche Profilplätze allein sind

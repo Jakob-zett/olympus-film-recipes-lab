@@ -18,7 +18,7 @@ def main():
         parser.error("Report already exists; choose a new path")
     commands = [
         [sys.executable, "tools/run_checks.py"],
-        [sys.executable, "-m", "unittest", "e120_lab.test_lab", "e120_lab.test_research", "e120_lab.test_release", "e120_lab.test_control_surface", "e120_lab.test_grain_source", "e120_lab.test_instructions", "e120_lab.test_wb_shift", "e120_lab.test_rec_mem_lock", "e120_lab.test_memory_exclusion", "e120_lab.test_workspace_match", "e120_lab.test_fuji_reference_audit", "e120_lab.test_grain_color", "e120_lab.test_preset_transport", "e120_lab.test_preset_publication", "-v"],
+        [sys.executable, "-m", "unittest", "e120_lab.test_lab", "e120_lab.test_research", "e120_lab.test_release", "e120_lab.test_control_surface", "e120_lab.test_grain_source", "e120_lab.test_instructions", "e120_lab.test_wb_shift", "e120_lab.test_rec_mem_lock", "e120_lab.test_memory_exclusion", "e120_lab.test_workspace_match", "e120_lab.test_fuji_reference_audit", "e120_lab.test_grain_color", "e120_lab.test_preset_transport", "e120_lab.test_preset_publication", "e120_lab.test_preset_bind", "-v"],
     ]
     runs = []
     for command in commands:
@@ -34,6 +34,7 @@ def main():
              ROOT / "docs/color/pen-f/HSL_TABLES.md", ROOT / "tools/penf_emulator.py",
              ROOT / "tools/compare_color_generations.py", ROOT / "START-HERE.md"]
     paths.extend(p for p in (ROOT / "e120_lab").iterdir() if p.is_file())
+    paths.extend((ROOT / "e120_lab/asm").glob("*.s"))
     report = {
         "schema_version": 1, "python": sys.version, "platform": platform.platform(),
         "upstream_commit": UPSTREAM_COMMIT, "runs": runs,

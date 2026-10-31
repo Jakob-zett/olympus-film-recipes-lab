@@ -73,7 +73,7 @@ def portable_module_recipe(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
-    parser.add_argument("--build", choices=("emulator", "disassembler"))
+    parser.add_argument("--build", choices=("emulator", "disassembler", "assembler"))
     args = parser.parse_args()
     report = verify_archive(args.archive)
     # A conservative host limit avoids empty sysctl-derived values in restricted macOS runs.
@@ -105,22 +105,25 @@ def main():
                                         "archive_tree_verification": report,
                                         "wrapper_sha256": sha(Path(__file__).read_bytes())}
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
-    elif args.build == "disassembler":
+    elif args.build in ("disassembler", "assembler"):
         source = ROOT / "toolchains/mn103-gnu-src"
         require((source / ".penf-source.json").is_file(), "Run the verified emulator build first to extract sources")
         proof = json.loads((source / ".penf-source.json").read_text())
         require(proof == {"revision": REVISION, "archive_sha256": ARCHIVE_SHA}, "Unexpected extracted source provenance")
-        target = ROOT / "toolchains/mn103-disasm-build"
+        target = ROOT / ("toolchains/mn103-preset-build" if args.build == "assembler"
+                         else "toolchains/mn103-disasm-build")
         target.mkdir(exist_ok=True)
         options = ["--target=mn10300-elf", "--disable-gdb", "--disable-gdbserver", "--disable-sim",
-                   "--disable-gprof", "--disable-gprofng", "--disable-gas", "--disable-ld",
+                   "--disable-gprof", "--disable-gprofng",
                    "--disable-nls", "--disable-werror", "--disable-libctf", "--disable-gold", "--disable-shared"]
+        if args.build == "disassembler":options.extend(("--disable-gas", "--disable-ld"))
         if not (target / "Makefile").exists():
             with (target / "configure.log").open("w") as log:
                 subprocess.run([str(source / "configure"), *options], cwd=target, stdout=log,
                                stderr=subprocess.STDOUT, check=True)
         with (target / "build.log").open("w") as log:
-            subprocess.run(["make", "-j4", "all-binutils", "MAKEINFO=true"], cwd=target,
+            targets = ["all-gas", "all-ld"] if args.build == "assembler" else ["all-binutils"]
+            subprocess.run(["make", "-j4", *targets, "MAKEINFO=true"], cwd=target,
                            stdout=log, stderr=subprocess.STDOUT, check=True)
 
 

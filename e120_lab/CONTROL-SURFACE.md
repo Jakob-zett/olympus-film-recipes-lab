@@ -6,6 +6,10 @@ kameraseitigen Integration: [private Farb-/Tonwertblöcke und WB im Bildauftrag]
 Die [native Besitzer- und Umschaltprobe](PRESET-PUBLICATION.md) ergänzt
 Arbeitsblockauswahl, Referenzen und wartende Veröffentlichung für zwei offene
 Aufträge. Sie implementiert noch keine gemeinsame Menüauswahl sämtlicher Werte.
+Der [WB-Bindungsprototyp](PRESET-BIND.md) verbindet jetzt relative WB-Shifts
+per zusätzlichem Kamera-Maschinencode mit dem behaltenen Farb-/Tonwertblock.
+Das gilt für einen Emulatorpfad, noch nicht für alle Aufnahmen, absolute
+WB-Auswahl oder die Körnung.
 Das folgende Raster unterscheidet vorhandene Kamerafunktionen, native Befunde
 und tatsächlich qualifizierte neue Profilregler.
 

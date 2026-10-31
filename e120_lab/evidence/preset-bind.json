@@ -1,0 +1,416 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "build": {
+    "code_bytes": 450,
+    "code_sha256": "6f77ff1b4822bc879ac7ada461ccbbb738df711e1779c45adc76083c314c0115",
+    "copied_native_extent": [
+      "0x60486294",
+      "0x6048631d"
+    ],
+    "rebased_calls": [
+      {
+        "old_call": "0x604862d9",
+        "new_call": "0x1b80015a",
+        "target": "0x604bde9d"
+      },
+      {
+        "old_call": "0x60486309",
+        "new_call": "0x1b80018a",
+        "target": "0x604bde9d"
+      },
+      {
+        "old_call": "0x60486316",
+        "new_call": "0x1b800197",
+        "target": "0x6047723e"
+      }
+    ],
+    "symbols": {
+      "hook_start": "0x1b800000",
+      "first_wb_copied": "0x1b800105",
+      "wb_values_copied": "0x1b80010c",
+      "wb_excerpt": "0x1b800115",
+      "hook_end": "0x1b8001c2"
+    },
+    "tools_sha256": {
+      "toolchains/mn103-preset-build/gas/as-new": "049a79ccf397bf3bef7533db734087c90a00913f72e8bc1b7cf6e291898a2bd7",
+      "toolchains/mn103-preset-build/ld/ld-new": "b4343b79042e8507a6654f32377da62a5c6bce4d7a2d84565172bcd1cf4b2e03",
+      "toolchains/mn103-disasm-build/binutils/objcopy": "468e0e7bee79307c41d6f700028ea189aeff4d35a3b858ace2b6e9c51084de90",
+      "toolchains/mn103-disasm-build/binutils/nm-new": "bbc86c1a123fb02d5b0d2a19e5b6cac9c3a55c7132ef49d74af5ab8d503d3908"
+    },
+    "gnu_source": {
+      "revision": "87ffb882e0f4d73401a0746177ffabb8e8bbe4ac",
+      "archive_sha256": "afec66cf3187901df8faef4c970178f6791ceacb2de5ba5d96f0a2e1317169f8"
+    },
+    "physical_placement_qualified": false
+  },
+  "patch_site": "0x60498d9a",
+  "changed_main_offsets": [
+    4685179,
+    4685180,
+    4685181,
+    4685182
+  ],
+  "joined_scenarios": [
+    {
+      "format": "0x100",
+      "original_input_wb": [
+        6,
+        -6
+      ],
+      "preset_A_wb": [
+        -2,
+        3
+      ],
+      "preset_B_wb": [
+        1,
+        -1
+      ],
+      "both_vectors_match_original_arithmetic": true,
+      "caller_registers_restored": true,
+      "events": [
+        {
+          "event": "native_constructor",
+          "allocation_size": 14672,
+          "initialized_current": 0,
+          "initialized_users": 0,
+          "slots": [
+            "0x1c000668",
+            "0x1c0016c0",
+            "0x1c002718"
+          ],
+          "fill": 165,
+          "allocated_address_is_model": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c000668",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3615
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x0",
+          "pending_before": "0x1c000668",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c0016c0",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3615
+        },
+        {
+          "event": "forced_interleave_after_first_wb_byte",
+          "native_publisher_waited": true,
+          "source_unchanged": true,
+          "disjoint_stack": true,
+          "rtos_delay_executed": false
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "bound-A",
+          "config_sha256": "feb53ce970e99ac19fe9f52f34627a7ace0ce859b10dcec959376475b3678c04"
+        },
+        {
+          "event": "publication_wait",
+          "users": 1,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "bound-A",
+          "config_sha256": "feb53ce970e99ac19fe9f52f34627a7ace0ce859b10dcec959376475b3678c04"
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c0016c0",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "bound-B",
+          "config_sha256": "1bdd035abc790b1b7157025f7f2872454f9446f1f1d175099bb457b421141099"
+        }
+      ],
+      "all_references_released": true
+    },
+    {
+      "format": "0x200",
+      "original_input_wb": [
+        6,
+        -6
+      ],
+      "preset_A_wb": [
+        -2,
+        3
+      ],
+      "preset_B_wb": [
+        1,
+        -1
+      ],
+      "both_vectors_match_original_arithmetic": true,
+      "caller_registers_restored": true,
+      "events": [
+        {
+          "event": "native_constructor",
+          "allocation_size": 14672,
+          "initialized_current": 0,
+          "initialized_users": 0,
+          "slots": [
+            "0x1c000668",
+            "0x1c0016c0",
+            "0x1c002718"
+          ],
+          "fill": 165,
+          "allocated_address_is_model": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c000668",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3615
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x0",
+          "pending_before": "0x1c000668",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "compile_staged_witness",
+          "slot": "0x1c0016c0",
+          "host_supplied_payload": true,
+          "users": 0,
+          "changed_bytes": 3615
+        },
+        {
+          "event": "forced_interleave_after_first_wb_byte",
+          "native_publisher_waited": true,
+          "source_unchanged": true,
+          "disjoint_stack": true,
+          "rtos_delay_executed": false
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "bound-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "publication_wait",
+          "users": 1,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c000668",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 0,
+          "preset": "bound-A",
+          "config_sha256": "8f2568363cb1b7df65ebd32d59c68ed65ab6e223356a2b60c78dffa3c5e480de"
+        },
+        {
+          "event": "publication_return",
+          "users": 0,
+          "current_before": "0x1c000668",
+          "pending_before": "0x1c0016c0",
+          "current_after": "0x1c0016c0",
+          "replace": true,
+          "wait_service_executed": false,
+          "fresh_frame": true
+        },
+        {
+          "event": "native_configuration",
+          "job": 1,
+          "preset": "bound-B",
+          "config_sha256": "09ef9d95d93547ee5b2155e29e23a0b9d358532cf9472096ebdab22d3ace2e57"
+        }
+      ],
+      "all_references_released": true
+    }
+  ],
+  "wb_edge_cases": [
+    {
+      "shifts": [
+        -7,
+        7
+      ],
+      "both_vectors_exact": true
+    },
+    {
+      "shifts": [
+        7,
+        -7
+      ],
+      "both_vectors_exact": true
+    },
+    {
+      "shifts": [
+        0,
+        0
+      ],
+      "both_vectors_exact": true
+    },
+    {
+      "shifts": [
+        -1,
+        -1
+      ],
+      "both_vectors_exact": true
+    },
+    {
+      "shifts": [
+        1,
+        1
+      ],
+      "both_vectors_exact": true
+    }
+  ],
+  "rejected_private_inputs": [
+    {
+      "case": "version",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "header_length",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "reserved",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "rb_outside",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "gm_outside",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "art_group",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "wrong_mode",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "other_format",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "art_modifier",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "zero_gain",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "small_gain",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    },
+    {
+      "case": "large_gain",
+      "private_override_cleared": true,
+      "original_wb_unchanged": true,
+      "reference_released": true
+    }
+  ],
+  "unchanged_controls": [
+    {
+      "case": "unmarked_native_slot",
+      "whole_job_owner_and_registers_equal": true
+    },
+    {
+      "case": "null_source",
+      "whole_job_owner_and_registers_equal": true
+    },
+    {
+      "case": "external_legacy_descriptor",
+      "whole_job_owner_and_registers_equal": true
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "camera_pixels_executed": false,
+  "limits": [
+    "450-byte executable exists only in a mapped emulator region; camera placement and full loader integration unqualified.",
+    "Only one original processing wrapper is patched. Other acquisition callsites, preview, RAW and capture coverage remain open.",
+    "Header layout is an owned private prototype format, not discovered free stock metadata or permanent preset storage.",
+    "AWB/preset base gains are synthetic. Only relative WB shifts are bound; Kelvin selection and physical calibration are not implemented.",
+    "Recognized invalid inputs clear the private override and retain the input WB; no user-facing error UI yet.",
+    "Interleave executes native publication on a separate test stack and stops before delay. No real RTOS or cross-CPU proof.",
+    "The native source acquisition must retain the block until the existing release; in-place edits of active slots remain forbidden.",
+    "No grain joined to this private payload yet, no menu entry, nonvolatile save, full sensor/ISP JPEG or recovery test."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_bind.py": "83c0aa7e54edacc6dc7db9756d863650cbb4a022b4f41e5a8a00fad8d868796f",
+    "e120_lab/asm/preset_wb_bind.s": "266772042d9762c5c20fb0733045a9be2c6bb00a98ed105f93910312cdc32e6b",
+    "e120_lab/toolchain.py": "2cb048f0be269fd968eba437b4fbd1b162b0969c5f69d17a1e21bff7158c42a0",
+    "e120_lab/preset_publication.py": "a1654550a4f550583c611019f51a2bf704867852b5f75349c0571318db7e12d2",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "e120_lab/native_probe.py": "6f8a53c7738b5d1645d73010a5af915b5da1c9ee86487e912f77e716b91f8a12",
+    "e120_lab/pipeline_probe.py": "a0b54bec40488e08c3cc8f52e8b526b3082fc0c63e6b805e335e8a491df44aa3",
+    "e120_lab/wb_shift.py": "e1e07491689fe5a1a556d765ee187d74c6f30f31c57ee3fe026a703e5e6d59b0",
+    "e120_lab/initialization_probe.py": "5fda7a47b1e476aa60f3bc0b55dad235672149792584d22a11b15d368e77ddfc",
+    "e120_lab/qualification.py": "b9d4803996a4c5f5d55b797a79587c71d0524935b592950ac4cca12389f2c5df",
+    "e120_lab/profile_audit.py": "684f0845e396251d8d19ebfdfc492c95fa23580adb717467ba197f67b533139a",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "tools/penf_boot_emulator.py": "13388e8da2ceaf640e513af09568f22c7f0de90650fb4df8f2fc6249a0ce9ebb",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
