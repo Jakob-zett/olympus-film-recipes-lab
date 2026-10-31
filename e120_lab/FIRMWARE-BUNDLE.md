@@ -86,6 +86,10 @@ Solche Treffer sind zunächst nur Bytefolgen, keine belegten Zugriffe:
 - Der Main-Treffer bei `0x609617f5` liegt über zwei Instruktionsgrenzen und
   ist kein 32-Bit-Zeigeroperand.
 
+Die [nachfolgende Referenzprüfung](BUNDLE-REFERENCES.md) ordnet inzwischen
+18 Muster als Instruktions-/Bilddaten ein und bestätigt den einen Endwert;
+sieben Payload-Fälle bleiben offen.
+
 Weitere rohe Kandidaten werden im Bericht unverändert aufbewahrt. Eine
 vollständige Klassifikation aller Daten-/Instruktionsgrenzen und ein Beweis
 gegen berechnete Zugriffe, DMA-Ziele oder spätere Schreibvorgänge fehlen.

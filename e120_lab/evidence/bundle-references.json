@@ -1,0 +1,750 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "classification_counts": {
+    "original_section_endpoint": 1,
+    "mn103_instruction_bytes": 8,
+    "jpeg_entropy": 9,
+    "opaque_resource_payload": 5,
+    "opaque_main_payload": 1,
+    "gif_image_data": 1,
+    "cmio_payload_unresolved": 1
+  },
+  "rows": [
+    {
+      "component": "0x100",
+      "alias": "runtime",
+      "offset": "0x21021",
+      "value": "0x60662000",
+      "runtime_site": "0x60042041",
+      "classification": "original_section_endpoint",
+      "resolved": true,
+      "native_getter": "0x6004200d",
+      "section": 3,
+      "result": "0x60662000",
+      "candidate_page_unmapped": true,
+      "meaning": "Exclusive boundary used by the loader; intentionally changed by the bundle."
+    },
+    {
+      "component": "0x100",
+      "alias": "runtime",
+      "offset": "0x9407d5",
+      "value": "0x60662c08",
+      "runtime_site": "0x609617f5",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x609617f4",
+      "encoding": "5c082c6660",
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent address crosses a stack displacement, opcode and 16-bit immediate; the immediate is 0x6066."
+    },
+    {
+      "component": "0x106",
+      "alias": "runtime",
+      "offset": "0x31ac47",
+      "value": "0x60662872",
+      "resource_path": [
+        0,
+        3
+      ],
+      "asset_start": "0x30dde0",
+      "asset_bytes": 361984,
+      "asset_sha256": "553f03dddac45615b4a5865bada436fd6f877059a31aab3b865ecc7b2a6a028e",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:30de20",
+      "offset_in_jpeg": 52775,
+      "entropy_span": {
+        "start": 623,
+        "end": 361470
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "runtime",
+      "offset": "0x494dd5",
+      "value": "0x606628bb",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:47be20",
+      "offset_in_jpeg": 102325,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "runtime",
+      "offset": "0x4f32dc",
+      "value": "0x60662c3c",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:47be20",
+      "offset_in_jpeg": 488636,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "runtime",
+      "offset": "0x54a284",
+      "value": "0x606624dd",
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:531620",
+      "offset_in_jpeg": 101476,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "runtime",
+      "offset": "0x5aa1ac",
+      "value": "0x6066299c",
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:531620",
+      "offset_in_jpeg": 494476,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "uncached_runtime",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0x284ee",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x100",
+      "alias": "logical_flash",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "runtime_site": "0x60044981",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
+      "meaning": "No qualified main-CPU instruction boundary or fully interpreted payload format."
+    },
+    {
+      "component": "0x100",
+      "alias": "logical_flash",
+      "offset": "0xf1a8c9",
+      "value": "0x40941083",
+      "runtime_site": "0x60f3b8e9",
+      "classification": "gif_image_data",
+      "resolved": true,
+      "start": "0x60f3b0ee",
+      "bytes": 12708,
+      "sha256": "a72239f5d99ba4bb828b0373ae0f2347b55852f2024c01e86186f7a54cf74c50",
+      "dimensions": [
+        638,
+        57
+      ],
+      "frames": 1,
+      "fully_decoded": true,
+      "compressed_subblock": {
+        "start": 1825,
+        "end": 2080
+      },
+      "offset_in_gif": 2043,
+      "native_selector_excerpt": [
+        "0x60e2e2ad",
+        "0x60e2e2bc"
+      ],
+      "meaning": "Compressed GIF image data inside the native pointer/length pair; no main-CPU pointer field."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "runtime_site": "0x601b50b7",
+      "classification": "cmio_payload_unresolved",
+      "resolved": false,
+      "block_start": "0x601ade40",
+      "block_bytes": 103552,
+      "block_sha256": "62db1127c17b51f309977f332f9efd4644c496880192a90c3cdb5fd81a2e902f",
+      "offset_in_block": "0x7277",
+      "native_copy_boundary": "0x6048387d",
+      "transfer_executed": false,
+      "field_semantics_known": false,
+      "meaning": "Inside the bounded tuning data, not a main-CPU instruction. Its precise field interpretation remains open."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x99eb8b",
+      "value": "0x809410c9",
+      "runtime_site": "0x609bfbab",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x609bfbab",
+      "encoding": "c910948001",
+      "branch_destinations": [
+        "0x609bfbbb",
+        "0x609bfbad"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 1
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x9a12e9",
+      "value": "0x809410b0",
+      "runtime_site": "0x609c2309",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x609c2308",
+      "encoding": "dfb010948001",
+      "candidate_page_unmapped": true,
+      "meaning": "The word spans the return save-mask/frame-size and subsequent move opcodes."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x106bc97",
+      "value": "0x809411c8",
+      "runtime_site": "0x6108ccb7",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x6108ccb7",
+      "encoding": "c811948004",
+      "branch_destinations": [
+        "0x6108ccb9",
+        "0x6108ccc8"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 4
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x106dccb",
+      "value": "0x809411c8",
+      "runtime_site": "0x6108eceb",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x6108eceb",
+      "encoding": "c811948004",
+      "branch_destinations": [
+        "0x6108eced",
+        "0x6108ecfc"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 4
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x106dfea",
+      "value": "0x809412c8",
+      "runtime_site": "0x6108f00a",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x6108f00a",
+      "encoding": "c812948004",
+      "branch_destinations": [
+        "0x6108f00c",
+        "0x6108f01c"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 4
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x10717f3",
+      "value": "0x809411c8",
+      "runtime_site": "0x61092813",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x61092813",
+      "encoding": "c811948004",
+      "branch_destinations": [
+        "0x61092815",
+        "0x61092824"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 4
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x107696e",
+      "value": "0x809411c8",
+      "runtime_site": "0x6109798e",
+      "classification": "mn103_instruction_bytes",
+      "resolved": true,
+      "instruction_start": "0x6109798e",
+      "encoding": "c811948004",
+      "branch_destinations": [
+        "0x61097990",
+        "0x6109799f"
+      ],
+      "moves_result": {
+        "a0": "0x13572468",
+        "d0": 4
+      },
+      "candidate_page_unmapped": true,
+      "meaning": "The apparent word spans relative-branch and register/immediate-move encodings."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0x2c0297",
+      "value": "0x80941b65",
+      "resource_path": [
+        0,
+        1
+      ],
+      "asset_start": "0x2407e0",
+      "asset_bytes": 541184,
+      "asset_sha256": "5019e05b5224bb5b3daeb7fa8dcb4e24ee4dc819981f77b01b2ff5c363d534be",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:240820",
+      "offset_in_jpeg": 522871,
+      "entropy_span": {
+        "start": 623,
+        "end": 540849
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0x3a36eb",
+      "value": "0x80941bc0",
+      "resource_path": [
+        0,
+        5
+      ],
+      "asset_start": "0x3987e0",
+      "asset_bytes": 588800,
+      "asset_sha256": "3c1cb6303bc4ba3d5cafb9371d985fef7d0df2bc4b28d0cb5813b47986995ff5",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:398820",
+      "offset_in_jpeg": 44747,
+      "entropy_span": {
+        "start": 623,
+        "end": 588706
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0x4a8d99",
+      "value": "0x809411ee",
+      "resource_path": [
+        0,
+        7
+      ],
+      "asset_start": "0x47bde0",
+      "asset_bytes": 495616,
+      "asset_sha256": "fa36329a9139cb9af176ca33ba530de6c0c6f2facb73eaaa71f8bb1b897e3355",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:47be20",
+      "offset_in_jpeg": 184185,
+      "entropy_span": {
+        "start": 623,
+        "end": 495468
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0x665b98",
+      "value": "0x80941f2b",
+      "resource_path": [
+        0,
+        21
+      ],
+      "asset_start": "0x660fe0",
+      "asset_bytes": 54272,
+      "asset_sha256": "4ff654da54fdde541a75a9432bbff8f56bf7470c815bb7dd0bac3ceb3981d7bb",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "jpeg": "106:661020",
+      "offset_in_jpeg": 19320,
+      "entropy_span": {
+        "start": 623,
+        "end": 54083
+      },
+      "meaning": "Four compressed image bytes, not a pointer field in JPEG syntax."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0x4924f",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda4b",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda4f",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda63",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    }
+  ],
+  "jpegs": {
+    "106:30de20": {
+      "dimensions": [
+        2592,
+        3456
+      ],
+      "bytes_through_eoi": 361472,
+      "sha256": "7eddcb74410fdd4af364365ebb3947cea7c16120c15973a031a7d5aa8387592c",
+      "scans": [
+        {
+          "start": 623,
+          "end": 361470
+        }
+      ],
+      "fully_decoded": true
+    },
+    "106:47be20": {
+      "dimensions": [
+        3456,
+        3456
+      ],
+      "bytes_through_eoi": 495470,
+      "sha256": "e2fabf0b957ad5f255d4e63a97e1821b1c86e7584e7f669eee195174baeb00a0",
+      "scans": [
+        {
+          "start": 623,
+          "end": 495468
+        }
+      ],
+      "fully_decoded": true
+    },
+    "106:531620": {
+      "dimensions": [
+        4608,
+        2592
+      ],
+      "bytes_through_eoi": 525065,
+      "sha256": "73647a71488433fee1fc2b01a6ec3751741babfe43fa1e67488a052c93c0388c",
+      "scans": [
+        {
+          "start": 623,
+          "end": 525063
+        }
+      ],
+      "fully_decoded": true
+    },
+    "106:240820": {
+      "dimensions": [
+        4608,
+        3072
+      ],
+      "bytes_through_eoi": 540851,
+      "sha256": "ac4eb3d5a27c1c165ab83892a62816d2eaa14807ba7f28848e9a331e8233e87f",
+      "scans": [
+        {
+          "start": 623,
+          "end": 540849
+        }
+      ],
+      "fully_decoded": true
+    },
+    "106:398820": {
+      "dimensions": [
+        4608,
+        3456
+      ],
+      "bytes_through_eoi": 588708,
+      "sha256": "44c932860ff8526ef4f9f2715680fd975b17172c905e3b2005bf3d8ecf322acd",
+      "scans": [
+        {
+          "start": 623,
+          "end": 588706
+        }
+      ],
+      "fully_decoded": true
+    },
+    "106:661020": {
+      "dimensions": [
+        1024,
+        768
+      ],
+      "bytes_through_eoi": 54085,
+      "sha256": "0b015e9bf51450bd175f1973ea341d3da39dd7d7a563ab8e47cbf8008c98a4b2",
+      "scans": [
+        {
+          "start": 623,
+          "end": 54083
+        }
+      ],
+      "fully_decoded": true
+    }
+  },
+  "resolved_candidates": 19,
+  "unresolved_candidates": [
+    {
+      "component": "0x106",
+      "alias": "uncached_runtime",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0x284ee",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x100",
+      "alias": "logical_flash",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "runtime_site": "0x60044981",
+      "classification": "opaque_main_payload",
+      "resolved": false,
+      "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
+      "meaning": "No qualified main-CPU instruction boundary or fully interpreted payload format."
+    },
+    {
+      "component": "0x100",
+      "alias": "flash_alias",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "runtime_site": "0x601b50b7",
+      "classification": "cmio_payload_unresolved",
+      "resolved": false,
+      "block_start": "0x601ade40",
+      "block_bytes": 103552,
+      "block_sha256": "62db1127c17b51f309977f332f9efd4644c496880192a90c3cdb5fd81a2e902f",
+      "offset_in_block": "0x7277",
+      "native_copy_boundary": "0x6048387d",
+      "transfer_executed": false,
+      "field_semantics_known": false,
+      "meaning": "Inside the bounded tuning data, not a main-CPU instruction. Its precise field interpretation remains open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0x4924f",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda4b",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda4f",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    },
+    {
+      "component": "0x106",
+      "alias": "flash_alias",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "offset_in_asset": "0xbda63",
+      "meaning": "Inside a bounded resource leaf rather than its directory pointer fields; payload semantics remain open."
+    }
+  ],
+  "relative_candidates": [],
+  "physical_placement_approved": false,
+  "unused_memory_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Classifies the existing byte-scan candidates. It is not a whole-program proof against computed references, DMA or later writes.",
+    "Seven candidates in opaque or incompletely interpreted payloads remain unresolved. A plausible alternative disassembly or image visualization is not used as clearance.",
+    "Native instruction witnesses start at reviewed local boundaries with declared register/stack inputs; they do not execute full application paths.",
+    "JPEG entropy classification concerns file syntax and a complete host decode, not the camera resource-loader implementation.",
+    "No loader completion, physical boot, MPU/cache maintenance, recovery, menu or persistence is qualified."
+  ],
+  "source_sha256": {
+    "e120_lab/bundle_references.py": "4b20abcbc0757ae2edb7d7f77c90a5d6b53b0d712e2ab89a4806725794fefba8",
+    "e120_lab/firmware_bundle.py": "b37e57d2c0f1941c660343ace65817015cee5cd66606df427d1497a6618da42b",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "tools/penf_code_space_audit.py": "8a9c4fa9237526a3a0633a7d059e10d3e817a6d1919c1c0978ad57d923df1898",
+    "tools/penf_code_space_reference_audit.py": "ec3d2d716de2f5d073cf82932b2fb66d4a5337c5b11f36f02d95497a40440944",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "bundle_report_sha256": "5835fcce434204f910bd01f4f34f7fbe1cf07643734038fbfc57713b074603fd"
+}

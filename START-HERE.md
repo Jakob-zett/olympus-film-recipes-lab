@@ -67,6 +67,12 @@ Transfer der angeforderten Dateibytes laufen die Presetprüfungen an den neu
 verknüpften Adressen. Physische Speicherfreiheit, Cachepflege und Bootfähigkeit
 sind damit noch nicht freigegeben. Es wird keine Updatedatei ausgegeben.
 
+**Verweise auf die Erweiterungsseite:** Die [neue Referenzprüfung](e120_lab/BUNDLE-REFERENCES.md)
+trennt Instruktions- und komprimierte Bildbytes von echten Adressfeldern.
+18 Muster sind so eingeordnet, ein Treffer ist der erwartete Lade-Endwert;
+sieben Payload-Fälle bleiben offen. Das ist weiterhin keine Freigabe des
+Speicherbereichs gegen alle indirekten Zugriffe oder spätere Schreibvorgänge.
+
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi
 sollen erhalten bleiben. Classic Chrome, Classic Negative und Acros sind
