@@ -56,6 +56,10 @@ Kind-0-Verbraucher sind 29 Bytes bereitgestellt:
 
 Andere Bytes sind in diesen Verbrauchertests unbenutzt. Das qualifiziert nicht
 alle ursprünglichen Produzenten, Formate oder eine allgemeine neue Datenstruktur.
+Spätere Untersuchung: +4/+12/+20 sind native Generationskennungen, die der
+[Cache-Vergleich](PRESET-CACHE.md) tatsächlich benötigt. Der weitere Bereich
+ab +29 wird ebenfalls nativ gelesen. Die frühe 29-Byte-Probe darf deshalb
+nicht als vollständiger Parameterblock für alle Bildverarbeitungsstufen gelten.
 
 Die eigenen Tabellen sind schreibgeschützt in der Testumgebung. Änderungen
 aller **33 H/S/L-Felder der elf nichtleeren Records** erreichen die Konfiguration.

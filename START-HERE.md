@@ -26,8 +26,19 @@ nutzt den reservierten Tail für eine eigene 4184-Byte-Kopie. Globale Wechsel
 und Wiederverwendung des alten Arbeitsblocks verändern sie nicht. Packer- und
 Destruktoradapter sind nativ geprüft; neue Kopien erhalten originale Tabellen-
 Generationskennungen. Capture/Drop werden noch an expliziten Testgrenzen
-aufgerufen. Automatische Aufnahmebindung, tatsächliche Cache-Umschaltung und
-die Verbindung mit der vollständigen ART-Lebensdauer sind weiterhin offen.
+aufgerufen. Automatische Aufnahmebindung und die Verbindung mit der vollständigen
+ART-Lebensdauer sind weiterhin offen.
+
+**Presetwechsel im originalen Cache:** Die [neue Cache-Probe](e120_lab/PRESET-CACHE.md)
+verwendet den vollständigen nativen Kontextbinder und das echte Job-Begleitobjekt.
+Bei unverändertem Preset bleiben dessen Farbwerte erhalten; ein neues Preset an
+derselben Speicheradresse wird über seine neuen Generationskennungen erkannt.
+Die absichtliche Wiederverwendung alter Kennungen erzeugt dagegen nachweislich
+alte HSL-Werte. Beide Ausgabebänke sind geprüft. Das verbindet weiterhin nur
+die gewöhnlichen Farbverarbeitungsgrenzen, keinen vollständigen Aufnahmeweg.
+Ein zusätzlicher Verbraucher ab Descriptor +29 überschneidet sich mit unseren
+privaten Headern bei +32/+44; diese Aufteilung muss vor der Einbindung weiterer
+Verarbeitungseinheiten überprüft und korrigiert werden.
 
 **Aktuelle Zielvorgabe:** Zuerst die für Rezepte relevanten Regler einschließlich
 Körnung erschließen, danach drei zusätzliche Profile. Vorhandene Olympus-Modi

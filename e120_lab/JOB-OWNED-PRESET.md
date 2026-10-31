@@ -93,9 +93,12 @@ Die Zähler-Anfangswerte sind explizite Fixtures, keine Behauptung eines komplet
 Bootzustands.
 
 Das vermeidet dauerhaft identische Nullkennungen bei wechselnden Daten.
-**Die tatsächliche Cache-Umschaltung im vollständigen Verarbeitungskontext muss
-weiterhin geprüft werden.** Die Erzeugung richtiger Kennungen allein beweist
-noch keinen vollständigen Hardware-LUT-Refresh.
+Die Erzeugung richtiger Kennungen allein beweist noch keinen vollständigen
+Hardware-LUT-Refresh. Die nachfolgende [Cache-Probe](PRESET-CACHE.md) führt
+inzwischen den vollständigen nativen Kontextbinder, den Vergleich mit dem
+Job-Begleitobjekt, die Farbkonfiguration und beide Bank-Schreiber aus. Sie
+bestätigt den A/B-Wechsel und weist alte HSL-Werte bei absichtlich alten
+Kennungen nach. Aufnahmezyklen, ART und Hardware-Ausführung bleiben offen.
 
 ## Freigabe und Fehlerfälle
 
@@ -147,6 +150,13 @@ wird dem getesteten Bytewert 7 keine geratene Menübezeichnung zugeordnet.
 Menüauswahl, gespeicherte Definitionen, Aufnahmeintegration, Codeplatzierung und
 Wiederherstellung bleiben Teil des aktiven Gesamtziels. Kein Kamerazugriff,
 kein Firmware-Export und keine Ladefreigabe.
+
+**Zusätzliche Integrationsgrenze:** Die Aufteilung mit privaten Headern bei
++32/+44 ist nur für die bisherigen Farb-/WB-Proben qualifiziert. Der native
+weitere Verbraucher `0x604b4b24` liefert Descriptor +29 an eine andere
+Konfigurationsstufe. Damit liegen die Header in einem dort gelesenen Bereich.
+Vor einem vollständigen Vorbereitungslauf muss dessen Struktur bewahrt und
+unser Zusatzformat entsprechend geändert werden; siehe [Cache-Probe](PRESET-CACHE.md).
 
 ```sh
 python3 -m e120_lab.job_owned_preset \
