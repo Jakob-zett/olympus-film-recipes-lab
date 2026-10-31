@@ -1,8 +1,9 @@
 # Bildgebundenes Rezept am ursprünglichen Prepare-Aufruf
 
 [Implementierung](image_job_bridge.py), [Zusatzcode](asm/image_job_bridge.s).
-[Nativer Prüfbericht](evidence/image-job-bridge.json),
-[179 Werkzeug-/Unit-Tests](evidence/checks-image-job-bridge.json).
+[Aktueller nativer Prüfbericht mit ursprünglichem Variantenproducer](evidence/image-job-native-variant.json),
+[179 Werkzeug-/Unit-Tests](evidence/checks-prepare-variant.json).
+Der [vorherige Bericht](evidence/image-job-bridge.json) enthält noch die erklärte Varianten-Null-Fixture.
 Dieser Anschluss führt die [Bildkopie mit Leserreferenzen](CAPTURE-RECIPE.md)
 und die [Jobkopie](JOB-OWNED-PRESET.md) in einem gemeinsamen Emulatorzustand
 zusammen. Die Rezeptwahl ist weiterhin ein ausdrücklicher Laboraufruf;
@@ -76,8 +77,10 @@ Er schaltet einen bereits falsch konstruierten Job nicht nachträglich um.
 Im Test führt der öffentliche Originalsetter die bestehende Moduswahl 12 aus;
 die zwei bereits geprüften Ausschnitte des Metadatenproducers schreiben 104 in das echte, nativ vergebene
 Metadatenobjekt. Der vollständige Schlüsselkonverter `0x604f777c` erzeugt
-daraus den Konstruktor-Schlüssel. Szene-Code 3, ART-Variante 0, übriger Header
-und Größen-Selektor 1 bleiben die erklärten Laborbedingungen.
+daraus den Konstruktor-Schlüssel. Die [ART-Variante](ART-VARIANT.md) wird jetzt
+über Property 362 ausdrücklich auf 1 gestellt und über ihren eigenen
+ursprünglichen Producer übernommen. Szene-Code 3, übriger Header und
+Größen-Selektor 1 bleiben die erklärten Laborbedingungen.
 Der zwischen den beiden Producer-Ausschnitten liegende Ablauf wird wie in der
 Handle-Probe nicht ausgeführt.
 

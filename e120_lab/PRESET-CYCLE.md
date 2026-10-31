@@ -50,9 +50,12 @@ Ohne private Quelle wird der normale Prepare-Aufruf unverändert ausgeführt.
 Fehlgeschlagene Kopierallokation lässt keinen gehaltenen Quellenzähler zurück.
 Eine bereits angelegte Kopie wird bei nachfolgender Ablehnung freigegeben.
 Falls die originale Vorbereitung einen Fehler zurückgibt, entfernt der Adapter
-die eigene Kopie und gibt den ursprünglichen Fehler weiter. Dieser letzte
-Zweig ist im Code vorhanden; die aktuellen nativen Fehlerfälle prüfen speziell
-Kopierallokation und Ablehnung vor Prepare, nicht jede mögliche Prepare-Störung.
+die eigene Kopie und gibt den ursprünglichen Fehler weiter. Die
+[gezielte Fehlerprüfung](PREPARE-ERRORS.md) hat in diesem zuvor unqualifizierten
+Zweig eine Überschreibung des gespeicherten Fehlers durch die Rücksprungadresse
+gefunden und korrigiert. Sie prüft die Bereinigung und Fehlerweitergabe mit
+eingespeisten Prepare-Rückgabewerten, nicht jeden tatsächlichen Fehlerauslöser
+oder jeden teilweise aufgebauten internen Prepare-Zustand.
 
 ## Eigentümer werden in der Originalreihenfolge gelöscht
 

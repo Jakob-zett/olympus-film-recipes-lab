@@ -17,6 +17,7 @@ from e120_lab import preset_transport as pt, preset_publication as pub, preset_b
 from e120_lab import pipeline_probe as p, preset_layout as layout
 from e120_lab.grain_cache import CACHE, native_key
 from e120_lab.initialization_probe import startup_data
+from e120_lab import art_variant
 
 CODE = 0x1C840000
 ASM = ROOT/'e120_lab/asm/image_job_bridge.s'
@@ -147,9 +148,9 @@ class Harness(capture.Harness):
         context = bytearray(288)
         struct.pack_into('<4I',context,184,row['handle'],row['pointer'],0,0)
         s.write(cycle.OUTER,context)
-        # Same declared scene/ART-variant scenario as the mode-capture probe.
+        # Scene remains an explicit scenario. Variant comes from its original
+        # capture producer; do not overwrite it with a successful fixture here.
         s.write(row['pointer']+18452,struct.pack('<H',3))
-        s.write(row['pointer']+19170,b'\x00')
         header = bytearray(32);header[8:12] = b'\xa5'*4;header[19] = 1
         s.write(life.HEADER,header)
         self.invoke(0x604F777C,0xF0,28,{'a0':cycle.OUTER,'a1':life.HEADER+8})
@@ -252,6 +253,7 @@ def run(stock,directory):
     a = h.association(first['handle'])[1]
     captured_a = s.read(a,layout.SIZE)
     h.capture_mode(first,12,104)
+    art_variant.edit(h,1);art_variant.capture(h,first)
     require(h.construct_job(first) == grain.KEY,'Native metadata did not construct ART job')
     generation_before = struct.unpack('<3I',s.read(own.GENERATIONS,12))
     require(h.caller_prepare(pause_copy=True) == ('paused',0) and h.references(a) == 2,
@@ -286,7 +288,9 @@ def run(stock,directory):
                           generation_after=actual_generations)),flush=True)
     cycles = [check_processing(h,bindings[0],presets[0],256)]
     print('Image A survived native image reuse through all three processing stages.',flush=True)
-    h.capture_mode(second,12,104);h.construct_job(second)
+    h.capture_mode(second,12,104)
+    art_variant.edit(h,1);art_variant.capture(h,second)
+    h.construct_job(second)
     require(h.caller_prepare() == (0,1),'Image B automatic job binding failed')
     cycles.append(check_processing(h,bindings[1],presets[1],768))
     failures = []
@@ -302,6 +306,7 @@ def run(stock,directory):
         h.heap.fail_snapshot = False
     h.release(second)
     legacy_row = h.allocate();h.capture_mode(legacy_row,12,104)
+    art_variant.edit(h,1);art_variant.capture(h,legacy_row)
     legacy = []
     patched_call = s.read(cycle.SITE,7)
     for patched in (True,False):
@@ -320,6 +325,7 @@ def run(stock,directory):
         generation_before_first_bridge_hsl_rgb_tone=list(generation_before),
         first_job_generations_rgb_tone_hsl=actual_generations,
         unbound_full_job_byte_identical=True,authoring_bank_only_remaining_allocation=True,
+        variant_captured_by_original_producer=True,variant_metadata_forced_by_host=False,
         heap_events=h.heap_events,camera_accessed=False,firmware_exported=False,pixels_executed=False,
         limits=[
             'Only the metadata converter Prepare call is redirected. The real caller excerpt and key converter run; the full parameter converter and all seven clients do not.',
@@ -329,7 +335,7 @@ def run(stock,directory):
             'Registry, code placement, heap backing, processing IDs/task and hardware gates remain explicit laboratory models; boot/loading and recovery are open.',
             'The only full Run outcome exercised is the original missing-buffer failure 0x9ec3. No JPEG or Fuji visual match is claimed.'],
         source_sha256={str(path.relative_to(ROOT)):sha(path.read_bytes()) for path in (
-            Path(__file__),ASM,capture.ASM,ROOT/'e120_lab/capture_recipe.py',own.ASM,grain.ASM,cycle.ASM,
+            Path(__file__),ASM,capture.ASM,ROOT/'e120_lab/capture_recipe.py',ROOT/'e120_lab/art_variant.py',own.ASM,grain.ASM,cycle.ASM,
             ROOT/'e120_lab/preset_cache.py',ROOT/'e120_lab/runtime.py',ENGINE)})
 
 

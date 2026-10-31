@@ -1,0 +1,275 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "cases": [
+    {
+      "path": "standalone",
+      "negative_control": false,
+      "modeled_prepare_result": "0x0",
+      "observed_result": "0x0",
+      "cleanup_free_count": 0,
+      "free_return_pcs": [],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": false,
+      "error_tail_and_binding_cleared": false,
+      "native_instructions": 56
+    },
+    {
+      "path": "standalone",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x9ec4",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "standalone",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec6",
+      "observed_result": "0x9ec6",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "standalone",
+      "negative_control": false,
+      "modeled_prepare_result": "0xffff",
+      "observed_result": "0xffff",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "standalone",
+      "negative_control": true,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x1bf0005b",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "bundle",
+      "negative_control": false,
+      "modeled_prepare_result": "0x0",
+      "observed_result": "0x0",
+      "cleanup_free_count": 0,
+      "free_return_pcs": [],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": false,
+      "error_tail_and_binding_cleared": false,
+      "native_instructions": 56
+    },
+    {
+      "path": "bundle",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x9ec4",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x60662327"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "bundle",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec6",
+      "observed_result": "0x9ec6",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x60662327"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "bundle",
+      "negative_control": false,
+      "modeled_prepare_result": "0xffff",
+      "observed_result": "0xffff",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x60662327"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "bundle",
+      "negative_control": true,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x6066281b",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x60662327"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 129
+    },
+    {
+      "path": "image_caller",
+      "negative_control": false,
+      "modeled_prepare_result": "0x0",
+      "observed_result": "0x0",
+      "cleanup_free_count": 0,
+      "free_return_pcs": [],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": false,
+      "error_tail_and_binding_cleared": false,
+      "native_instructions": 85
+    },
+    {
+      "path": "image_caller",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x9ec4",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 158
+    },
+    {
+      "path": "image_caller",
+      "negative_control": false,
+      "modeled_prepare_result": "0x9ec6",
+      "observed_result": "0x9ec6",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 158
+    },
+    {
+      "path": "image_caller",
+      "negative_control": false,
+      "modeled_prepare_result": "0xffff",
+      "observed_result": "0xffff",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 158
+    },
+    {
+      "path": "image_caller",
+      "negative_control": true,
+      "modeled_prepare_result": "0x9ec4",
+      "observed_result": "0x1bf0005b",
+      "cleanup_free_count": 1,
+      "free_return_pcs": [
+        "0x1bd002ee"
+      ],
+      "prepare_function_executed": false,
+      "native_wrapper_and_drop_executed": true,
+      "caller_abi_preserved": true,
+      "error_wb_restored": true,
+      "error_tail_and_binding_cleared": true,
+      "native_instructions": 158
+    }
+  ],
+  "changed_code_offsets": {
+    "standalone": [
+      81,
+      92
+    ],
+    "bundle": [
+      2065,
+      2076
+    ]
+  },
+  "auto_code_sha256": "8e4580d6e5f888bd1736f86e0c9a77b9bcc1f793b3bb6afb9750b9949fba2c29",
+  "bundle_code_sha256": "c5e8de9433bd586cd7cf414ee45032c0600dfcc509c9a770060f3cb92f01dcae",
+  "old_auto_sha256": "e5c2f07cef2f4117f0da5899d8f7668e3fda234d6b174973ff2004c8fc50f6fc",
+  "old_bundle_sha256": "26cdf90e6178de896698708d091bfb91ff8078d8f1829d5afb9a8075e05d52b2",
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "physical_loader_executed": false,
+  "limits": [
+    "Every case begins with a minimal pre-owned job/payload fixture. It does not construct or capture a photo.",
+    "Original Prepare is intercepted at entry with a declared return value. This qualifies error propagation/cleanup, not an actual Prepare failure cause or image output.",
+    "Cleanup and WB restoration execute the real snapshot adapter; freeing its payload is an exact bounded host model.",
+    "The bundled case executes the linked addresses from an in-memory candidate; actual storage loading, physical placement and recovery remain open.",
+    "Success with modeled result zero verifies only the non-cleanup branch. Earlier full native positive processing evidence has its own separate scope."
+  ],
+  "source_sha256": {
+    "e120_lab/prepare_errors.py": "cb291781c04e7432011a5a411502a0523fe01f6689def226ea2f3c7bf8890f0c",
+    "e120_lab/asm/preset_auto_prepare.s": "6e5bb721e68bee3a0e228ed8075c8c5fb3c3ec55bcbd527b9185670b12d2c448",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/asm/image_job_bridge.s": "0693140ec33e18c017f7e3549187dc37296d5fa897f1c4993f0692e83d07d7e6",
+    "e120_lab/preset_cycle.py": "91e7b14bfd64052f86f4accef0e0476da6697d2ab6a5c1e4d7910dfb800c8046",
+    "e120_lab/firmware_bundle.py": "bdc04eb831b44da09f16b4d8931d29dfb471f99d228e4f5605b3d573ea5af234",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

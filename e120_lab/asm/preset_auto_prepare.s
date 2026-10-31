@@ -4,6 +4,7 @@
  */
 .text
 .globl auto_prepare, auto_prepare_end
+.globl auto_error_save, auto_error_reload
 auto_prepare:
     add -8,sp
     mov d0,(4,sp)
@@ -36,10 +37,13 @@ original:
     cmp 0,d0
     beq done
     /* Preparation failed: no Run follows at the intercepted native caller. */
-    mov d0,(sp)
+    /* SP+0 is the nested-call return slot. Keep the error in owned frame space. */
+auto_error_save:
+    mov d0,(8,sp)
     mov (4,sp),a0
     call snapshot_drop,[d2,d3,a2,a3],32
-    mov (sp),d0
+auto_error_reload:
+    mov (8,sp),d0
     bra done
 unsupported:
     mov (4,sp),a0

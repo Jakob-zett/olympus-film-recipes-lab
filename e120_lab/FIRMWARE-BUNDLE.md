@@ -3,6 +3,13 @@
 Stand: 31.10.2026. [Builder und Probe](firmware_bundle.py),
 [Prüfbericht](evidence/firmware-bundle.json).
 
+Nachtrag: Die [Prepare-Fehlerprüfung](PREPARE-ERRORS.md) korrigiert zwei
+Displacement-Bytes im Cleanup-Zweig. Größe, Platzierung und Aufrufziele bleiben
+gleich. Der obige frühere Lade-/Zyklusbericht dokumentiert den damaligen Code;
+die neue Fehlerprüfung führt den korrigierten, erneut verlinkten Code an seinen
+Bundle-Adressen aus. Der aktuelle Bundle-Hash ist
+`c5e8de9433bd586cd7cf414ee45032c0600dfcc509c9a770060f3cb92f01dcae`.
+
 **Dies ist ein Platzierungskandidat, kein freigegebenes Kamera-Testpaket.**
 Die Probe speichert ausschließlich unseren eigenen Maschinencode und einen
 Bericht. Sie exportiert weder ein Update-Containerfile noch ein geändertes Main.

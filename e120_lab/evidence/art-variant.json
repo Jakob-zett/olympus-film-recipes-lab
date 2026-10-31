@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "property": 362,
+  "record": "0x44c1",
+  "record_index": 0,
+  "producer": [
+    "0x60237770",
+    "0x60237783"
+  ],
+  "cases": [
+    {
+      "edit": {
+        "requested": 0,
+        "public_readback": 0,
+        "current_raw": 0,
+        "record_before": "000000000000000000000000",
+        "record_after": "000000000000000000000000",
+        "changed_record_byte_indices": []
+      },
+      "capture": {
+        "captured_variant": 0,
+        "only_metadata_byte_19170_changed": true
+      },
+      "key": "0x1010068",
+      "header": "01016800"
+    },
+    {
+      "edit": {
+        "requested": 1,
+        "public_readback": 1,
+        "current_raw": 1,
+        "record_before": "000000000000000000000000",
+        "record_after": "010000000000000000000000",
+        "changed_record_byte_indices": [
+          0
+        ]
+      },
+      "capture": {
+        "captured_variant": 1,
+        "only_metadata_byte_19170_changed": true
+      },
+      "key": "0x1010068",
+      "header": "01016800"
+    },
+    {
+      "edit": {
+        "requested": 2,
+        "public_readback": 2,
+        "current_raw": 2,
+        "record_before": "010000000000000000000000",
+        "record_after": "020000000000000000000000",
+        "changed_record_byte_indices": [
+          0
+        ]
+      },
+      "capture": {
+        "captured_variant": 2,
+        "only_metadata_byte_19170_changed": true
+      },
+      "key": "0x1020068",
+      "header": "01026800"
+    }
+  ],
+  "current_change_keeps_old_metadata": true,
+  "fresh_capture_adopts_variant": true,
+  "explicit_variant_i_value": 1,
+  "native_instructions": 442186,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Public setter/getter, the bounded variant producer and full key converter execute; no GUI interaction or complete capture trigger is claimed.",
+    "Only existing public mode 12/raw mode 104 with scene code 3 and the declared context is qualified.",
+    "Values 0 and 1 both select variant I here; 2 selects variant II, which the current private job bridge deliberately rejects.",
+    "Other record indices, ART modes, saved banks, Mysets and all other metadata writers are not qualified by this probe."
+  ],
+  "source_sha256": {
+    "e120_lab/art_variant.py": "f9855f27fad22ff2dab983d2a1ec35629c5cec1c1a8473022e14466d03e60e6d",
+    "e120_lab/capture_handles.py": "65543d49e34a67af08e594e2156a5ad7766a870bdc5894b4b19d095bc833e154",
+    "e120_lab/mode_capture.py": "84d1d90454c9b5988b8505c95a6ffb7706d56890611fd075f06b61d2e1e4ec9f",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

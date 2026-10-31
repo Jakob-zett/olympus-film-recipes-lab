@@ -24,7 +24,7 @@ from penf_code_space_audit import pointer_candidates, branch_candidates
 
 START, EXTENSION, END, NEXT = 0x603F0000, 0x60662000, 0x60663000, 0x60673000
 END_OPERAND = 0x60042041
-CODE_SHA = '26cdf90e6178de896698708d091bfb91ff8078d8f1829d5afb9a8075e05d52b2'
+CODE_SHA = 'c5e8de9433bd586cd7cf414ee45032c0600dfcc509c9a770060f3cb92f01dcae'
 SOURCES = (life.ASM, own.ASM, grain.ASM, cycle.ASM)
 
 

@@ -20,6 +20,16 @@ physischer Lade-/Wiederherstellungsnachweis fehlen weiterhin. Es gibt kein
 installierbares Kamerapreset. Die folgenden Abschnitte dokumentieren die
 einzelnen Entwicklungsetappen und deren jeweiligen Prüfungsumfang.
 
+**Aktuelle Absicherung vor dem Capture-Anschluss:** Ein bestätigter
+[Fehler bei der Prepare-Fehlerweitergabe](e120_lab/PREPARE-ERRORS.md) ist
+korrigiert: Der ursprüngliche Fehlercode überlebt jetzt die Bereinigung.
+15 gezielte native Grenzfälle prüfen Einzeladapter, verlinktes Bundle und
+Bild-zu-Job-Caller einschließlich reproduzierter Gegenproben des alten Codes.
+Die [ART-Variante](e120_lab/ART-VARIANT.md) wird außerdem über Property 362
+und ihren originalen Capture-Producer übernommen; der aktualisierte
+Bild-zu-Job-Verbund besteht damit erneut für beide Rezepte. Automatische
+Rezeptwahl beim Erfassen, Menü, Speicherung und physische Erprobung bleiben offen.
+
 **Wichtiger aktueller Integrationsbefund:** Der [äußere Firmware-Aufrufweg](e120_lab/CAPTURE-ORDER.md)
 zeigt, dass normale Bildjobs den früheren Körnungseinstieg umgehen. Ein neuer
 129-Byte-Prototyp korrigiert die Verzweigungsposition für bereits gehaltene
