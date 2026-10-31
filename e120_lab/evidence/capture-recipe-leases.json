@@ -1,0 +1,186 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_bytes": 869,
+  "code_sha256": "2d4a2624549058e97e7f91f753765847b83491745c66752c030672b64f68c6cb",
+  "registry_reserved_bytes": 480,
+  "recipe_allocation_bytes": 4200,
+  "recipe_payload_bytes": 4184,
+  "reader_lease": {
+    "native_image_released_while_reader_alive": true,
+    "same_handle_and_metadata_reused": true,
+    "old_recipe_survived_reuse": true,
+    "new_recipe_has_distinct_allocation": true,
+    "last_reader_freed_old_recipe": true,
+    "foreign_metadata_and_reader_overflow_refused": true
+  },
+  "complete_recipes_copied": true,
+  "source_lease_released_after_copy": true,
+  "later_source_change_preserves_first_image": true,
+  "first_bind_is_idempotent": true,
+  "partial_cleanup": {
+    "entry": "0x6022e23d",
+    "before": {
+      "handle": 2,
+      "flags": 5,
+      "pointer": 3182950336,
+      "resource": 5378
+    },
+    "after": {
+      "handle": 2,
+      "flags": 4,
+      "pointer": 3182950336,
+      "resource": 5378
+    },
+    "complete_metadata_bytes_and_pool_unchanged": true,
+    "native_getter_still_valid": true
+  },
+  "final_release_frees_copy": true,
+  "same_image_and_heap_addresses_reused_with_new_recipe": true,
+  "allocation_failure_does_not_publish_or_leak": true,
+  "invalid_wb_refused_before_allocation": true,
+  "irq_disabled_and_full_lease_counter_refused": true,
+  "zero_grain_prepares_ordinary_mode": true,
+  "stale_copy_interleave": {
+    "copied_before_interleave": 160,
+    "same_handle_and_metadata_reused": true,
+    "generation_before": 5,
+    "generation_after": 6,
+    "stale_copy_freed": true,
+    "new_image_association_empty": true,
+    "source_lease_released": true,
+    "actual_rtos_scheduling": false
+  },
+  "invalid_handles_and_reinitialization_refused": true,
+  "native_metadata_pool_restored": true,
+  "heap_events": [
+    {
+      "operation": "malloc",
+      "requested": 14672,
+      "pointer": "0x1c000000",
+      "caller_return": "0x60482f1e",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e110000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e110000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x0",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "malloc",
+      "requested": 4200,
+      "pointer": "0x1e110000",
+      "caller_return": "0x1c800249",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e100000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    },
+    {
+      "operation": "free",
+      "pointer": "0x1e110000",
+      "caller_return": "0x1c80018b",
+      "modeled": true
+    }
+  ],
+  "native_instructions": 285753,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "automatic_recipe_selection": false,
+  "limits": [
+    "Only metadata allocation and full-release hooks are patched into original firmware. Recipe bind is called through an explicit native API at a controlled boundary.",
+    "The 480-byte registry and extension addresses are separately reserved host regions; physical placement, boot initialization and RAM availability remain unqualified.",
+    "Source payloads are host-authored v2 witnesses in a natively constructed/selected/published owner; no menu or permanent preset bank exists.",
+    "Source-owner and recipe malloc/free use exact bounded host heap models. Native metadata allocation remains original code with mapped backing.",
+    "Acquisition requires the caller to own the native image until the reader lease is obtained. Once acquired, the node remains alive across image release/reuse. Physical multicore concurrency and alternative capture paths are not qualified.",
+    "The raw-mode field is derived for the existing ordinary/grain witness paths but is not yet written to captured metadata or passed to the job.",
+    "No successful pixel pipeline, visual Fuji matching, update container or camera operation is established."
+  ],
+  "source_sha256": {
+    "e120_lab/capture_recipe.py": "2a51ff234a82a0ef0a3d7593a104dff59097d782d310efe60426df1baba4b6a8",
+    "e120_lab/asm/capture_recipe.s": "b844364051201601ada4abddba60a89702a01b96bdcdd341277c474dc4b0d08c",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/capture_handles.py": "65543d49e34a67af08e594e2156a5ad7766a870bdc5894b4b19d095bc833e154",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

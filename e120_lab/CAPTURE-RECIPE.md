@@ -1,7 +1,8 @@
 # Eigene Rezeptkopie am ursprünglichen Bildobjekt
 
 [Implementierung](capture_recipe.py), [Zusatzcode](asm/capture_recipe.s).
-[Nativer Prüfbericht](evidence/capture-recipe.json),
+[Aktueller Prüfbericht mit Leserreferenzen](evidence/capture-recipe-leases.json),
+[erster Prüfbericht ohne Leserreferenzen](evidence/capture-recipe.json),
 [177 Werkzeug-/Unit-Tests](evidence/checks-capture-recipe.json),
 [Assemblier-/Regressionsnachweis](evidence/capture-recipe-assembly.json).
 Dieser Prototyp setzt die Ergebnisse aus [CAPTURE-HANDLES](CAPTURE-HANDLES.md)
@@ -10,8 +11,10 @@ und endgültigen Freigeben der Metadaten automatisch verwaltet. Das Übernehmen
 des Rezepts ist zunächst eine ausdrückliche native API; Menüauswahl und
 automatischer Rezeptproducer sind damit noch nicht verbunden.
 
-Der gespeicherte erweiterte Lauf besteht mit 264.841 ausgeführten Instruktionen
-im Emulator. Der neue Zusatzcode umfasst 646 Bytes. Die gemeinsame vorhandene
+Der aktuelle Lauf mit Leserreferenzen besteht mit 285.753 ausgeführten
+Instruktionen im Emulator; der Zusatzcode umfasst jetzt 869 Bytes. Der erste
+Lauf ohne Leserreferenzen hatte 264.841 Instruktionen und 646 Bytes Zusatzcode.
+Die gemeinsame vorhandene
 Erweiterung mit 2100 Bytes und die bestehende Snapshot-Implementierung mit
 838 Bytes bleiben bytegenau unverändert; die Änderung dort exportiert nur den
 bereits vorhandenen Prüfeinstieg als Linkersymbol. Der Einbau des neuen
@@ -23,8 +26,10 @@ Die bisherige [Jobkopie](JOB-OWNED-PRESET.md) entsteht erst am Verarbeitungsjob.
 Der neue Bildspeicher hält die Auswahl bereits am vorher existierenden
 Bild-Handle. Das ist nötig, damit spätere globale Einstellungen und mehrere
 Verarbeitungen derselben Aufnahme nicht unbemerkt ein anderes Rezept liefern.
-Der neue Speicher ersetzt die Jobkopie nicht. Die Übergabe in den originalen
-SourceOwner beziehungsweise die Jobkopie bleibt als nächster Anschluss offen.
+Der neue Speicher ersetzt die Jobkopie nicht. Der
+[Anschluss am ursprünglichen Prepare-Aufruf](IMAGE-JOB-BRIDGE.md) übernimmt
+jetzt eine Leserreferenz und erzeugt daraus die unabhängige Jobkopie. Der
+geprüfte Jobpfad benötigt dabei keinen zusätzlichen SourceOwner.
 
 ## Ausdrücklich eigener Speicher
 
@@ -32,11 +37,17 @@ Ein separater 480-Byte-Bereich enthält einen 16-Byte-Header und 29 Zeilen zu
 16 Bytes. Zeile 0 bleibt reserviert; Zeilen 1..28 entsprechen den nativen
 Bild-Handles. Jede Zeile enthält Metadatenadresse, Rezeptzeiger, Generation
 und einen vorbereiteten Rohmoduswert. Die tatsächlichen Rezeptbytes liegen in
-einer eigenen Allokation von 4184 Bytes. Keine ursprüngliche Metadatenlücke,
+einer eigenen Allokation von 4200 Bytes: 16 Bytes Verwaltungsheader und
+4184 Bytes Rezept. Der Header enthält Signatur, Referenzzahl, Bildgeneration
+und Rezeptgröße. Die Verwaltungsbereich-Signatur ist dafür jetzt `E2CR`.
+Keine ursprüngliche Metadatenlücke,
 Tabellenreserve oder unqualifizierte Property wird dafür verwendet.
-Bei 28 gleichzeitig gebundenen Bildern wären das rechnerisch 117.632 Bytes
+Bei 28 gleichzeitig gebundenen Bildern wären das rechnerisch 118.080 Bytes
 für Verwaltung und Kopien, ohne Heap-Verwaltung und weitere Jobkopien. Die
 Verfügbarkeit dieses Speichers auf der Kamera ist noch nicht geprüft.
+Bereits aus der Bildzuordnung entfernte Kopien können bis zum Ende ihrer
+aktiven Leser zusätzlich weiterleben; ihre Anzahl ist nicht allein durch die
+28 aktuellen Bild-Handles begrenzt.
 
 Die Adressen `0x1c800000` für Code und `0x1c820000` für Verwaltung sind ausdrücklich
 getrennte Emulatorregionen. Sie sind **keine freigegebenen Kameraadressen**.
@@ -50,9 +61,10 @@ nach Initialisierung wird abgewiesen, damit keine aktiven Daten verschwinden.
 | Einstieg | Verhalten |
 | --- | --- |
 | `0x6022e17a` | Nach nativer Ressourcenvergabe: neue Metadatenadresse erfassen, Generation erhöhen, alte eigene Zuordnung beseitigen, ursprüngliche Initialisierung fortsetzen. |
-| `0x6022e754` | Vor dem ursprünglichen Metadatenabbau: eigene Zuordnung ungültig machen und eigene Rezeptallokation freigeben. |
+| `0x6022e754` | Vor dem ursprünglichen Metadatenabbau: Zuordnung entfernen und deren Besitzreferenz abgeben. Der letzte Nutzer gibt die Rezeptallokation frei. |
 | `image_recipe_bind` | Ein gültiges v2-Rezept aus einem nativen SourceOwner übernehmen; bereits gebundene Bilder behalten ihre Kopie. |
 | `image_recipe_get` | Kopie nur bei gültigem Bild und übereinstimmender Metadatenadresse zurückgeben. |
+| `image_recipe_acquire` / `image_recipe_release` | Vor dem Kopieren eine gezählte Leserreferenz erwerben und danach abgeben; eine bereits erworbene Referenz überlebt die Bildfreigabe. |
 
 Der alternative Originalweg `0x6022e23d` behält die Metadaten. Er durchläuft
 deshalb den vollständigen Rezeptabbau nicht. Die Allokations-/Freigabehaken
@@ -112,14 +124,21 @@ das ursprüngliche Tabellenfeld +18 behält das Initialisierungsmuster. Ein
 kompletter Aufnahmeauslöser oder ein aktiver Aufnahme-/Vorschauzyklus wird
 nicht ausgeführt.
 
-Ein zurückgegebener Rezeptzeiger ist geliehen: Der aufrufende Code muss das
-ursprüngliche Bild weiterhin besitzen. Freigabe während fremder Nutzung,
-physische Mehrkern-Nebenläufigkeit, wiederholte RAW-Entwicklung und alle anderen
-Aufnahmewege sind nicht qualifiziert. Die spätere Übergabe muss diese
-Besitzbedingung erfüllen.
+Der einfache Getter liefert weiterhin nur einen geliehenen Zeiger. Für den
+Verarbeitungsanschluss wird die neue Acquire/Release-API verwendet: Die
+Bildzuordnung hält eine Referenz, jeder aktive Leser eine weitere. Die
+Bildfreigabe entfernt sofort die Zuordnung, lässt eine noch gelesene Kopie aber
+am Leben. Ein neues Bild am selben Handle erhält eine getrennte Allokation.
+Erst der letzte Leser gibt die alte Allokation frei. Falsche Metadaten und ein
+voller Leserzähler werden ohne Zähleränderung abgewiesen.
 
-Offen bleiben die automatische Rezeptwahl am Capture-Producer, die Übergabe
-in den originalen Verarbeitungsjob, zusätzliche Menüeinträge, permanente
+Der Aufrufer muss das ursprüngliche Bild **bis zum Erwerb** der Leserreferenz
+besitzen. Wiederverwendete nackte Handles sind keine dauerhaften Bildidentitäten.
+Die geprüften Zwischenabläufe ersetzen keinen physischen Mehrkern-/RTOS-Test;
+wiederholte RAW-Entwicklung und weitere Aufnahmewege bleiben offen.
+
+Offen bleiben die automatische Rezeptwahl am Capture-Producer, weitere
+Capture-/Verarbeitungswege, zusätzliche Menüeinträge, permanente
 Profilspeicher, physischer Speicher-/Bootnachweis und erfolgreiche vollständige
 Pixelverarbeitung. Der Prototyp ist kein installierbares Kamerapreset und keine
 visuell abgestimmte Fuji-Simulation.

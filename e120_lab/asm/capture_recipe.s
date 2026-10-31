@@ -6,6 +6,7 @@
 .text
 .globl image_recipe_init, image_recipe_new, image_recipe_drop
 .globl image_recipe_bind, image_recipe_get, image_recipe_copy_loop
+.globl image_recipe_acquire, image_recipe_release, image_recipe_free_return
 .globl image_recipe_malloc_return, image_recipe_drop_free_return
 .globl image_recipe_discard_return, image_metadata_new_hook, image_metadata_free_hook
 .globl image_recipe_end
@@ -25,7 +26,7 @@ init_loop:
     cmp 0,d1
     bne init_loop
     mov capture_registry,a0
-    mov 0x52433145,d0
+    mov 0x52433245,d0
     mov d0,(a0)
     mov 0,d0
     ret [],4
@@ -38,7 +39,7 @@ invalid_short:
 registry_entry:
     mov capture_registry,a0
     mov (a0),d1
-    cmp 0x52433145,d1
+    cmp 0x52433245,d1
     bne invalid_short
     cmp 1,d0
     bcs invalid_short
@@ -75,9 +76,8 @@ image_recipe_drop:
     cmp 0,a3
     beq drop_done
     mov a3,a0
-    call native_free,[],4
+    call image_recipe_release,[d2,d3,a2,a3],32
 image_recipe_drop_free_return:
-    mov 0,d0
 drop_done:
     ret [d2,d3,a2,a3],32
 
@@ -124,6 +124,104 @@ no_copy:
     mov 0,a0
     mov 0,d0
     ret [],4
+
+/* Acquire: d0 handle, a1 expected metadata. Returns a0 leased body, d1 raw mode.
+ * Registry owns one reference. A leased body can outlive image/handle reuse.
+ */
+image_recipe_acquire:
+    mov a1,a3
+    mov psw,d1
+    mov d1,(4,sp)
+    and 0xf7ff,psw
+    call registry_entry,[],4
+    cmp 0,d0
+    bne acquire_restore
+    mov a0,a2
+    mov (4,a2),a0
+    cmp 0,a0
+    beq acquire_none
+    movhu (a1),d0
+    btst 4,d0
+    beq acquire_bad
+    mov (12,a1),d0
+    mov (a2),d1
+    cmp d0,d1
+    bne acquire_bad
+    mov a3,d0
+    cmp d0,d1
+    bne acquire_bad
+    mov a0,a1
+    add -16,a1
+    mov (a1),d0
+    cmp 0x43493145,d0
+    bne acquire_bad
+    mov (12,a1),d0
+    cmp 4184,d0
+    bne acquire_bad
+    mov (8,a1),d0
+    mov (8,a2),d1
+    cmp d0,d1
+    bne acquire_bad
+    mov (4,a1),d0
+    cmp 0,d0
+    beq acquire_bad
+    cmp -1,d0
+    beq acquire_bad
+    add 1,d0
+    mov d0,(4,a1)
+    mov (12,a2),d1
+    mov 0,d0
+    bra acquire_restore
+acquire_none:
+    mov 0,d0
+    mov 0,d1
+    bra acquire_restore
+acquire_bad:
+    mov 0,a0
+    mov 0x9ec2,d0
+acquire_restore:
+    mov (4,sp),d2
+    mov d2,psw
+    ret [d2,d3,a2,a3],32
+
+/* a0 leased body. Only the last reference frees its 16-byte-header allocation. */
+image_recipe_release:
+    mov a0,a3
+    add -16,a3
+    mov psw,d0
+    mov d0,(4,sp)
+    and 0xf7ff,psw
+    mov (a3),d0
+    cmp 0x43493145,d0
+    bne release_bad
+    mov (12,a3),d0
+    cmp 4184,d0
+    bne release_bad
+    mov (4,a3),d0
+    cmp 0,d0
+    beq release_bad
+    add -1,d0
+    mov d0,(4,a3)
+    cmp 0,d0
+    bne release_retained
+    mov d0,(a3)
+    mov (4,sp),d1
+    mov d1,psw
+    mov a3,a0
+    call native_free,[],4
+image_recipe_free_return:
+    mov 0,d0
+    ret [d2,d3,a2,a3],32
+release_retained:
+    mov (4,sp),d1
+    mov d1,psw
+    mov 0,d0
+    ret [d2,d3,a2,a3],32
+release_bad:
+    mov (4,sp),d1
+    mov d1,psw
+    mov 0x9ec2,d0
+    ret [d2,d3,a2,a3],32
 
 /* d0 image handle, a1 source owner. First bind wins until actual image release.
  * Full v2 validation is shared with the previously qualified job snapshot.
@@ -176,12 +274,21 @@ image_recipe_bind:
     call validate_source,[d2,d3,a2,a3],20
     cmp 1,d0
     bne bind_release_bad
-    mov 4184,d0
+    mov 4200,d0
     call native_malloc,[],4
 image_recipe_malloc_return:
-    mov a0,(16,sp)
     cmp 0,a0
     beq bind_allocation_failed
+    mov 0x43493145,d0
+    mov d0,(a0)
+    mov 1,d0
+    mov d0,(4,a0)
+    mov (12,sp),d0
+    mov d0,(8,a0)
+    mov 4184,d0
+    mov d0,(12,a0)
+    add 16,a0
+    mov a0,(16,sp)
     mov a0,a2
     mov (20,sp),a1
     mov 1046,d2
@@ -250,7 +357,7 @@ bind_stale:
     mov (40,sp),d1
     mov d1,psw
     mov (16,sp),a0
-    call native_free,[],4
+    call image_recipe_release,[d2,d3,a2,a3],32
 image_recipe_discard_return:
     bra bind_bad
 bind_release_bad:

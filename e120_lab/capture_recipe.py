@@ -20,8 +20,9 @@ from e120_lab.rec_mem_lock import ENTER, LEAVE
 
 CODE, REGISTRY, REGISTRY_BYTES = 0x1C800000, 0x1C820000, 480
 PAYLOADS = (0x1E100000, 0x1E110000, 0x1E120000)
+NODE_HEADER, NODE_BYTES = 16, 4200
 ASM = ROOT/'e120_lab/asm/capture_recipe.s'
-CODE_SHA = '817061a731ea68b135467aac224a8eb8046e2a06f8d9c2d25ad4629539f2eac5'
+CODE_SHA = '2d4a2624549058e97e7f91f753765847b83491745c66752c030672b64f68c6cb'
 SITES = ((0x6022E17A, 'image_metadata_new_hook', bytes.fromhex('f1e004fa74344d')),
          (0x6022E754, 'image_metadata_free_hook', bytes.fromhex('f91414f1e2')))
 
@@ -81,7 +82,7 @@ class Harness(handles.Harness):
         # must clear all remaining poison itself; no original RAM is borrowed.
         self.state.ram('owned_capture_registry', REGISTRY, bytes(4)+b'\xa5'*(REGISTRY_BYTES-4), aliases=False)
         self.invoke('image_recipe_init', 0, 4)
-        require(self.state.read(REGISTRY, REGISTRY_BYTES) == b'E1CR'+bytes(REGISTRY_BYTES-4),
+        require(self.state.read(REGISTRY, REGISTRY_BYTES) == b'E2CR'+bytes(REGISTRY_BYTES-4),
                 'Owned registry initialization differs')
         self.state.ram('source_owner_input', pub.INPUT, struct.pack('<3I',0,0,0x100), aliases=False)
         self.call(pub.CREATE, 0xB0, 16, {'a0': pub.INPUT})
@@ -97,7 +98,7 @@ class Harness(handles.Harness):
                 require(size == pub.OWNER_SIZE and pub.OWNER not in self.live, 'Unexpected source owner allocation')
                 pointer, failed = pub.OWNER, False
             else:
-                require(ret == self.symbols['image_recipe_malloc_return'] and size == layout.SIZE,
+                require(ret == self.symbols['image_recipe_malloc_return'] and size == NODE_BYTES,
                         'Unreviewed capture recipe allocation')
                 require(s.regs['psw'] & 0x800, 'Allocation attempted with interrupts disabled')
                 pointer = next((p for p in PAYLOADS if p not in self.live), None)
@@ -111,10 +112,11 @@ class Harness(handles.Harness):
             s.skip_service('Bounded image-recipe/source-owner heap allocation', 0)
             s.regs['a0'] = 0 if failed else pointer
         else:
-            require(pc == life.FREE and ret in (self.symbols['image_recipe_drop_free_return'],
-                    self.symbols['image_recipe_discard_return']), 'Unreviewed capture recipe free')
+            require(pc == life.FREE and ret == self.symbols['image_recipe_free_return'],
+                    'Unreviewed capture recipe free')
             pointer = s.regs['a0']
-            require(pointer in PAYLOADS and self.live.get(pointer) == layout.SIZE, 'Unmatched capture recipe free')
+            require(pointer in PAYLOADS and self.live.get(pointer) == NODE_BYTES, 'Unmatched capture recipe free')
+            require(s.read(pointer,8) == bytes(8), 'Freeing an active capture recipe node')
             self.live.pop(pointer)
             s.skip_service('Bounded image-recipe free with immediate unmap', 0)
             s.regions = [r for r in s.regions if r.address != pointer]
@@ -183,6 +185,16 @@ class Harness(handles.Harness):
     def bind(self, handle, owner=pub.OWNER):
         return self.invoke('image_recipe_bind', 0xF0, 64, {'d0': handle, 'a1': owner})
 
+    def references(self, body):
+        return pub.word(self.state,body-NODE_HEADER+4)
+
+    def acquire(self, row):
+        return self.invoke('image_recipe_acquire',0xF0,32,
+                           {'d0':row['handle'],'a1':row['pointer']})
+
+    def release_reader(self, body):
+        return self.invoke('image_recipe_release',0xF0,32,{'a0':body})[0]
+
     def copy_across_reuse(self):
         """Adversarial same-core interleave, not a claim of a real RTOS race."""
         original = self.allocate()
@@ -238,7 +250,7 @@ def run(stock, directory):
     slot_a, source_a = h.stage(bindings[0],presets[0],256)
     first = h.allocate()
     status, a = h.bind(first['handle'])
-    require(status == 0 and a in PAYLOADS and s.read(a,layout.SIZE) == relocated(source_a,a),
+    require(status == 0 and a-NODE_HEADER in PAYLOADS and s.read(a,layout.SIZE) == relocated(source_a,a),
             'First capture did not own the complete recipe')
     require(h.association(first['handle'])[3] == 104, 'Nonzero grain did not record the prepared ART mode')
     require(pub.users(s) == 0, 'First capture leaked source lease')
@@ -256,7 +268,7 @@ def run(stock, directory):
             'Partial picture cleanup destroyed captured recipe')
     generation = h.association(first['handle'])[2]
     h.release(first)
-    require(a not in h.live and h.association(first['handle']) == (0,0,generation,0),
+    require(a-NODE_HEADER not in h.live and h.association(first['handle']) == (0,0,generation,0),
             'Final image release retained owned recipe')
     require(h.invoke('image_recipe_get',0,4,{'d0':first['handle']}) == (0,0), 'Released image getter retained copy')
     reused = h.allocate()
@@ -298,6 +310,38 @@ def run(stock, directory):
     h.release(plain)
     interleave = h.copy_across_reuse()
     print('Stale copy after native image release/reuse was discarded without a leak.',flush=True)
+    # Retain a real reader across full native image release and handle reuse.
+    old = h.allocate()
+    status, old_body = h.bind(old['handle'])
+    require(status == 0 and h.references(old_body) == 1, 'New registry ownership is not one reference')
+    old_bytes = s.read(old_body,layout.SIZE)
+    require(h.acquire(old) == (0,old_body) and h.references(old_body) == 2,
+            'Native recipe acquisition did not add a reader reference')
+    # Wrong metadata and saturated readers must not change live ownership.
+    bad_row = dict(old,pointer=old['pointer']+4)
+    require(h.acquire(bad_row) == (0x9EC2,0) and h.references(old_body) == 2,
+            'Foreign metadata acquired a recipe')
+    s.write(old_body-NODE_HEADER+4,b'\xff'*4)
+    require(h.acquire(old) == (0x9EC2,0) and h.references(old_body) == 0xFFFFFFFF and s.regs['psw'] & 0x800,
+            'Reader reference overflowed or IRQ state was lost')
+    s.write(old_body-NODE_HEADER+4,struct.pack('<I',2))
+    h.release(old)
+    require(old_body-NODE_HEADER in h.live and h.references(old_body) == 1 and
+            s.read(old_body,layout.SIZE) == old_bytes and h.association(old['handle'])[0:2] == (0,0),
+            'Final image release invalidated a leased recipe')
+    _, fresh_source = h.stage(bindings[1],presets[1],768)
+    fresh = h.allocate()
+    status, fresh_body = h.bind(fresh['handle'])
+    require(status == 0 and fresh['handle'] == old['handle'] and fresh['pointer'] == old['pointer'] and
+            fresh_body != old_body and s.read(fresh_body,layout.SIZE) == relocated(fresh_source,fresh_body) and
+            s.read(old_body,layout.SIZE) == old_bytes, 'Reused image overwrote the old reader lease')
+    require(h.release_reader(old_body) == 0 and old_body-NODE_HEADER not in h.live and
+            h.references(fresh_body) == 1, 'Last old reader did not free only the old recipe')
+    h.release(fresh)
+    deferred = dict(native_image_released_while_reader_alive=True,same_handle_and_metadata_reused=True,
+        old_recipe_survived_reuse=True,new_recipe_has_distinct_allocation=True,
+        last_reader_freed_old_recipe=True,foreign_metadata_and_reader_overflow_refused=True)
+    print('Reader lease retained old recipe across native image release and reuse.',flush=True)
     before = s.read(REGISTRY,REGISTRY_BYTES)
     require(h.invoke('image_recipe_init',0,4)[0] == 0x9EC2 and s.read(REGISTRY,REGISTRY_BYTES) == before,
             'Repeated startup erased live registry generations')
@@ -310,6 +354,7 @@ def run(stock, directory):
     require(all(h.association(i)[0:2] == (0,0) for i in range(1,29)), 'Association leak')
     return dict(passed=True, main_sha256=sha(image), stock_sha256=sha(stock),
         code_bytes=len(built[1]), code_sha256=sha(built[1]), registry_reserved_bytes=REGISTRY_BYTES,
+        recipe_allocation_bytes=NODE_BYTES,recipe_payload_bytes=layout.SIZE,reader_lease=deferred,
         complete_recipes_copied=True, source_lease_released_after_copy=True,
         later_source_change_preserves_first_image=True, first_bind_is_idempotent=True,
         partial_cleanup=retained, final_release_frees_copy=True,
@@ -325,7 +370,7 @@ def run(stock, directory):
             'The 480-byte registry and extension addresses are separately reserved host regions; physical placement, boot initialization and RAM availability remain unqualified.',
             'Source payloads are host-authored v2 witnesses in a natively constructed/selected/published owner; no menu or permanent preset bank exists.',
             'Source-owner and recipe malloc/free use exact bounded host heap models. Native metadata allocation remains original code with mapped backing.',
-            'Borrowed recipe lookup requires the caller to retain native image ownership. Physical concurrency, alternate capture routes and repeated RAW editing are not qualified.',
+            'Acquisition requires the caller to own the native image until the reader lease is obtained. Once acquired, the node remains alive across image release/reuse. Physical multicore concurrency and alternative capture paths are not qualified.',
             'The raw-mode field is derived for the existing ordinary/grain witness paths but is not yet written to captured metadata or passed to the job.',
             'No successful pixel pipeline, visual Fuji matching, update container or camera operation is established.'],
         source_sha256={str(path.relative_to(ROOT)):sha(path.read_bytes()) for path in (
