@@ -21,7 +21,7 @@ FIFO_STORES = (0x600278D1,0x600278D4,0x600278D7,0x600278DA,0x600278DD,0x600278E0
 
 
 def prove(image, clock_initial=0):
-    request=execute([Region('main',BASE,image,'rx'),
+    request=execute([Region('native_clear_callsite',0x60027086,image[0x60027086-BASE:0x60027097-BASE],'rx'),
                      Region('stack',STACK,bytes(65536),'rw')],
                     {'pc':0x60027086,'sp':SP},CLEAR,limit=30)
     require(request['status']=='returned','Startup did not request the reviewed clear')

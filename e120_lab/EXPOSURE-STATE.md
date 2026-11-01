@@ -47,6 +47,29 @@ und `0x5a`, vergleicht alle erhaltenen Daten und prüft, dass drei exemplarische
 Lücken tatsächlich nicht lesbar sind. Das ist eine Prüfung dieses begrenzten
 Aufbaus, kein Beweis aller Kamera-Startzustände.
 
+### Zusätzliches Szenario: angeforderter Speicherstart
+
+Der Originalaufruf bei `0x60027086..0x60027092` fordert über `0x60027851` das
+Löschen von `0x61829000..0x61b83a40` an. Die bereits vorhandene Probe
+[`pool_startup.prove`](pool_startup.py) führt sowohl die Argumentbildung als
+auch die sechs DMA-Kommandowörter aus und stoppt vor dem ersten unbekannten
+Hardwarestatus. Der gesamte Bereich der Belichtungsverwaltung einschließlich
+`0x618aa1a4` liegt innerhalb des angeforderten Bulk-Löschbereichs.
+
+Das neue, **optionale** Szenario `--exposure-startup-clear` nimmt für genau
+die Belichtungsglobals `0x618aa090..0x618aa5c4` an, dass dieser Löschauftrag
+erfolgreich abgeschlossen wurde. Es setzt den Bereich **vor** dem originalen
+Modulinitialisierer auf null. Dessen spätere native Writes werden unverändert
+ausgeführt; bestehende Settings-Datensätze werden nicht nachträglich gelöscht.
+Die 320 Lücken dieses Bereichs dürfen in diesem Szenario lesbar bleiben.
+Das getrennte kleine Feld außerhalb des nachgewiesenen Clear-Bereichs behält
+seine bisherige Behandlung; dessen uninitialisiertes Byte bleibt unzugänglich.
+
+Das ist ein begründetes Startmodell, keine tatsächlich ausgeführte DMA oder
+Bestätigung des heutigen Kamerazustands. Die Variante ohne das Flag bleibt
+als strengere Gegenprobe bestehen. Ein Wert aus einer späteren Aufnahmenachricht
+darf nicht durch dieses Startmodell überschrieben werden.
+
 ## Sperre und tatsächlicher Funktionsaufruf
 
 Die originale Belichtungsfunktion nimmt Semaphore 26. Das explizite,
@@ -69,7 +92,8 @@ ordnet Nachricht `0x400` dem Zweig `0x605ae1fb` und damit dem Handler
 vorherige Ereignisfolge dürfen nicht aus dem Speicherfüllwert oder einem
 gewünschten Testergebnis abgeleitet werden. Eine mögliche allgemeine RAM-
 Initialisierung während des Boots ist damit ebenfalls nicht ausgeschlossen;
-sie ist für dieses Feld bislang nicht nachgewiesen.
+der zugehörige Löschauftrag ist inzwischen wie oben beschrieben nachgewiesen,
+seine Hardwareausführung und die spätere Ereignisfolge bleiben offen.
 
 Der neue verbundene Lauf führt **11.353.371 Originalinstruktionen** aus und
 stoppt bei `0x605b49af` am Lesen genau dieses Bytes. Die Bankkopien Save 0,
@@ -109,6 +133,15 @@ PYTHONPATH=. python3 -m e120_lab.exposure_state \
 PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/new-myset-exposure.json
+
+PYTHONPATH=. python3 -m e120_lab.exposure_state --startup-clear \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-exposure-startup-clear.json
+
+PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
+  --exposure-startup-clear \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-myset-exposure-startup-clear.json
 ```
 
 Keine Kamera-, Medien- oder Firmware-Update-Zugriffe.

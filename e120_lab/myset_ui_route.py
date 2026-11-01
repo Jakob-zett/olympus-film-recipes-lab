@@ -215,18 +215,19 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
     require(core_key in (53,54,55,56),'Pre-stage requires a reviewed Myset core key')
+    require(not exposure_startup_clear or continue_exposure,'Startup clear requires exposure continuation')
     _,blocks=select_e120(stock);image=blocks[0].payload
     s,records,lock,initialization=setup(image)
     initialization['take_reset']=attach_reset_flags(s,image)
     initialization['pending_masks']=initialize_pending_masks(s,image)
     if continue_exposure:
         from e120_lab.exposure_state import initialize,ExposureLock
-        initialization['exposure']=initialize(s,image)
+        initialization['exposure']=initialize(s,image,startup_clear=exposure_startup_clear)
         require(lock.held is None,'Cannot replace a held rec-mem model')
         lock=ExposureLock()
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
@@ -240,6 +241,7 @@ def prestage(stock,core_key=53,continue_exposure=False):
         result=lock.run_until(s,hooks,limit=min(1000000,32000000-(s.steps-start)))
         if result['status']=='instruction_limit':
             checkpoints.append(dict(instructions=s.steps-start,pc=hex(s.regs['pc'])))
+            print(json.dumps(dict(prestage_instructions=s.steps-start,pc=hex(s.regs['pc']))),flush=True)
             continue
         if result['status']!='breakpoint':break
         pc=s.regs['pc']
@@ -294,6 +296,7 @@ def prestage(stock,core_key=53,continue_exposure=False):
         return_bank_changed=final_saved[:2056*4]!=saved[:2056*4],
         exposure_boundary_reached=reached_exposure,
         exposure_entries=exposure_entries,exposure_continued=continue_exposure,
+        exposure_startup_clear_modeled=exposure_startup_clear,
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
         exposure_semaphore_held=getattr(lock,'exposure_held',None),
         boundary_registers={k:hex(s.regs[k]) for k in ('pc','sp','d0','d1','a0','a1','mdr')},
@@ -306,7 +309,9 @@ def prestage(stock,core_key=53,continue_exposure=False):
                 'No UI command delivery, complete mode change or private recipe activation is asserted.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),ROOT/'e120_lab/myset_recall.py',ROOT/'e120_lab/settings_native_layout.py',
-             ROOT/'e120_lab/take_state.py',ENGINE,*([ROOT/'e120_lab/exposure_state.py'] if continue_exposure else []))})
+             ROOT/'e120_lab/take_state.py',ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',
+             ENGINE,*([ROOT/'e120_lab/exposure_state.py'] if continue_exposure else []),
+             *([ROOT/'e120_lab/pool_startup.py'] if exposure_startup_clear else []))})
 
 
 def run(stock):
@@ -337,9 +342,11 @@ def main():
     parser.add_argument('--prestage',action='store_true',help='Trace the actual camera-set core with original pending-mask initialization')
     parser.add_argument('--core-key',type=int,choices=(53,54,55,56),default=53)
     parser.add_argument('--continue-exposure',action='store_true',help='Execute original exposure callback with its native initializer and declared semaphore model')
+    parser.add_argument('--exposure-startup-clear',action='store_true',help='Explicitly model the startup DMA clear for exposure globals before native initialization')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
     require(not args.continue_exposure or args.prestage,'--continue-exposure requires --prestage')
-    result=prestage(args.stock.read_bytes(),args.core_key,args.continue_exposure) if args.prestage else run(args.stock.read_bytes())
+    require(not args.exposure_startup_clear or args.continue_exposure,'Startup clear requires --continue-exposure')
+    result=prestage(args.stock.read_bytes(),args.core_key,args.continue_exposure,args.exposure_startup_clear) if args.prestage else run(args.stock.read_bytes())
     args.out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('passed','probe_completed','stop_pc','full_prestage_returned') if k in result}))
 

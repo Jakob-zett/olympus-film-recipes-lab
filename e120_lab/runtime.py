@@ -16,6 +16,10 @@ class E120State(BootState):
         self.regs = dict(SAVED, pc=CALLER, sp=SP, psw=0)
         self.regs.update(registers or {})
         self.events, self.steps, self.cpu = [], 0, 0
+        # Native instruction limits still bound every run. Allow slow hosts to
+        # exchange the large state payload without treating wall time as a
+        # firmware failure. Other BootState users retain their 120 s default.
+        self.execution_timeout = 600
 
     def skip_service(self, name, result=0):
         self.events.append({"kind": "model", "name": name, "entry": hex(self.regs["pc"]), "result": result})

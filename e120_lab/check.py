@@ -28,6 +28,7 @@ def main():
     commands[1].insert(-1, "e120_lab.test_bank_import")
     commands[1].insert(-1, "e120_lab.test_complete_bundle")
     commands[1].insert(-1, "e120_lab.test_exposure_state")
+    commands[1].insert(-1, "e120_lab.test_runtime_timeout")
     runs = []
     for command in commands:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
@@ -37,6 +38,7 @@ def main():
                      "test_counts": counts, "output": output})
         print(f"{'PASS' if result.returncode == 0 else 'FAIL'}: {' '.join(command[1:])}")
     paths = [ROOT / "tools/oly_container.py", ROOT / "tools/run_checks.py",
+             ROOT / "tools/penf_boot_emulator.py", ROOT / "tools/penf_emulator.py",
              ROOT / "provenance/firmware-inventory.json", ROOT / "provenance/historical-patches.json",
              ROOT / "provenance/disassembly-windows.json", ROOT / "patches/hsl/pen-f/patch.json",
              ROOT / "docs/color/pen-f/HSL_TABLES.md", ROOT / "tools/penf_emulator.py",

@@ -39,7 +39,7 @@ def attach_recording_reset(state,image):
                 scope='Only reset stores; not an observed live recording state or full subsystem startup.')
 
 
-def retain_initialized(state,image,fill):
+def retain_initialized(state,image,fill,startup_clear=False):
     """Unmap holes that the original initializer never writes.
 
     The 170 fixed absolute stores were also checked in the disassembly. The
@@ -67,8 +67,14 @@ def retain_initialized(state,image,fill):
             if base<=address<base+size:
                 require(address+count<=base+size,'Initializer footprint escaped arena')
                 mask[address-base:address-base+count]=b'\x01'*count
-        require(all(known or value==fill for known,value in zip(mask,payload)),
+        initial=0 if startup_clear and base==GLOBALS else fill
+        require(all(known or value==initial for known,value in zip(mask,payload)),
                 'Native initializer wrote outside its reviewed footprint')
+        native_bytes=sum(mask)
+        if startup_clear and base==GLOBALS:
+            # This arena was explicitly initialized by the declared DMA-clear
+            # effect before executing the module initializer, never afterward.
+            mask[:]=b'\x01'*size
         state.regions=[r for r in state.regions if r.name!=name and r.alias_of!=name]
         ranges=[];start=0
         while start<size:
@@ -77,15 +83,28 @@ def retain_initialized(state,image,fill):
             while end<size and mask[end]:end+=1
             state.ram(f'{name}_initialized_{start:x}',base+start,payload[start:end])
             ranges.append([hex(base+start),end-start]);start=end
-        summaries.append(dict(arena=name,initialized_bytes=sum(mask),unmapped_bytes=size-sum(mask),
+        summaries.append(dict(arena=name,native_module_written_bytes=native_bytes,
+                              startup_clear_supplied=bool(startup_clear and base==GLOBALS),
+                              initialized_bytes=sum(mask),unmapped_bytes=size-sum(mask),
                               retained_ranges=ranges))
     return summaries
 
 
-def initialize(state,image,fill=0xA5):
+def initialize(state,image,fill=0xA5,startup_clear=False):
     require(struct.unpack_from('<H',image,0x60040D78-BASE)[0]==26,
             'Exposure semaphore identity differs')
-    state.ram('exposure_initializer_globals',GLOBALS,bytes([fill])*(GLOBAL_END-GLOBALS))
+    clear_model=None
+    if startup_clear:
+        from e120_lab.pool_startup import prove
+        proof=prove(image)
+        start=int(proof['requested_start'],16)
+        require(start<=GLOBALS<GLOBAL_END<=start+proof['bulk_bytes'],
+                'Exposure globals are outside the verified bulk-clear request')
+        clear_model=dict(original_command_proof=proof,
+                         modeled_effect=[hex(GLOBALS),hex(GLOBAL_END)],
+                         hardware_completion_executed=False,
+                         scope='Declared successful startup DMA-clear effect for this arena only, before its native initializer; subsequent events remain unmodeled.')
+    state.ram('exposure_initializer_globals',GLOBALS,bytes([0 if startup_clear else fill])*(GLOBAL_END-GLOBALS))
     state.ram('exposure_initializer_small_fields',0xA1C48FC8,bytes([fill])*6)
     _,steps=invoke(state,INITIALIZER,0x80,8)
     require(state.read(0x618AA14C,4)==bytes(4),'Original exposure trace reset differs')
@@ -123,12 +142,13 @@ def initialize(state,image,fill=0xA5):
     require(result['status']=='breakpoint' and state.regs['pc']==0x605AE105 and
             pointer==state.regs['sp']+20 and TASK_STACK<=pointer<TASK_SP and
             state.read(pointer,5)==bytes(5),'Original exposure task prefix differs')
-    footprint=retain_initialized(state,image,fill)
+    footprint=retain_initialized(state,image,fill,startup_clear)
     task_steps=state.steps-start
     recording=attach_recording_reset(state,image)
     return dict(initializer=hex(INITIALIZER),initializer_instructions=steps,fill=fill,
                 native_record_bindings=bindings,trace_word=0,
                 initialized_footprint=footprint,
+                startup_clear_model=clear_model,
                 task_prefix=['0x605ae0db','0x605ae105'],task_context=hex(pointer),
                 task_prefix_instructions=task_steps,declared_recording_reset=recording,
                 scope='Original initializer and task prologue only; no scheduling, queue message, live metering or device calibration.')
@@ -162,38 +182,47 @@ class ExposureLock(RecMemLock):
         state.skip_service('Explicit uncontended exposure semaphore-26 model',0)
 
 
-def qualify(stock):
+def qualify(stock,startup_clear=False):
     from e120_lab.myset_recall import setup
     _,blocks=select_e120(stock);image=blocks[0].payload
     state,_,_,_=setup(image)
     baseline=list(state.regions);cases=[];reference=None
     for fill in (0xA5,0x5A):
         state.regions=list(baseline)
-        proof=initialize(state,image,fill)
+        proof=initialize(state,image,fill,startup_clear)
         ranges=[item for arena in proof['initialized_footprint'] for item in arena['retained_ranges']]
         actual=[(address,state.read(int(address,16),size)) for address,size in ranges]
         if reference is None:reference=actual
         else:require(actual==reference,'Initialized exposure fields depend on initial padding')
-        for address in (0x618AA1A4,0x618AA1C6,0xA1C48FCB):
+        absent=(0xA1C48FCB,) if startup_clear else (0x618AA1A4,0x618AA1C6,0xA1C48FCB)
+        for address in absent:
             try:state.read(address,1)
             except ValueError:pass
             else:raise ValueError(f'Uninitialized exposure field still readable: {address:#x}')
+        if startup_clear:
+            for address in (0x618AA1A4,0x618AA1C6):
+                require(state.read(address,1)==b'\0','Startup-clear byte was changed by module initialization')
         cases.append(proof)
     return dict(passed=True,stock_sha256=sha(stock),main_sha256=sha(image),cases=cases,
-        retained_state_independent_of_fill=True,uninitialized_read_controls=3,
+        retained_state_independent_of_fill=True,uninitialized_read_controls=len(absent),
+        startup_clear_modeled=startup_clear,modeled_clear_zero_controls=2 if startup_clear else 0,
         camera_accessed=False,full_exposure_startup=False,
         limits=['127 original record bindings and the listed reset/prologue stores execute natively.',
-                'Initial RAM holes are removed; task scheduling, incoming events, lens and sensor state remain unknown.',
+                'RAM holes are removed unless covered by the explicitly requested startup-clear model; its DMA completion is not executed.',
+                'Task scheduling, incoming events, lens and sensor state remain unknown.',
                 'The recording flag is an explicit reset scenario and is not evidence of a live idle camera.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
-                      (Path(__file__),ROOT/'e120_lab/myset_recall.py',ROOT/'e120_lab/settings_native_layout.py',ENGINE)})
+                      (Path(__file__),ROOT/'e120_lab/myset_recall.py',ROOT/'e120_lab/settings_native_layout.py',
+                       ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',ENGINE,
+                       *([ROOT/'e120_lab/pool_startup.py'] if startup_clear else []))})
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stock',type=Path,required=True);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--startup-clear',action='store_true',help='Declare the verified startup DMA-clear request successful for exposure globals before native initialization')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
-    report=qualify(args.stock.read_bytes())
+    report=qualify(args.stock.read_bytes(),args.startup_clear)
     args.out.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(dict(passed=True,fills=len(report['cases']),bindings=127,
                           uninitialized_read_controls=report['uninitialized_read_controls'])))

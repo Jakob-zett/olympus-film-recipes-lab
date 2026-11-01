@@ -231,7 +231,8 @@ class BootState:
 
     def run(self, hooks, limit=200000):
         result = execute(self.regions, self.regs, 0xffffffff, breakpoints=hooks,
-                         limit=limit, trace_limit=40, trace_tail=True, timeout=120, changed_captures=True)
+                         limit=limit, trace_limit=40, trace_tail=True,
+                         timeout=getattr(self, 'execution_timeout', 120), changed_captures=True)
         memory = []
         for item in result['memory']:
             region = self.regions[item['index']]
