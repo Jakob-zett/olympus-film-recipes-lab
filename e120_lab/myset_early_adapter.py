@@ -24,7 +24,8 @@ ASM=ROOT/'e120_lab/asm/myset_early_adapter.s'
 def build(directory,symbols):
     directory.mkdir(parents=True)
     definitions={name:symbols[name] for name in ('preset_runtime_prepare_owned','preset_runtime_finish','preset_embedded_start')}
-    definitions.update(adapter_busy=BUSY,runtime_storage=expanded.RUNTIME,original_early_core=ORIGINAL)
+    definitions.update(adapter_busy=BUSY,runtime_storage=expanded.RUNTIME,capture_registry=expanded.REGISTRY,
+                       original_early_core=ORIGINAL)
     subprocess.run([str(bundle.build_tools.AS),'-o','adapter.o',str(ASM)],cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.LD),f'-Ttext={ENTRY:#x}','--entry=myset_early_adapter',
         *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','adapter.elf','adapter.o'],
@@ -50,7 +51,7 @@ def probe(stock,directory):
     selected=h.selection();initial_live=dict(h.live)
     protected={k:s.read(h.records[k][0],h.records[k][1]) for k in (0x9481,0x44C1)}
     cases=[]
-    for key,identifier in ((53,1),(54,2),(55,3)):
+    for key,identifier in ((53,1),(54,2),(55,3),(56,0)):
         s.write(INHIBIT,b'\x01')
         call(key,stops={ORIGINAL})
         require(s.regs['pc']==ORIGINAL and s.regs['d0']==key and s.regs['a0']==OBJECT and
@@ -85,7 +86,7 @@ def probe(stock,directory):
             original_status=1,native_cancel=True,prior_selection_preserved=True))
     s.write(INHIBIT,b'\0')
     rejected=[]
-    for key in (56,52,0,0xFFFFFFFF):
+    for key in (57,52,0,0xFFFFFFFF):
         before=h.root();events=len(h.heap_events)
         require(call(key)==0x9EC2 and h.root()==before and h.selection()==selected and
                 len(h.heap_events)==events and s.read(BUSY,4)==bytes(4), 'Unsupported key changed runtime')
@@ -100,6 +101,11 @@ def probe(stock,directory):
                            'Adapter cancelled another pending transaction')
     require(h.runtime('finish',{'d0':0})==0 and h.runtime('stop')==0 and not h.live,
             'Explicit runtime cleanup failed')
+    # Fourth Myset remains stock when no private runtime/binding exists. Even
+    # its actual inhibited call must not allocate/start our private subsystem.
+    s.write(INHIBIT,b'\x01');events=len(h.heap_events)
+    require(call(56)==1 and h.root()==(0,)*8 and not h.live and len(h.heap_events)==events and
+            s.read(BUSY,12)==bytes(12),'Idle fourth Myset acquired private runtime state')
     # Start-on-demand from state0 uses the actual embedded startup function.
     s.write(INHIBIT,b'\x01');require(call(53)==1 and h.root()[0]==2 and h.root()[3]!=0 and
         h.selection()==(0,0,0),'Lazy native start or original rejection failed')
@@ -108,11 +114,12 @@ def probe(stock,directory):
     return dict(passed=True,stock_sha256=sha(stock),adapter_bytes=len(code),adapter_sha256=sha(code),
         entry=hex(ENTRY),caller_abi='C0/16 plus 16 private local bytes',cases=cases,rejected_keys=rejected,
         actual_runtime_apis_executed=True,lazy_embedded_start=True,final_owned_allocations=0,
+        key56_private_id=0,key56_idle_stock_passthrough_without_allocation=True,
         native_instructions=s.steps-h.start_steps,successful_original_core_executed=False,
         camera_hook_installed=False,camera_accessed=False,bundle_code_sha256=build_report['code_sha256'],
         limits=['Only the actual inhibited stock core path returns in this probe; no successful original/UI completion is synthesized.',
                 'A zero original return is coded to retain pending state; the late completion/restore adapter is not implemented.',
-                'Key56 is rejected by this lab API, not redirected or patched on a camera; stock passthrough remains required before UI installation.',
+                'Key56 uses private unbind ID0 or idle stock passthrough; a successful full original fourth-Myset application remains unqualified.',
                 'Existing heap/cache/semaphore fixtures remain in use; this does not establish physical placement or camera task serialization.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),ASM,Path(startup.__file__),Path(expanded.__file__),

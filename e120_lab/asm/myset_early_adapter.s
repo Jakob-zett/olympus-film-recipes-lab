@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MIT
  * Laboratory early adapter: actual caller ABI C0/16, d0 core key, a0 object.
  * Reserve 16 additional local bytes without touching the original saved slots.
- * Only keys53..55 are admitted in this prototype. This is NOT installed at the
- * UI callsite; key56 passthrough/return handling belongs to the later adapter.
+ * Keys53..55 map to private1..3; key56 stages unbinding when runtime is ready,
+ * or calls stock directly without allocation when runtime/selection are idle.
+ * This laboratory adapter is not installed at the UI callsite.
  * Prepare precedes the unchanged original core. Return0 retains pending state.
  * Only the proved original inhibit result1 permits automatic cancellation.
  */
@@ -21,7 +22,7 @@ myset_early_adapter:
     bne early_reject
     cmp 53,d0
     bcs early_reject
-    cmp 55,d0
+    cmp 56,d0
     bhi early_reject
     /* Atomic CPU0-local ownership of the adapter word. */
     and 0xf7ff,psw
@@ -37,12 +38,21 @@ myset_early_adapter:
     mov (a1),d0
     cmp 0,d0
     bne early_prepare
+    mov (4,sp),d0
+    cmp 56,d0
+    beq early_stock_admission
     call preset_embedded_start,[d2,d3,a2,a3],32
     cmp 0,d0
     bne early_clear_return
 early_prepare:
     mov (4,sp),d0
+    cmp 56,d0
+    beq early_unbind
     add -52,d0
+    bra early_prepare_id
+early_unbind:
+    mov 0,d0
+early_prepare_id:
     call preset_runtime_prepare_owned,[d2,d3,a2,a3],64
     cmp 0,d0
     bne early_clear_return
@@ -74,6 +84,26 @@ early_returned_pending:
     mov adapter_busy,a1
     mov 2,d1
     mov d1,(8,a1)
+    bra early_clear_return
+early_stock_admission:
+    mov (4,a1),d0
+    mov (8,a1),d1
+    or d1,d0
+    mov (12,a1),d1
+    or d1,d0
+    cmp 0,d0
+    bne early_uncertain
+    mov capture_registry,a1
+    mov (4,a1),d0
+    mov (8,a1),d1
+    or d1,d0
+    mov (12,a1),d1
+    or d1,d0
+    cmp 0,d0
+    bne early_uncertain
+    mov (8,sp),a0
+    mov (4,sp),d0
+    call original_early_core,[d2,d3],16
     bra early_clear_return
 early_uncertain:
     mov adapter_busy,a1

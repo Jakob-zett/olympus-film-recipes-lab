@@ -15,10 +15,9 @@ Runtime-Funktionen verwenden ihre jeweiligen eigenen Aufrufrahmen.
 CPU0 und aktivierte Interrupts werden vor einer privaten Zustandsänderung
 geprüft. Ein kurzer lokaler Interruptschutz sichert die Belegung des
 Adapter-Busy-Worts. Die Keys 53, 54 und 55 werden auf die privaten IDs 1, 2
-und 3 abgebildet. Dieser Laboraufruf lehnt Key 56 und fremde Keys ab;
-das bedeutet ausdrücklich keine Änderung des vierten Mysets auf der Kamera.
-Dessen Stock-Passthrough beziehungsweise private Rückkehr bleibt vor einer
-UI-Installation umzusetzen.
+und 3 abgebildet. Key 56 bereitet ID 0 (Entbindung) vor. Bei vollständig inaktiver Runtime
+und leerer Auswahl läuft er ohne privaten Start direkt über den Original-Core.
+Fremde Keys werden abgewiesen; eine private ID 4 existiert nicht.
 
 Falls noch keine Runtime existiert, startet der Adapter sie über den echten
 eingebetteten Startaufruf. Danach muss `prepare_owned` erfolgreich sein.
@@ -35,9 +34,9 @@ Runtime, ihre Bank-/Owner-Verwaltung und die wirklichen Capture-Hooks. Prepare,
 Finish und der Original-Core werden nicht durch erfolgreiche Rückgabewerte
 ersetzt. Die bestehenden Heap-/Cache-/Semaphore-Fixtures bleiben kenntlich.
 
-Der [aktuelle verbundene Bericht](evidence/myset-early-handoff.json) ergänzt
+Der [aktuelle verbundene Bericht](evidence/myset-early-fourth.json) ergänzt
 Key/Phasen-Handoff für den [späten Adapter](MYSET-LATE-ADAPTER.md) und belegt für alle
-drei Keys:
+vier Keys:
 
 - echter Pending-Zustand und richtige ID bereits am Original-Core-Eingang;
 - unveränderte vorherige Auswahl bis zu diesem Punkt;
@@ -54,9 +53,11 @@ keine eigenen Allokationen übrig.
 ## Offene Grenzen
 
 Der erfolgreiche Original-Myset-Pfad wird nicht ersetzt oder behauptet.
-Der spätere Dispatcher, dessen übersprungener Shortcut-Core, vierter Myset,
-Rückkehr zur vorherigen privaten Auswahl und Fehler nach früher Stock-Mutation
-bleiben offen. Der ursprüngliche UI-Helfer kann Ablehnungen weiterhin hinter
+Später Dispatcher und private Rückkehr besitzen separate, begrenzte Proben.
+Der vollständige Originalablauf des vierten Mysets sowie Fehler nach früher
+Stock-Mutation bleiben offen. Der Bericht enthält noch einen historischen
+Limit-Text zum damals fehlenden späten Adapter; dessen aktueller Stand steht
+in [MYSET-LATE-ADAPTER.md](MYSET-LATE-ADAPTER.md). Der ursprüngliche UI-Helfer kann Ablehnungen weiterhin hinter
 Status null verstecken; der Prototyp ist deshalb nicht als fertiger UI-Hook
 freigegeben. Physische Platzierung und Kamera-Task-Synchronisation sind ebenfalls
 nicht qualifiziert. Es wurde keine Kamera angesprochen oder Firmware exportiert.

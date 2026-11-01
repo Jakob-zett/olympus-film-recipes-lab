@@ -17,7 +17,7 @@ class LateAdapterAdmission(unittest.TestCase):
         for i,op in enumerate(code):
             if op==0xDD and i+7<=len(code) and ENTRY+i+struct.unpack_from('<i',code,i+1)[0]==ORIGINAL:
                 calls.append(code[i+5:i+7])
-        self.assertEqual(calls,[bytes((0,8))])
+        self.assertEqual(calls,[bytes((0,8)),bytes((0,8))])
         self.assertGreater(symbols['late_original_return'],ENTRY)
         self.assertIn(bytes((0xDF,0xF0,64)),code)
 

@@ -13,7 +13,7 @@ Key und Phase; unbekannte Ausgänge bleiben als Fehlerphase sichtbar.
 
 ## Geprüfter später Pfad
 
-Die [native Probe](evidence/myset-late-adapter.json) setzt das erfolgreiche
+Die [native Probe](evidence/myset-late-fourth.json) setzt das erfolgreiche
 frühe Handoff ausdrücklich als Testvorbedingung. Sie behauptet keinen
 vollständigen erfolgreichen frühen Myset-Abruf. Danach führt sie den wirklichen
 späten Shortcut-Pfad mit bereits gesetztem Shortcut-Flag aus: Die Original-
@@ -40,8 +40,10 @@ Die Probe belegt:
 ## Offene Integration
 
 Der normale späte Core und die Shortcut-Rückkehr sind in dieser Probe nicht
-qualifiziert. Aktion 2 wird deshalb noch abgewiesen. Key 56 braucht weiterhin
-Stock-Passthrough ohne erfundene private ID 4. Original-Settings-Restore,
+qualifiziert. Aktion 2 wird deshalb noch abgewiesen. Key 56 entbindet im geprüften Shortcut-Zweig die private Auswahl, erhält
+Original-Moduswerte und bestehende Bildkopien. Bei inaktiver Runtime erfolgt
+der Originalaufruf ohne Allokation. Der gesamte normale vierte Myset-Abruf
+ist damit noch nicht qualifiziert. Original-Settings-Restore,
 frühe Teilfehler, tatsächliche UI-Ereignisbindung, Thread-Synchronisation und
 physische Platzierung bleiben zu klären. Kein Kamera-Hook wurde installiert.
 

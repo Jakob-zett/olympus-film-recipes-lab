@@ -19,7 +19,7 @@ myset_late_adapter:
     bne late_bad
     cmp 53,d0
     bcs late_bad
-    cmp 55,d0
+    cmp 56,d0
     bhi late_bad
     cmp 1,d1
     bhi late_bad
@@ -28,6 +28,13 @@ myset_late_adapter:
     mov (a3),d3
     cmp 0,d3
     bne late_busy_restore
+    cmp 56,d0
+    bne late_handoff_check
+    mov runtime_storage,a1
+    mov (a1),d3
+    cmp 0,d3
+    beq late_stock_admission
+late_handoff_check:
     mov (8,a3),d3
     cmp 2,d3
     bne late_busy_restore
@@ -39,7 +46,13 @@ myset_late_adapter:
     cmp 7,d3
     bne late_busy_restore
     mov (24,a1),d3
+    cmp 56,d0
+    beq late_unbind_id
     add -52,d0
+    bra late_pending_id
+late_unbind_id:
+    mov 0,d0
+late_pending_id:
     cmp d0,d3
     bne late_busy_restore
     movbu (native_write_inhibit),d3
@@ -95,6 +108,36 @@ late_release:
     mov 0,d1
     mov d1,(a3)
     ret [d2,d3,a2,a3],64
+late_stock_admission:
+    mov (8,a3),d3
+    cmp 0,d3
+    bne late_busy_restore
+    mov (4,a3),d3
+    cmp 0,d3
+    bne late_busy_restore
+    mov (4,a1),d3
+    mov (8,a1),d0
+    or d0,d3
+    mov (12,a1),d0
+    or d0,d3
+    cmp 0,d3
+    bne late_busy_restore
+    mov capture_registry,a1
+    mov (4,a1),d3
+    mov (8,a1),d0
+    or d0,d3
+    mov (12,a1),d0
+    or d0,d3
+    cmp 0,d3
+    bne late_busy_restore
+    mov 1,d3
+    mov d3,(a3)
+    mov d2,psw
+    mov (4,sp),d0
+    mov (8,sp),d1
+    mov (12,sp),a0
+    call original_late_dispatch,[],8
+    bra late_release
 late_busy_restore:
     mov d2,psw
 late_bad:

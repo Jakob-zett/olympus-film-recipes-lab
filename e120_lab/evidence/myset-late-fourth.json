@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "adapter_sha256": "ba0f6f5d4d5e7c233f38404b464d11e6f20b6f39b66b31754710e57ad51ff97c",
+  "adapter_bytes": 352,
+  "checks": [
+    "early_phase_one_rejected",
+    "mismatched_key_and_unsupported_actions_rejected",
+    "inhibit_before_original_rejected",
+    "wrong_bank_after_native_skipped_core_rejected",
+    "matching_handoff_commits_once_and_binds_capture",
+    "fourth_myset_unbinds_and_preserves_stock_fields",
+    "idle_fourth_myset_native_passthrough_without_allocation"
+  ],
+  "native_runtime_commit": true,
+  "native_late_shortcut_skip_executed": true,
+  "early_completion_explicit_fixture": true,
+  "successful_original_early_executed": false,
+  "old_and_new_captures_survive_commit_and_stop": true,
+  "fourth_myset_private_id": 0,
+  "fourth_myset_stock_fields_preserved": true,
+  "original_late_core_executed": false,
+  "restore_action_supported": false,
+  "camera_hook_installed": false,
+  "final_owned_allocations": 0,
+  "native_instructions": 1195105,
+  "camera_accessed": false,
+  "limits": [
+    "The early-return token and expected current bank are explicitly supplied test preconditions; full early recall is not claimed.",
+    "Only action1 with the existing shortcut flag1 runs through the native late dispatcher; normal apply and restore remain unqualified.",
+    "Current-bank readback is a guard, not proof of peripheral/Exposure/JPEG success.",
+    "The lab entry uses F0/64 and is not a drop-in patch for the original late ABI00/8."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_late_adapter.py": "ecf74aa9818dec937f40c59c8ec291a0bf4408bad98cc0ed802c9d24255f143c",
+    "e120_lab/asm/myset_late_adapter.s": "f8996caccb335f53e8516ab99075522dd18088e4dc643ae7ad9a64c05f169706",
+    "e120_lab/myset_early_adapter.py": "0465c6e8e58dd8bf4a37bd46f016d516ac46449cfa689625f16fea33bdfcf6f2",
+    "e120_lab/asm/myset_early_adapter.s": "0a0758c575da0b8af93c03b11e42e7e43bce4da738d75f24f0b26f4ffbdc32f3",
+    "e120_lab/embedded_start.py": "8bc6eae5d7d5948f376bcec1829eaf1061eff57f4005de92da2f8e21f37a5498",
+    "e120_lab/expanded_bundle.py": "c1ab9c59ed319520de5bb634982904ba49f2b3511555211f9a25153699110506",
+    "e120_lab/preset_runtime.py": "559e1209ece9d1d957ff033982688dc5eedcc8278d123c785da1d79b02373035",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  },
+  "historical_source_note": {
+    "unchanged_default_behavior_at_parent_commit": "2427008f9f860a7e1874958ee29ce17c7ce71a62",
+    "files_since_parameterized_without_changing_default_layout": [
+      "e120_lab/expanded_bundle.py"
+    ]
+  }
+}

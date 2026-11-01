@@ -18,7 +18,7 @@ den vorherigen Zustand wiederherstellen. Körnung bleibt Bestandteil dieses
 Meilensteins. Teiltests ohne Korn dienen nur der Fehlerisolierung.
 Ein technisch funktionierendes Testrezept ist noch kein abgestimmter Fuji-Look.
 
-## Verifizierter Ausgangspunkt
+## Historischer Ausgangspunkt zu Planbeginn
 
 - Branch `experiment/e120-offline-hsl`, letzter Commit `8979e1a`; zusätzliche
   uncommittete Zustandsproben sind vorhanden und müssen separat eingeordnet werden.
@@ -293,3 +293,39 @@ Die nächsten verpflichtenden Schritte bleiben: ABI-sicherer UI-Anschluss,
 vierter Stock-Myset, tatsächliche frühe/späte Ereignisfolge, ursprünglicher
 Restore und definierte Recovery nach Teilfehlern. Die positiven Teiltests
 ersetzen diese Nachweise nicht.
+
+## Gemeinsamer Link und begrenzte UI-Brücken (aktueller Anschlussstand)
+
+Der [gemeinsame Build](JOINT-ADAPTER-BUNDLE.md) verbindet Runtime, eingebettete
+Bank, frühen/späten Adapter und private Rückkehrfunktionen in einem Link bis
+`0x60666000`. Die unveränderten Funktionseintritte bleiben erhalten; Registry
+(480 Byte), Runtime und Adapterkontrollen sind getrennt angeordnet. Eine
+vollständige modellierte Abschnittsübertragung, die originale Konstruktorfolge
+und Veröffentlichung der Bereitschaft sind geprüft. Runtime/Handoff/History
+werden durch die übertragenen Nullbytes initialisiert, nicht durch ein
+behauptetes Live-Reset-Verfahren.
+
+Der vierte Myset verwendet private ID 0 zur Entbindung oder einen inaktiven
+Stock-Passthrough; er erhält keinen erfundenen vierten Rezeptdatensatz.
+Die begrenzten Originalzweige und der Erhalt bereits erfasster Bilddaten sind
+geprüft. Vollständiger normaler Abruf bleibt weiterhin offen.
+
+Die [UI-Brücken](MYSET-UI-GATES.md) ersetzen im Speicher die beiden echten
+Aufrufstellen. Der nicht bereite Originalpfad wird nativ mit identischen
+Registern und Stack verglichen. Bereite Proben prüfen den Eintritt in die
+wirklich verlinkten Adapter. Dies ist ein belegter ABI-Anschluss, noch kein
+vollständiger positiver Bedienablauf: Erfolgs-Handoff wird ausdrücklich als
+Fixture gesetzt; aktive Rückkehr bleibt abgewiesen.
+
+Nächste verpflichtende Entscheidung: Rückkehr-History an den ersten Wechsel
+binden und den ursprünglichen Restore zeitlich mit Prepare/Finish verbinden.
+Dabei müssen ein abgewiesener früher Wechsel, ein wiederholtes Ereignis und
+ein Fehler nach Teiländerung definiert bleiben. Vor weiterer RTOS-Nachbildung
+ist zu entscheiden, welcher konkrete Originalabschluss offline belegbar ist.
+Die bereits dokumentierte Fokus-RPC-Grenze darf nicht erneut lediglich durch
+einen pauschalen Erfolg oder zusätzliche Nullzustände verdeckt werden.
+
+Keine Abnahme für Kamera-Laden: erfolgreiche frühe Originalfolge, aktiver
+Restore, Nebenläufigkeit, tatsächliche Speicherbesitzer, Wiederherstellung
+und Kamerafirmwareversion fehlen weiterhin. Die feineren Regler und sichtbare
+Look-Nähe bleiben Bestandteil des Produktziels, keine bereits erfüllten Zusagen.

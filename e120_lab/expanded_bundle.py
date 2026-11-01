@@ -25,7 +25,7 @@ STARTUP_ASM = ROOT/'e120_lab/asm/preset_embedded_start.s'
 BASE = bundle.BASE
 
 
-def gate_probe(image, candidate, gate_symbols):
+def gate_probe(image, candidate, gate_symbols, *, runtime=RUNTIME):
     site = 0x60237CE2
     state = bundle.without_section3(candidate, site, 0, 0)
     state.ram('native_loaded_flags', bundle.LOADED_FLAGS, b'\x04')
@@ -34,27 +34,27 @@ def gate_probe(image, candidate, gate_symbols):
     state.regs = dict(bundle.SAVED, pc=site, sp=bundle.SP, psw=0x80B,
                       d0=111, d1=12, a0=0x1C8A0000, a1=0x19F20000, mdr=0x13572468)
     missing = state.run(set(), limit=1000)
-    require(missing['status'] == 'memory_fault' and missing['fault']['address'] == RUNTIME,
+    require(missing['status'] == 'memory_fault' and missing['fault']['address'] == runtime,
             f'Expanded producer gate used stale runtime address: {missing.get("fault")}')
-    state.ram('declared_ready_runtime', RUNTIME, struct.pack('<I', 2))
+    state.ram('declared_ready_runtime', runtime, struct.pack('<I', 2))
     ready = state.run(set(), limit=1000)
     require(ready['status'] == 'memory_fault' and ready['fault']['access'] == 'execute' and
             ready['fault']['address'] == gate_symbols['selected_producer'],
             f'Expanded producer gate did not target linked hook: {ready.get("fault")}')
     return {'missing_runtime_fault': missing['fault'], 'ready_without_section3_fault': ready['fault'],
-            'runtime_address': hex(RUNTIME), 'hook_address': hex(gate_symbols['selected_producer'])}
+            'runtime_address': hex(runtime), 'hook_address': hex(gate_symbols['selected_producer'])}
 
 
-def constructor_probe(image, candidate, symbols):
+def constructor_probe(image, candidate, symbols, *, end=END, registry=REGISTRY, runtime=RUNTIME):
     helpers, _ = bundle.p.load_helpers(image)
     state = bundle.without_section3(candidate, bundle.loader_probe.ENTRY, 0, 0)
     state.ram('loader_globals', bundle.SELECTED, struct.pack('<III', 3, 0, 0))
     loaded = state.run({bundle.loader_probe.STORAGE_SERVICE}, limit=1000)
     require(loaded['status'] == 'breakpoint' and
             tuple(state.regs[k] for k in ('a0','a1','d0','d1'))==
-            (0xA03F0000,0x806CF000,END-bundle.START,0x101),
+            (0xA03F0000,0x806CF000,end-bundle.START,0x101),
             'Expanded loader request did not use new section extent')
-    state.ram('declared_section3_transfer', bundle.START, candidate[bundle.START-BASE:END-BASE], executable=True)
+    state.ram('declared_section3_transfer', bundle.START, candidate[bundle.START-BASE:end-BASE], executable=True)
     state.regions.append(bundle.Region('native_helpers', 0x47001000, helpers, 'rx'))
     state.ram('original_constructor_arena', bundle.init3.ARENA, b'\xa5'*bundle.init3.ARENA_SIZE)
     state.ram('original_internal_descriptors', bundle.init3.INTERNAL, b'\xa5'*bundle.init3.INTERNAL_SIZE, aliases=False)
@@ -69,9 +69,9 @@ def constructor_probe(image, candidate, symbols):
         visited.append(state.regs['pc']); one=state.run(set(),limit=1)
         require(one['status']=='instruction_limit','Expanded constructor did not advance')
     require(visited==list(entries), 'Expanded constructor order changed')
-    require(state.read(REGISTRY,bundle.REGISTRY_BYTES)==b'E2CR'+bytes(bundle.REGISTRY_BYTES-4) and
+    require(state.read(registry,bundle.REGISTRY_BYTES)==b'E2CR'+bytes(bundle.REGISTRY_BYTES-4) and
             state.read(bundle.LOADED_FLAGS,1)==b'\0' and
-            state.read(RUNTIME,bundle.RUNTIME_BYTES)==bytes(bundle.RUNTIME_BYTES),
+            state.read(runtime,bundle.RUNTIME_BYTES)==bytes(bundle.RUNTIME_BYTES),
             'Expanded constructor did not initialize relocated registry/runtime')
     result=state.run({bundle.CALLER+7},limit=1000)
     require(result['status']=='breakpoint' and state.regs['pc']==bundle.CALLER+7 and
@@ -79,12 +79,12 @@ def constructor_probe(image, candidate, symbols):
             state.regs['d2']==bundle.SAVED['d2'] and state.regs['a3']==bundle.SAVED['a3'] and
             state.read(bundle.LOADED_FLAGS,1)==b'\x04' and state.read(bundle.SELECTED,4)==bytes(4),
             'Expanded native ready publication or return ABI differs')
-    expected=bytearray(candidate[bundle.START-BASE:END-BASE])
-    expected[REGISTRY-bundle.START:REGISTRY-bundle.START+4]=b'E2CR'
-    require(state.read(bundle.START,END-bundle.START)==expected,
+    expected=bytearray(candidate[bundle.START-BASE:end-BASE])
+    expected[registry-bundle.START:registry-bundle.START+4]=b'E2CR'
+    require(state.read(bundle.START,end-bundle.START)==expected,
             'Expanded initialization altered bank/code or undeclared data')
-    return {'constructor_order': list(map(hex, visited)), 'registry_magic': state.read(REGISTRY,4).decode('ascii'),
-            'runtime_zero': True, 'loader_bytes': END-bundle.START,
+    return {'constructor_order': list(map(hex, visited)), 'registry_magic': state.read(registry,4).decode('ascii'),
+            'runtime_zero': True, 'loader_bytes': end-bundle.START,
             'ready_flag_published_after_constructors':True,'loaded_bank_and_code_preserved':True,
             'native_instructions':state.steps,'storage_transfer_modeled':True}
 

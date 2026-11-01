@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "site": "0x6071b125",
+      "ready": 0,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6077d3bc",
+      "ready": 0,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6071b125",
+      "ready": 1,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6077d3bc",
+      "ready": 1,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6071b125",
+      "ready": 2,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6077d3bc",
+      "ready": 2,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6071b125",
+      "ready": 251,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6077d3bc",
+      "ready": 251,
+      "original_path_returned": true
+    },
+    {
+      "site": "0x6077d3bc",
+      "outer_wrapper_returned": true,
+      "all_registers_and_stack_equal": true
+    },
+    {
+      "site": "0x6071b125",
+      "ready": 4,
+      "actual_adapter_entry": "0x60663e1e",
+      "frame": 16
+    },
+    {
+      "site": "0x6077d3bc",
+      "ready": 4,
+      "actual_adapter_entry": "0x60663f50",
+      "frame": 64
+    }
+  ],
+  "native_instructions": 1084,
+  "gate_bytes": 456,
+  "gate_start": "0x603d7cc0",
+  "joint_candidate_sha256": "ce47a67e9dc0514bff4087fc46583933e4516583e1b8b741a374508d875cee5f",
+  "candidate_sha256": "22334097ca720a99e316af247524c0ff15d1da1550a026b52d4d363418cbb4f5",
+  "gate_sha256": "ebe6c7366ea2d407780a3f511fabc1a8acdabe4d740da6a509e7d4e03bd02db9",
+  "executing_engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+  "successful_original_myset": false,
+  "restore_integration": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "In-memory UI patches only; no physical placement, boot, live reload or camera test.",
+    "Ready routing proves entry/ABI only; pending handoff is an explicit fixture.",
+    "Fallback executes inhibited early core or inactive restore; successful normal apply remains unproved.",
+    "Active private return and late managed result semantics are not integrated."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_ui_gates.py": "959118f41535fca651b43bf482f27c62202b7de4e5c8d861f2598a767f66debe",
+    "e120_lab/asm/myset_ui_gates.s": "b13d3b6be436054cda6ad3050fdc02c44ae1c3e85df2136e84de0bf4f4f655ab",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "joint_source_sha256": {
+    "e120_lab/joint_adapter_bundle.py": "ea8c1c63d4297f7026ac753db5e75978f7383aaea5a10b10287703b1916657bd",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/preset_auto_prepare.s": "6e5bb721e68bee3a0e228ed8075c8c5fb3c3ec55bcbd527b9185670b12d2c448",
+    "e120_lab/asm/capture_recipe.s": "29715b6db7182db8da321808adb63df3f14d262829b713d8309fb052cbd57214",
+    "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
+    "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
+    "e120_lab/asm/recipe_bank.s": "61a97b6b694b8ca411dcf39c4e2fb8f12ba7641a7c8a0dec1d8ef984b59fdddf",
+    "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
+    "e120_lab/asm/preset_boot.s": "2d870b8d59a93cf5a63c1b08a30a89d47d563ee0fe1b7921de6487e8c1a5161d",
+    "e120_lab/asm/preset_baseline.s": "c8d8c2534c4ccb8b0f0945412dd8c14752df3d8a66d84a8448fc42c90f0f339a",
+    "e120_lab/asm/preset_runtime.s": "9bf7eaa5ee725065a2341772395dd445533a8083ec506841e3506b010bbb3c59",
+    "e120_lab/asm/preset_embedded_start.s": "2fc2dafe05af1507b3fc2d7df8ffb47778cdf3e790c1699e6e141cc0ccdef536",
+    "e120_lab/asm/myset_early_adapter.s": "0a0758c575da0b8af93c03b11e42e7e43bce4da738d75f24f0b26f4ffbdc32f3",
+    "e120_lab/asm/myset_late_adapter.s": "f8996caccb335f53e8516ab99075522dd18088e4dc643ae7ad9a64c05f169706",
+    "e120_lab/asm/myset_return_adapter.s": "6dbed11cbb443871eaa472540a25d307774977f8a7bead1485f7c5903c95a2c9",
+    "e120_lab/asm/preset_load_gates.s": "fb6afe5351102666168ffb7ba2bb4a5b2b9833672d6fef9582e4a083a481dab2",
+    "e120_lab/complete_bundle.py": "80a1cfe6a3755f281b0431e8f2be1122ec1b048ae081217a1a4bb8ae86654743",
+    "e120_lab/baseline_seed.py": "3477af20840e3a3a84d2a44f77c95c1d71589c892d5f81569a3ee65e8b613a9f",
+    "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
+    "e120_lab/expanded_bundle.py": "eeeaa5b5c58508f3679f3af67a4c8719c98a37291144a372c7f350ef35e0dcb2",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

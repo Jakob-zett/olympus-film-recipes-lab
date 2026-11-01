@@ -23,7 +23,7 @@ class EarlyAdapterAdmission(unittest.TestCase):
             if op==0xdd and i+7<=len(code):
                 target=ENTRY+i+struct.unpack_from('<i',code,i+1)[0]
                 if target==ORIGINAL:calls.append(code[i+5:i+7])
-        self.assertEqual(calls,[bytes((0xC0,16))])
+        self.assertEqual(calls,[bytes((0xC0,16)),bytes((0xC0,16))])
         self.assertIn(bytes((0xDF,0xC0,16)),code)
         self.assertGreater(names['early_after_original'],ENTRY)
 

@@ -21,6 +21,7 @@ ASM=ROOT/'e120_lab/asm/myset_late_adapter.s'
 def build(directory,symbols):
     directory.mkdir(parents=True)
     definitions=dict(adapter_busy=BUSY,runtime_storage=expanded.RUNTIME,native_write_inhibit=INHIBIT,
+        capture_registry=expanded.REGISTRY,
         original_late_dispatch=ORIGINAL,native_public_get=0x6029C1EF,
         preset_runtime_finish=symbols['preset_runtime_finish'])
     subprocess.run([str(bundle.build_tools.AS),'-o','late.o',str(ASM)],cwd=directory,check=True,capture_output=True,text=True)
@@ -63,7 +64,7 @@ def probe(stock,directory):
             'Premature late event bypassed early completion')
     checks.append('early_phase_one_rejected')
     handoff(54)
-    for key,action in ((53,1),(56,1),(54,2),(54,3)):
+    for key,action in ((53,1),(57,1),(54,2),(54,3)):
         before=h.root();control=s.read(BUSY,16)
         require(invoke(key,action,True)[0]==0x9EC2 and h.root()==before and s.read(BUSY,16)==control,
                 'Mismatched key/action changed pending state')
@@ -95,15 +96,37 @@ def probe(stock,directory):
     require(s.read(old_body,layout.SIZE)==old_bytes,'Late commit changed an already captured A')
     require(invoke(54,forbid_original=True)[0]==0x9EC2,'Repeated late event reused a consumed handoff')
     checks.append('matching_handoff_commits_once_and_binds_capture')
+    # The fourth Myset is stock. It uses a pending unbind (ID0), never recipe4.
+    require(h.runtime('prepare_owned',{'d0':0})==0,'Cannot prepare fourth-Myset unbind')
+    handoff(56);h.stock_set(41,8)
+    blocked=h.allocate();h.capture_selected(blocked)
+    require(h.association(blocked['handle'])[1]==0 and h.association(blocked['handle'])[3]==0x9EC2,
+            'Zero pending ID bypassed the capture guard')
+    h.release(blocked)
+    original={key:s.read(h.records[key][0],h.records[key][1]) for key in (0x9481,0x44C1)}
+    status,logs=invoke(56)
+    require(status==0 and logs==1 and h.root()[0]==2 and h.root()[5:7]==(0,0) and
+            h.selection()==(0,0,0) and all(s.read(h.records[k][0],len(v))==v for k,v in original.items()),
+            'Fourth Myset failed to unbind without changing stock mode/variant')
+    plain=h.allocate();h.capture_selected(plain)
+    require(h.association(plain['handle'])[1]==0 and h.association(plain['handle'])[3]==0,
+            'Fourth Myset still attached a private recipe')
+    h.release(plain);checks.append('fourth_myset_unbinds_and_preserves_stock_fields')
     require(h.runtime('stop')==0 and s.read(old_body,layout.SIZE)==old_bytes and
             s.read(body,layout.SIZE)==native.expected_payload(template,recipe,body),
             'Runtime teardown changed captured recipe data')
     h.release(first);h.release(old_image)
     require(not h.live,'Late adapter teardown leaked')
+    before=h.root();events=len(h.heap_events)
+    status,logs=invoke(56)
+    require(status==0 and logs==1 and h.root()==before and not h.live and len(h.heap_events)==events,
+            'Idle fourth Myset started private runtime')
+    checks.append('idle_fourth_myset_native_passthrough_without_allocation')
     return dict(passed=True,stock_sha256=sha(stock),adapter_sha256=sha(code),adapter_bytes=len(code),checks=checks,
         native_runtime_commit=True,native_late_shortcut_skip_executed=True,
         early_completion_explicit_fixture=True,successful_original_early_executed=False,
         old_and_new_captures_survive_commit_and_stop=True,
+        fourth_myset_private_id=0,fourth_myset_stock_fields_preserved=True,
         original_late_core_executed=False,restore_action_supported=False,camera_hook_installed=False,
         final_owned_allocations=0,native_instructions=s.steps-h.start_steps,camera_accessed=False,
         limits=['The early-return token and expected current bank are explicitly supplied test preconditions; full early recall is not claimed.',
