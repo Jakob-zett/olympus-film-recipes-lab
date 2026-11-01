@@ -44,9 +44,11 @@ Die Commit-Routine bearbeitet 1028, 19 und 263 native IDs; sie schreibt die
 Staging-Werte auch bei unveränderten Einträgen. Ihr Zähler beweist weder den
 Erfolg des übergeordneten UI-Wechsels noch einen nichtflüchtigen Schreibvorgang.
 
-Aufnahmezuordnung und Übertragung in den Bildauftrag fehlen in dieser kleinen
-Variante noch. HSL, Tonkurve, Weißabgleich und Korn bleiben notwendige nächste
-Verbraucher desselben Bildverweises. Die älteren separaten Verbrauchertests
+Die anschließende [Aufnahme-/Jobprobe](NATIVE-MARKER-CAPTURE.md) verbindet diese
+Veröffentlichung inzwischen mit bildgebundener Erfassung und Übertragung in
+den Job, unter ihren erklärten Ausschnitt-/Lebensdauergrenzen. HSL, Tonkurve,
+Weißabgleich und Korn bleiben notwendige nächste Verbraucher desselben
+Bildverweises. Die älteren separaten Verbrauchertests
 werden durch diese Veröffentlichung weder ersetzt noch zu einem Gesamtbeweis.
 Physischer Code-/Datenspeicher und Recovery sind ebenfalls nicht qualifiziert.
 
@@ -58,7 +60,5 @@ PYTHONPATH=. python3 -m e120_lab.native_marker_commit \
   --out generated/new-native-marker-commit
 ```
 
-Nächste begrenzte Probe: den veröffentlichten Verweis am nativen Aufnahme-
-Besitzer einfrieren. Zwei vorhandene Aufnahmen müssen bei einem Presetwechsel
-ihre Werte behalten; nach Freigabe/Wiederverwendung muss der Verweis neu erfasst
-werden. Keine weitere private Bank-/History-Verwaltung dafür aufbauen.
+Die erste anschließende Transportprobe ist abgeschlossen; ihre Ergebnisse und
+die nächste Verbraucher-Integration stehen in [NATIVE-MARKER-CAPTURE.md](NATIVE-MARKER-CAPTURE.md).

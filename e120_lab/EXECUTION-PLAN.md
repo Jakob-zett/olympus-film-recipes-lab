@@ -17,10 +17,16 @@ weiterhin der bekannte Ausgangscommit.
 Die [kleine Commit-Veröffentlichung](NATIVE-MARKER-COMMIT.md) ist jetzt nativ
 gegen Stock geprüft: 80 Codebytes, gleiche Originaldaten/Rückgabe, Veröffentlichung
 auch bei null geänderten Original-IDs. Das qualifiziert die Routine und ihren
-Adapter, nicht den gesamten Myset-Aufrufer oder den Speicherbesitz. Die nächste
-begrenzte Implementierungsprobe ist die bildgebundene Erfassung aus Punkt 2;
-die offenen Besitz-/Reset-/Reload-Nachweise aus Punkt 1 bleiben Voraussetzung
-für jeden späteren Kamerakandidaten.
+Adapter, nicht den gesamten Myset-Aufrufer oder den Speicherbesitz.
+Die [bildgebundene Erfassung](NATIVE-MARKER-CAPTURE.md) besteht inzwischen im
+verbundenen Laborlauf: native Commit-Ausführung, Aufnahme A/B, Freigabe,
+Wiederverwendung und Kopie in den originalen Job. Die originalen Metadaten-
+und Job-/Companion-Ergebnisse stimmen mit Stock überein. Vollständiger
+Aufnahmetrigger und Parameterkonverter bleiben ausdrücklich Ausschnittgrenzen.
+Nächste begrenzte Implementierungsprobe: zwei feste Definitionen mit allen vier
+Parametergruppen über diesen Verweis anbinden, frühe Kornentscheidung vor dem
+Konstruktor und Cache-Wechsel einschließen. Die offenen Besitz-/Reset-/Reload-
+Nachweise aus Punkt 1 bleiben Voraussetzung für jeden späteren Kamerakandidaten.
 
 **Bedienentscheidung nach Nutzerhinweis:** Selten verwendete Wahlrad-/Modusplätze
 dürfen als mögliche Vereinfachung untersucht werden. Bevorzugt wird zunächst

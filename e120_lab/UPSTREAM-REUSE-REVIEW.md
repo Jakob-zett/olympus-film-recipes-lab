@@ -6,9 +6,10 @@ Die neue Untersuchung liegt auf `experiment/e120-native-preset-marker`.
 
 **Arbeitsentscheidung:** Die bestehende native Speicher-/Commit-/Snapshot-Kette
 zuerst nutzen, statt die eigene Preset-Runtime weiter auszubauen. Dafür gibt es
-jetzt einen konkreten positiven Transportnachweis. Noch fehlt die Qualifikation
-als tatsächlich zulässiger Speicher- und Bildpfad; ein kleinerer Firmware-Hack
-ist damit noch nicht fertig und auch nicht sicher zugesagt.
+jetzt konkrete positive Bank-, Commit- und [Aufnahme-/Job-Transportnachweise](NATIVE-MARKER-CAPTURE.md).
+Noch fehlen Speicherbesitz, vollständiger Auslöseweg und die gemeinsame
+Verbraucher-Anbindung; ein kleinerer Firmware-Hack ist damit noch nicht fertig
+und auch nicht sicher zugesagt.
 
 ## Was der Upstream tatsächlich macht
 
@@ -113,6 +114,9 @@ Der zu prüfende Ablauf:
 3. Der Verweis wird beim originalen Bildbesitzer eingefroren und in den
    Verarbeitungskontext übertragen. Bereits erfasste Bilder dürfen nach
    Myset-Wechsel oder Objektwiederverwendung keinen neuen Verweis erhalten.
+   Dieser Vertrag ist inzwischen für den erklärten nativen Ausschnittablauf
+   bestanden; vollständiger Auslöser, weitere Besitzer und Nebenläufigkeit
+   bleiben offen. Der originale Job speichert vier zusätzliche Verweisbytes.
 4. Originale Builder bleiben für ihre Basis zuständig; zusätzliche Werte
    werden bildbezogen angewendet. Kornrouting, Farberhalt, Tonstufen und
    zulässige Formate bleiben eigene notwendige Abnahmen.
@@ -134,9 +138,10 @@ mit vier Parametergruppen nicht.
 
 Die verbleibenden semantischen Leser/Schreiber und Reset-/Reload-Regeln
 für einen Marker bleiben vor Kameranutzung zu klären. Als nächste begrenzte
-Implementierungsprobe genau einen bildgebundenen Verweis durch die native
-Erfassung und Wiederverwendung prüfen. Erst mit diesen Verträgen wird
-ein Kamerakandidat aufgebaut. Wenn ein Vertrag scheitert, wird die
+Implementierungsprobe nach dem bestandenen Bildverweis-Transport zwei feste
+Definitionen mit HSL, Ton, WB und Korn an die nativen Verbraucher anbinden.
+Frühe Kornentscheidung und Cache-Wechsel sind Teil derselben Abnahme. Erst
+mit diesen Verträgen wird ein Kamerakandidat aufgebaut. Wenn ein Vertrag scheitert, wird die
 konkrete fehlende Voraussetzung benannt, statt erneut einen allgemeinen
 Runtime-/RTOS-Nachbau zu beginnen.
 
