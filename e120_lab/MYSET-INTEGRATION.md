@@ -60,11 +60,11 @@ beweisen noch keinen vollständigen Ablauf oder eine sichere Patchposition.
   Wert später wieder auf 0. Diese Adresse ist bislang nur ein beobachteter
   UI-Zustand, kein hinreichender alleiniger Auswahl-/Persistenzvertrag.
 
-Die nächste Untersuchung soll die Core-Aufrufe `0x602992e7` und `0x60299225`
-mit dem vorhandenen Record-/Settings-Labor verbinden, bevor ein Eingriff an
-UI-Callbacks erfolgt. Die laufende Arbeit am nativen Start-/Stop-Lebenszyklus
-bleibt dafür notwendig: Mysets liefern die Bedienung, nicht automatisch die
-Verwaltung und Verarbeitung der zusätzlichen Rezeptparameter.
+Die Core-Aufrufe sind inzwischen mit dem Record-/Settings-Labor verbunden,
+jedoch noch nicht bis zur vollständigen Rückkehr qualifiziert. Die unten
+verlinkte UI-Probe weist zusätzlich einen früheren Settings-Pfad nach.
+Mysets liefern die Bedienung, nicht automatisch die Verwaltung und Verarbeitung
+der zusätzlichen Rezeptparameter.
 
 ## Erster nativer Zuordnungsnachweis
 
@@ -78,9 +78,10 @@ Auch die übrigen Tabellenkennungen und unbekannte Kennung 65535 sind geprüft.
 Unbekannte Kennungen liefern die Abschlusszeile (Bank 0, Modusbyte 1) ohne
 Fehlerstatus. Ein erfolgreicher Resolver-Rücklauf genügt daher nicht, um einen
 Look auszuwählen. Die UI-Tastennummern sind außerdem nicht diese Mode-Kennungen:
-Der beobachtete direkte UI-Zweig verwendet eigene Werte 3..6 und 15..18. Ihre
-vollständige Umwandlung sowie der eigentliche Bankabruf, Callback-Refresh,
-Fehlschlag und Rückkehr sind noch zu qualifizieren. Kein Myset-Hook installiert.
+Der beobachtete direkte UI-Zweig verwendet eigene Werte 3..6 und 15..18.
+Die Umwandlung 15..18 → 53..56 ist inzwischen nativ geprüft; vollständiger
+Bankabruf mit Callback-Refresh, Fehlschlag und Rückkehr bleibt offen.
+Kein Myset-Hook installiert.
 
 ## Originaler Abruf inzwischen weiter verfolgt
 
@@ -98,8 +99,9 @@ Definition jetzt vorbereiten, ohne die aktive Auswahl zu ändern. Der echte
 inhibit-Rücklauf des originalen Shortcut-Cores wird zwischen Prepare und Cancel
 geprüft. Der vorherige Look bleibt dabei erhalten. Ein später Aktivierungsfehler
 wird getrennt erkennbar und kann aufgeräumt werden. Ein erfolgreicher kompletter
-Original-Myset-Abruf, automatische Event-Hooks, Capture-Sperren während des
-Wechsels und der private Rückkehrzustand sind damit noch nicht implementiert.
+Original-Myset-Abruf, automatische Event-Hooks und der private Rückkehrzustand
+sind damit noch nicht implementiert. Der inzwischen vorhandene Capture-Gate
+prüft die privaten Übergangszustände; deren automatische Myset-Bindung fehlt.
 
 ## Weitere lokale UI-Aufrufspuren
 
@@ -115,4 +117,15 @@ in der VTable `0x60b9483c` an +48/+52/+56; der Konstruktor `0x608f8aec` bestäti
 diese Basis. Das passt zu den virtuellen Aufrufen des Load-Custom-Zweigs bei
 `0x6077cd34`. Diese Einordnung beruht auf Originaloperanden und Tabellenbytes;
 Singleton-Aufbau, CPU-/Taskkontext und vollständiger UI-Aufruf sind noch nicht
-nativ qualifiziert. Die nächsten Kandidaten sind `0x606f14c3` und `0x606f1620`.
+nativ qualifiziert.
+
+## Frühe Mutation und irreführende Erfolgsanzeigen
+
+Die [native UI-/Vorstufenprüfung](MYSET-UI-ROUTE.md) zeigt inzwischen:
+`0x6071b121` gibt trotz echter Core-Ablehnung 0 zurück. Die ungesperrte Vorstufe
+`0x602991f1` sichert und lädt Bank 0, lädt danach Bank 5 und verändert den
+Bildmodus bereits vor der offenen Belichtungs-Neuberechnung. Der spätere
+Load-Custom-Wrapper überspringt zudem den Shortcut-Core, wenn sein Flag bereits
+gesetzt ist; er verändert das Flag auch nach einem abgelehnten Core-Aufruf.
+Weder dieses Flag noch der äußere Nullstatus qualifiziert deshalb den Abschluss.
+Die Integration muss frühe Mutation, späten Abruf und Rückkehr gemeinsam abdecken.

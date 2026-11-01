@@ -1,8 +1,16 @@
 # Olympus E-M10 II / E120 – Offline-Firmware-Labor
 
-Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
+Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
+
+**Myset-Ereignisbindung:** Die [UI-/Vorstufenprüfung](e120_lab/MYSET-UI-ROUTE.md)
+zeigt einen frühen Einstellungswechsel vor dem Steuerkommando. Die Vorstufe
+sichert Bank 0 und lädt Bank 5; die originale Belichtungs-Neuberechnung bleibt
+offen. Äußere Null-Rückläufe und das Shortcut-Flag können trotz innerer Ablehnung
+auftreten. Ein bereits aktiver Shortcut kann außerdem den späten Core-Aufruf
+überspringen. Diese Grenzen müssen vor einer Rezeptaktivierung berücksichtigt
+werden; die Myset-Anbindung ist noch nicht installiert und kein Kameratest freigegeben.
 
 **Capture während des Wechsels:** Der [originale Producer-Eingang](e120_lab/TRANSACTION-CAPTURE.md)
 weist neue ungebundene Bildaufträge während Auswahl, Pending, Finish, spätem
