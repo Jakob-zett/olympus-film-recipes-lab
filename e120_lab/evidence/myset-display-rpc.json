@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "native_api_label": "api_disp_Set_Disp_Color_Mode",
+  "queue_id": "0x92",
+  "command": "0x1b",
+  "payload_pointer": "0x18017f80",
+  "payload_word": 2,
+  "pending_journal_lock": {
+    "index": 2,
+    "semaphore": 54,
+    "state_address": "0x618717fa"
+  },
+  "original_send": "0x60069429",
+  "original_reply_receive": "0x6006932d",
+  "reply_queue_delete": "0x600692c3",
+  "rpc_entry": "0x6006d2da",
+  "caller": "0x602c4ebc",
+  "source_label": "api_disp.c",
+  "exposure_lock_released": true,
+  "completed_exposure_lock_pairs": 5,
+  "full_myset_completed": false,
+  "reply_delivered": false,
+  "camera_accessed": false,
+  "verified_call_windows": {
+    "0x602c4f15": "cd1757f01c",
+    "0x602ca636": "cd2c01a00c",
+    "0x602ca686": "dd542cdafff048",
+    "0x6006d33f": "cdeac0f01c",
+    "0x6006d355": "cdd8bff018",
+    "0x6006d366": "cd5dbff014"
+  },
+  "limits": [
+    "The target and payload are recovered from the actual stopped native frame, not guessed from a UI property.",
+    "The original RPC creates a reply queue, sends and waits; delivery/receiver execution are not modeled as success.",
+    "Color-mode word 2 is an internal protocol value, not a Fuji recipe or a decoded user-visible color-space name."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_display_rpc.py": "28547d653ab127222fb63a5b6726c9caa7edb45d3bd43c784978ca28dce67df4",
+    "e120_lab/evidence/myset-saved-current-rpc.json": "78b567f843e1c8749b3798a8c017e8140d2075c406ef71d22938a86e694dfce4"
+  }
+}

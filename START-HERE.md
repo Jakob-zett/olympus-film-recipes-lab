@@ -10,6 +10,17 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Neuester Integrationsstand:** Ein [einziger Firmware-Startaufruf](e120_lab/EMBEDDED-START.md)
+übernimmt nun die eingebettete Grundlage und Bank. Neun Fehlerfälle, erneuter
+Start, Wiedereintritt und ein nach vollständigem Runtime-Abbau weiterverarbeitetes
+Kornbild bestehen. Der Code ist tatsächlich mit Seed und Bank verlinkt;
+ein Kamera-Ereignis ruft ihn noch nicht automatisch auf.
+Der [Myset-Lauf mit nativ gespeicherter Current-Bank](e120_lab/MYSET-DISPLAY-RPC.md)
+schließt fünf Belichtungsaufrufe ab und erreicht danach eine synchrone
+Display-Anfrage. Empfänger, Kommandohandler und Antwortaufbau sind inzwischen
+eingegrenzt und separat nativ geprüft. Ihre gemeinsame Transport-/Antwortfolge
+ist noch nicht verbunden; der gesamte Myset-Aufruf bleibt unvollständig.
+
 **Ergebnisse der parallelen Umsetzung:** Eine [feste neutrale Grundlage](e120_lab/BASELINE-SEED.md)
 ersetzt für den Preset-Basisaufbau die bisherige Aufnahmeauftrag-Fixture.
 Vier Format-/Farbraumfälle und ein gebundenes Farb-/WB-/Ton-/Kornrezept

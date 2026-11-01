@@ -12,10 +12,10 @@ from e120_lab.lab import ROOT, require, select_e120, sha
 
 
 CONTROL_MATRIX = {
-    "hsl": ("transported", "baseline-seed-qualified.json", "processing"),
-    "tone_curve": ("transported", "baseline-seed-qualified.json", "processing"),
-    "white_balance_shift": ("transported", "baseline-seed-qualified.json", "processing"),
-    "grain": ("native_consumers", "baseline-seed-qualified.json", "processing"),
+    "hsl": ("transported", "embedded-start.json", "processing_after_embedded_data_and_runtime_removed"),
+    "tone_curve": ("transported", "embedded-start.json", "processing_after_embedded_data_and_runtime_removed"),
+    "white_balance_shift": ("transported", "embedded-start.json", "processing_after_embedded_data_and_runtime_removed"),
+    "grain": ("native_consumers", "embedded-start.json", "processing_after_embedded_data_and_runtime_removed"),
     "grain_strength_and_size": ("unknown", "grain-tone-independence.json",
                                  "independent_visual_grain_strength_proved"),
     "sharpening": ("mapped_only", "", ""),
@@ -28,7 +28,8 @@ MANDATORY = (
     ("private_selection", "preset-unbind.json", "passed"),
     ("transaction_rollback", "preset-transaction-unbind-regression.json", "passed"),
     ("capture_order", "preset-capture-order.json", "full_capture_qualified"),
-    ("grain_path", "baseline-seed-qualified.json", "passed"),
+    ("grain_path", "embedded-start.json", "passed"),
+    ("embedded_start_call", "embedded-start.json", "single_firmware_start_call"),
 )
 
 # These are deliberately unknown until a native integration proof exists.  A
@@ -36,7 +37,7 @@ MANDATORY = (
 # requirement into a green readiness result.
 UNQUALIFIED = (
     ("myset_complete", "No complete native Myset apply/restore event proof"),
-    ("startup_auto_import", "No automatic startup bank import proof"),
+    ("startup_camera_event", "Embedded start call exists, but no qualified camera event invokes it"),
     ("placement_space", "No final bundle placement and reload-lifetime proof"),
     ("recovery_verified", "No recovery/rollback procedure verified on this body"),
     ("camera_version_read", "Actual camera firmware version is unknown"),
@@ -93,11 +94,11 @@ def run(stock=None):
     # evaluated separately below; requiring them here would make the first test
     # impossible by definition.
     grain_report = read_report("preset-grain-bind.json")[1]
-    seed_report = read_report("baseline-seed-qualified.json")[1]
+    seed_report = read_report("embedded-start.json")[1]
     gates["grain_path"]["field"] = "native_consumer_stages"
     gates["grain_path"]["value"] = bool(seed_report and seed_report.get("passed") and
-                                          seed_report.get("processing"))
-    gates["grain_path"]["ready"] = gates["grain_path"]["value"] and not source_mismatches["baseline-seed-qualified.json"]
+                                          seed_report.get("processing_after_embedded_data_and_runtime_removed"))
+    gates["grain_path"]["ready"] = gates["grain_path"]["value"] and not source_mismatches["embedded-start.json"]
     gates.update({name: {"evidence": None, "field": "unqualified", "value": False,
                          "ready": False, "reason": reason} for name, reason in UNQUALIFIED})
 

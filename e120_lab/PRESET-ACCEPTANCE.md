@@ -18,7 +18,8 @@ Konfigurationskopien zählen nicht als Verbraucherpfad. Die Abnahme verlangt:
 - aktuelle Evidence-Quell-Hashes und weiterhin keinen Kamera-/Firmwarezugriff.
 
 Der aktuelle Auditstatus bleibt `camera_test_ready: false`, weil neben der
-Myset-/Capture-Reihenfolge auch Startup-Import, finaler Speicherplatz,
+Myset-/Capture-Reihenfolge auch der Kamera-Ereignisaufruf für den nun vorhandenen
+eingebetteten Start, finaler Speicherplatz,
 Wiederherstellung, Firmwareversionsprüfung und die aktuelle Engine-Qualifikation
 noch fehlen. Separat ist
 `pixel_product_ready: false`: Die Kornprobe meldet keine ausgeführten Sensor-/ISP-

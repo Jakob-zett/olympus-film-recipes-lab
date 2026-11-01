@@ -2,12 +2,29 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from e120_lab.expanded_bundle import BANK, END, REGISTRY, RUNTIME, build_candidate, fixture_bank
+from e120_lab.expanded_bundle import BANK, END, REGISTRY, RUNTIME, SEED, build_candidate, fixture_bank
+from e120_lab.baseline_seed import selector_seed
 from e120_lab.lab import select_e120
 from e120_lab import recipe_bank
 
 
 class ExpandedBundleTests(unittest.TestCase):
+    def test_embedded_startup_keeps_seed_bank_and_constructor_distinct(self):
+        stock_path=Path('firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN')
+        with tempfile.TemporaryDirectory(prefix='e120-startup-test-') as temp:
+            report,candidate,artifacts=build_candidate(stock_path.read_bytes(),Path(temp)/'out',
+                                                       startup=True,return_artifacts=True)
+        base=0x60021020
+        self.assertEqual(candidate[SEED-base:BANK-base],selector_seed())
+        self.assertEqual(candidate[BANK-base:REGISTRY-base],fixture_bank(startup=True))
+        symbols=artifacts['symbols']
+        self.assertNotEqual(symbols['preset_embedded_start'],symbols['preset_registry_constructor'])
+        self.assertLess(symbols['preset_embedded_start'],SEED)
+        self.assertGreater(report['code_to_data_slack'],0)
+        self.assertTrue(report['constructor_probe']['loaded_bank_and_code_preserved'])
+        self.assertEqual(report['constructor_probe']['constructor_order'][-1],hex(symbols['preset_registry_constructor']))
+        self.assertFalse(report['automatic_bank_install'])
+
     def test_real_relink_and_embedded_bank(self):
         stock_path = Path("firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN")
         stock = stock_path.read_bytes()

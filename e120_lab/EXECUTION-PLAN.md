@@ -199,3 +199,25 @@ Start-/Myset-Abschluss mit tatsächlicher Rezeptaktivierung. Als nächstes ist
 die tiefere Abschluss-/Ereignisfolge gezielt auf diese Grenze zu untersuchen;
 ein weiteres Adress-Mapping allein erfüllt diesen Auftrag nicht. Alle offenen
 Feinregler und die spätere visuelle Abstimmung bleiben im Produktziel erhalten.
+
+## Konkreter Anschluss nach der Architekturprüfung
+
+Der [eingebettete Start](EMBEDDED-START.md) ist jetzt eine ausführbare
+Firmware-Funktion. Grundlage und Bank kommen ausschließlich aus dem neuen
+Link; Owner-/Bankfehler, Wiedereintritt und Bereinigung sind nativ geprüft.
+Automatisch wird sie noch von keinem Kameraereignis aufgerufen.
+
+Die neue [Myset-/Display-Untersuchung](MYSET-DISPLAY-RPC.md) ersetzt das bloße
+Weiterergänzen von Speicheradressen: Originale Diagnose-Resets und der
+Take-Ereignismarker wurden als solche eingeordnet. Danach schließen fünf
+Belichtungsaufrufe ab. Eine über Originalcode aus Current gespeicherte Bank
+ändert die nächste Abhängigkeit nicht: Ziel `0x92`, Kommando `0x1b` benötigt
+eine Antwort des Display-Dienstes. Empfänger, Originalhandler und nativer
+Antwortaufbau sind dafür jetzt bekannt und separat geprüft.
+
+Nächste Aufgabe: Sender und diesen Empfänger mit nachvollziehbarer Paket-
+lebensdauer sowie Antwort-/Fehlerfolge verbinden. Ein Modell der Transportgrenze
+muss ausdrücklich benannt bleiben; ein pauschales erfolgreiches Return ist
+unzulässig. Anschließend den vollständigen Original-Return und Settings-Readback
+prüfen, bevor die private Prepare-/Commit-/Rückkehrfolge daran angeschlossen wird.
+Normaler Abruf, erster Shortcut, Wechsel und Rückkehr bleiben getrennte Fälle.

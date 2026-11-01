@@ -14,11 +14,14 @@ from e120_lab.lab import ROOT, require, select_e120, sha
 from e120_lab import complete_bundle as bundle
 from e120_lab import recipe_bank
 from e120_lab.native_probe import ENGINE
+import penf_emulator
 
 END = 0x60665000
 REGISTRY = END - bundle.REGISTRY_BYTES - bundle.RUNTIME_BYTES
 RUNTIME = END - bundle.RUNTIME_BYTES
 BANK = REGISTRY - recipe_bank.SIZE
+SEED = BANK - 1116
+STARTUP_ASM = ROOT/'e120_lab/asm/preset_embedded_start.s'
 BASE = bundle.BASE
 
 
@@ -86,10 +89,11 @@ def constructor_probe(image, candidate, symbols):
             'native_instructions':state.steps,'storage_transfer_modeled':True}
 
 
-def fixture_bank():
+def fixture_bank(*,startup=False):
     tone = tuple((i * 1023) // 255 for i in range(256))
     zero_hsl = (0,) * 33
-    recipes = tuple(recipe_bank.Recipe(i, name, (0, 0), gain, zero_hsl, tone)
+    recipes = tuple(recipe_bank.Recipe(i, name, ((-2,3) if startup and i==1 else (0,0)), gain,
+                    tuple(17 if startup and i==1 and j==1 else 0 for j in range(33)),tone)
                     for i,(name,gain) in enumerate((("Embedded test A",256),("Embedded test B",0),
                                                     ("Embedded test C",768)),1))
     return recipe_bank.encode(recipes, revision=1)
@@ -113,22 +117,28 @@ def defs(image):
         native_owner_destroy=0x60483148, native_write_inhibit=0x61874628)
 
 
-def link(image, work, baseline_symbols):
+def link(image, work, baseline_symbols,*,startup=False):
     objects=[]
-    for i, source in enumerate(bundle.SOURCES):
+    for i, source in enumerate((*bundle.SOURCES,*((STARTUP_ASM,) if startup else ()))):
         obj=f"part{i}.o"; objects.append(obj)
         subprocess.run([str(bundle.build_tools.AS), "-o", obj, str(source)], cwd=work, check=True,
                        capture_output=True, text=True)
     bank_source=work/'embedded_bank.s'
-    raw=fixture_bank()
+    raw=fixture_bank(startup=startup)
     lines=['.section .bank,"a"','.global embedded_recipe_bank','embedded_recipe_bank:']
     for i in range(0,len(raw),16): lines.append('  .byte '+','.join(f'0x{x:02x}' for x in raw[i:i+16]))
+    if startup:
+        from e120_lab.baseline_seed import selector_seed
+        seed=selector_seed()
+        lines.extend(('.section .seed,"a"','.global embedded_selector_seed','embedded_selector_seed:'))
+        for i in range(0,len(seed),16):lines.append('  .byte '+','.join(f'0x{x:02x}' for x in seed[i:i+16]))
     bank_source.write_text('\n'.join(lines)+'\n')
     bank_obj='embedded_bank.o'
     subprocess.run([str(bundle.build_tools.AS), '-o', bank_obj, str(bank_source)], cwd=work, check=True,
                    capture_output=True, text=True)
     objects.append(bank_obj)
     command=[str(bundle.build_tools.LD), f'-Ttext={bundle.EXTENSION:#x}', f'--section-start=.bank={BANK:#x}',
+             *([f'--section-start=.seed={SEED:#x}'] if startup else []),
              '--entry=preset_registry_constructor', *[f'--defsym={k}={v:#x}' for k,v in defs(image).items()],
              '--defsym=owned_snapshot_get=snapshot_get','--defsym=prior_auto_prepare=auto_prepare',
              '-o','expanded.elf',*objects]
@@ -138,9 +148,17 @@ def link(image, work, baseline_symbols):
     code=(work/'expanded.bin').read_bytes(); embedded=(work/'bank.bin').read_bytes()
     require(len(embedded)==recipe_bank.SIZE and embedded==raw,'Embedded bank extraction mismatch')
     symbols = bundle.listing(work/'expanded.elf')
+    if startup:
+        subprocess.run([str(bundle.build_tools.OBJCOPY),'-O','binary','--only-section=.seed','expanded.elf','seed.bin'],
+                       cwd=work,check=True,capture_output=True,text=True)
+        require((work/'seed.bin').read_bytes()==seed and symbols['embedded_selector_seed']==SEED,
+                'Selector seed extraction/placement differs')
     require(symbols['preset_registry_constructor'] == baseline_symbols['preset_registry_constructor'],
             'Constructor entry moved unexpectedly')
     for name, address in baseline_symbols.items():
+        if startup and name in ('___ctors','___ctors_end','___dtors','___dtors_end','__bss_start','_edata','_end'):
+            require(address==baseline_symbols['runtime_end'],'Unexpected baseline linker end marker')
+            continue
         if bundle.EXTENSION <= address < bundle.REGISTRY:
             require(symbols.get(name) == address, f'Symbol offset changed: {name}')
     require(symbols.get('capture_registry') == REGISTRY and symbols.get('runtime_storage') == RUNTIME,
@@ -162,24 +180,29 @@ def link(image, work, baseline_symbols):
     return code, raw, gates, symbols, gate_symbols
 
 
-def build_candidate(stock, out, keep_bytes=False):
+def build_candidate(stock, out, keep_bytes=False,*,startup=False,return_artifacts=False):
     _, blocks=select_e120(stock); image=blocks[0].payload
     require(sha(image)==bundle.MAIN_SHA,'Exact E120 1.4 main required')
+    executing_engine=penf_emulator.ENGINE.resolve()
+    executing_engine_sha=sha(executing_engine.read_bytes())
     with tempfile.TemporaryDirectory(prefix='e120-expanded-') as temp:
         work=Path(temp)/'build'; baseline_dir=Path(temp)/'baseline'
         work.mkdir()
         baseline=bundle.build(image, baseline_dir)
-        code, raw, gates, symbols, gate_symbols=link(image, work, baseline[1])
+        code, raw, gates, symbols, gate_symbols=link(image, work, baseline[1],startup=startup)
         require(all(gate_symbols[name]==baseline[3][name] for _,name,_,_ in bundle.GATE_SITES),
                 'Gate entry offset changed')
         baseline_candidate=bundle.candidate(image, baseline)
         candidate=bytearray(baseline_candidate)
-        require(bundle.EXTENSION+len(code)<BANK,'Expanded code overlaps bank')
+        require(bundle.EXTENSION+len(code)<(SEED if startup else BANK),'Expanded code overlaps embedded data')
         require(image[bundle.EXTENSION-BASE:END-BASE]==bytes([0xff])*(END-bundle.EXTENSION), 'Original expanded tail is not fill')
         candidate[bundle.EXTENSION-BASE:END-BASE]=bytes(END-bundle.EXTENSION)
         candidate[bundle.EXTENSION-BASE:bundle.EXTENSION-BASE+len(code)]=code
         candidate[bundle.GATE_START-BASE:bundle.GATE_START-BASE+len(gates)]=gates
         candidate[BANK-BASE:REGISTRY-BASE]=raw
+        if startup:
+            from e120_lab.baseline_seed import selector_seed
+            candidate[SEED-BASE:BANK-BASE]=selector_seed()
         candidate[REGISTRY-BASE:REGISTRY-BASE+bundle.REGISTRY_BYTES]=bytes(bundle.REGISTRY_BYTES)
         candidate[RUNTIME-BASE:RUNTIME-BASE+bundle.RUNTIME_BYTES]=bytes(bundle.RUNTIME_BYTES)
         struct.pack_into('<I',candidate,0x60042041-BASE,END)
@@ -201,10 +224,19 @@ def build_candidate(stock, out, keep_bytes=False):
         report={'passed':True,'stock_sha256':sha(stock),'main_sha256':sha(image),'end':hex(END),'registry':hex(REGISTRY),'runtime':hex(RUNTIME),'bank':hex(BANK),'bank_bytes':len(raw),'code_bytes':len(code),'gates_bytes':len(gates),'loader_endpoint':hex(END),'changed_bytes':len(changed),'gate_probe':gate_evidence,'constructor_probe':constructor_evidence,'physical_space_proven':False,'camera_accessed':False,'firmware_exported':False,'limits':['Experimental relink and in-memory decoded candidate only.','Section references, cache/MPU/DMA, reload, boot, flash and recovery remain unqualified.']}
         report.update(code_sha256=sha(code),gates_sha256=sha(gates),bank_sha256=sha(raw),
             candidate_main_sha256=sha(candidate),code_to_bank_slack=BANK-(bundle.EXTENSION+len(code)),
+            embedded_start_entry=hex(symbols['preset_embedded_start']) if startup else None,
+            embedded_seed=hex(SEED) if startup else None,
+            code_to_data_slack=(SEED if startup else BANK)-(bundle.EXTENSION+len(code)),
             automatic_bank_install=False,source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),Path(bundle.__file__),Path(recipe_bank.__file__),*bundle.SOURCES,bundle.GATE_ASM,
-             ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',ENGINE)})
+             *((STARTUP_ASM,ROOT/'e120_lab/baseline_seed.py') if startup else ()),
+             ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',executing_engine)})
+        require(sha(executing_engine.read_bytes())==executing_engine_sha,'Engine changed during native build probes')
+        report['executing_engine_sha256']=executing_engine_sha
         out.mkdir(parents=True,exist_ok=False); (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+        if return_artifacts:
+            return report,bytes(candidate),dict(baseline=baseline,symbols=symbols,bank=raw,
+                linked=(code,symbols,gates,gate_symbols))
         return (report, bytes(candidate)) if keep_bytes else report
 
 

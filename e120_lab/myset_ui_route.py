@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False,diagnostic_reset=False,seed_current_bank=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -253,10 +253,31 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         from e120_lab.exposure_slot_state import initialize as initialize_slots
         initialization['exposure_slots']=initialize_slots(s,image)
     outputs=None
+    if diagnostic_reset:
+        require(exposure_outputs,'Diagnostic default requires qualified output scenario')
+        from e120_lab.exposure_diagnostics import initialize as initialize_diagnostic
+        initialization['exposure_diagnostic_reset']=initialize_diagnostic(s,image)
     if exposure_outputs:
         require(exposure_slots,'Output copies require the slot-qualified scenario')
         from e120_lab.exposure_outputs import ExposureOutputs
         outputs=ExposureOutputs(s,image)
+    if seed_current_bank:
+        # Use the original save operation to build a registered, current-derived
+        # bank, rather than treating default bank bytes as a user-saved Myset.
+        bank=core_key-48
+        s.write(CALLER,b'\xdd'+struct.pack('<i',0x6029EDF2-CALLER)+bytes((0xC0,12)))
+        s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=bank)
+        begin=s.steps
+        while s.steps-begin<16000000:
+            result=lock.run_until(s,{CALLER+7},limit=1000000)
+            if result['status']!='instruction_limit':break
+        returned(s,result)
+        require(lock.held is None,'Native Myset save left a record lock held')
+        initialization['saved_current_bank']=dict(bank=bank,entry='0x6029edf2',
+            native_instructions=s.steps-begin,
+            saved_payload_sha256=sha(s.read(records[0x85D4][0],records[0x85D4][1])),
+            storage_backend_used=False)
+        print(json.dumps(dict(native_current_bank_saved=bank,instructions=s.steps-begin)),flush=True)
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
     s.write(CALLER,b'\xdd'+struct.pack('<i',0x602991F1-CALLER)+bytes((0xC0,16)))
     s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=core_key)
@@ -340,11 +361,14 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         object_defaults_initialized=object_defaults,
         exposure_slots_initialized=exposure_slots,
         exposure_output_copies=outputs.events if outputs else [],
+        diagnostic_default_off=diagnostic_reset,
+        target_bank_saved_from_current=seed_current_bank,
         kernel_context_after=(dict(context=s.read(0x6181581C,3).hex(),
             dispatch_flags=s.read(0x61815820,1).hex(),shared_gate=s.read(0x8FE00000,1).hex()) if kernel_context else None),
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
         exposure_semaphore_held=getattr(lock,'exposure_held',None),
-        boundary_registers={k:hex(s.regs[k]) for k in ('pc','sp','d0','d1','a0','a1','mdr')},
+        boundary_registers={k:hex(s.regs[k]) for k in ('pc','sp','d0','d1','d2','d3','a0','a1','a2','a3','mdr')},
+        boundary_stack=dict(address=hex(s.regs['sp']),hex=s.read(s.regs['sp'],192).hex()),
         final_masks=s.read(0x61864CC4,22).hex(),initialization=initialization,
         native_instructions=s.steps-start,quantum_checkpoints=checkpoints,
         camera_accessed=False,ui_command_submitted=False,
@@ -366,7 +390,8 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/exposure_snapshot.py'] if snapshot_startup else []),
              *([ROOT/'e120_lab/object_parameter_defaults.py'] if object_defaults else []),
              *([ROOT/'e120_lab/exposure_slot_state.py'] if exposure_slots else []),
-             *([ROOT/'e120_lab/exposure_outputs.py'] if exposure_outputs else []))})
+             *([ROOT/'e120_lab/exposure_outputs.py'] if exposure_outputs else []),
+             *([ROOT/'e120_lab/exposure_diagnostics.py'] if diagnostic_reset else []))})
 
 
 def run(stock):
