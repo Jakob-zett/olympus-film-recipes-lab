@@ -15,6 +15,7 @@ import penf_emulator
 GATE_START, GATE_LIMIT = 0x603D7CC0, bundle.GATE_LIMIT
 EARLY_SITE, EARLY_RET = 0x6071B125, 0x6071B12C
 LATE_SITE, LATE_RET = 0x6077D3BC, 0x6077D3C1
+BANK_SAVE_SITE,BANK_SAVE_RET,BANK_SAVE_CORE=0x6029EE71,0x6029EE78,0x602CB9E9
 EARLY_CORE, LATE_CORE = 0x602991F1, 0x6077CD34
 ASM = ROOT / 'e120_lab/asm/myset_ui_gates.s'
 
@@ -25,6 +26,8 @@ def assemble(out, symbols):
     defs = dict(native_section_ready=0x60041F97,
                 early_adapter=symbols['myset_early_adapter'],
                 late_adapter=symbols['myset_late_adapter'],
+                restore_adapter=symbols['myset_restore_adapter'],return_history=joint.RETURN_HISTORY,
+                bank_save_adapter=symbols['myset_bank_save_adapter'],original_bank_save=BANK_SAVE_CORE,
                 original_early_core=EARLY_CORE, original_late_core=LATE_CORE,
                 late_resume=LATE_RET, adapter_handoff=joint.EARLY_HANDOFF,
                 runtime_storage=joint.RUNTIME, capture_registry=joint.REGISTRY)
@@ -48,7 +51,11 @@ def patch(image, candidate, gates, symbols, existing_gates_bytes):
             b'\xcd'+struct.pack('<h', LATE_CORE-LATE_SITE)+bytes((0,8)), 'Unexpected late call')
     require(image[GATE_START-BASE:GATE_START-BASE+len(gates)] == b'\xff'*len(gates),
             'UI gate area is not original fill (physical ownership still unproved)')
+    require(image[BANK_SAVE_SITE-BASE:BANK_SAVE_RET-BASE] ==
+            b'\xdd'+struct.pack('<i',BANK_SAVE_CORE-BANK_SAVE_SITE)+bytes((0xC0,12)),
+            'Unexpected bank-save call')
     out = bytearray(candidate)
+    out[BANK_SAVE_SITE-BASE:BANK_SAVE_RET-BASE] = b'\xdd'+struct.pack('<i',symbols['bank_save_gate']-BANK_SAVE_SITE)+bytes((0xC0,12))
     out[EARLY_SITE-BASE:EARLY_RET-BASE] = b'\xdd'+struct.pack('<i', symbols['early_ui_gate']-EARLY_SITE)+bytes((0xC0,16))
     out[LATE_SITE-BASE:LATE_RET-BASE] = b'\xdc'+struct.pack('<i', symbols['late_ui_gate']-LATE_SITE)
     out[GATE_START-BASE:GATE_START-BASE+len(gates)] = gates
@@ -66,6 +73,7 @@ def state(image, site, ready, *, phase=0, key=53, action=2, runtime=0, selected=
     s.ram('original_write_inhibit', 0x61874628, b'\x01')
     s.ram('original_shortcut_inactive', 0x615E3C70, bytes(4))
     if ready & 4:
+        s.ram('history_fixture',joint.RETURN_HISTORY,bytes(16))
         s.ram('handoff_fixture', joint.EARLY_HANDOFF, struct.pack('<4I', 0, key if phase else 0, phase, 0))
         s.ram('runtime_fixture', joint.RUNTIME, struct.pack('<8I', runtime,0,0,0,0,0,0,0))
         s.ram('registry_fixture', joint.REGISTRY, b'E2CR'+struct.pack('<3I',selected,0,0)+bytes(joint.REGISTRY_BYTES-16))

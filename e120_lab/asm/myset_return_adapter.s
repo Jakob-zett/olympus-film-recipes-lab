@@ -101,7 +101,10 @@ myset_return_prepare_return:
     mov return_history,a1
     mov (4,a1),d0
     cmp 1,d0
+    beq return_prepare_state
+    cmp 3,d0
     bne return_prepare_fail
+return_prepare_state:
     mov return_runtime,a0
     mov (a0),d0
     cmp 2,d0
@@ -165,6 +168,7 @@ myset_return_finish_return:
     mov d1,(a1)
     mov d1,(4,a1)
     mov d1,(8,a1)
+    mov d1,(12,a1)
     bra return_release
 return_finish_native_fail:
     mov d0,(8,a1)

@@ -3,7 +3,7 @@
  * Early CALL owns C0/16; late JMP owns no new frame until its nested call.
  */
 .text
-.globl early_ui_gate,late_ui_gate,myset_ui_gates_end
+.globl early_ui_gate,late_ui_gate,bank_save_gate,myset_ui_gates_end
 .macro SAVE
     add -32,sp
     mov d0,(4,sp)
@@ -106,6 +106,19 @@ late_ui_gate:
     call late_adapter,[d2,d3,a2,a3],64
     bra late_return
 late_clean:
+    mov (8,sp),d0
+    cmp 2,d0
+    bne late_plain
+    mov return_history,a0
+    mov (4,a0),d0
+    cmp 0,d0
+    beq late_plain
+    cmp 3,d0
+    bne late_reject
+    RESTORE
+    call restore_adapter,[d2,d3,a2,a3],64
+    bra late_return
+late_plain:
     CLEAN late_reject
 late_stock:
     RESTORE
@@ -123,4 +136,13 @@ late_return:
     mov d0,(32,sp)
     RESTORE
     jmp late_resume
+bank_save_gate:
+    SAVE
+    READY
+    beq bank_save_plain
+    RESTORE
+    jmp bank_save_adapter
+bank_save_plain:
+    RESTORE
+    jmp original_bank_save
 myset_ui_gates_end:

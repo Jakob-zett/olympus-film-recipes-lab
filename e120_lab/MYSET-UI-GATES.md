@@ -2,7 +2,7 @@
 
 Die Brücken liegen bei `0x603d7cc0`, hinter den vier bestehenden Capture-Gates.
 `myset_ui_gates.py` baut den gemeinsamen Link und ersetzt ausschließlich im
-Speicher zwei exakt geprüfte Originalaufrufe sowie den zusätzlichen Gatebereich.
+Speicher drei exakt geprüfte Originalaufrufe sowie den zusätzlichen Gatebereich.
 Es wird keine Firmwaredatei exportiert und keine Kamera angesprochen.
 
 - Früh: `0x6071b125`, sieben Byte CALL32 mit unverändertem C0/16-Rahmen.
@@ -15,16 +15,21 @@ Es wird keine Firmwaredatei exportiert und keine Kamera angesprochen.
   verbrauchten inneren Rücksprungslot auf den ursprünglichen Rücksprungort ein;
   Ergebnisregister und Flags des aufgerufenen Codes bleiben erhalten.
 
+- Bank-Save: `0x6029ee71`, sieben Byte CALL32 mit C0/12. Bei fehlender
+  Bereitschaft führt der Tail-Jump unverändert zum Original. Der verwaltete
+  erste Bank-0-Save bestätigt nach der Originalkopie den gesamten Quell-/Zielblock
+  und bindet dessen CRC32 an die private Rückkehrinformation.
+
 Der originale Bereitschaftsgetter `0x60041f97` läuft mit seinem echten
 `[d2],4`-Vertrag. Vor positiver Bereitschaft wird kein privater Abschnitt
 angesprochen. Nicht bereite Fälle laufen zum Original. Bei Bereitschaft
 muss ein später privater Aufruf Phase 2 und denselben Key haben. Aktives,
 fehlerhaftes oder nicht zugeordnetes Pending wird nicht durch Stock-Fallback
-verdeckt. Ein leerer, ungebundener Zustand erlaubt Stock-Fallback. Eine
-aktive private Rückkehr wird bis zu ihrer Integration ausdrücklich abgewiesen.
+verdeckt. Ein leerer, ungebundener Zustand erlaubt Stock-Fallback. Aktion 2 mit bestätigter Phase-3-History wird an den
+[Restore-Koordinator](MYSET-RESTORE-FLOW.md) weitergegeben.
 
-Belege: [native Brückenprobe](evidence/myset-ui-gates.json),
-[gemeinsame Regression mit 246 Tests](evidence/checks-early-history.json).
+Belege: [historische Brückenprobe](evidence/myset-ui-gates.json),
+[aktuelle Regression mit 248 Tests](evidence/checks-restore-flow.json).
 
 Eine zusätzliche [Probe im gemeinsamen Build](evidence/joint-myset-flow.json)
 führt den frühen Bereitschaftszweig jetzt über den tatsächlichen Adapter

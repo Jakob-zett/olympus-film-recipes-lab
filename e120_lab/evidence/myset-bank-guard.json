@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "case": "zero",
+      "crc32": "0xecb6ddc8"
+    },
+    {
+      "case": "pattern",
+      "crc32": "0x41ae3494"
+    },
+    {
+      "case": "ones",
+      "crc32": "0x85503eb9"
+    },
+    {
+      "case": "current_mismatch",
+      "offset": 0
+    },
+    {
+      "case": "current_mismatch",
+      "offset": 4112
+    },
+    {
+      "case": "current_mismatch",
+      "offset": 8220
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0x0",
+      "stored": "0x1da10000"
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0x1da00000",
+      "stored": "0x0"
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0x1da00001",
+      "stored": "0x1da10000"
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0x1da00000",
+      "stored": "0x1da00000"
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0x1da00000",
+      "stored": "0x1da00004"
+    },
+    {
+      "case": "invalid_pointer",
+      "current": "0xfffff000",
+      "stored": "0x1da10000"
+    }
+  ],
+  "bank_words": 2056,
+  "bank_bytes": 8224,
+  "native_instructions": 6250595,
+  "code_sha256": "3b1569b163638e888e7f6bec269a8cdfa05a22b42aa81a8cfe214b420c5a1099",
+  "executing_engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+  "firmware_executed": false,
+  "camera_accessed": false,
+  "source_sha256": {
+    "e120_lab/myset_bank_guard.py": "084a9bd98fa5dd92059ba65799d52a8157d88a38dccae80e9a6fea18d73244ab",
+    "e120_lab/asm/myset_bank_guard.s": "315961df106cdf4d3b69311e0221c419c8d6d536e60fc12cbe05b241dd4c0729",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  },
+  "limits": [
+    "Synthetic bank bytes and original-format pointer cells; no successful original restore.",
+    "CRC32 detects accidental changes; serialized access and initialized original pointers are prerequisites."
+  ]
+}

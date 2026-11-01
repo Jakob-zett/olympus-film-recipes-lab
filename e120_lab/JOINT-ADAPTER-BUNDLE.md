@@ -20,7 +20,7 @@ symbols; no `0x1D9x` laboratory address is used in the linker definitions.
 | runtime | `0x60665FE0` / 32 bytes |
 | linked section end | `0x60666000` |
 
-The link produced 8,960 bytes of combined code and 2,212 bytes of seed
+The link produced 9,864 bytes of combined code and 1,308 bytes of seed
 slack. The readiness gates were rebuilt with the relocated runtime address;
 all original function entries remain fixed, while only the reviewed extension,
 gate sites, loader endpoint, and constructor append are changed in the
@@ -65,6 +65,9 @@ PYTHONPATH=. python3 -m e120_lab.joint_myset_flow \
   --manifest generated/mulqu-engine/manifest.json \
   --out generated/new-joint-myset-flow
 ```
+
+The [restore integration](MYSET-RESTORE-FLOW.md) adds native bank-save confirmation,
+bank identity/readback, an original-receiver type guard and shortcut-return control.
 
 ## Limits
 

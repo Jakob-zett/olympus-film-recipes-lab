@@ -28,8 +28,8 @@ Vor `prepare_owned` sichert der Adapter jetzt die vorherige private Auswahl
 über `myset_return_save_previous`. Eine neue Sicherung verlangt eine leere
 History und Current[41] = 0. Das entspricht der Originalbedingung bei
 `0x6029e938..0x6029e94b`: Bank 0 wird vor dem Laden eines nichtnull Zieles nur
-bei bisheriger Bank 0 gesichert. Eine vorhandene Phase-1-History wird bei
-Current[41] = 1..8 beibehalten. Widersprüchliche Kombinationen werden abgewiesen;
+bei bisheriger Bank 0 gesichert. Eine vorhandene Phase-3-History wird bei
+Current[41] = 1..8 nur nach erneutem Vergleich ihrer Bank-0-Prüfsumme beibehalten. Widersprüchliche Kombinationen werden abgewiesen;
 eine fehlende Vorgeschichte wird nicht aus der aktuellen Zielbank erfunden.
 Dies ist eine Zulassungsbedingung, kein Nachweis des späteren Gesamterfolgs.
 
@@ -39,7 +39,11 @@ einer Prepare-Ablehnung im wieder bereiten Runtime-Zustand wird nur diese
 neue History entfernt. Eine bereits vorher bestehende Sicherung bleibt
 unverändert. Bei unbekanntem Ausgang beziehungsweise Fehler nach Teiländerung
 bleiben History und Fehlerzustand erhalten.
-Nur nach erfolgreichem `prepare_owned`, im Zustand 7, wird der Original-Core betreten. Ein Null-Rückgabewert des
+Nur nach erfolgreichem `prepare_owned`, im Zustand 7, wird der Original-Core betreten.
+Der [Bank-Save-Anschluss](MYSET-RESTORE-FLOW.md) bestätigt während dieses
+Originalpfads die tatsächliche Bank-0-Kopie durch vollständigen Vergleich und
+CRC32. Nur diese Bestätigung setzt die neue History auf Phase 3. Ein äußerer
+Nullstatus ohne bestätigte Kopie bleibt ein Fehler-/Pending-Zustand. Ein Null-Rückgabewert des
 Originals bleibt pending; hier findet keine private Veröffentlichung statt.
 Nur der belegte originale Inhibit-Rückgabewert 1 löst `finish(cancel)` aus.
 Andere Ausgänge beziehungsweise ein fehlgeschlagener Cancel bleiben als

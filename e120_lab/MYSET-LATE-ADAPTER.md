@@ -54,3 +54,13 @@ PYTHONPATH=. python3 -m e120_lab.myset_late_adapter \
   --manifest generated/mulqu-engine/manifest.json \
   --out generated/new-myset-late-adapter
 ```
+
+
+## Bestätigter offener Fehler im normalen Zweig
+
+Die Aktion-0-Formel `key-52` ist kein korrekter allgemeiner Readback: Der
+normale Core stellt den vor seinem Aufruf gelesenen Property-41-Wert wieder
+her (`0x602992f8`, `0x60299333..0x60299338`). Dieser Zweig bleibt ein Release-
+Blocker. Die bisherige positive Probe qualifiziert ausschließlich den
+übersprungenen Shortcut-Core bei Aktion 1. Der neue Aktion-2-Restore wird im
+[separaten Koordinator](MYSET-RESTORE-FLOW.md) behandelt.

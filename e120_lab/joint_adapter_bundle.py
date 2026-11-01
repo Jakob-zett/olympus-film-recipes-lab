@@ -42,7 +42,9 @@ SEED_BYTES = 1116
 SEED = BANK - SEED_BYTES
 
 STARTUP = ROOT / 'e120_lab/asm/preset_embedded_start.s'
-ADAPTERS = (early.ASM, late.ASM, returning.ASM)
+ADAPTERS = (early.ASM, late.ASM, returning.ASM,
+            ROOT/'e120_lab/asm/myset_bank_guard.s', ROOT/'e120_lab/asm/myset_restore_adapter.s',
+            ROOT/'e120_lab/asm/myset_bank_save_adapter.s')
 SOURCES = (*bundle.SOURCES, STARTUP, *ADAPTERS)
 
 
@@ -72,7 +74,10 @@ def defs(image, symbols):
         native_write_inhibit=0x61874628,
         # Actual native adapter targets (not 0x1D laboratory addresses).
         original_early_core=0x602991F1,
-        original_late_dispatch=0x6077CD34,
+        original_late_dispatch=0x6077CD34, original_shortcut_core=0x60299225,
+        native_shortcut_flag=0x615E3C70,native_restore_vtable=0x60B9483C,
+        original_bank_save=0x602CB9E9,
+        native_saved_bank_pointer=0x61871804, native_current_bank_pointer=0x61871808,
         adapter_busy=EARLY_HANDOFF,
         return_history=RETURN_HISTORY, return_busy=RETURN_BUSY,
         return_registry=REGISTRY, return_runtime=RUNTIME,
@@ -190,6 +195,10 @@ def build_candidate(stock, out, *, return_artifacts=False):
     _, blocks = select_e120(stock)
     image = blocks[0].payload
     require(sha(image) == MAIN_SHA, 'Exact E120 1.4 main required')
+    require(struct.unpack_from('<I',image,0x60B9483C+52-BASE)[0]==0x608F8BA2 and
+            image[0x608F8BA5-BASE:0x608F8BAD-BASE] ==
+            b'\0\xdd'+struct.pack('<i',0x60299225-0x608F8BA6)+bytes((0xC0,16)),
+            'Original restore virtual-slot/core contract differs')
     with tempfile.TemporaryDirectory(prefix='e120-joint-') as t:
         work = Path(t) / 'link'; work.mkdir()
         baseline_dir = Path(t) / 'baseline'
@@ -266,7 +275,9 @@ def build_candidate(stock, out, *, return_artifacts=False):
                 'preset_embedded_start', 'preset_registry_constructor',
                 'myset_early_adapter', 'myset_late_adapter',
                 'myset_return_save_previous', 'myset_return_prepare_return',
-                'myset_return_finish_return')},
+                'myset_return_finish_return', 'myset_restore_adapter',
+                'myset_return_seal_history', 'myset_return_settings_match',
+                'myset_bank_save_adapter')},
             'native_targets': {'early_original': hex(0x602991F1),
                                'late_original': hex(0x6077CD34),
                                'native_public_get': hex(0x6029C1EF),

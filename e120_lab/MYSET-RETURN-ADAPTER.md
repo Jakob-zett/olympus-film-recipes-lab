@@ -2,7 +2,8 @@
 
 Der [native Return-Adapter](asm/myset_return_adapter.s) bietet drei getrennte
 F0/32-Aufrufe. Er verwendet die echten Runtime-APIs; er ist nicht in Kamera-
-oder UI-Callsites eingebaut.
+oder UI-Callsites allein eingebaut; der gemeinsame
+[Restore-Koordinator](MYSET-RESTORE-FLOW.md) verwendet sie inzwischen.
 
 - `save_previous` merkt die aktuell ausgewählte private ID nur bei passendem
   Owner und passendem Slot. Eine vollständig ungebundene Registry ergibt ID 0,
@@ -13,7 +14,14 @@ oder UI-Callsites eingebaut.
   Kamera-Rückkehr aktiv.
 - `finish_return` verlangt gültige History, passende Pending-ID und einen
   nativen Bank-Readback von 0. Erst dann fordert es den echten Commit an.
-  Die History wird nur nach erfolgreicher privater Wiederherstellung gelöscht.
+  Die gesamte History einschließlich CRC32 wird nur nach erfolgreicher privater Wiederherstellung gelöscht.
+
+Im gemeinsamen Ablauf bestätigt der Bank-Save-Anschluss die native Bank-0-
+Kopie und setzt Phase 3 samt CRC32. `prepare_return` akzeptiert diese Phase
+zusätzlich zur älteren isolierten Phase 1. Der UI-Koordinator lässt ausschließlich
+Phase 3 zu und prüft die Bankidentität vor Prepare sowie den vollständigen
+dichten Transferblock vor Finish. Der isolierte ältere Bericht bleibt seinem
+Quellstand zugeordnet und enthält diese neuen Kontrollen nicht.
 
 CPU0, aktivierte Interrupts und ein eigenes Busy-Wort begrenzen die Aufrufe.
 Ein abgewiesener Eintritt darf eine fremde Busy-Belegung nicht freigeben.

@@ -5,6 +5,31 @@ Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
+## Verbindlicher nächster Schritt nach dem Restore-Anschluss
+
+1. **Aktion 0 korrigieren und gezielt nachweisen.** Die derzeitige Formel
+   `Current[41] == key-52` ist falsch: der normale Core stellt den vorherigen
+   Wert wieder her. Dazu den echten Inhibit-Ausgang und den geladenen
+   Einstellungszustand beachten. Dieser Fehler blockiert eine Freigabe.
+2. **Wirksame Einstellungen vom Transferblock unterscheiden.** Mode, Variante
+   und WB über die Original-Save-/Apply- und Getter-Pfade vergleichen. CRC32
+   und 8224 übereinstimmende Bankbytes beweisen allein keinen vollständigen
+   Original-/Hardwareerfolg.
+3. **Erst danach den finalen Stand platzieren und paketieren.** Physische
+   Speicherbesitzer, Ladeweg, Inter-CPU-Annahmen, Kameraversion und Recovery
+   bleiben gesonderte Voraussetzungen; kein Kamerazugriff ist autorisiert.
+
+Aktueller Integrationsstand: frühe Sicherung, Bestätigung direkt nach nativer
+Bank-0-Kopie und ein getrennter Shortcut-Restore-Koordinator sind verbunden.
+Die echte Inhibit-Ablehnung ist nativ geprüft. Der positive Restore-Abschluss
+verwendet ausdrücklich einen vorgegebenen Original-Core-Return; der vollständige
+Originalerfolg ist weiterhin offen. Details und konkrete Scope-Flags stehen in
+[MYSET-RESTORE-FLOW.md](MYSET-RESTORE-FLOW.md) und den verlinkten Berichten.
+
+Die folgenden älteren Umsetzungsabschnitte dokumentieren die Entwicklung;
+diese Liste bestimmt die nächste Arbeit und verhindert Wiederholungen bereits
+abgeschlossener Teilproben.
+
 ## Ziel und erster Durchstich
 
 Das Produktziel bleibt: eigene kameraseitige Rezepte mit umfassender
@@ -357,3 +382,38 @@ prüft zusätzlich getrennte vorherige/aktuelle/Zielrezepte und verweigert
 widersprüchliche beziehungsweise nach Stop verbliebene Rückkehrinformationen.
 Diese beiden Nachweise erfüllen den begrenzten Ablehnungspfad, nicht den
 vollständigen erfolgreichen Myset-/Restore-Zyklus.
+
+
+## Bank-Save-Anschluss und Restore-Koordinator
+
+Der neue [Restore-Pfad](MYSET-RESTORE-FLOW.md) verbindet die bestätigte Bank-0-
+Sicherung mit Prepare, Original-Shortcut-Core und privatem Abschluss. History
+wird erst direkt nach der tatsächlichen originalen Bankkopie über vollständigen
+Quell-/Zielvergleich und CRC32 bestätigt; der äußere Nullstatus reicht nicht.
+Nur der nachgewiesene originale virtuelle Empfänger darf den festen Core nutzen.
+Eine echte Inhibit-Ablehnung nach Prepare führt zu Cancel mit erhaltener
+History und erhaltenem Shortcut-Flag. Unbekannte Ausgänge bleiben gesperrt.
+
+Der vollständige dichte Bankvergleich ist ausdrücklich ein Transfernachweis,
+kein Nachweis sämtlicher wirksamer Current-Properties. Der positive Testzweig
+liefert den Original-Core-Return und eine spätere Current-Vorbedingung weiterhin
+explizit als Fixture, während Bankkopien und eigene Funktionen tatsächlich
+laufen. Daraus folgt keine Abnahme des vollständigen Original-/Hardwarepfads.
+
+Nächster Entscheidungsprüfpunkt: semantische Mode-/Variant-/WB-Readbacks gegen
+die Original-Save-/Apply-Funktionen prüfen und die Grenze des vollständigen
+Originalerfolgs benennen. Keine weitere pauschale RTOS-Antwort oder unendliche
+Initialisierungsfolge zur Erzeugung eines scheinbar grünen Gesamtlaufs.
+Physische Platzierung, Inter-CPU-Verhalten, Kameraversion und Recovery bleiben
+unveränderte Freigabevoraussetzungen.
+
+
+**Neu bestätigter Release-Blocker für Aktion 0:** Der bisherige späte Adapter
+prüft `Current[41] == key-52`. Der normale Original-Core liest jedoch den
+vorherigen Wert bei `0x602992f8` und stellt ihn bei `0x60299333..0x60299338`
+wieder her. Die vorhandene Formel kann damit einen legitimen normalen Abruf
+abweisen. Aktion 0 ist nicht qualifiziert und darf vor Korrektur nicht für
+einen Kameratest freigegeben werden. Nächste Änderung: den tatsächlichen
+vorherigen Wert und den Original-Inhibit-Ausgang berücksichtigen; nicht einfach
+eine andere feste Banknummer als Erfolgsnachweis verwenden. Aktion 1 und der
+neue getrennte Aktion-2-Koordinator sind davon getrennt zu bewerten.

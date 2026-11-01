@@ -68,7 +68,7 @@ early_history:
     mov (4,a1),d1
     cmp 0,d1
     beq early_history_new
-    cmp 1,d1
+    cmp 3,d1
     bne early_history_bad
     /* Existing history belongs to the still-active native return bank. */
     cmp 0,d0
@@ -78,6 +78,9 @@ early_history:
     mov (a1),d1
     cmp 3,d1
     bhi early_history_bad
+    call myset_return_bank_intact,[d2,d3,a2,a3],32
+    cmp 0,d0
+    bne early_clear_return
     bra early_prepare
 early_history_new:
     /* The native pre-stage saves bank0 only when Current[41] is zero.
@@ -126,6 +129,14 @@ early_cancel_return:
     mov 1,d0
     bra early_clear_return
 early_returned_pending:
+    mov (16,sp),d1
+    cmp 1,d1
+    bne early_history_sealed
+    mov return_history,a1
+    mov (4,a1),d1
+    cmp 3,d1
+    bne early_uncertain
+early_history_sealed:
     mov 0,d1
     mov d1,(16,sp)
     mov adapter_busy,a1

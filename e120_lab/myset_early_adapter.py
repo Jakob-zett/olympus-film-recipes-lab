@@ -27,11 +27,13 @@ def build(directory,symbols):
     definitions={name:symbols[name] for name in ('preset_runtime_prepare_owned','preset_runtime_finish','preset_embedded_start')}
     definitions.update(adapter_busy=BUSY,runtime_storage=expanded.RUNTIME,capture_registry=expanded.REGISTRY,
                        original_early_core=ORIGINAL,return_history=HISTORY,return_busy=RETURN_BUSY,
-                       return_registry=expanded.REGISTRY,return_runtime=expanded.RUNTIME,native_public_get=0x6029C1EF)
+                       return_registry=expanded.REGISTRY,return_runtime=expanded.RUNTIME,native_public_get=0x6029C1EF,
+                       native_saved_bank_pointer=0x61871804,native_current_bank_pointer=0x61871808)
     subprocess.run([str(bundle.build_tools.AS),'-o','adapter.o',str(ASM)],cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.AS),'-o','return.o',str(ROOT/'e120_lab/asm/myset_return_adapter.s')],cwd=directory,check=True,capture_output=True,text=True)
+    subprocess.run([str(bundle.build_tools.AS),'-o','bank_guard.o',str(ROOT/'e120_lab/asm/myset_bank_guard.s')],cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.LD),f'-Ttext={ENTRY:#x}','--entry=myset_early_adapter',
-        *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','adapter.elf','adapter.o','return.o'],
+        *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','adapter.elf','adapter.o','return.o','bank_guard.o'],
         cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.OBJCOPY),'-O','binary','--only-section=.text','adapter.elf','adapter.bin'],
                    cwd=directory,check=True,capture_output=True,text=True)
@@ -121,6 +123,9 @@ def probe(stock,directory,*,scope="all"):
     # is native; only Current[41]=5 is supplied as an explicit handoff fixture.
     h.call(symbols['myset_return_save_previous'],0xF0,32,{})
     require(s.regs['d0']==0,'Cannot establish previous saved private A')
+    h.call(0x602CB9E9,0xC0,12,{'d0':0})  # Native bank0 copy for this declared prior-save fixture.
+    h.call(symbols['myset_return_seal_history'],0xF0,32,{})
+    require(s.regs['d0']==0,'Cannot seal declared prior bank0 fixture')
     prior=s.read(HISTORY,16)
     s.write(INHIBIT,b'\0')
     require(h.choose_owned(2)==0,'Cannot establish current B with prior A history')
@@ -184,7 +189,7 @@ def probe(stock,directory,*,scope="all"):
                 'Key56 uses private unbind ID0 or idle stock passthrough; a successful full original fourth-Myset application remains unqualified.',
                 'Existing heap/cache/semaphore fixtures remain in use; this does not establish physical placement or camera task serialization.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
-            (Path(__file__),ASM,ROOT/'e120_lab/asm/myset_return_adapter.s',Path(startup.__file__),Path(expanded.__file__),
+            (Path(__file__),ASM,ROOT/'e120_lab/asm/myset_return_adapter.s',ROOT/'e120_lab/asm/myset_bank_guard.s',Path(startup.__file__),Path(expanded.__file__),
              ROOT/'e120_lab/preset_runtime.py',ROOT/'e120_lab/asm/preset_runtime.s',
              ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',ENGINE)})
 
