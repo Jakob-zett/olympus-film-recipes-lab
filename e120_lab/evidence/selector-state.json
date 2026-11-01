@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "initialization": {
+    "early_clear": {
+      "callsite": "0x60021068",
+      "clear_function": "0x60021408",
+      "requested_start": "0x61b83a40",
+      "requested_end": "0xa1c54d18",
+      "normalized_end": "0x61c54d18",
+      "bulk_bytes": 851968,
+      "command_words": [
+        "0x510",
+        "0x0",
+        "0xdc1d200",
+        "0x203ff867",
+        "0xff",
+        "0x0"
+      ],
+      "native_instructions": 76,
+      "expected_unknown_status": {
+        "kind": 1,
+        "pc": 1610749118,
+        "map": 0,
+        "address": 2618294276,
+        "size": 4,
+        "access": "read"
+      },
+      "hardware_completion_executed": false
+    },
+    "modeled_effect": [
+      "0xa1c2db94",
+      4
+    ],
+    "original_reset": [
+      "0x60527e8b",
+      "0x60527e98"
+    ],
+    "reset_instructions": 3,
+    "read_only": true,
+    "scope": "Explicit completed-clear scenario followed by original module stores; no physical DMA, full subsystem startup or later status update is executed."
+  },
+  "post_reset_query_instructions": 26,
+  "query_cases": [
+    {
+      "previous": 0,
+      "enabled": 0,
+      "result": 0,
+      "instructions": 26
+    },
+    {
+      "previous": 1,
+      "enabled": 0,
+      "result": 0,
+      "instructions": 28
+    },
+    {
+      "previous": 1,
+      "enabled": 1,
+      "result": 1,
+      "instructions": 30
+    },
+    {
+      "previous": 2,
+      "enabled": 1,
+      "result": 3,
+      "instructions": 33
+    },
+    {
+      "previous": 3,
+      "enabled": 1,
+      "result": 5,
+      "instructions": 36
+    },
+    {
+      "previous": 4,
+      "enabled": 1,
+      "result": 7,
+      "instructions": 39
+    }
+  ],
+  "null_output_status": "0x9d05",
+  "camera_accessed": false,
+  "physical_state_known": false,
+  "limits": [
+    "Only the inactive selector path and explicit previous-value cases run.",
+    "The successful early-clear effect is a declared model, grounded in native command construction; hardware completion is not supplied.",
+    "Current physical state, active operation branches and the full subsystem remain unqualified."
+  ],
+  "source_sha256": {
+    "e120_lab/selector_state.py": "3212a953edc23f9f546de66a96eef157f5584311b5936cd42a5fe6331606df59",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

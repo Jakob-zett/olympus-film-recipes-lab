@@ -90,6 +90,11 @@ Reservewörter zurück, damit ein Neustart keinen alten Transaktionszustand erbt
 
 Der [Gesamtlauf](evidence/preset-transaction.json) besteht mit 2.718.301
 nativen Instruktionen und null verbleibenden eigenen Allokationen.
+Die [erneute Regression mit der Unbind-Erweiterung](evidence/preset-transaction-unbind-regression.json)
+besteht mit 2.718.325 Instruktionen und ebenfalls ohne eigene Allokationsreste.
+Sie umfasst weiterhin die tatsächliche gesperrte Original-Myset-Rückkehr,
+Cancel, Commit nach Leser-/Schreibsperre, den späten originalen Setterfehler,
+Capture-Sperren und Verarbeitung älterer Rezeptkopien nach Teardown.
 Erfolg des ursprünglichen Myset-Abrufs wird
 hier nicht simuliert: Nur sein tatsächlicher gesperrter Rücklauf liegt zwischen
 Prepare und Cancel. Einen erfolgreichen Commit fordert der Laboraufrufer an.

@@ -119,6 +119,28 @@ ein Initialisierer schreibt die ersten beiden, ein zusätzlicher Zweig liest
 auch die anderen beiden. Diese Voraussetzung darf nicht durch pauschales
 Nullfüllen ersetzt werden.
 
+### Begrenzter Statusselektor
+
+[`selector_state.py`](selector_state.py) untersucht genau diese vier Bytes.
+Der frühe Originalaufruf `0x60021068` fordert über `0x60021408` das Löschen
+von `0x61b83a40` bis zum Alias `0xa1c54d18` an. Die sechs DMA-Kommandowörter,
+Start-/Clock-Schreibzugriffe und die unbekannte erste Statusabfrage werden
+nativ geprüft. Die vier Selektorbytes liegen im angeforderten Bulk-Bereich.
+Die DMA-Ausführung selbst bleibt unbekannt.
+
+Das optionale Szenario `--selector-startup` deklariert den erfolgreichen
+Löscheffekt nur für diese vier Bytes und führt danach die Originalstores
+`0x60527e8b..0x60527e98` für das erste Paar aus. Alle vier Bytes sind anschließend
+nur lesend bereitgestellt. Der übrige Modulzustand wird nicht genullt.
+
+Die [Teilprüfung](evidence/selector-state.json) bestätigt die Abfrage mit
+beiden ersten Statusbytes null und sechs expliziten Varianten des zweiten
+Paars. Sie prüft den geschriebenen Halbwortwert und unberührte Nachbarbytes.
+Ein Null-Ausgabezeiger liefert `0x9d05`, ohne die ungemappten Statusbytes zu
+lesen. Die genaue Bedeutung der einzelnen Statuswerte und aktive
+Operationszweige bleiben offen. Der damit erweiterte Myset-Gesamtlauf läuft
+noch; es wird weiterhin kein vollständiger Abruf behauptet.
+
 ## Sperre und tatsächlicher Funktionsaufruf
 
 Die originale Belichtungsfunktion nimmt Semaphore 26. Das explizite,
@@ -209,6 +231,15 @@ PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
   --exposure-startup-clear --exposure-context --charge-reset \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/new-myset-exposure-charge-reset.json
+
+PYTHONPATH=. python3 -m e120_lab.selector_state \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-selector-state.json
+
+PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
+  --exposure-startup-clear --exposure-context --charge-reset --selector-startup \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-myset-exposure-selector.json
 ```
 
 Keine Kamera-, Medien- oder Firmware-Update-Zugriffe.

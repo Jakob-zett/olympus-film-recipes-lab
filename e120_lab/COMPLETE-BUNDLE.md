@@ -14,8 +14,9 @@ Die Berichte qualifizieren ausschließlich die jeweils darin gehashten
 Codeversionen. Der zusätzliche [Prepare-ID-0-Integrationslauf](evidence/preset-unbind.json)
 für die jüngste Erweiterung besteht. Ebenso besteht die erneute
 [Lade-/Gate-Regression](evidence/complete-bundle-unbind.json) mit dem 7644-Byte-
-Code und den unveränderten 419 Gate-Bytes. Die bisherige vollständige
-Prepare-/Commit-/Fehlerfolge wird mit diesem Code zusätzlich erneut geprüft.
+Code und den unveränderten 419 Gate-Bytes. Auch die bisherige vollständige
+[Prepare-/Commit-/Fehlerfolge](evidence/preset-transaction-unbind-regression.json)
+besteht erneut mit diesem Code (2.718.325 native Instruktionen).
 
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
 führt 4.968.135 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst

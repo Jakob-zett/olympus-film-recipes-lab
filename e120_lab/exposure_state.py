@@ -90,7 +90,7 @@ def retain_initialized(state,image,fill,startup_clear=False):
     return summaries
 
 
-def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,charge_reset=False):
+def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,charge_reset=False,selector_startup=False):
     require(struct.unpack_from('<H',image,0x60040D78-BASE)[0]==26,
             'Exposure semaphore identity differs')
     clear_model=None
@@ -153,6 +153,10 @@ def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,char
     if charge_reset:
         from e120_lab.charge_state import initialize as initialize_charge
         charge=initialize_charge(state,image,fill)
+    selector=None
+    if selector_startup:
+        from e120_lab.selector_state import initialize as initialize_selector
+        selector=initialize_selector(state,image)
     return dict(initializer=hex(INITIALIZER),initializer_instructions=steps,fill=fill,
                 native_record_bindings=bindings,trace_word=0,
                 initialized_footprint=footprint,
@@ -161,6 +165,7 @@ def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,char
                 task_prefix_instructions=task_steps,declared_recording_reset=recording,
                 context_ring=context,
                 charge_reset=charge,
+                selector_startup=selector,
                 scope='Original initializer and task prologue only; no scheduling, queue message, live metering or device calibration.')
 
 

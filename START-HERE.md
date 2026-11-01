@@ -15,6 +15,8 @@ Rezeptbindung zu lösen und Bank/Bildkopien zu erhalten. Der native Integrations
 dieser Erweiterung besteht mit 1.745.497 Instruktionen und ohne eigene Speicherlecks.
 Das qualifiziert die private API, noch keinen abgeschlossenen Myset-Anschluss.
 Laden/Start und alle 21 Gate-Fälle bestehen erneut für diesen Code.
+Auch die bisherige Prepare-/Commit-/Fehlerfolge besteht als Regression
+mit 2.718.325 nativen Instruktionen und ohne eigene Allokationsreste.
 Die aktualisierte Bereichsprüfung bestätigt weiterhin 47 Rohmuster,
 33 begrenzte Einordnungen und 14 offene Fälle; keine physische Speicherfreigabe.
 
