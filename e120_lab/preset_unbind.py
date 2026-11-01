@@ -4,6 +4,7 @@ This is the private half of returning from a Myset. It does not impersonate
 the still-unqualified successful original Myset recall/restore event.
 """
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import struct
@@ -14,6 +15,7 @@ from e120_lab import complete_bundle as bundle,preset_runtime as managed
 from e120_lab import recipe_bank_native as native,recipe_bank as bank,preset_publication as pub
 from e120_lab import preset_transport as pt,preset_layout as layout,pipeline_probe as pipeline
 from e120_lab import image_job_bridge as bridge
+from e120_lab import job_lifecycle as life,job_owned_preset as own
 from e120_lab.initialization_probe import startup_data
 
 
@@ -29,6 +31,15 @@ def run(stock,directory):
              bank.Recipe(3,'Reserved C',(0,0),0,tuple(edits[2]),tone))
     data=bank.encode(recipes,30)
     h=managed.Harness(image,previous,data,linked);s=h.s
+    # Match the established transaction probe: processing may not depend on
+    # firmware sections after the declared section-3 load boundary.
+    regions=[]
+    for region in s.regions:
+        if region.name.startswith('main') and 'x' in region.permissions:
+            if region.address>=bundle.END:continue
+            region=replace(region,data=region.data[:min(len(region.data),bundle.END-region.address)])
+        regions.append(region)
+    s.regions=regions
     require(h.start(baseline['base_request'])==0,'Cannot start unbind fixture')
     require(h.runtime('prepare_owned',{'d0':0})==0x9EC2 and h.root()[0]==2,
             'Unbind preparation bypassed owned-bank precondition')
@@ -103,7 +114,23 @@ def run(stock,directory):
     for row,recipe in ((first,recipes[0]),(second,recipes[1])):
         h.construct_job(row);require(h.caller_prepare()==(0,1),'Captured recipe was lost during unbind/rebind/stop')
         witness=pt.WitnessPreset(recipe.name,tuple((i//3,('h','s','l')[i%3],v) for i,v in enumerate(recipe.hsl) if v),recipe.wb,recipe.tone)
-        result=bridge.check_processing(h,dict(baseline,tone=struct.pack('<256H',*recipe.tone)),witness,recipe.grain)
+        binding=dict(baseline,tone=struct.pack('<256H',*recipe.tone))
+        if recipe.grain:
+            result=bridge.check_processing(h,binding,witness,recipe.grain)
+        else:
+            wanted=pt.expected_wb(pt.BASE_GAINS,*recipe.wb)
+            require(struct.unpack('<4H',s.read(life.JOB+12190,8))==wanted and
+                    pub.word(s,life.JOB+pt.JOB_SOURCE)==0,'Ordinary recipe lost WB or retained a global owner')
+            snapshot=s.read(own.SNAPSHOT,layout.SIZE);allocations=h.heap.snapshot_allocations
+            require(h.prepare()==0 and h.prepare()==0 and s.read(own.SNAPSHOT,layout.SIZE)==snapshot and
+                    h.heap.snapshot_allocations==allocations,'Ordinary repeated Prepare resampled its recipe')
+            stage,config,_=h.configure(0,0,0)
+            pt.check_color(bytes(524)+config,baseline['raw'],witness.edits)
+            require(stage['tone']==hex(own.SNAPSHOT+layout.TONE_OFFSET) and
+                    s.read(own.SNAPSHOT+layout.TONE_OFFSET,512)==binding['tone'],
+                    'Ordinary tone did not reach its own configuration stage')
+            result=dict(wb_gains=list(wanted),stages=[stage],internal_prepare_kept_recipe=True,
+                        job_source_owner_zero=True,grain_stages_not_applicable=True,cleanup=h.cleanup_job())
         h.release(row);processed.append(dict(private_id=recipe.identifier,result=result))
     require(not h.live,'Unbind/rebind test leaked an allocation')
     return dict(passed=True,stock_sha256=sha(stock),code_bytes=len(linked[0]),code_sha256=sha(linked[0]),
@@ -111,6 +138,7 @@ def run(stock,directory):
         foreign_owner_preserved=True,local_irq_exclusion_checked=True,extra_reader_preserved=True,
         original_mode_and_variant_unchanged=True,zero_id_pending_capture_blocked=True,
         unbound_capture_has_no_private_payload=True,owned_bank_reused=True,
+        later_sections_unmapped=True,
         captured_recipes_survive_unbind_rebind_and_stop=True,processing=processed,
         final_owned_allocations=0,native_instructions=s.steps-h.start_steps,
         camera_accessed=False,myset_hook_installed=False,

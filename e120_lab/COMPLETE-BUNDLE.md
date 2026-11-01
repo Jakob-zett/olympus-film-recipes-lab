@@ -10,6 +10,10 @@ Beide Läufe bestehen. Der Funktionslauf führt nach Umstellung auf den neuen
 Code 1.213.145 native Instruktionen aus; alle fünf Importfehler erhalten die
 aktive Auswahl unverändert.
 
+Die Berichte qualifizieren ausschließlich die jeweils darin gehashten
+Codeversionen. Die jüngste Prepare-ID-0-Erweiterung ist kompiliert; ihr
+zusätzlicher Integrationslauf ist noch nicht abgeschlossen.
+
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
 führt 4.968.135 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
 alle drei Rezepte und verarbeitet danach die älteren Bilder: Kornwerte 256
@@ -54,7 +58,8 @@ bereits gebundene Bilder bleiben erhalten.
 
 ## Aufbau
 
-- Eigener Code: 7560 Bytes ab `0x60662000`.
+- Eigener Code einschließlich Prepare-ID-0-Erweiterung: 7644 Bytes ab `0x60662000`;
+  36 Bytes Abstand zur Registry. Das ist eine Bereichsprüfung, keine physische Freigabe.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
 - Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192
@@ -134,6 +139,11 @@ Die 33 klassifizierten Fälle sind keine Belegung dieser Speicherbereiche.
 14 Fälle bleiben offen: vier Main-Payloadstellen, acht Ressourcen-Payloadstellen,
 ein Feld im CMIO-Tuningblock und ein Treffer in Komponente `0x101`.
 Es gibt keine rohen relativen Sprung-/Aufrufkandidaten in den zwei Bereichen.
+
+Drei der Main-Treffer sind inzwischen einem [eingebetteten Programm](SUBPROGRAM-PAYLOAD.md)
+zugeordnet: Originalauswahl und Prüfsummenbildung sowie lokale GNU-H8-Decodierung
+sind belegt. Sie bleiben mangels vollständiger Verbraucher-/Kontrollflussprüfung
+als Platzierungsreferenzen offen; die Anzahl 14 wird dadurch nicht reduziert.
 
 Vorhandene lokale Einordnungen werden ausdrücklich als ältere Belege mit
 identischem Firmware-Hash und festgehaltenem Berichtshash verwendet. Neue

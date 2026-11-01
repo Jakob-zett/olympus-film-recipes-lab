@@ -41,6 +41,15 @@ Native-Prüfung mit Cancel, fremdem Owner, belegtem Stage, zusätzlichem Leser,
 Capture während Pending-ID 0, erneuter Bankwahl und Bildverarbeitung nach Stop.
 Ein erfolgreicher Prüflauf für diese Erweiterung ist noch nicht dokumentiert.
 
+Der erste vollständige Versuch bestand die Unbind-/Cancel-/Leserprüfungen und
+die drei Verarbeitungsstufen von Rezept A. Danach rief die Probe fälschlich auch
+für das gewöhnliche Rezept B ohne Korn eine ART-Kornstufe auf und lief in deren
+nicht vorhandenes Objekt. Die korrigierte Probe prüft B über den vorhandenen
+normalen Weg: WB, Farbkoeffizienten, eigene Tonkurve, wiederholtes Prepare und
+Freigaben bleiben Pflichtprüfungen. A behält alle drei Korn-/Farbstufen.
+Zusätzlich bleiben spätere Firmwareabschnitte nach `0x60664000` ungemappt,
+wie bereits in der bisherigen Transaktionsprobe. Der Wiederholungslauf steht aus.
+
 ## Zwei unterschiedliche Fehlerphasen
 
 Eine Abweisung **vor Veröffentlichung** (`0x9ec2`) lässt Stage und alte Auswahl

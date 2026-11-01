@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "payload_provenance": {
+    "selector": 0,
+    "entry": "0x6007e351",
+    "stop_before": "0x6007e3ce",
+    "source": "0x60042b00",
+    "source_alias": "0xa0042b00",
+    "bytes": 97472,
+    "sha256": "8a33e1f9ded899b2531e1c8a9a20fcc38477804be1e0469c5a9ab6b3a57f7e13",
+    "checksum": "0x625ab850",
+    "native_instructions": 633609,
+    "both_candidate_ranges_unmapped": true,
+    "transfer_executed": false,
+    "hardware_accessed": false
+  },
+  "rows": [
+    {
+      "offset": "0x23961",
+      "little_endian_candidate": "0x40941480",
+      "window_start": "0x23960",
+      "window_hex": "6b8014944006",
+      "decoded_h8s_instructions": [
+        {
+          "address": 7808,
+          "bytes": 4,
+          "assembly": "mov.w r0,@0x1494:16"
+        },
+        {
+          "address": 7812,
+          "bytes": 2,
+          "assembly": "bra .+6 (0x1e8c)"
+        }
+      ],
+      "candidate_crosses_decoded_instruction_boundary": true,
+      "placement_reference_resolved": false,
+      "limitation": "Bounded payload and local decoder evidence only; full secondary-CPU control flow and all consumers remain unqualified."
+    },
+    {
+      "offset": "0x2cf9a",
+      "little_endian_candidate": "0x806b6c13",
+      "window_start": "0x2cf98",
+      "window_hex": "6b00136c6b801286",
+      "decoded_h8s_instructions": [
+        {
+          "address": 46264,
+          "bytes": 4,
+          "assembly": "mov.w @0x136c:16,r0"
+        },
+        {
+          "address": 46268,
+          "bytes": 4,
+          "assembly": "mov.w r0,@0x1286:16"
+        }
+      ],
+      "candidate_crosses_decoded_instruction_boundary": true,
+      "placement_reference_resolved": false,
+      "limitation": "Bounded payload and local decoder evidence only; full secondary-CPU control flow and all consumers remain unqualified."
+    },
+    {
+      "offset": "0x31096",
+      "little_endian_candidate": "0x806b6c13",
+      "window_start": "0x31094",
+      "window_hex": "6b00136c6b801286",
+      "decoded_h8s_instructions": [
+        {
+          "address": 62900,
+          "bytes": 4,
+          "assembly": "mov.w @0x136c:16,r0"
+        },
+        {
+          "address": 62904,
+          "bytes": 4,
+          "assembly": "mov.w r0,@0x1286:16"
+        }
+      ],
+      "candidate_crosses_decoded_instruction_boundary": true,
+      "placement_reference_resolved": false,
+      "limitation": "Bounded payload and local decoder evidence only; full secondary-CPU control flow and all consumers remain unqualified."
+    }
+  ],
+  "decoder_input_controls": [
+    {
+      "origin": "",
+      "hex": "00",
+      "rejected": true
+    },
+    {
+      "origin": "0",
+      "hex": "0",
+      "rejected": true
+    },
+    {
+      "origin": "0",
+      "hex": "gg",
+      "rejected": true
+    },
+    {
+      "origin": "0x1000000",
+      "hex": "0000",
+      "rejected": true
+    },
+    {
+      "origin": "0xffffff",
+      "hex": "0000",
+      "rejected": true
+    }
+  ],
+  "decoder_sha256": "f5a4964d4f683add33856dfc1c6652aa974234c1fbc60c45c630a1f868f825cb",
+  "build_command": [
+    "/usr/bin/cc",
+    "-O1",
+    "-I~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-disasm-build/opcodes",
+    "-I~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-disasm-build/bfd",
+    "-I~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-gnu-src/include",
+    "-I~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-gnu-src/opcodes",
+    "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/e120_lab/h8_window.c",
+    "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-gnu-src/opcodes/h8300-dis.c",
+    "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/toolchains/mn103-disasm-build/libiberty/libiberty.a",
+    "-o",
+    "generated/subprogram-payload/h8-window"
+  ],
+  "decoder": "GNU print_insn_h8300s; not a measured physical CPU model",
+  "free_space_proven": false,
+  "camera_accessed": false,
+  "source_sha256": {
+    "e120_lab/subprogram_payload.py": "8ce15de43ad71c53f8d9925412d0166d1d4982845e287d8ada51ea94f4e20881",
+    "e120_lab/h8_window.c": "2ae2ccffa42954385268b27c9782344461925b6c8e7f00ad1663ef1e85787c6b",
+    "toolchains/mn103-gnu-src/opcodes/h8300-dis.c": "ca17c194655033d1ced9318adbd3d0391a4410dbbbb5e11d6f4691ff508fd27d",
+    "toolchains/mn103-gnu-src/include/opcode/h8300.h": "cfad85574635b90205643bc74de1c5e907fc160b82e028fd124909c71e18f56c",
+    "toolchains/mn103-disasm-build/opcodes/config.h": "ac56060dad7f326d981db82164f15f746636c3643030f7ea459f6b86fbd49494",
+    "toolchains/mn103-disasm-build/bfd/bfd.h": "427cd3316cdb5a1a32b7534f1833b92e7d6c197fc2d2ecf7b98bb4ac9ffa2545",
+    "toolchains/mn103-disasm-build/libiberty/libiberty.a": "cffadec802f451b4fd17cc3c9ab5a5ed02ca0d96595c1bdb8e60e4a089acd1cc",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
