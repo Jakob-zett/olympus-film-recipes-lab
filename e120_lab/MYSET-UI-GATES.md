@@ -24,7 +24,13 @@ verdeckt. Ein leerer, ungebundener Zustand erlaubt Stock-Fallback. Eine
 aktive private Rückkehr wird bis zu ihrer Integration ausdrücklich abgewiesen.
 
 Belege: [native Brückenprobe](evidence/myset-ui-gates.json),
-[gemeinsame Regression mit 246 Tests](evidence/checks-joint-ui-gates.json).
+[gemeinsame Regression mit 246 Tests](evidence/checks-early-history.json).
+
+Eine zusätzliche [Probe im gemeinsamen Build](evidence/joint-myset-flow.json)
+führt den frühen Bereitschaftszweig jetzt über den tatsächlichen Adapter
+weiter: Start, Sicherung, Vorbereitung mit allen vier Parametergruppen,
+ursprüngliche Inhibit-Ablehnung, Cancel und Aufräumen. Sie beendet sich am
+originalen UI-Rücksprungort; die gesamte Ereigniszustellung wird nicht behauptet.
 
 ## Begrenzte native Abnahme
 

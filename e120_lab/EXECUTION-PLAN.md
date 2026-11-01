@@ -329,3 +329,31 @@ Keine Abnahme für Kamera-Laden: erfolgreiche frühe Originalfolge, aktiver
 Restore, Nebenläufigkeit, tatsächliche Speicherbesitzer, Wiederherstellung
 und Kamerafirmwareversion fehlen weiterhin. Die feineren Regler und sichtbare
 Look-Nähe bleiben Bestandteil des Produktziels, keine bereits erfüllten Zusagen.
+
+## Rückkehrinformation vor der frühen Originalmutation
+
+Der frühe Adapter ist mit dem tatsächlichen Return-Save-Aufruf verbunden.
+Er legt die private Vorgeschichte vor Prepare und vor dem Original-Core an;
+ein späterer bekannter Inhibit-Abbruch entfernt nur die von diesem Aufruf
+neu erstellte Sicherung. Eine bereits bestehende Sicherung für eine aktive
+native Bank bleibt erhalten. Fehlende, widersprüchliche und nach Runtime-Stop
+übrig gebliebene History werden nicht zu einer gültigen Rückkehr umgedeutet.
+
+Die nächste Integration ist weiterhin der aktive Restore: Prepare der
+Rückkehr muss vor dem ursprünglichen Restore liegen; Finish darf keine nur
+scheinbar erfolgreiche Status-/Flagänderung als abgeschlossene Rückkehr
+behandeln. Direkte Core-Wrapper sind bekannt, ein zusätzlicher tatsächlicher
+UI-Bypass der bisherigen Brücken ist damit noch nicht nachgewiesen. Die
+Architektur wird nicht allein wegen dieser zusätzlichen Einstiegspunkte
+umgebaut. Alle bisherigen Grenzen zu Originalerfolg, physischer Platzierung,
+Nebenläufigkeit, Kameraversion und Wiederherstellung bleiben bestehen.
+
+
+Die [Probe des gemeinsamen Ablaufs](evidence/joint-myset-flow.json) beginnt
+an der gepatchten Aufrufstelle und führt Start, Sicherung, Vorbereitung aller
+vier Parametergruppen, echte Original-Inhibit-Ablehnung, Cancel und Aufräumen
+in derselben Instanz aus. Der [gezielte History-Lauf](evidence/myset-early-history.json)
+prüft zusätzlich getrennte vorherige/aktuelle/Zielrezepte und verweigert
+widersprüchliche beziehungsweise nach Stop verbliebene Rückkehrinformationen.
+Diese beiden Nachweise erfüllen den begrenzten Ablehnungspfad, nicht den
+vollständigen erfolgreichen Myset-/Restore-Zyklus.

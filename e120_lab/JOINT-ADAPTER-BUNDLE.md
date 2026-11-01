@@ -20,7 +20,7 @@ symbols; no `0x1D9x` laboratory address is used in the linker definitions.
 | runtime | `0x60665FE0` / 32 bytes |
 | linked section end | `0x60666000` |
 
-The link produced 8,772 bytes of combined code and 2,400 bytes of seed
+The link produced 8,960 bytes of combined code and 2,212 bytes of seed
 slack. The readiness gates were rebuilt with the relocated runtime address;
 all original function entries remain fixed, while only the reviewed extension,
 gate sites, loader endpoint, and constructor append are changed in the
@@ -51,6 +51,20 @@ PYTHONPATH=. python3 -m e120_lab.joint_adapter_bundle \
 ```
 
 Evidence: [complete generated report](evidence/joint-adapter-bundle.json).
+
+The [joint Myset flow](evidence/joint-myset-flow.json) additionally executes
+the real patched early CALL: lazy startup, native prior-state save, recipe
+preparation, actual stock inhibit rejection, native cancellation and cleanup.
+It compares the complete staged color/tone/WB/grain payload with the bank.
+This successful rejection test is not a successful normal Myset application.
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.joint_myset_flow \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json \
+  --out generated/new-joint-myset-flow
+```
 
 ## Limits
 

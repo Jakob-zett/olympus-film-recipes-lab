@@ -26,5 +26,13 @@ class EarlyAdapterAdmission(unittest.TestCase):
         self.assertEqual(calls,[bytes((0xC0,16)),bytes((0xC0,16))])
         self.assertIn(bytes((0xDF,0xC0,16)),code)
         self.assertGreater(names['early_after_original'],ENTRY)
+        history_calls=[]
+        for i,op in enumerate(code):
+            width=4 if op==0xdd else 2 if op==0xcd else 0
+            if width and i+width+3<=len(code):
+                target=ENTRY+i+int.from_bytes(code[i+1:i+1+width],'little',signed=True)
+                if target==names['myset_return_save_previous']:
+                    history_calls.append(code[i+1+width:i+3+width])
+        self.assertEqual(history_calls,[bytes((0xF0,32))])
 
 if __name__=='__main__':unittest.main()
