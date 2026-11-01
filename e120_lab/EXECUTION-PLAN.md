@@ -271,3 +271,25 @@ einen vermeintlich vollständigen Emulatorlauf oder einen einzelnen Rückgabewer
 ersetzt werden. Der Fokus-Receiver bleibt als eigener, noch unvollständiger
 Originalpfad dokumentiert. Eine Erweiterung des Dienstmodells braucht weiterhin
 einen konkreten Nutzen für diesen Anschluss.
+
+## Später Adapter und private Rückkehr
+
+Der [späte Prototyp](MYSET-LATE-ADAPTER.md) verwendet Phase/Key-Handoff und
+Runtime-Pending-ID, führt den tatsächlichen übersprungenen Shortcut-Core-Pfad
+aus und bestätigt erst nach Bank-Readback. Sein positiver Test setzt den
+erfolgreichen frühen Rückweg ausdrücklich voraus. Der
+[private Return-Prototyp](MYSET-RETURN-ADAPTER.md) merkt eine kohärente Auswahl,
+bereitet deren Rückkehr vor und erhält History bei falscher Bank oder ID.
+Original-Settings-Restore wird dabei separat vorausgesetzt, nicht behauptet.
+
+Die frühen, späten und Return-Laborblöcke umfassen zusammen 886 Codebytes.
+Der bisherige Startup-Link hat 966 Bytes Abstand zur festen Vorlage. Dies ist
+noch keine gemeinsame Platzierung: Handoff/History, Alignment, ABI-Brücken
+und Bereitschaftsgates benötigen ebenfalls Raum. Vor einem Kamera-Kandidaten
+sind ein tatsächlicher gemeinsamer Link und die bisherigen Platzierungsprüfungen
+für dessen endgültige Grenzen erforderlich.
+
+Die nächsten verpflichtenden Schritte bleiben: ABI-sicherer UI-Anschluss,
+vierter Stock-Myset, tatsächliche frühe/späte Ereignisfolge, ursprünglicher
+Restore und definierte Recovery nach Teilfehlern. Die positiven Teiltests
+ersetzen diese Nachweise nicht.

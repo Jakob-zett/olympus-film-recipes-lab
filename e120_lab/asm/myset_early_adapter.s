@@ -46,12 +46,17 @@ early_prepare:
     call preset_runtime_prepare_owned,[d2,d3,a2,a3],64
     cmp 0,d0
     bne early_clear_return
+    mov adapter_busy,a1
+    mov (4,sp),d0
+    mov d0,(4,a1)
+    mov 1,d0
+    mov d0,(8,a1)
     mov (8,sp),a0
     mov (4,sp),d0
     call original_early_core,[d2,d3],16
 early_after_original:
     cmp 0,d0
-    beq early_clear_return
+    beq early_returned_pending
     cmp 1,d0
     bne early_uncertain
     mov 0,d0
@@ -59,9 +64,21 @@ early_after_original:
 early_cancel_return:
     cmp 0,d0
     bne early_uncertain
+    mov adapter_busy,a1
+    mov 0,d0
+    mov d0,(4,a1)
+    mov d0,(8,a1)
     mov 1,d0
     bra early_clear_return
+early_returned_pending:
+    mov adapter_busy,a1
+    mov 2,d1
+    mov d1,(8,a1)
+    bra early_clear_return
 early_uncertain:
+    mov adapter_busy,a1
+    mov 4,d1
+    mov d1,(8,a1)
     mov 0x9ec5,d0
 early_clear_return:
     mov adapter_busy,a1

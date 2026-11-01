@@ -41,7 +41,7 @@ def probe(stock,directory):
     h=startup.Harness(image,previous,artifacts,candidate);s=h.s
     code,symbols=build(directory/'adapter',artifacts['symbols'])
     s.regions.append(Region('early_adapter_lab_code',ENTRY,code,'rx'))
-    s.ram('early_adapter_busy',BUSY,bytes(4),aliases=False)
+    s.ram('early_adapter_busy',BUSY,bytes(16),aliases=False)
     s.ram('early_adapter_object',OBJECT,b'\xa5'*32,aliases=False)
     def call(key,stops=(),psw=0x800):
         h.call(ENTRY,0xC0,16,{'d0':key,'a0':OBJECT},stops=stops,psw=psw)
@@ -57,6 +57,7 @@ def probe(stock,directory):
                 s.regs['sp']==h.stack-48 and h.root()[0]==7 and h.root()[6]==identifier and
                 h.selection()==selected and s.read(BUSY,4)==struct.pack('<I',1),
                 'Preparation/ABI is not established before original core entry')
+        require(struct.unpack('<2I',s.read(BUSY+4,8))==(key,1),'Early handoff did not mark original execution pending')
         # Reenter and try a capture on a separate stack while the outer frame is
         # suspended. Actual capture hooks must reject before binding any recipe.
         regs,caller,stack=dict(s.regs),s.read(CALLER,7),h.stack
@@ -76,6 +77,7 @@ def probe(stock,directory):
         require(s.regs['d0']==1 and h.root()[0]==2 and h.root()[5:7]==(1,0) and
                 pub.word(s,native.DESTINATION+pub.STAGE)==0 and h.selection()==selected and
                 h.live==initial_live and s.read(BUSY,4)==bytes(4) and
+                s.read(BUSY+4,8)==bytes(8) and
                 all(s.read(h.records[k][0],len(v))==v for k,v in protected.items()),
                 'Actual stock rejection did not preserve the previous private/stock state')
         cases.append(dict(key=key,private_id=identifier,pending_before_original=True,

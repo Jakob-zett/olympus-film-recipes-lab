@@ -10,6 +10,15 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Späte Auswahl und private Rückkehr:** Der [späte Adapter](e120_lab/MYSET-LATE-ADAPTER.md)
+führt den Original-Shortcut-Pfad mit übersprungenem Core aus und aktiviert
+erst nach passendem Handoff und Bank-Readback. Der
+[Return-Adapter](e120_lab/MYSET-RETURN-ADAPTER.md) prüft A → B → A sowie ID 0
+und erhält bereits erfasste A-/B-Daten nach Stop. Erfolgreicher früher Abschluss
+beziehungsweise ursprünglicher Settings-Restore sind dabei ausdrücklich
+Testvorbedingungen. Die drei Teile sind noch nicht als vollständiger Kamera-
+UI-Hook verbunden; es gibt weiterhin keine Freigabe zum Aufspielen.
+
 **Neuer Anschluss-Prototyp:** Der [frühe Myset-Adapter](e120_lab/MYSET-EARLY-ADAPTER.md)
 verwendet echte Runtime-Aufrufe und das originale C0/16-ABI. Für Keys 53–55
 ist Pending vor dem Stock-Core belegt; neue Captures und Wiedereintritt werden

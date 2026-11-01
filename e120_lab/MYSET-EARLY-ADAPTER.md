@@ -35,7 +35,8 @@ Runtime, ihre Bank-/Owner-Verwaltung und die wirklichen Capture-Hooks. Prepare,
 Finish und der Original-Core werden nicht durch erfolgreiche Rückgabewerte
 ersetzt. Die bestehenden Heap-/Cache-/Semaphore-Fixtures bleiben kenntlich.
 
-Der [verbundene Bericht](evidence/myset-early-adapter.json) belegt für alle
+Der [aktuelle verbundene Bericht](evidence/myset-early-handoff.json) ergänzt
+Key/Phasen-Handoff für den [späten Adapter](MYSET-LATE-ADAPTER.md) und belegt für alle
 drei Keys:
 
 - echter Pending-Zustand und richtige ID bereits am Original-Core-Eingang;
