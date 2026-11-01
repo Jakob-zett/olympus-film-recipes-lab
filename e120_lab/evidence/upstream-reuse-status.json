@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-11-01",
+  "repository": "fishcu/oly_fw_analysis",
+  "main_sha": "539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "local_base_sha": "539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "main_changed_since_local_base": false,
+  "main_url": "https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3",
+  "tone_design_reference": {
+    "url": "https://github.com/fishcu/oly_fw_analysis/pull/7",
+    "state": "closed",
+    "merged": false,
+    "head_sha": "b7dc58e3e7d7a8cdee6a678871b6d7f802532d5a",
+    "head_repository": "kterui9019/oly_fw_analysis",
+    "reviewed_documents": [
+      "docs/color/pen-f/TONE_TRANSPORT.md",
+      "docs/color/pen-f/TONE_INTEGRATION.md",
+      "patches/tone/pen-f/README.md"
+    ],
+    "scope": "PEN-F design reference only; not adopted, not an E120 patch, hardware claims not independently verified."
+  },
+  "camera_accessed": false,
+  "external_writes": false
+}

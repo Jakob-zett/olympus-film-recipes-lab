@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "native_instructions": 1022111,
+  "filter_table": "0x6037ba84",
+  "filter_rows": 70,
+  "unique_part0_keys": 581,
+  "unique_part1_keys": 225,
+  "penf_cell_part1_conflicts": [
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    960,
+    962,
+    964,
+    965
+  ],
+  "collision": {
+    "key": 939,
+    "part": 1,
+    "mode": 3,
+    "variant": 2,
+    "marker": "0x4831fe01",
+    "live_value": "0x4831fe01",
+    "current_record": "0x9679",
+    "record_index": 3,
+    "live_transfer_executed": true,
+    "effective_current_write_executed": false
+  },
+  "candidate_key": 931,
+  "candidate_part": 1,
+  "candidate_filter_absence": true,
+  "candidate_gather_save_reload_survived": true,
+  "candidate_readbacks": [
+    {
+      "bank": 0,
+      "marker": "0xe120fe01",
+      "native_reload": true,
+      "published_to_live": false
+    },
+    {
+      "bank": 1,
+      "marker": "0xe120fd02",
+      "native_reload": true,
+      "published_to_live": false
+    }
+  ],
+  "candidate_ownership_proven": false,
+  "candidate_capture_transport_proven": false,
+  "nv_persistence_tested": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "decision": "Direct PEN-F cell reuse conflicts. Native bank-backed marker transport is viable in these bounded calls; ownership and committed publication/capture remain unqualified.",
+  "limits": [
+    "Synthetic, guarded ACTIVE/LIVE/Saved record payloads and CPU0 pointer cells; original code executes without fabricated service success.",
+    "70 compiled filters are audited; absence there does not exclude other direct readers/writers or prove camera-mode reachability.",
+    "A marker surviving bank primitives is not permission to use the cell on a camera.",
+    "No full Myset transition, reset/migration/NV store lifecycle, image snapshot, HSL/tone/WB/grain application or pixels are claimed."
+  ],
+  "source_sha256": {
+    "e120_lab/upstream_reuse_audit.py": "66777409e371de450b6c81897afa587ea4f46c9bdee706351d14fcc2000c770c",
+    "e120_lab/settings_banks.py": "5bb4377d3725423168932afd576e0a6e334cc9dd22da4d645eceef40f5e793ef",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

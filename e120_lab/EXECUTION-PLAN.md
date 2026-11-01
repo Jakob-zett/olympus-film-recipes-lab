@@ -5,43 +5,34 @@ Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
-## Verbindlicher nächster Schritt: Architektur am Upstream messen
+## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
 
-Jakob-zett hat die wachsende Komplexität gegenüber dem ursprünglichen Repo kritisiert.
-Vor weiterer eigener Laufzeitverwaltung ist deshalb der kürzeste Weg erneut
-zu prüfen. Das vollständige Ziel mit Farbe, Tonkurve, WB, Körnung und Myset-
-Bedienung bleibt bestehen; ein einzelner HSL-Tabellenpatch ersetzt es nicht.
+Der [Architekturvergleich](UPSTREAM-REUSE-REVIEW.md) enthält jetzt zwei konkrete
+native Ergebnisse: direkte PEN-F-Zellübernahme kollidiert mit E120-Filtern;
+ein anderer markierter Verweis übersteht hingegen originale Gather-/Save-/
+Reload-Aufrufe. Seine semantische Speicherzulässigkeit und Bildübernahme sind
+noch nicht bewiesen. Der Upstream-Hauptzweig wurde live abgeglichen und ist
+weiterhin der bekannte Ausgangscommit.
 
-1. **Upstream-Mechanismen konkret wiederverwenden.** Der PEN-F-HSL-Patch besitzt
-   bereits COLOR1–3, Speicherung, Recall und bildgebundene Parameter. Dessen
-   `editor_storage`, `settings_lifecycle` und `image_parameters` mit den belegten
-   E120-Myset-/Snapshot-Pfaden vergleichen. Die PEN-F-Releaseversion enthält
-   ausdrücklich keine Körnungsänderungen.
-2. **Zwei begrenzte Alternativproben.** Prüfen, ob zusätzliche Parameter über
-   vorhandene, nachweislich geeignete native Speicher-/Snapshot-Strukturen
-   transportiert werden können; alternativ vorhandene Bildpfad-Auswahl mit
-   festen Rezeptdaten nutzen. Keine freien Zellen, Modusisolation oder
-   per-image-Lebensdauer bloß annehmen. Pro Hypothese höchstens zwei gezielte
-   Probes, dann konkrete Entscheidung und Komponentenvergleich.
-3. **Keine stillschweigende Verkleinerung.** Korn oder Tonkurve nicht weglassen,
-   OEM-Modi nicht ungefragt ersetzen, keine Desktop-Presets als Endergebnis.
-   Falls ein direkterer Weg Abstriche erfordert, diese an einem konkreten
-   Ergebnis benennen. Bestehenden experimentellen Code als Vergleich erhalten.
-4. **Nur begründete Integrationsarbeit fortsetzen.** Wenn der eigene Runtime-
-   Ansatz erforderlich bleibt, erklären, welche native Voraussetzung fehlt.
-   Weitere Emulatorfälle allein dürfen nicht als Nähe zum Kameratest gelten.
+1. **Marker-Besitz und Lebenszyklus klären.** Für den Kandidaten 931/Part 1
+   verbleibende semantische/dynamische Leser, Default-/Reset-/Importpfade und
+   dauerhaftes Reload prüfen. Filter-Abwesenheit nicht als freien Speicher
+   deklarieren; 939 ist die nachgewiesene WB-Kollision, nicht 931.
+2. **Einen kleinen Bildverweis qualifizieren.** Nativen Commit und Aufnahme-
+   Besitzer/Snapshot nutzen; alte Aufnahme, neue Aufnahme und wiederverwendeter
+   Besitzer müssen unterscheidbar bleiben. PEN-F-Offsets nicht übernehmen.
+3. **Danach vier Parametergruppen über den kleinsten belegten Pfad verbinden.**
+   HSL, Tonkurve, WB und Körnung bleiben Bestandteil des Ziels. Feste Definitionen
+   sind eine erste Testvariante, kein Ersatz für die späteren Konfigurationsziele.
+4. **Großen Runtime-Prototyp als Vergleich erhalten.** Kein weiterer Ausbau
+   seiner Bank-/UI-/Return-Verwaltung ohne konkreten Nachweis, dass die native
+   Kette die benötigte Aufgabe nicht übernehmen kann. Das Ziel bleibt aktiv.
 
-Die gerade laufende Aktion-0-Korrektur ist abgeschlossen und nativ begrenzt
-geprüft: vorheriger Bankwert statt fester Formel, echte Inhibit-Auswertung,
-Zielbank-Readback und isolierte Bildkopien. Sie ist im
-[Normal-Apply-Nachweis](MYSET-NORMAL-APPLY.md) dokumentiert. Der vollständige
-Originalerfolg, wirksame Mode-/Variant-/WB-Readbacks, physische Platzierung,
-Inter-CPU-Verhalten, Kameraversion und Recovery bleiben offen. Keine Kamera
-wird angesprochen oder geflasht.
-
-Die folgenden Abschnitte enthalten auch historische Entscheidungen; diese
-Liste bestimmt die nächste Arbeit. Der aktuelle Upstream-Vergleich verwendet
-lokal den Ausgangscommit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
+Die Aktion-0-Korrektur ist abgeschlossen und begrenzt geprüft. Vollständiger
+Originalerfolg, physische Platzierung, Inter-CPU-Verhalten, Kameraversion und
+Recovery bleiben offen. Keine Kamera wird angesprochen oder geflasht.
+Ältere Abschnitte dokumentieren die Entwicklung; diese Liste bestimmt die
+nächste Arbeit.
 
 ## Ziel und erster Durchstich
 
