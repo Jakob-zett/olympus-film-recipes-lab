@@ -254,3 +254,20 @@ die tatsächlich geschriebenen zwei beziehungsweise vier Bytes der Kontexte
 wurde als neue, abzuweisende Anfrage identifiziert. Dieser Befund bestätigt,
 dass selbst ein aus Current gespeichertes Myset weitere ursprüngliche
 Subsysteme aufruft. Ein Display-Erfolg ist deshalb kein Myset-Abschluss.
+
+## Früher nativer Anschluss statt eines weiteren allgemeinen Dienstmodells
+
+Der [Adapter-Prototyp](MYSET-EARLY-ADAPTER.md) beginnt die echte private
+Transaktion vor Eintritt in den Original-Core. Native Vorbereitung, Capture-
+Sperre, Wiedereintritt, ursprüngliche Inhibit-Ablehnung und nativer Cancel
+sind gemeinsam geprüft. Die Runtime-Aufrufe werden dabei nicht durch
+Erfolgsrückgaben ersetzt. Der Prototyp ist getrennt im Labor verlinkt und
+noch nicht in die Kamera-Callsite eingebaut.
+
+Nächster Anschlussbaustein ist der späte Abschluss einschließlich des
+übersprungenen Shortcut-Cores sowie der Rückkehr zur vorherigen privaten
+Auswahl. Die fehlende erfolgreiche Original-/UI-Folge darf dafür nicht durch
+einen vermeintlich vollständigen Emulatorlauf oder einen einzelnen Rückgabewert
+ersetzt werden. Der Fokus-Receiver bleibt als eigener, noch unvollständiger
+Originalpfad dokumentiert. Eine Erweiterung des Dienstmodells braucht weiterhin
+einen konkreten Nutzen für diesen Anschluss.

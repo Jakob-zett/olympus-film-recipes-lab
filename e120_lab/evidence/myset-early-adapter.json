@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "adapter_bytes": 170,
+  "adapter_sha256": "11b8461ae6b75553cdce044c545ac0d865aa81bc90a0165f616a4886ca88eba1",
+  "entry": "0x1d900000",
+  "caller_abi": "C0/16 plus 16 private local bytes",
+  "cases": [
+    {
+      "key": 53,
+      "private_id": 1,
+      "pending_before_original": true,
+      "capture_blocked": true,
+      "reentry_rejected": true,
+      "original_inhibited_core_executed": true,
+      "original_status": 1,
+      "native_cancel": true,
+      "prior_selection_preserved": true
+    },
+    {
+      "key": 54,
+      "private_id": 2,
+      "pending_before_original": true,
+      "capture_blocked": true,
+      "reentry_rejected": true,
+      "original_inhibited_core_executed": true,
+      "original_status": 1,
+      "native_cancel": true,
+      "prior_selection_preserved": true
+    },
+    {
+      "key": 55,
+      "private_id": 3,
+      "pending_before_original": true,
+      "capture_blocked": true,
+      "reentry_rejected": true,
+      "original_inhibited_core_executed": true,
+      "original_status": 1,
+      "native_cancel": true,
+      "prior_selection_preserved": true
+    }
+  ],
+  "rejected_keys": [
+    56,
+    52,
+    0,
+    4294967295
+  ],
+  "actual_runtime_apis_executed": true,
+  "lazy_embedded_start": true,
+  "final_owned_allocations": 0,
+  "native_instructions": 2004336,
+  "successful_original_core_executed": false,
+  "camera_hook_installed": false,
+  "camera_accessed": false,
+  "bundle_code_sha256": "ef2a9a6524e05918a5733978c0bdf372a53bdba98fccc05bc9ed34281bf7de8c",
+  "limits": [
+    "Only the actual inhibited stock core path returns in this probe; no successful original/UI completion is synthesized.",
+    "A zero original return is coded to retain pending state; the late completion/restore adapter is not implemented.",
+    "Key56 is rejected by this lab API, not redirected or patched on a camera; stock passthrough remains required before UI installation.",
+    "Existing heap/cache/semaphore fixtures remain in use; this does not establish physical placement or camera task serialization."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_early_adapter.py": "85228e1656a655c455ae21d595fe3f55488c34d24d2e57ee83e50edf866f2f4b",
+    "e120_lab/asm/myset_early_adapter.s": "fce4f93b4743d645418a2d815a1f5bb571ba8cf9a78f2144a623c930c5e202f8",
+    "e120_lab/embedded_start.py": "8bc6eae5d7d5948f376bcec1829eaf1061eff57f4005de92da2f8e21f37a5498",
+    "e120_lab/expanded_bundle.py": "c1ab9c59ed319520de5bb634982904ba49f2b3511555211f9a25153699110506",
+    "e120_lab/preset_runtime.py": "559e1209ece9d1d957ff033982688dc5eedcc8278d123c785da1d79b02373035",
+    "e120_lab/asm/preset_runtime.s": "9bf7eaa5ee725065a2341772395dd445533a8083ec506841e3506b010bbb3c59",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

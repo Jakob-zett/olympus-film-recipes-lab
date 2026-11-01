@@ -10,6 +10,18 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Neuer Anschluss-Prototyp:** Der [frühe Myset-Adapter](e120_lab/MYSET-EARLY-ADAPTER.md)
+verwendet echte Runtime-Aufrufe und das originale C0/16-ABI. Für Keys 53–55
+ist Pending vor dem Stock-Core belegt; neue Captures und Wiedereintritt werden
+abgewiesen. Der tatsächlich inhibierte Original-Core wird ausgeführt und nativ
+abgebrochen, ohne die vorherige Auswahl zu verlieren. Keine erfolgreiche
+Originalanwendung wird simuliert. Der Adapter ist noch nicht im Kamera-Kandidaten
+installiert; später Abschluss, vierter Myset und Rückkehr bleiben offen.
+
+Der [Fokus-Empfänger](e120_lab/FOCUS-RECEIVER.md) ist eingegrenzt. Er benötigt
+eine größere gültige Take-Konfiguration; das beobachtete Payloadwort ist kein
+einfacher Richtungswert und erhält keine erfundene Erfolgsantwort.
+
 **Aktuelle Originalgrenze:** Die [beiden Recording-Setter](e120_lab/FILENAME-MEMORY.md)
 für Filename-Memory und vier Custom-Bytes sind für die beobachteten Kontexte
 0/1 nativ geprüft. Der verbundene Lauf erreicht danach
