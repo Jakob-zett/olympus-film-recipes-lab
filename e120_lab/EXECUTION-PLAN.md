@@ -14,6 +14,28 @@ Reload-Aufrufe. Seine semantische Speicherzulässigkeit und Bildübernahme sind
 noch nicht bewiesen. Der Upstream-Hauptzweig wurde live abgeglichen und ist
 weiterhin der bekannte Ausgangscommit.
 
+Die [kleine Commit-Veröffentlichung](NATIVE-MARKER-COMMIT.md) ist jetzt nativ
+gegen Stock geprüft: 80 Codebytes, gleiche Originaldaten/Rückgabe, Veröffentlichung
+auch bei null geänderten Original-IDs. Das qualifiziert die Routine und ihren
+Adapter, nicht den gesamten Myset-Aufrufer oder den Speicherbesitz. Die nächste
+begrenzte Implementierungsprobe ist die bildgebundene Erfassung aus Punkt 2;
+die offenen Besitz-/Reset-/Reload-Nachweise aus Punkt 1 bleiben Voraussetzung
+für jeden späteren Kamerakandidaten.
+
+**Bedienentscheidung nach Nutzerhinweis:** Selten verwendete Wahlrad-/Modusplätze
+dürfen als mögliche Vereinfachung untersucht werden. Bevorzugt wird zunächst
+die vorhandene Myset-Zuordnung über „Mode Dial Function“, z. B. ART → Test-Myset.
+Das [offizielle E-M10-II-Handbuch](https://learnandsupport.getolympus.com/sites/default/files/media/files/2018/04/E-M10_Markk_II_En.PDF)
+beschreibt die Zuordnung auf S. 84/100. Sie erfordert für die Auswahl keinen
+neuen Menüeintrag. Die native Ausführung dieser Wahlradroute ist im Labor noch
+nicht geprüft. Daraus folgt keine freie Datenzelle und keine neue HSL-/Ton-/WB-/
+Korn-Fähigkeit; daher kein erneuter Architekturwechsel allein wegen der Bedienung.
+Die Einschränkung beim Speichern bereits zugewiesener Myset-Bedienelemente
+(Handbuch S. 151) gehört zur späteren Save-/Recall-Prüfung. Physische
+Wahlrad-Beschriftungen bleiben gleich. Kein OEM-Bildmodus wird jetzt ersetzt;
+eine gezielte Ersetzung bleibt eine untersuchbare Alternative, wenn sie einen
+konkreten technischen Engpass tatsächlich beseitigt.
+
 1. **Marker-Besitz und Lebenszyklus klären.** Für den Kandidaten 931/Part 1
    verbleibende semantische/dynamische Leser, Default-/Reset-/Importpfade und
    dauerhaftes Reload prüfen. Filter-Abwesenheit nicht als freien Speicher

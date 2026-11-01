@@ -107,8 +107,9 @@ Der zu prüfende Ablauf:
    und Myset 4 als unveränderten Stock-Fall behandeln.
 2. Der originale Commit veröffentlicht den wirksamen Verweis. Ein enger
    E120-Kandidat ist der F0/36-Tail bei `0x602cbfc1`, der wie der PEN-F-Tail den
-   geänderten-ID-Zähler aus a2 zurückgibt. Das ist eine statische Rollen-/ABI-
-   Parallele, noch kein installierter oder vollständig qualifizierter Hook.
+   geänderten-ID-Zähler aus a2 zurückgibt. Der [80-Byte-Laboradapter](NATIVE-MARKER-COMMIT.md)
+   besteht inzwischen den vollständigen nativen Routinevergleich gegen Stock.
+   Speicherbesitz, übergeordneter Myset-Aufrufer und Kameraplatzierung bleiben offen.
 3. Der Verweis wird beim originalen Bildbesitzer eingefroren und in den
    Verarbeitungskontext übertragen. Bereits erfasste Bilder dürfen nach
    Myset-Wechsel oder Objektwiederverwendung keinen neuen Verweis erhalten.
@@ -131,10 +132,11 @@ mit vier Parametergruppen nicht.
 
 ## Nächste begrenzte Entscheidung
 
-Zuerst die verbleibenden semantischen Leser/Schreiber und Reset-/Reload-Regeln
-für einen Marker klären. Danach genau einen bildgebundenen Verweis durch die
-native Erfassung und Wiederverwendung prüfen. Erst mit diesen Verträgen wird
-ein kleiner Firmware-Prototyp aufgebaut. Wenn ein Vertrag scheitert, wird die
+Die verbleibenden semantischen Leser/Schreiber und Reset-/Reload-Regeln
+für einen Marker bleiben vor Kameranutzung zu klären. Als nächste begrenzte
+Implementierungsprobe genau einen bildgebundenen Verweis durch die native
+Erfassung und Wiederverwendung prüfen. Erst mit diesen Verträgen wird
+ein Kamerakandidat aufgebaut. Wenn ein Vertrag scheitert, wird die
 konkrete fehlende Voraussetzung benannt, statt erneut einen allgemeinen
 Runtime-/RTOS-Nachbau zu beginnen.
 
