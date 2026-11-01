@@ -4,11 +4,18 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Verbundener Runtime-Dateiimport:** Ein [einziger Firmware-Aufruf](e120_lab/RUNTIME-BANK-IMPORT.md)
+liest, prüft und übernimmt die Rezeptdatei in die eigene Bank. Auswahl läuft
+nach Entfernen des Lesepuffers; erfasste Bilder werden nach Entfernen von Bank
+und Ownern korrekt konfiguriert. Fehler, Reentry und ein unklarer Close-Ausgang
+sind geprüft. Dateiinhalt/RTOS-Zustellung bleiben Modelle, Kameraereignis und
+physische SD-Zuordnung fehlen; keine dauerhafte Kamera-Speicherung behauptet.
+
 **Eigene Rezeptbank im RAM:** Die [Laufzeitbank](e120_lab/OWNED-RECIPE-BANK.md)
 wird vor und nach dem Kopieren geprüft und bis zum Stop selbst gehalten.
 Auswahl bleibt nach Änderung des Eingabepuffers korrekt; erfasste Bilder bleiben
 nach dem Freigeben von Bank und Ownern verarbeitbar. Der native Lauf besteht.
-Das ist noch keine dauerhafte Kamera-Speicherung oder automatische Importkette.
+Das ist noch keine dauerhafte Kamera-Speicherung oder automatisch beim Start ausgelöste Importkette.
 Der [originale Take-Reset und Query 10](e120_lab/TAKE-STATE.md) sind separat
 geprüft; der deklarierte Resetwert führt den Myset-Rückweg bis zur weiterhin
 offenen Belichtungs-Neuberechnung, nicht bis zu einem vollständigen Abruf.
@@ -37,7 +44,7 @@ Ein tatsächlicher Aufnahmeauftrag, Task-/Startanschluss und vollständige
 Owner-Lebensdauer auf der Kamera müssen noch angeschlossen werden.
 
 **Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
-verlinkt die eigenen Routinen in einen 7020-Byte-Codeblock mit expliziter Registry.
+verlinkt die eigenen Routinen in einen 7108-Byte-Codeblock mit expliziter Registry.
 Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
 Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten

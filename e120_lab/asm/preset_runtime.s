@@ -2,11 +2,14 @@
  * Explicit CPU0 task API. No implicit boot/file/menu event is claimed here.
  * Runtime record: state, base owner, destination owner, owned bank, last status,
  * last successful private ID, reserved, reserved (32 bytes, initially zero).
- * States: 0 idle, 1 starting, 2 ready, 3 stopping, 4 selecting, 5 installing.
+ * States: 0 idle, 1 starting, 2 ready, 3 stopping, 4 selecting, 5 installing,
+ * 6 importing. Import request/staging and an unresolved close token remain
+ * caller-owned; the caller must keep them alive until their outcome is known.
  */
 .text
 .globl preset_runtime_start,preset_runtime_choose,preset_runtime_stop,runtime_end
 .globl preset_runtime_install_bank,preset_runtime_choose_owned
+.globl preset_runtime_import_bank
 .globl runtime_bank_malloc_return,runtime_bank_free_return,runtime_bank_discard_return
 
 /* d0 expected state, d1 desired state. CPU0 local exclusion only. */
@@ -182,6 +185,7 @@ preset_runtime_install_bank:
     call runtime_claim,[d2,d3],12
     cmp 0,d0
     bne runtime_return
+runtime_install_locked:
     mov runtime_storage,a3
     mov (12,a3),d0
     cmp 0,d0
@@ -238,6 +242,38 @@ runtime_bank_finish:
     mov 2,d1
     mov d1,(a3)
     bra runtime_return
+
+/* a0 caller-owned bank_import request. File access is read-only. Frame F0,64.
+ * Keep the runtime unavailable during file I/O and private installation. */
+preset_runtime_import_bank:
+    mov a0,(4,sp)
+    cmp 0,a0
+    beq runtime_bad
+    mov a0,d0
+    and 3,d0
+    cmp 0,d0
+    bne runtime_bad
+    mov 2,d0
+    mov 6,d1
+    call runtime_claim,[d2,d3],12
+    cmp 0,d0
+    bne runtime_return
+    mov runtime_storage,a3
+    mov (12,a3),d0
+    cmp 0,d0
+    bne runtime_bank_bad
+    mov capture_registry,a0
+    mov (4,a0),d0
+    cmp 0,d0
+    bne runtime_bank_bad
+    mov (4,sp),a0
+    call bank_import,[d2,d3,a2,a3],64
+    cmp 0,d0
+    bne runtime_bank_finish
+    mov a0,(4,sp)
+    mov 1984,d0
+    mov d0,(8,sp)
+    bra runtime_install_locked
 
 /* No outstanding source leases allowed, except our own selection pin.
  * Captured image/job payloads have independent ownership. Frame F0,64. */

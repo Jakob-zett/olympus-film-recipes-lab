@@ -30,7 +30,7 @@ Beide APIs verwenden Frame 64 und `[d2,d3,a2,a3]`.
 Wort +12 des 32-Byte-Laufzeitdatensatzes enthält jetzt den eigenen Bankzeiger.
 Zustand 5 kennzeichnet eine laufende Installation. Die Bank wird separat über
 den originalen Heap angefordert; kein unbekannter Settings-Record wird erweitert.
-Der gemeinsame Code wächst auf 7020 Bytes und bleibt vor der bisherigen Registry
+Der gemeinsame Code wächst auf 7108 Bytes und bleibt vor der bisherigen Registry
 bei `0x60663e00`. Abschnittsgrenze und Gates bleiben unverändert.
 
 ## Validierung
@@ -53,8 +53,8 @@ Speicherkarte oder physische Aktualisierung wird angesprochen.
 
 ## Weiterer Anschluss
 
-Der bestehende lesende Import kann geprüfte Staging-Bytes bereitstellen; eine
-automatische Verbindung von Medienbereitschaft, Import, Runtime-Start und
-Bankinstallation fehlt noch. Ebenso fehlen der Myset-Hook und sein eigener
+Der [native kombinierte Importaufruf](RUNTIME-BANK-IMPORT.md) liest inzwischen
+direkt in die eigene Runtime-Bank. Automatische Medienbereitschaft, Runtime-
+Start und ein tatsächliches Kameraereignis als Auslöser fehlen weiterhin. Ebenso fehlen der Myset-Hook und sein eigener
 Rückkehrzustand. Einmalige RAM-Installation ersetzt keine Save-/Reload-,
 Power-Loss- oder physische Recovery-Qualifizierung.

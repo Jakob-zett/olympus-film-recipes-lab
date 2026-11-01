@@ -37,9 +37,14 @@ der Lebensdauer des Eingabepuffers. Der aktuelle Runtime-Bericht qualifiziert
 Installation, Auswahl, Fehler und Freigabe mit dem neuen Code. Die Startprüfung
 lässt zusätzlich alle späteren Firmwareabschnitte ungemappt.
 
+Der [kombinierte Runtime-Import](RUNTIME-BANK-IMPORT.md) ist ebenfalls nativ
+geprüft: Datei-Wrapper/Router, Prüfung, eigene Kopie, Auswahl und Verarbeitung
+laufen ohne Host-Kopie zwischen Import und Installation. Der Dateidienst selbst
+bleibt modelliert, der Kameraereignis-/Myset-Auslöser noch offen.
+
 ## Aufbau
 
-- Eigener Code: 7020 Bytes ab `0x60662000`.
+- Eigener Code: 7108 Bytes ab `0x60662000`.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
 - Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192

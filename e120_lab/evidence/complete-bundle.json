@@ -2,8 +2,8 @@
   "passed": true,
   "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
   "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
-  "code_bytes": 7020,
-  "code_sha256": "d637d65d91171493e1b2d6a2738e739212da45ebcfb5aeac9b6d0f59ac15a72e",
+  "code_bytes": 7108,
+  "code_sha256": "9c4017d4e366c1f9c92cf75b02f592c4a9a52d32933ed5f355842b3613d2878e",
   "gates_bytes": 342,
   "gates_sha256": "83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0",
   "code_start": "0x60662000",
@@ -307,7 +307,7 @@
     "Functional selection/processing of the newly linked full bundle still needs its own replay; prior host-address proofs do not qualify these new addresses."
   ],
   "source_sha256": {
-    "e120_lab/complete_bundle.py": "ff1c54f1ae3f7ecdbff5758fa489c0909e30b3e3edc2ce7be4c323453273ab25",
+    "e120_lab/complete_bundle.py": "44068a19c9815b3c2524ce9b3b61d13d29c7cb542208fe05dab4dca6da18d7e0",
     "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
     "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
     "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
@@ -319,7 +319,7 @@
     "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
     "e120_lab/asm/preset_boot.s": "2d870b8d59a93cf5a63c1b08a30a89d47d563ee0fe1b7921de6487e8c1a5161d",
     "e120_lab/asm/preset_baseline.s": "c8d8c2534c4ccb8b0f0945412dd8c14752df3d8a66d84a8448fc42c90f0f339a",
-    "e120_lab/asm/preset_runtime.s": "2b3427bb5897950c630551dd7cf93fb2495d5ef93fd189abaa2daa52e46454df",
+    "e120_lab/asm/preset_runtime.s": "6a8469261da0d8b992324c3b62909c1c14c3fd7b6f38416141e4798e96991f2c",
     "e120_lab/asm/preset_load_gates.s": "40a5e63f2d8300c36010aab2b0612ebd4ad89935921bb21f83288c2f50780d08",
     "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
