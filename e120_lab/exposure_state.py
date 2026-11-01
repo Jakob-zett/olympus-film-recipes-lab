@@ -90,7 +90,7 @@ def retain_initialized(state,image,fill,startup_clear=False):
     return summaries
 
 
-def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,charge_reset=False,selector_startup=False):
+def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False):
     require(struct.unpack_from('<H',image,0x60040D78-BASE)[0]==26,
             'Exposure semaphore identity differs')
     clear_model=None
@@ -157,6 +157,14 @@ def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,char
     if selector_startup:
         from e120_lab.selector_state import initialize as initialize_selector
         selector=initialize_selector(state,image)
+    focus_trace=None
+    if focus_trace_reset:
+        from e120_lab.focus_trace_state import initialize as initialize_focus_trace
+        focus_trace=initialize_focus_trace(state,image,fill)
+    focus=None
+    if focus_object:
+        from e120_lab.focus_object import initialize as initialize_focus
+        focus=initialize_focus(state,image,fill)
     return dict(initializer=hex(INITIALIZER),initializer_instructions=steps,fill=fill,
                 native_record_bindings=bindings,trace_word=0,
                 initialized_footprint=footprint,
@@ -166,6 +174,8 @@ def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False,char
                 context_ring=context,
                 charge_reset=charge,
                 selector_startup=selector,
+                focus_trace_reset=focus_trace,
+                focus_object=focus,
                 scope='Original initializer and task prologue only; no scheduling, queue message, live metering or device calibration.')
 
 

@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "reset_cases": [
+    {
+      "excerpt": [
+        "0x60449085",
+        "0x6044908c"
+      ],
+      "mask": 0,
+      "native_instructions": 2,
+      "read_only": true,
+      "scope": "Original mask reset only; full TakeFcs initialization and later mask changes remain unqualified."
+    },
+    {
+      "excerpt": [
+        "0x60449085",
+        "0x6044908c"
+      ],
+      "mask": 0,
+      "native_instructions": 2,
+      "read_only": true,
+      "scope": "Original mask reset only; full TakeFcs initialization and later mask changes remain unqualified."
+    }
+  ],
+  "return_cases": [
+    {
+      "fill": 165,
+      "requested": "0x0",
+      "returned": "0x0",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 165,
+      "requested": "0x1",
+      "returned": "0x1",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 165,
+      "requested": "0x100",
+      "returned": "0x100",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 165,
+      "requested": "0x200",
+      "returned": "0x200",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 165,
+      "requested": "0x80000000",
+      "returned": "0x80000000",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 90,
+      "requested": "0x0",
+      "returned": "0x0",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 90,
+      "requested": "0x1",
+      "returned": "0x1",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 90,
+      "requested": "0x100",
+      "returned": "0x100",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 90,
+      "requested": "0x200",
+      "returned": "0x200",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    },
+    {
+      "fill": 90,
+      "requested": "0x80000000",
+      "returned": "0x80000000",
+      "instructions": 9,
+      "text_pointer_unmapped": true
+    }
+  ],
+  "boundary_controls": [
+    {
+      "mask": "0x200",
+      "requested": "0x200",
+      "stop_before": "0x600230c9",
+      "stopped_function_executed": false
+    },
+    {
+      "mask": "0x0",
+      "requested": "0x2",
+      "stop_before": "0x6045c8d6",
+      "stopped_function_executed": false
+    },
+    {
+      "mask": "0x0",
+      "requested": "0x4",
+      "stop_before": "0x6045c8d6",
+      "stopped_function_executed": false
+    }
+  ],
+  "camera_accessed": false,
+  "limits": [
+    "Observed Myset request 0x200 returns through original code with the native reset mask.",
+    "Printing and the extra call for request bits 0x6 are boundaries, not fake successes.",
+    "The masked word is a declared post-reset scenario, not a measured current camera trace configuration."
+  ],
+  "source_sha256": {
+    "e120_lab/focus_trace_state.py": "a0e2166addc3ae9deafac7b5dbfc23f41abca3d32f7b89e46f6ffcc89574de81",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

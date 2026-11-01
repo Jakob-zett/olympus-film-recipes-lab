@@ -141,6 +141,55 @@ lesen. Die genaue Bedeutung der einzelnen Statuswerte und aktive
 Operationszweige bleiben offen. Der damit erweiterte Myset-Gesamtlauf läuft
 noch; es wird weiterhin kein vollständiger Abruf behauptet.
 
+### TakeFcs-Diagnose und Objektaufbau
+
+Der [Lauf mit Statusselektor](evidence/myset-exposure-selector-startup.json)
+erreicht nach 11.358.640 Instruktionen den TakeFcs-Diagnosewrapper bei
+`0x6045c742`. [`focus_trace_state.py`](focus_trace_state.py) führt den
+ursprünglichen Maskenreset `0x60449085..0x6044908c` und den Wrapper selbst aus.
+Zwei Resets, zehn Rückläufe mit ungemapptem Textzeiger und drei Gegenproben
+sind [geprüft](evidence/focus-trace-state.json). Die tatsächlich beobachtete
+Anfrage `0x200` kehrt bei Maske 0 durch Originalcode zurück. Anfragen mit
+Maskenbits `0x6` erreichen dagegen auch ohne Trace-Ausgabe einen weiteren
+Aufruf; dieser wird ausdrücklich nicht als erfolgreich ersetzt.
+
+Nach dem Diagnosewrapper benötigt der Originalablauf den Objektzeiger
+`0xa1c1c3ec`. [`focus_object.py`](focus_object.py) führt dafür
+den originalen Taskstart `0x60449185` bis zum ersten Receive bei `0x6006932d`
+aus. Er erzeugt den Zeiger auf `0xa1c1c3f0`, setzt 392 Objektbytes und bindet
+28 Records. Die Werte einschließlich der unterschiedlichen Byte-/Halbwort-
+Defaults und des Nachrichten-Sentinels werden vollständig geprüft.
+
+Der Originalgetter bei `0x605b3c2f` liest außerdem den Nachbarbereich
+`0xa1c1c578`. Der Objektaufbau führt deshalb zuvor den Originalprefix
+`0x60449085..0x604490a7` aus: Er löscht 32 Bereichsbytes und neun Kontrollbytes.
+Zwei Füllwerte bestätigen sowohl diesen Prefix als auch Objekt und Record-
+Bindungen. [Erweiterte Prüfung](evidence/focus-object-preinit.json).
+
+`--focus-object` verwendet jetzt diese Kombination. Sie hält weiterhin vor
+dem ersten Nachrichtenempfang an und lässt den dafür angelegten Stack bestehen.
+Die späteren Mappingtabellen und Trace-Puffer-Allokationen des Vorinitialisierers
+sind nicht ausgeführt. Der gesamte Task, seine späteren Updates und der
+vollständige Myset-Abschluss bleiben unqualifiziert.
+
+### Nächste Grenze: Kernelzustand und Exklusion
+
+Der [Lauf mit beiden Focus-Prefixen](evidence/myset-exposure-focus-preinit.json)
+erreicht 11.358.930 Instruktionen und stoppt bei `0x60088483` am Lesen von
+`0x8ff003fc`. Der Aufrufer ist `0x605a9c70`, Rücksprung `0x605a9c77`, mit
+Prioritätsargument 5. Die ursprüngliche Rückgabe wird später bei
+`0x605a9c8b` an `0x600884cc` zurückgegeben (Rücksprung `0x605a9c92`).
+
+Der Wrapper unterscheidet die frühe Bootphase vom Marker `0x77777777` des
+laufenden Kernels. Im letzteren Fall liest er über die CPU-Konfiguration
+Kontext-/Dispatchflags und kann vor der lokalen Maskenänderung zusätzlich
+`0x600316cb` aufrufen; Restore kann entsprechend `0x600317b3` auslösen.
+Ein pauschales nullgesetztes Bootwort oder die Übernahme des vorhandenen
+opaken Memory-Manager-Modells wäre deshalb kein Nachweis für diesen Aufrufer.
+Das vorhandene Modell ist auf andere Caller, Argumente und eine zusätzliche
+Hardware-Gate-Folge begrenzt und wurde hier nicht erweitert oder umgangen.
+Die Kernelvoraussetzungen dieses neuen Paares bleiben zu qualifizieren.
+
 ## Sperre und tatsächlicher Funktionsaufruf
 
 Die originale Belichtungsfunktion nimmt Semaphore 26. Das explizite,
@@ -240,6 +289,20 @@ PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
   --exposure-startup-clear --exposure-context --charge-reset --selector-startup \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/new-myset-exposure-selector.json
+
+PYTHONPATH=. python3 -m e120_lab.focus_trace_state \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-focus-trace-state.json
+
+PYTHONPATH=. python3 -m e120_lab.focus_object \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-focus-object.json
+
+PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
+  --exposure-startup-clear --exposure-context --charge-reset --selector-startup \
+  --focus-trace-reset --focus-object \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-myset-focus-object.json
 ```
 
 Keine Kamera-, Medien- oder Firmware-Update-Zugriffe.

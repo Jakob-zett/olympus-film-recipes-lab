@@ -4,6 +4,13 @@ Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Originalablauf bis zur Kernelschutzfunktion:** Der [TakeFcs-Aufbau](e120_lab/EXPOSURE-STATE.md)
+ist um Original-Trace-Reset, 392 Objektbytes, 28 Record-Bindungen und den
+32-Byte-Nachbarbereich ergänzt. Die Teilprüfungen bestehen. Der verbundene
+Myset-Lauf erreicht jetzt `0x60088483` und hält am noch unbekannten Kernelmarker
+`0x8ff003fc`. Bootphase und laufender Task dürfen dort nicht gleichgesetzt
+werden. Ein vollständiger Myset-Abschluss ist weiterhin nicht belegt.
+
 **Neue Grenze und geprüfte private Rückkehr:** Mit dem ausdrücklich modellierten
 Start-Löschauftrag erreicht der Myset-Core nun den Konfigurationsring bei
 `0xa1c47c84`. Dessen [Originalinitialisierer und Getter](e120_lab/EXPOSURE-STATE.md)

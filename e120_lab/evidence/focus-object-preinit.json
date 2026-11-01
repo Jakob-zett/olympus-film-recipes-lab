@@ -1,0 +1,423 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "cases": [
+    {
+      "entry": "0x60449185",
+      "stop_before": "0x6006932d",
+      "receive_return": "0x60449440",
+      "queue": 103,
+      "pointer": "0xa1c1c3ec",
+      "object": "0xa1c1c3f0",
+      "object_bytes": 392,
+      "object_sha256": "d7f2685a1e4ffb861b12ae625758dab6c9ad645ced6f02a387136fe001c00b76",
+      "native_record_bindings": [
+        {
+          "record": "0x84d1",
+          "cache": "0xa1c1c598",
+          "payload": "0x61b3cd88",
+          "count": 1
+        },
+        {
+          "record": "0x88b2",
+          "cache": "0xa1c1c59c",
+          "payload": "0x61b4ef7c",
+          "count": 1
+        },
+        {
+          "record": "0x9a41",
+          "cache": "0xa1c1c5a0",
+          "payload": "0x61b5216c",
+          "count": 1
+        },
+        {
+          "record": "0x9121",
+          "cache": "0xa1c1c5a4",
+          "payload": "0x61b52081",
+          "count": 1
+        },
+        {
+          "record": "0x69f1",
+          "cache": "0xa1c1c5a8",
+          "payload": "0x61b3cbc8",
+          "count": 1
+        },
+        {
+          "record": "0x9a21",
+          "cache": "0xa1c1c5ac",
+          "payload": "0x61b5216a",
+          "count": 1
+        },
+        {
+          "record": "0xe8d1",
+          "cache": "0xa1c1c5b0",
+          "payload": "0x61b5232c",
+          "count": 1
+        },
+        {
+          "record": "0x3081",
+          "cache": "0xa1c1c5b4",
+          "payload": "0x61b3cadf",
+          "count": 1
+        },
+        {
+          "record": "0x8551",
+          "cache": "0xa1c1c5b8",
+          "payload": "0x61b3cda9",
+          "count": 1
+        },
+        {
+          "record": "0x9812",
+          "cache": "0xa1c1c5bc",
+          "payload": "0x61b5213e",
+          "count": 3
+        },
+        {
+          "record": "0x8df1",
+          "cache": "0xa1c1c5c0",
+          "payload": "0x61b52043",
+          "count": 1
+        },
+        {
+          "record": "0x8e01",
+          "cache": "0xa1c1c5c4",
+          "payload": "0x61b52044",
+          "count": 1
+        },
+        {
+          "record": "0x8081",
+          "cache": "0xa1c1c5c8",
+          "payload": "0x61b3ccae",
+          "count": 1
+        },
+        {
+          "record": "0x83c1",
+          "cache": "0xa1c1c5cc",
+          "payload": "0x61b3cd00",
+          "count": 1
+        },
+        {
+          "record": "0x8372",
+          "cache": "0xa1c1c5d0",
+          "payload": "0x61b3ccf4",
+          "count": 1
+        },
+        {
+          "record": "0xe951",
+          "cache": "0xa1c1c5d4",
+          "payload": "0x61b52334",
+          "count": 1
+        },
+        {
+          "record": "0x18b1",
+          "cache": "0xa1c1c5d8",
+          "payload": "0x61b3cacd",
+          "count": 1
+        },
+        {
+          "record": "0x8c31",
+          "cache": "0xa1c1c5dc",
+          "payload": "0x61b52024",
+          "count": 1
+        },
+        {
+          "record": "0x8a21",
+          "cache": "0xa1c1c5e0",
+          "payload": "0x61b4efac",
+          "count": 1
+        },
+        {
+          "record": "0x8391",
+          "cache": "0xa1c1c5e4",
+          "payload": "0x61b3ccf7",
+          "count": 1
+        },
+        {
+          "record": "0x85b1",
+          "cache": "0xa1c1c5e8",
+          "payload": "0x61b3cdaf",
+          "count": 1
+        },
+        {
+          "record": "0x99e1",
+          "cache": "0xa1c1c5ec",
+          "payload": "0x61b52164",
+          "count": 1
+        },
+        {
+          "record": "0x8c42",
+          "cache": "0xa1c1c5f0",
+          "payload": "0x61b52026",
+          "count": 1
+        },
+        {
+          "record": "0xece2",
+          "cache": "0xa1c1c5f4",
+          "payload": "0x61b5237e",
+          "count": 1
+        },
+        {
+          "record": "0xeee1",
+          "cache": "0xa1c1c5f8",
+          "payload": "0x61b52435",
+          "count": 1
+        },
+        {
+          "record": "0xeef1",
+          "cache": "0xa1c1c5fc",
+          "payload": "0x61b52436",
+          "count": 1
+        },
+        {
+          "record": "0xef09",
+          "cache": "0xa1c1c600",
+          "payload": "0x61b52437",
+          "count": 1
+        },
+        {
+          "record": "0xef19",
+          "cache": "0xa1c1c604",
+          "payload": "0x61b52438",
+          "count": 1
+        }
+      ],
+      "native_instructions": 1382,
+      "fill": 165,
+      "preinitialization": {
+        "excerpt": [
+          "0x60449085",
+          "0x604490a7"
+        ],
+        "region": "0xa1c1c578",
+        "region_bytes": 32,
+        "control": "0xa1c1c608",
+        "control_bytes": 9,
+        "native_instructions": 57,
+        "scope": "Original control reset and 32-byte region clear only; later mapping-table initialization and trace-buffer allocations are not executed."
+      },
+      "getter_fields": {
+        "8": 0,
+        "62": 255,
+        "63": 0
+      },
+      "queue_executed": false,
+      "scope": "Original task prefix and its 392-byte object/28 record bindings only; no task message, device response or complete TakeFcs lifecycle."
+    },
+    {
+      "entry": "0x60449185",
+      "stop_before": "0x6006932d",
+      "receive_return": "0x60449440",
+      "queue": 103,
+      "pointer": "0xa1c1c3ec",
+      "object": "0xa1c1c3f0",
+      "object_bytes": 392,
+      "object_sha256": "d7f2685a1e4ffb861b12ae625758dab6c9ad645ced6f02a387136fe001c00b76",
+      "native_record_bindings": [
+        {
+          "record": "0x84d1",
+          "cache": "0xa1c1c598",
+          "payload": "0x61b3cd88",
+          "count": 1
+        },
+        {
+          "record": "0x88b2",
+          "cache": "0xa1c1c59c",
+          "payload": "0x61b4ef7c",
+          "count": 1
+        },
+        {
+          "record": "0x9a41",
+          "cache": "0xa1c1c5a0",
+          "payload": "0x61b5216c",
+          "count": 1
+        },
+        {
+          "record": "0x9121",
+          "cache": "0xa1c1c5a4",
+          "payload": "0x61b52081",
+          "count": 1
+        },
+        {
+          "record": "0x69f1",
+          "cache": "0xa1c1c5a8",
+          "payload": "0x61b3cbc8",
+          "count": 1
+        },
+        {
+          "record": "0x9a21",
+          "cache": "0xa1c1c5ac",
+          "payload": "0x61b5216a",
+          "count": 1
+        },
+        {
+          "record": "0xe8d1",
+          "cache": "0xa1c1c5b0",
+          "payload": "0x61b5232c",
+          "count": 1
+        },
+        {
+          "record": "0x3081",
+          "cache": "0xa1c1c5b4",
+          "payload": "0x61b3cadf",
+          "count": 1
+        },
+        {
+          "record": "0x8551",
+          "cache": "0xa1c1c5b8",
+          "payload": "0x61b3cda9",
+          "count": 1
+        },
+        {
+          "record": "0x9812",
+          "cache": "0xa1c1c5bc",
+          "payload": "0x61b5213e",
+          "count": 3
+        },
+        {
+          "record": "0x8df1",
+          "cache": "0xa1c1c5c0",
+          "payload": "0x61b52043",
+          "count": 1
+        },
+        {
+          "record": "0x8e01",
+          "cache": "0xa1c1c5c4",
+          "payload": "0x61b52044",
+          "count": 1
+        },
+        {
+          "record": "0x8081",
+          "cache": "0xa1c1c5c8",
+          "payload": "0x61b3ccae",
+          "count": 1
+        },
+        {
+          "record": "0x83c1",
+          "cache": "0xa1c1c5cc",
+          "payload": "0x61b3cd00",
+          "count": 1
+        },
+        {
+          "record": "0x8372",
+          "cache": "0xa1c1c5d0",
+          "payload": "0x61b3ccf4",
+          "count": 1
+        },
+        {
+          "record": "0xe951",
+          "cache": "0xa1c1c5d4",
+          "payload": "0x61b52334",
+          "count": 1
+        },
+        {
+          "record": "0x18b1",
+          "cache": "0xa1c1c5d8",
+          "payload": "0x61b3cacd",
+          "count": 1
+        },
+        {
+          "record": "0x8c31",
+          "cache": "0xa1c1c5dc",
+          "payload": "0x61b52024",
+          "count": 1
+        },
+        {
+          "record": "0x8a21",
+          "cache": "0xa1c1c5e0",
+          "payload": "0x61b4efac",
+          "count": 1
+        },
+        {
+          "record": "0x8391",
+          "cache": "0xa1c1c5e4",
+          "payload": "0x61b3ccf7",
+          "count": 1
+        },
+        {
+          "record": "0x85b1",
+          "cache": "0xa1c1c5e8",
+          "payload": "0x61b3cdaf",
+          "count": 1
+        },
+        {
+          "record": "0x99e1",
+          "cache": "0xa1c1c5ec",
+          "payload": "0x61b52164",
+          "count": 1
+        },
+        {
+          "record": "0x8c42",
+          "cache": "0xa1c1c5f0",
+          "payload": "0x61b52026",
+          "count": 1
+        },
+        {
+          "record": "0xece2",
+          "cache": "0xa1c1c5f4",
+          "payload": "0x61b5237e",
+          "count": 1
+        },
+        {
+          "record": "0xeee1",
+          "cache": "0xa1c1c5f8",
+          "payload": "0x61b52435",
+          "count": 1
+        },
+        {
+          "record": "0xeef1",
+          "cache": "0xa1c1c5fc",
+          "payload": "0x61b52436",
+          "count": 1
+        },
+        {
+          "record": "0xef09",
+          "cache": "0xa1c1c600",
+          "payload": "0x61b52437",
+          "count": 1
+        },
+        {
+          "record": "0xef19",
+          "cache": "0xa1c1c604",
+          "payload": "0x61b52438",
+          "count": 1
+        }
+      ],
+      "native_instructions": 1382,
+      "fill": 90,
+      "preinitialization": {
+        "excerpt": [
+          "0x60449085",
+          "0x604490a7"
+        ],
+        "region": "0xa1c1c578",
+        "region_bytes": 32,
+        "control": "0xa1c1c608",
+        "control_bytes": 9,
+        "native_instructions": 57,
+        "scope": "Original control reset and 32-byte region clear only; later mapping-table initialization and trace-buffer allocations are not executed."
+      },
+      "getter_fields": {
+        "8": 0,
+        "62": 255,
+        "63": 0
+      },
+      "queue_executed": false,
+      "scope": "Original task prefix and its 392-byte object/28 record bindings only; no task message, device response or complete TakeFcs lifecycle."
+    }
+  ],
+  "camera_accessed": false,
+  "full_task_initialized": false,
+  "limits": [
+    "Only the prefix before the first receive executes.",
+    "Records use the existing exact-stock default fixture; current camera settings and subsequent object updates remain unknown."
+  ],
+  "source_sha256": {
+    "e120_lab/focus_object.py": "02359fdba90e2f72bbaac2e895ebe8b65fea5a52d74ddfff2a01fcc5a4d17d70",
+    "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+    "e120_lab/settings_native_layout.py": "0b1a0dc7eea2f907beeb62e14447e6821a6e8582a4817a6ed64d0005307c1551",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

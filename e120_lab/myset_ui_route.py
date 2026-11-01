@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -224,13 +224,15 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
     require(not exposure_context or continue_exposure,'Context initialization requires exposure continuation')
     require(not charge_reset or continue_exposure,'Charge reset requires exposure continuation')
     require(not selector_startup or continue_exposure,'Selector startup requires exposure continuation')
+    require(not focus_trace_reset or continue_exposure,'Focus trace reset requires exposure continuation')
+    require(not focus_object or continue_exposure,'Focus object requires exposure continuation')
     _,blocks=select_e120(stock);image=blocks[0].payload
     s,records,lock,initialization=setup(image)
     initialization['take_reset']=attach_reset_flags(s,image)
     initialization['pending_masks']=initialize_pending_masks(s,image)
     if continue_exposure:
         from e120_lab.exposure_state import initialize,ExposureLock
-        initialization['exposure']=initialize(s,image,startup_clear=exposure_startup_clear,context_ring=exposure_context,charge_reset=charge_reset,selector_startup=selector_startup)
+        initialization['exposure']=initialize(s,image,startup_clear=exposure_startup_clear,context_ring=exposure_context,charge_reset=charge_reset,selector_startup=selector_startup,focus_trace_reset=focus_trace_reset,focus_object=focus_object)
         require(lock.held is None,'Cannot replace a held rec-mem model')
         lock=ExposureLock()
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
@@ -303,6 +305,8 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         exposure_context_initialized=exposure_context,
         charge_reset_declared=charge_reset,
         selector_startup_declared=selector_startup,
+        focus_trace_reset_declared=focus_trace_reset,
+        focus_object_initialized=focus_object,
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
         exposure_semaphore_held=getattr(lock,'exposure_held',None),
         boundary_registers={k:hex(s.regs[k]) for k in ('pc','sp','d0','d1','a0','a1','mdr')},
@@ -320,7 +324,9 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/pool_startup.py'] if exposure_startup_clear else []),
              *([ROOT/'e120_lab/exposure_context.py'] if exposure_context else []),
              *([ROOT/'e120_lab/charge_state.py'] if charge_reset else []),
-             *([ROOT/'e120_lab/selector_state.py'] if selector_startup else []))})
+             *([ROOT/'e120_lab/selector_state.py'] if selector_startup else []),
+             *([ROOT/'e120_lab/focus_trace_state.py'] if focus_trace_reset else []),
+             *([ROOT/'e120_lab/focus_object.py'] if focus_object else []))})
 
 
 def run(stock):
@@ -355,13 +361,20 @@ def main():
     parser.add_argument('--exposure-context',action='store_true',help='Initialize the original three-slot context using its native startup argument')
     parser.add_argument('--charge-reset',action='store_true',help='Declare only the original software charge-state reset; no physical readiness is supplied')
     parser.add_argument('--selector-startup',action='store_true',help='Declare the verified early-clear effect and native reset prefix for four selector bytes')
+    parser.add_argument('--focus-trace-reset',action='store_true',help='Use the original TakeFcs trace-mask reset while preserving wrapper execution')
+    parser.add_argument('--focus-object',action='store_true',help='Execute the original TakeFcs object/cache startup up to its first receive')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
     require(not args.continue_exposure or args.prestage,'--continue-exposure requires --prestage')
     require(not args.exposure_startup_clear or args.continue_exposure,'Startup clear requires --continue-exposure')
     require(not args.exposure_context or args.continue_exposure,'Context initialization requires --continue-exposure')
     require(not args.charge_reset or args.continue_exposure,'Charge reset requires --continue-exposure')
     require(not args.selector_startup or args.continue_exposure,'Selector startup requires --continue-exposure')
-    result=prestage(args.stock.read_bytes(),args.core_key,args.continue_exposure,args.exposure_startup_clear,args.exposure_context,args.charge_reset,args.selector_startup) if args.prestage else run(args.stock.read_bytes())
+    require(not args.focus_trace_reset or args.continue_exposure,'Focus trace reset requires --continue-exposure')
+    require(not args.focus_object or args.continue_exposure,'Focus object requires --continue-exposure')
+    result=prestage(args.stock.read_bytes(),core_key=args.core_key,continue_exposure=args.continue_exposure,
+        exposure_startup_clear=args.exposure_startup_clear,exposure_context=args.exposure_context,
+        charge_reset=args.charge_reset,selector_startup=args.selector_startup,
+        focus_trace_reset=args.focus_trace_reset,focus_object=args.focus_object) if args.prestage else run(args.stock.read_bytes())
     args.out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('passed','probe_completed','stop_pc','full_prestage_returned') if k in result}))
 
