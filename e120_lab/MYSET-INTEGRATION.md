@@ -90,3 +90,13 @@ Laden der Shortcut-Bänke 5/6, Erhalten von Bank 0 beim Wechsel und Laden von
 Bank 0 bei Rückkehr. Der adressabhängige Settings-Store-Aufbau wurde dafür
 korrigiert. Die ungesperrten Abläufe enden weiterhin vor Belichtungsberechnung
 bzw. an einer ungemappten Aufnahmezustandsabfrage; kein fertiger Myset-Hook.
+
+## Vorbereitung für die Ereignisbindung
+
+[Native Prepare-/Finish-APIs](PRESET-TRANSACTION.md) können eine gewünschte
+Definition jetzt vorbereiten, ohne die aktive Auswahl zu ändern. Der echte
+inhibit-Rücklauf des originalen Shortcut-Cores wird zwischen Prepare und Cancel
+geprüft. Der vorherige Look bleibt dabei erhalten. Ein später Aktivierungsfehler
+wird getrennt erkennbar und kann aufgeräumt werden. Ein erfolgreicher kompletter
+Original-Myset-Abruf, automatische Event-Hooks, Capture-Sperren während des
+Wechsels und der private Rückkehrzustand sind damit noch nicht implementiert.

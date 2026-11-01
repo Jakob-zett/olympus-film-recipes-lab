@@ -1,0 +1,231 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_sha256": "886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa",
+  "pending_does_not_change_active": true,
+  "original_inhibited_myset_executed": true,
+  "cancel_preserves_previous_recipe": true,
+  "reader_and_write_inhibit_block_commit": true,
+  "retry_then_commit": true,
+  "late_failure_status": "0x9ec5",
+  "late_failure_requires_teardown": true,
+  "original_late_setter_failure_executed": true,
+  "captures_survive_transaction_and_teardown": true,
+  "processing": [
+    {
+      "private_id": 1,
+      "result": {
+        "wb_gains": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "6c314211b68ace7449bdac9dffea66369136af52261f020d70fc0afbbbd4c27d",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              256,
+              0,
+              0
+            ],
+            "color_sha256": "4cd2b854b06d494e4cafc793e325e7ecaa0bc23f505a7f2af12c4f5aaeeb3e5f",
+            "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": false,
+          "owners_already_unmapped": true
+        }
+      }
+    },
+    {
+      "private_id": 2,
+      "result": {
+        "wb_gains": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "stages": [
+          {
+            "kind": 0,
+            "stage": "0x0",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "4eea45404c5bfeefd28ac98444130e2b4dfdffc685727e460dedd525045f55bc",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x100",
+            "bank": 0,
+            "tone": "0x606625c0",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              768,
+              0,
+              0
+            ],
+            "color_sha256": "4cd2b854b06d494e4cafc793e325e7ecaa0bc23f505a7f2af12c4f5aaeeb3e5f",
+            "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          },
+          {
+            "kind": 3,
+            "stage": "0x101",
+            "bank": 0,
+            "tone": "0x1e000d20",
+            "mono": 0,
+            "source0": [
+              1024,
+              1024,
+              1024
+            ],
+            "source1": [
+              1024,
+              1024,
+              1024
+            ],
+            "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+            "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+            "selected_tone_written": true,
+            "other_bank_unchanged": true
+          }
+        ],
+        "internal_prepare_kept_recipe": true,
+        "job_source_owner_zero": true,
+        "run_failure": {
+          "run_result": "0x9ec3",
+          "native_worker_excerpt": [
+            "0x604f27e4",
+            "0x604f27f6"
+          ],
+          "original_allocator_executed": true,
+          "successful_pixels_modeled": false,
+          "finish_called": false
+        },
+        "cleanup": {
+          "native_cleanup": "0x604f322c",
+          "free_order": [
+            "0x1d010000",
+            "0x1e000000",
+            "0x1d000000"
+          ],
+          "authoring_bank_retained": false,
+          "owners_already_unmapped": true
+        }
+      }
+    }
+  ],
+  "final_owned_allocations": 0,
+  "native_instructions": 1856381,
+  "camera_accessed": false,
+  "myset_hook_installed": false,
+  "limits": [
+    "Prepare/finish are explicit native APIs; successful original Myset recall is not claimed or replaced by a fake success.",
+    "Only the actual inhibited original Myset return is executed between prepare/cancel. Successful commit is requested by the laboratory caller.",
+    "The late failure uses a deliberate same-core write-inhibit change at the exact post-publication boundary; actual failed setters execute.",
+    "Production capture blocking during a Myset transition, automatic event hookup, RTOS/inter-CPU races, durable state and successful JPEGs remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/preset_transaction.py": "ce9d6171ac4799480177dcd410b21bd0cbd71a6848a9b95c4953dada6f4a2d75",
+    "e120_lab/preset_runtime.py": "559e1209ece9d1d957ff033982688dc5eedcc8278d123c785da1d79b02373035",
+    "e120_lab/recipe_bank_native.py": "300709a8554786bd2536d07db4a04854866b82ac42ca0aeac3a3af0922743028",
+    "e120_lab/complete_bundle.py": "c102fe19c6968ae7d71786c5547242e97d9495aed5ec70f2739cbfd736f578a5",
+    "e120_lab/asm/recipe_bank.s": "61a97b6b694b8ca411dcf39c4e2fb8f12ba7641a7c8a0dec1d8ef984b59fdddf",
+    "e120_lab/asm/preset_runtime.s": "2ace91931aa1c28f97e63329bdbd18df866038e278ed21cd6e260ad7614a732c",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

@@ -28,7 +28,7 @@ SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
            selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s',
            ROOT/'e120_lab/asm/preset_baseline.s',ROOT/'e120_lab/asm/preset_runtime.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
-CODE_SHA = '9c4017d4e366c1f9c92cf75b02f592c4a9a52d32933ed5f355842b3613d2878e'
+CODE_SHA = '886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa'
 GATES_SHA = '83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),
@@ -59,7 +59,7 @@ def build(image,directory):
         native_read=0x605649BB,native_seek=0x60564AB4,native_tell=0x60564A4A,
         native_main_end=BASE+len(image),native_rgb_select=0x604B8098,native_hsl_select=0x604B8F1A,
         native_extra_select=0x604B4B24,native_control_select=0x604B8B8E,native_tone_select=0x604B9E61,runtime_storage=RUNTIME_STORAGE,
-        native_owner_create=0x60482F13,native_owner_destroy=0x60483148)
+        native_owner_create=0x60482F13,native_owner_destroy=0x60483148,native_write_inhibit=0x61874628)
     subprocess.run([str(build_tools.LD),f'-Ttext={EXTENSION:#x}','--entry=preset_registry_constructor',
         *[f'--defsym={k}={v:#x}' for k,v in defs.items()],
         '--defsym=owned_snapshot_get=snapshot_get','--defsym=prior_auto_prepare=auto_prepare',

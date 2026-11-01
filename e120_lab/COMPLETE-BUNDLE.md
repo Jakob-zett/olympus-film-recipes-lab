@@ -11,7 +11,7 @@ Code 1.213.145 native Instruktionen aus; alle fünf Importfehler erhalten die
 aktive Auswahl unverändert.
 
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
-führt 4.968.003 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
+führt 4.968.114 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
 alle drei Rezepte und verarbeitet danach die älteren Bilder: Kornwerte 256
 und 768 sowie jeweils eigene WB-/Farb-/Tonwerte erreichen die drei Stufen;
 das dritte Rezept verwendet den gewöhnlichen Weg ohne Korn. Wiederholtes
@@ -42,9 +42,14 @@ geprüft: Datei-Wrapper/Router, Prüfung, eigene Kopie, Auswahl und Verarbeitung
 laufen ohne Host-Kopie zwischen Import und Installation. Der Dateidienst selbst
 bleibt modelliert, der Kameraereignis-/Myset-Auslöser noch offen.
 
+Der [vorbereitete Wechsel](PRESET-TRANSACTION.md) ergänzt Prepare, Commit und
+Cancel vor dem geplanten Myset-Anschluss. Der neue Lauf prüft Abbruch, Leser-
+und Schreibsperren, späten Fehler und Teardown. Die bisherige unmittelbare
+Bankauswahl ist mit dem aktuellen Modul erneut für alle drei Rezepte geprüft.
+
 ## Aufbau
 
-- Eigener Code: 7108 Bytes ab `0x60662000`.
+- Eigener Code: 7560 Bytes ab `0x60662000`.
 - Eigene veränderliche Registry: 480 Bytes ab `0x60663e00`.
 - Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192

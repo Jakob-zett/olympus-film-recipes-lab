@@ -20,7 +20,7 @@ from e120_lab.initialization_probe import startup_data
 
 CODE,BANK,REQUEST,DESTINATION = 0x1C8C0000,0x1C900000,0x1C901000,0x1C040000
 ASM = ROOT/'e120_lab/asm/recipe_bank.s'
-CODE_SHA = 'ffb6d98e15afbedcfa3b0616866ca3d00fef3de86ca46b6194952d3f2adc8fe4'
+CODE_SHA = '7b9c3bd695815f33d893ae85ff96dd134373e1f3cccf8468d9ced07be2fca34c'
 
 
 def build(image,directory):
@@ -29,7 +29,8 @@ def build(image,directory):
     target = directory/'bank';target.mkdir()
     definitions = dict(validate_source=previous[0][0][0][2]['validate_source'],
         native_acquire=0x604831A1,native_release=0x604831AB,native_select=pub.SELECT,native_publish=pub.PUBLISH,
-        preset_clear=previous[2]['preset_clear'],preset_select=previous[2]['preset_select'])
+        preset_clear=previous[2]['preset_clear'],preset_select=previous[2]['preset_select'],
+        capture_registry=capture.REGISTRY,native_write_inhibit=0x61874628)
     for command in ([str(build_tools.AS),'-o','bank.o',str(ASM)],
         [str(build_tools.LD),f'-Ttext={CODE:#x}','--entry=bank_select',
          *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','bank.elf','bank.o'],

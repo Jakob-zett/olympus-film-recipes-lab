@@ -4,6 +4,7 @@
  */
 .text
 .globl bank_validate, bank_select, bank_code_end
+.globl bank_stage,bank_commit,bank_cancel,bank_commit_select
 
 /* a0 bank; fixed admitted extent, CRC field treated as zero. */
 bank_crc:
@@ -259,6 +260,13 @@ bank_bad:
 
 /* a0 trusted 20-byte request: bank, length, ID, baseline owner, output owner. */
 bank_select:
+    mov 0,d1
+    mov d1,(44,sp)
+    bra bank_materialize
+bank_stage:
+    mov 1,d1
+    mov d1,(44,sp)
+bank_materialize:
     mov a0,a3
     mov (a3),a0
     mov a0,(8,sp)
@@ -429,6 +437,9 @@ apply_axis:
     bne apply_record
     mov (16,sp),d0
     call native_release,[],4
+    mov (44,sp),d0
+    cmp 1,d0
+    beq stage_done
     call preset_clear,[d2,d3,a2,a3],32
     mov (20,sp),a0
     mov a0,a1
@@ -443,6 +454,11 @@ apply_axis:
     mov (12,sp),d1
 select_done:
     ret [d2,d3,a2,a3],96
+stage_done:
+    mov (32,sp),a0
+    mov (12,sp),d1
+    mov 0,d0
+    ret [d2,d3,a2,a3],96
 source_full:
     mov (40,sp),d1
     mov d1,psw
@@ -453,6 +469,101 @@ release_bad:
 select_bad:
     mov 0x9ec2,d0
     ret [d2,d3,a2,a3],96
+
+/* a0 owner. Internal validation of a reserved private stage; frame F0,32. */
+check_stage:
+    mov a0,a3
+    cmp 0,a3
+    beq stage_invalid
+    mov a3,d0
+    and 3,d0
+    cmp 0,d0
+    bne stage_invalid
+    mov psw,d0
+    btst 0x800,d0
+    beq stage_invalid
+    mov (14652,a3),a0
+    cmp 0,a0
+    beq stage_invalid
+    mov (14648,a3),d0
+    cmp a0,d0
+    beq stage_invalid
+    mov (14656,a3),d0
+    cmp 0,d0
+    bne stage_invalid
+    mov a3,a1
+    call validate_source,[d2,d3,a2,a3],20
+    cmp 1,d0
+    bne stage_invalid
+    mov 0,d0
+    ret [d2,d3,a2,a3],32
+stage_invalid:
+    mov 0x9ec2,d0
+    ret [d2,d3,a2,a3],32
+
+/* a0 owner, frame F0,64. Pre-publication refusal leaves selection intact.
+ * 0x9ec5 means failure after publication and requires explicit teardown. */
+bank_commit:
+    mov a0,a3
+    call check_stage,[d2,d3,a2,a3],32
+    cmp 0,d0
+    bne commit_done
+    movbu (native_write_inhibit),d0
+    cmp 0,d0
+    bne commit_bad
+    mov psw,d0
+    mov d0,(4,sp)
+    and 0xf7ff,psw
+    mov capture_registry,a0
+    mov (a0),d0
+    cmp 0x52433245,d0
+    bne commit_restore_bad
+    mov (4,a0),a1
+    movhu (14668,a3),d0
+    cmp 0,a1
+    beq commit_unselected
+    cmp a3,a1
+    bne commit_restore_bad
+    cmp 1,d0
+    bne commit_restore_bad
+    bra commit_release_pin
+commit_unselected:
+    cmp 0,d0
+    bne commit_restore_bad
+commit_release_pin:
+    call preset_clear,[d2,d3,a2,a3],32
+    mov (4,sp),d0
+    mov d0,psw
+    mov a3,a0
+    mov a3,a1
+    add 14652,a1
+    mov 1,d0
+    call native_publish,[d2,a2,a3],20
+bank_commit_select:
+    mov a3,a0
+    call preset_select,[d2,d3,a2,a3],64
+    cmp 0,d0
+    beq commit_done
+    mov 0x9ec5,d0
+commit_done:
+    ret [d2,d3,a2,a3],64
+commit_restore_bad:
+    mov (4,sp),d0
+    mov d0,psw
+commit_bad:
+    mov 0x9ec2,d0
+    ret [d2,d3,a2,a3],64
+
+/* a0 owner, frame F0,32. Reserved scratch bytes become reusable. */
+bank_cancel:
+    mov a0,a3
+    call check_stage,[d2,d3,a2,a3],32
+    cmp 0,d0
+    bne cancel_done
+    mov 0,d0
+    mov d0,(14652,a3)
+cancel_done:
+    ret [d2,d3,a2,a3],32
 
 .balign 4
 bank_firmware_sha:

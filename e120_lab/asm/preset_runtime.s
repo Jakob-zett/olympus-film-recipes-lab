@@ -1,15 +1,17 @@
 /* SPDX-License-Identifier: MIT
  * Explicit CPU0 task API. No implicit boot/file/menu event is claimed here.
  * Runtime record: state, base owner, destination owner, owned bank, last status,
- * last successful private ID, reserved, reserved (32 bytes, initially zero).
+ * last successful private ID, pending ID, reserved (32 bytes, initially zero).
  * States: 0 idle, 1 starting, 2 ready, 3 stopping, 4 selecting, 5 installing,
- * 6 importing. Import request/staging and an unresolved close token remain
+ * 6 importing, 7 pending, 8 finishing, 9 failed after publication.
+ * Import request/staging and an unresolved close token remain
  * caller-owned; the caller must keep them alive until their outcome is known.
  */
 .text
 .globl preset_runtime_start,preset_runtime_choose,preset_runtime_stop,runtime_end
 .globl preset_runtime_install_bank,preset_runtime_choose_owned
 .globl preset_runtime_import_bank
+.globl preset_runtime_prepare_owned,preset_runtime_finish
 .globl runtime_bank_malloc_return,runtime_bank_free_return,runtime_bank_discard_return
 
 /* d0 expected state, d1 desired state. CPU0 local exclusion only. */
@@ -278,7 +280,13 @@ preset_runtime_import_bank:
 /* No outstanding source leases allowed, except our own selection pin.
  * Captured image/job payloads have independent ownership. Frame F0,64. */
 preset_runtime_stop:
-    mov 2,d0
+    mov runtime_storage,a0
+    mov (a0),d0
+    cmp 2,d0
+    beq runtime_stop_claim
+    cmp 9,d0
+    bne runtime_bad
+runtime_stop_claim:
     mov 3,d1
     call runtime_claim,[d2,d3],12
     cmp 0,d0
@@ -325,6 +333,8 @@ runtime_stop_owners:
     mov d0,(12,a3)
     mov d0,(16,a3)
     mov d0,(20,a3)
+    mov d0,(24,a3)
+    mov d0,(28,a3)
     mov d0,(a3)
     bra runtime_return
 runtime_stop_busy:
@@ -336,6 +346,89 @@ runtime_bad:
     mov 0x9ec2,d0
 runtime_return:
     ret [d2,d3,a2,a3],64
+
+/* d0 private ID. Reserve a prepared stage; do not change active selection. */
+preset_runtime_prepare_owned:
+    mov d0,(12,sp)
+    mov 2,d0
+    mov 7,d1
+    call runtime_claim,[d2,d3],12
+    cmp 0,d0
+    bne runtime_return
+    mov runtime_storage,a3
+    mov (12,a3),d0
+    cmp 0,d0
+    beq runtime_prepare_bad
+    mov d0,(4,sp)
+    mov 1984,d0
+    mov d0,(8,sp)
+    mov (4,a3),d0
+    mov d0,(16,sp)
+    mov (8,a3),d0
+    mov d0,(20,sp)
+    mov sp,a0
+    add 4,a0
+    call bank_stage,[d2,d3,a2,a3],96
+    mov d0,(16,a3)
+    cmp 0,d0
+    bne runtime_prepare_release
+    mov (12,sp),d1
+    mov d1,(24,a3)
+    bra runtime_return
+runtime_prepare_bad:
+    mov 0x9ec2,d0
+    mov d0,(16,a3)
+runtime_prepare_release:
+    mov 2,d1
+    mov d1,(a3)
+    bra runtime_return
+
+/* d0=0 cancel, d0=1 commit. Failure before publication remains pending (7).
+ * Failure after publication is explicit state 9; only teardown is admitted. */
+preset_runtime_finish:
+    cmp 1,d0
+    bhi runtime_bad
+    mov d0,(4,sp)
+    mov 7,d0
+    mov 8,d1
+    call runtime_claim,[d2,d3],12
+    cmp 0,d0
+    bne runtime_return
+    mov runtime_storage,a3
+    mov (8,a3),a0
+    mov (4,sp),d0
+    cmp 0,d0
+    beq runtime_finish_cancel
+    call bank_commit,[d2,d3,a2,a3],64
+    mov d0,(16,a3)
+    cmp 0,d0
+    bne runtime_finish_error
+    mov (24,a3),d1
+    mov d1,(20,a3)
+    bra runtime_finish_release
+runtime_finish_cancel:
+    call bank_cancel,[d2,d3,a2,a3],32
+    mov d0,(16,a3)
+    cmp 0,d0
+    bne runtime_finish_error
+runtime_finish_release:
+    mov 0,d1
+    mov d1,(24,a3)
+    mov 2,d1
+    mov d1,(a3)
+    bra runtime_return
+runtime_finish_error:
+    cmp 0x9ec5,d0
+    beq runtime_finish_failed
+    mov 7,d1
+    mov d1,(a3)
+    bra runtime_return
+runtime_finish_failed:
+    mov 9,d1
+    mov d1,(a3)
+    mov 0,d1
+    mov d1,(20,a3)
+    bra runtime_return
 
 .balign 4
 runtime_owner_descriptor:

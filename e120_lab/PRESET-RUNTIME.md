@@ -13,6 +13,10 @@ Die Verwaltung besitzt inzwischen auch eine [eigene unveränderliche Rezeptbank]
 Sie wird einmal pro Laufzeit installiert, unabhängig vom Lesepuffer ausgewählt
 und beim Stop zusammen mit den Ownern freigegeben.
 
+[Prepare/Finish](PRESET-TRANSACTION.md) ergänzt einen vorbereiteten Wechsel.
+Stop bleibt bei einer laufenden Vorbereitung gesperrt, ist nach einem ausdrücklich
+gekennzeichneten späten Aktivierungsfehler aber zur eigenen Freigabe zulässig.
+
 ## Vertrag
 
 Alle Laufzeit-APIs verwenden Caller-Frame 64 und `[d2,d3,a2,a3]`.
@@ -26,14 +30,14 @@ Alle Laufzeit-APIs verwenden Caller-Frame 64 und `[d2,d3,a2,a3]`.
 Ein zusätzlicher 32-Byte-Datensatz liegt bei `0x60663fe0`, direkt hinter der
 480-Byte-Bildregistry und noch innerhalb des bisherigen Abschnittsendes
 `0x60664000`. Der Kandidat liefert ihn anfangs ausdrücklich als null. Die
-Lade-/Konstruktorprobe bestätigt diesen Zustand. Das Modul umfasst 7108 Bytes;
+Lade-/Konstruktorprobe bestätigt diesen Zustand. Das Modul umfasst 7560 Bytes;
 Ladebereich und frühe Gates wurden nicht vergrößert.
 
 Der Datensatz enthält Zustand, Basis-/Ziel-Owner, eigene Rezeptbank, letztes Start-/
-Auswahl-/Installergebnis, zuletzt erfolgreich gewählte ID und zwei Reservewörter.
+Auswahl-/Installergebnis, zuletzt erfolgreich gewählte ID, vorbereitete ID und ein Reservewort.
 Die letzte ID ist **kein** Beweis einer aktuell wirksamen Auswahl: normale
 Olympus-Moduswechsel können die eigene Auswahl inzwischen deaktiviert haben.
-Zustände sind idle=0, starting=1, ready=2, stopping=3, selecting=4, installing=5, importing=6.
+Zustände sind idle=0, starting=1, ready=2, stopping=3, selecting=4, installing=5, importing=6, pending=7, finishing=8 und late-failure=9.
 
 Die Zustandsübernahme sperrt lokal Interrupts und lehnt CPU1/CPU2 sowie bereits
 deaktivierte Interrupts ab. Sie ist kein Nachweis einer allgemeinen

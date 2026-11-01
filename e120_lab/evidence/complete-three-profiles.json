@@ -10,9 +10,9 @@
     2,
     3
   ],
-  "code_bytes": 1100,
-  "code_sha256": "ffb6d98e15afbedcfa3b0616866ca3d00fef3de86ca46b6194952d3f2adc8fe4",
-  "native_instructions": 5177931,
+  "code_bytes": 1344,
+  "code_sha256": "7b9c3bd695815f33d893ae85ff96dd134373e1f3cccf8468d9ced07be2fca34c",
+  "native_instructions": 5178042,
   "malformed_cases": [
     {
       "case": "truncated",
@@ -478,8 +478,8 @@
     "Owner/cache/record/heap and file fixtures are preconstructed. The linked registry is initialized separately; boot registration is qualified by complete_bundle. No legacy extension remains executable during this replay."
   ],
   "source_sha256": {
-    "e120_lab/recipe_bank_native.py": "e3ce87a48ef2057bcbcae897795468c2bf0c98049d4e53c802dcb3e8a57c85a2",
-    "e120_lab/asm/recipe_bank.s": "0942cb9b124b27c096fd796d5600dc5827abdb3683a09b23d95ffe68a193a6b4",
+    "e120_lab/recipe_bank_native.py": "300709a8554786bd2536d07db4a04854866b82ac42ca0aeac3a3af0922743028",
+    "e120_lab/asm/recipe_bank.s": "61a97b6b694b8ca411dcf39c4e2fb8f12ba7641a7c8a0dec1d8ef984b59fdddf",
     "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
     "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
     "e120_lab/preset_selection.py": "a788b1d39abb84f34ac4bc68bc3eff1549113a1327dba825aef9a8dfa883f587",
@@ -490,11 +490,11 @@
     "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
     "e120_lab/complete_bundle_functional.py": "610ec0eddc06fc01cfb1fba2a0c72a33a2794f283f61039653c062eab4799345",
-    "e120_lab/complete_bundle.py": "d54ce583727b95f24bc431b13c69510ac2bb6c6dc287ca9659b43b630db5188a",
+    "e120_lab/complete_bundle.py": "c102fe19c6968ae7d71786c5547242e97d9495aed5ec70f2739cbfd736f578a5",
     "e120_lab/bank_import_connected.py": "8f0f6d5ecdba0fc6c637c28e9a362d0308a195a7c9ac2644d741798baf15fb85",
     "e120_lab/capture_recipe.py": "93da9927affb3d8c72b0ce7eb4043ee3467107eb4c5601ea08993283a8f4149d"
   },
-  "linked_code_sha256": "844f7449d7ceb2123352e8113e6a6027aaf68b8d2cb3fcfde4edbde9b44a30b7",
+  "linked_code_sha256": "886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa",
   "gates_sha256": "83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0",
   "removed_legacy_extensions": [
     "shared_source_validation",
@@ -506,7 +506,7 @@
     "selection_and_capture_code",
     "native_bank_code"
   ],
-  "linked_replay_instructions": 4968003,
+  "linked_replay_instructions": 4968114,
   "linked_registry": "0x60663e00",
   "full_boot_replayed": false,
   "replay_kind": "three_profiles",

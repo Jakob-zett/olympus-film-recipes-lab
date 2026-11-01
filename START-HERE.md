@@ -4,6 +4,14 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Vorbereiteter Rezeptwechsel:** [Prepare/Commit/Cancel](e120_lab/PRESET-TRANSACTION.md)
+trennt das Vorbereiten von der Aktivierung. Ein tatsächlich gesperrter Original-
+Myset-Aufruf lässt sich abbrechen, ohne den alten Look zu ersetzen. Leser und
+Schreibsperre blockieren die Veröffentlichung; ein später Aktivierungsfehler
+wird als eigener Zustand erkannt und kann ausdrücklich aufgeräumt werden.
+Die APIs sind noch nicht als Myset-Hook installiert. Der neue Transaktionslauf,
+der bisherige Drei-Preset-Lauf und die Startprüfung bestehen.
+
 **Verbundener Runtime-Dateiimport:** Ein [einziger Firmware-Aufruf](e120_lab/RUNTIME-BANK-IMPORT.md)
 liest, prüft und übernimmt die Rezeptdatei in die eigene Bank. Auswahl läuft
 nach Entfernen des Lesepuffers; erfasste Bilder werden nach Entfernen von Bank
@@ -44,7 +52,7 @@ Ein tatsächlicher Aufnahmeauftrag, Task-/Startanschluss und vollständige
 Owner-Lebensdauer auf der Kamera müssen noch angeschlossen werden.
 
 **Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
-verlinkt die eigenen Routinen in einen 7108-Byte-Codeblock mit expliziter Registry.
+verlinkt die eigenen Routinen in einen 7560-Byte-Codeblock mit expliziter Registry.
 Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
 Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten

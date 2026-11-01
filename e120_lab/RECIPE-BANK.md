@@ -114,3 +114,12 @@ und Ergebnisbytes werden weiter nativ geprüft; unerwartete Zugriffe außerhalb
 der kleinen Ausschnitte würden fehlschlagen. Die resultierenden Helper- und
 Startdatenhashes stimmen mit den früheren Prüfungen überein. Das erhöht keine
 Zeitlimits und ersetzt keine Firmware-Ausführung durch einen Erfolgstub.
+
+## Vorbereitung und Veröffentlichung getrennt
+
+Die erweiterte Implementierung umfasst 1344 Bytes und exportiert zusätzlich
+`bank_stage`, `bank_commit` und `bank_cancel`. [Transaktionsnachweis](PRESET-TRANSACTION.md).
+Die bisherigen unmittelbaren Auswahlfälle sind mit dem neuen Code im
+[aktuellen Drei-Preset-Lauf](evidence/complete-three-profiles.json) erneut geprüft.
+Die früheren Berichte oben behalten ihre ursprünglichen Codehashes und ihren
+jeweiligen Umfang; sie werden nicht rückwirkend als neue Läufe ausgegeben.
