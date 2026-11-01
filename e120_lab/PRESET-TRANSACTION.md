@@ -22,6 +22,25 @@ Die bisherige unmittelbare `bank_select`-API bleibt erhalten.
 Frame: jeweils 64 mit `[d2,d3,a2,a3]`. Die APIs sind weiterhin explizite CPU0-
 Task-Aufrufe. Sie sind noch nicht in die tatsächlichen Myset-Caller eingehängt.
 
+### Erweiterung für Rückkehr ohne privates Rezept — Prüfung ausstehend
+
+Die neue Implementierung reserviert `prepare_owned(d0=0)` für das Lösen der
+privaten Rezeptbindung. ID 0 wird dadurch **kein** Eintrag im E1BK-Dateiformat.
+Die eigene Bank muss bereits installiert und der Stage-Zeiger frei sein.
+Zustand 7 bleibt bis Finish bestehen, auch wenn Pending-ID +24 null ist.
+Die Capture-Sperre muss daher weiterhin den Zustand auswerten, nicht allein die ID.
+
+Cancel erhält die bisherige private Auswahl. Commit löst ausschließlich die
+eigene Auswahlreferenz; Bank, Owner, zusätzliche Leser und bereits erfasste
+Bildkopien sollen bestehen bleiben. Eine fremde Auswahl wird unter lokaler
+Interruptsperre abgewiesen. Der Aufruf setzt keine ursprünglichen Kamera-
+einstellungen zurück: Das muss der originale Myset-Rückweg vorher leisten.
+
+[`preset_unbind.py`](preset_unbind.py) ist die dafür vorbereitete verbundene
+Native-Prüfung mit Cancel, fremdem Owner, belegtem Stage, zusätzlichem Leser,
+Capture während Pending-ID 0, erneuter Bankwahl und Bildverarbeitung nach Stop.
+Ein erfolgreicher Prüflauf für diese Erweiterung ist noch nicht dokumentiert.
+
 ## Zwei unterschiedliche Fehlerphasen
 
 Eine Abweisung **vor Veröffentlichung** (`0x9ec2`) lässt Stage und alte Auswahl

@@ -28,7 +28,7 @@ SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
            selection.ASM,bank.ASM,importer.ASM,ROOT/'e120_lab/asm/preset_boot.s',
            ROOT/'e120_lab/asm/preset_baseline.s',ROOT/'e120_lab/asm/preset_runtime.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
-CODE_SHA = '886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa'
+CODE_SHA = '1ccdf2070f127603480d66e73389dfbee6aa0a416b860fe6f5ac73afd2f1faf8'
 GATES_SHA = '6074b00479a383601a688aa28fe5fff2ac2007fafcb013f47b5e351867d59aaf'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),

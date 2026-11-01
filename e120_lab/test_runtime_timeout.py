@@ -5,10 +5,21 @@ from unittest.mock import patch
 
 from e120_lab.runtime import E120State
 from e120_lab.native_probe import CALLER
+from e120_lab import native_probe
 from penf_boot_emulator import BootState
 
 
 class RuntimeDeadline(unittest.TestCase):
+    def test_direct_e120_probes_share_slow_host_allowance(self):
+        with patch('e120_lab.native_probe._execute',return_value={'sentinel':True}) as execute:
+            self.assertEqual(native_probe.execute([],{},0,limit=37),{'sentinel':True})
+        self.assertEqual(execute.call_args.kwargs,dict(limit=37,timeout=600))
+
+    def test_explicit_probe_deadline_is_preserved(self):
+        with patch('e120_lab.native_probe._execute',return_value={}) as execute:
+            native_probe.execute([],{},0,limit=37,timeout=9)
+        self.assertEqual(execute.call_args.kwargs,dict(limit=37,timeout=9))
+
     def test_e120_keeps_instruction_budget_with_longer_host_deadline(self):
         state=E120State(b'\xcb',CALLER,0,0)
         result=dict(memory=[],registers=dict(state.regs),completed=0,status='breakpoint')

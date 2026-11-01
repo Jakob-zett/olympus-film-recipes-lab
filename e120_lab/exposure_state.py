@@ -90,7 +90,7 @@ def retain_initialized(state,image,fill,startup_clear=False):
     return summaries
 
 
-def initialize(state,image,fill=0xA5,startup_clear=False):
+def initialize(state,image,fill=0xA5,startup_clear=False,context_ring=False):
     require(struct.unpack_from('<H',image,0x60040D78-BASE)[0]==26,
             'Exposure semaphore identity differs')
     clear_model=None
@@ -145,12 +145,17 @@ def initialize(state,image,fill=0xA5,startup_clear=False):
     footprint=retain_initialized(state,image,fill,startup_clear)
     task_steps=state.steps-start
     recording=attach_recording_reset(state,image)
+    context=None
+    if context_ring:
+        from e120_lab.exposure_context import initialize as initialize_context
+        context=initialize_context(state,image,fill)
     return dict(initializer=hex(INITIALIZER),initializer_instructions=steps,fill=fill,
                 native_record_bindings=bindings,trace_word=0,
                 initialized_footprint=footprint,
                 startup_clear_model=clear_model,
                 task_prefix=['0x605ae0db','0x605ae105'],task_context=hex(pointer),
                 task_prefix_instructions=task_steps,declared_recording_reset=recording,
+                context_ring=context,
                 scope='Original initializer and task prologue only; no scheduling, queue message, live metering or device calibration.')
 
 

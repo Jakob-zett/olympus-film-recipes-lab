@@ -70,6 +70,31 @@ Bestätigung des heutigen Kamerazustands. Die Variante ohne das Flag bleibt
 als strengere Gegenprobe bestehen. Ein Wert aus einer späteren Aufnahmenachricht
 darf nicht durch dieses Startmodell überschrieben werden.
 
+Der [verbundene Lauf mit diesem Modell](evidence/myset-exposure-startup-clear.json)
+erreicht nach 11.353.775 Originalinstruktionen den Getter `0x60582a87` und stoppt
+beim Lesen von `0xa1c47ccc`. Die vorherige Grenze `0x618aa1a4` ist damit passiert;
+der Core ist weiterhin nicht zurückgekehrt und hält noch die Belichtungs-Sperre.
+
+### Originaler Konfigurationsring
+
+Das neue Statusbyte ist der Index eines Rings aus drei 24-Byte-Blöcken bei
+`0xa1c47c84`. Der ursprüngliche Modulstart ruft bei `0x60581d9a` den
+Initialisierer `0x60582ade` mit Argument 3 auf. Dieser verwendet den zehnten
+Fallback-Eintrag der ROM-Tabelle bei `0x60631cb0`, löscht die Flags an +1..+7,
+kopiert den Block in alle drei Slots und setzt Index 0 sowie Statuswort 3.
+Das ist ein Konfigurationszustand; eine genaue visuelle Bedeutung wird den
+Tabellenkennungen hier nicht zugeschrieben.
+
+[`exposure_context.py`](exposure_context.py) prüft diesen Originalcode in
+kleinen, exakt abgegrenzten Code-/Tabellenfenstern. Zwei Füllwerte ergeben
+identische Initialisierung; zwölf Getter-Fälle prüfen aktuellen und vorherigen
+Slot bei den gültigen Indizes 0/1/2 ohne Datenänderung.
+[Nachweis](evidence/exposure-context.json).
+
+`--exposure-context` fügt diesen nativen Reset zum verbundenen Myset-Prüfweg
+hinzu. Der erweiterte Gesamtlauf ist noch separat zu prüfen; die Teilprüfung
+belegt weder den gesamten Modulstart noch spätere Live-Updates des Rings.
+
 ## Sperre und tatsächlicher Funktionsaufruf
 
 Die originale Belichtungsfunktion nimmt Semaphore 26. Das explizite,
@@ -142,6 +167,15 @@ PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
   --exposure-startup-clear \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/new-myset-exposure-startup-clear.json
+
+PYTHONPATH=. python3 -m e120_lab.exposure_context \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-exposure-context.json
+
+PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
+  --exposure-startup-clear --exposure-context \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-myset-exposure-context.json
 ```
 
 Keine Kamera-, Medien- oder Firmware-Update-Zugriffe.

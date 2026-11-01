@@ -13,7 +13,13 @@ import sys
 from e120_lab.lab import ROOT, select_e120, sha, require, container
 
 sys.path.insert(0, str(ROOT / "tools"))
-from penf_emulator import Region, execute, ENGINE
+from penf_emulator import Region, execute as _execute, ENGINE
+
+
+def execute(*args, **kwargs):
+    """E120 host deadline; explicit per-probe deadlines remain authoritative."""
+    kwargs.setdefault('timeout',600)
+    return _execute(*args,**kwargs)
 
 MAIN_SHA = "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39"
 BASE = 0x60021020

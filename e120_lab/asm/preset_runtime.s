@@ -347,7 +347,7 @@ runtime_bad:
 runtime_return:
     ret [d2,d3,a2,a3],64
 
-/* d0 private ID. Reserve a prepared stage; do not change active selection. */
+/* d0 private ID, or zero to prepare unbinding. No original settings writes. */
 preset_runtime_prepare_owned:
     mov d0,(12,sp)
     mov 2,d0
@@ -366,15 +366,25 @@ preset_runtime_prepare_owned:
     mov d0,(16,sp)
     mov (8,a3),d0
     mov d0,(20,sp)
+    mov (12,sp),d0
+    cmp 0,d0
+    beq runtime_prepare_unbind
     mov sp,a0
     add 4,a0
     call bank_stage,[d2,d3,a2,a3],96
+runtime_prepare_result:
     mov d0,(16,a3)
     cmp 0,d0
     bne runtime_prepare_release
     mov (12,sp),d1
     mov d1,(24,a3)
     bra runtime_return
+runtime_prepare_unbind:
+    mov (8,a3),a0
+    mov (14652,a0),d0
+    cmp 0,d0
+    bne runtime_prepare_bad
+    bra runtime_prepare_result
 runtime_prepare_bad:
     mov 0x9ec2,d0
     mov d0,(16,a3)
@@ -399,15 +409,43 @@ preset_runtime_finish:
     mov (4,sp),d0
     cmp 0,d0
     beq runtime_finish_cancel
+    mov (24,a3),d0
+    cmp 0,d0
+    beq runtime_finish_unbind
     call bank_commit,[d2,d3,a2,a3],64
+runtime_finish_commit_result:
     mov d0,(16,a3)
     cmp 0,d0
     bne runtime_finish_error
     mov (24,a3),d1
     mov d1,(20,a3)
     bra runtime_finish_release
+runtime_finish_unbind:
+    mov psw,d0
+    mov d0,(8,sp)
+    and 0xf7ff,psw
+    mov capture_registry,a0
+    mov (4,a0),a1
+    cmp 0,a1
+    beq runtime_finish_clear
+    mov (8,a3),d0
+    cmp a1,d0
+    bne runtime_finish_foreign
+runtime_finish_clear:
+    call preset_clear,[d2,d3,a2,a3],32
+    bra runtime_finish_unbind_restore
+runtime_finish_foreign:
+    mov 0x9ec2,d0
+runtime_finish_unbind_restore:
+    mov (8,sp),d1
+    mov d1,psw
+    bra runtime_finish_commit_result
 runtime_finish_cancel:
+    mov (24,a3),d0
+    cmp 0,d0
+    beq runtime_finish_cancel_result
     call bank_cancel,[d2,d3,a2,a3],32
+runtime_finish_cancel_result:
     mov d0,(16,a3)
     cmp 0,d0
     bne runtime_finish_error
