@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "bank_bytes": 1984,
+  "current_code_bytes_checked": 7644,
+  "current_section": {
+    "start": "0x60662000",
+    "end": "0x60664000",
+    "bytes": 8192,
+    "gap_before_registry": 36
+  },
+  "import_text_bytes_measured": 319,
+  "variants": [
+    {
+      "variant": "current_external_bank",
+      "code_bytes_estimate": 7644,
+      "import_text_bytes": 319,
+      "embedded_bank_bytes": 0,
+      "registry_bytes": 480,
+      "runtime_bytes": 32,
+      "used_bytes": 8156,
+      "current_section_bytes": 8192,
+      "slack_or_overflow": 36,
+      "minimum_raw_section_bytes": 8156,
+      "loader_aligned_section_bytes_candidate": 8192,
+      "loader_bytes_over_current_candidate": 0,
+      "exact_link_required": false
+    },
+    {
+      "variant": "current_embedded_bank",
+      "code_bytes_estimate": 7644,
+      "import_text_bytes": 319,
+      "embedded_bank_bytes": 1984,
+      "registry_bytes": 480,
+      "runtime_bytes": 32,
+      "used_bytes": 10140,
+      "current_section_bytes": 8192,
+      "slack_or_overflow": -1948,
+      "minimum_raw_section_bytes": 10140,
+      "loader_aligned_section_bytes_candidate": 10240,
+      "loader_bytes_over_current_candidate": 2048,
+      "exact_link_required": true
+    },
+    {
+      "variant": "no_import_external_bank",
+      "code_bytes_estimate": 7325,
+      "import_text_bytes": 319,
+      "embedded_bank_bytes": 0,
+      "registry_bytes": 480,
+      "runtime_bytes": 32,
+      "used_bytes": 7837,
+      "current_section_bytes": 8192,
+      "slack_or_overflow": 355,
+      "minimum_raw_section_bytes": 7837,
+      "loader_aligned_section_bytes_candidate": 8192,
+      "loader_bytes_over_current_candidate": 0,
+      "exact_link_required": true
+    },
+    {
+      "variant": "no_import_embedded_bank",
+      "code_bytes_estimate": 7325,
+      "import_text_bytes": 319,
+      "embedded_bank_bytes": 1984,
+      "registry_bytes": 480,
+      "runtime_bytes": 32,
+      "used_bytes": 9821,
+      "current_section_bytes": 8192,
+      "slack_or_overflow": -1629,
+      "minimum_raw_section_bytes": 9821,
+      "loader_aligned_section_bytes_candidate": 10240,
+      "loader_bytes_over_current_candidate": 2048,
+      "exact_link_required": true
+    }
+  ],
+  "expanded_range_reference_inventory": [
+    {
+      "end": "0x60664800",
+      "bytes": 10240,
+      "main_literal_candidates": 5,
+      "sample": [
+        {
+          "offset": "0x21021",
+          "value": "0x60662000"
+        },
+        {
+          "offset": "0x175b9e",
+          "value": "0x60664354"
+        },
+        {
+          "offset": "0x4bb01b",
+          "value": "0x606631dc"
+        },
+        {
+          "offset": "0x4bb02c",
+          "value": "0x606647dc"
+        },
+        {
+          "offset": "0x9407d5",
+          "value": "0x60662c08"
+        }
+      ],
+      "placement_approved": false
+    },
+    {
+      "end": "0x60665000",
+      "bytes": 12288,
+      "main_literal_candidates": 5,
+      "sample": [
+        {
+          "offset": "0x21021",
+          "value": "0x60662000"
+        },
+        {
+          "offset": "0x175b9e",
+          "value": "0x60664354"
+        },
+        {
+          "offset": "0x4bb01b",
+          "value": "0x606631dc"
+        },
+        {
+          "offset": "0x4bb02c",
+          "value": "0x606647dc"
+        },
+        {
+          "offset": "0x9407d5",
+          "value": "0x60662c08"
+        }
+      ],
+      "placement_approved": false
+    }
+  ],
+  "loader_endpoint_operand": {
+    "address": "0x60042041",
+    "stock_literal": "0x60662000",
+    "baseline_candidate_literal": "0x60664000",
+    "required_for_expansion": "rewrite to selected expanded end and requalify native request"
+  },
+  "loader_extent_note": "The aligned extent is a numerical candidate only; section bounds, references, caches, MPU/DMA and reload remain unqualified.",
+  "source_sha256": {
+    "e120_lab/bundle_layout_audit.py": "336e46fdbc2abb0e3c7c573d11263eda4baddcf6524bd3f1ebb385624dd9e849",
+    "e120_lab/complete_bundle.py": "80a1cfe6a3755f281b0431e8f2be1122ec1b048ae081217a1a4bb8ae86654743",
+    "e120_lab/evidence/complete-bundle-unbind.json": "83db4b7d1e76d4270d103abdce2ab460e96a0ea7c6e90e19f69057b5a9c812d3",
+    "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0"
+  },
+  "physical_space_proven": false,
+  "camera_accessed": false
+}

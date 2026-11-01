@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "end": "0x60665000",
+  "registry": "0x60664e00",
+  "runtime": "0x60664fe0",
+  "bank": "0x60664640",
+  "bank_bytes": 1984,
+  "code_bytes": 7644,
+  "gates_bytes": 419,
+  "loader_endpoint": "0x60665000",
+  "changed_bytes": 12523,
+  "gate_probe": {
+    "missing_runtime_fault": {
+      "kind": 1,
+      "pc": 1614642053,
+      "map": 0,
+      "address": 1617317856,
+      "size": 4,
+      "access": "read"
+    },
+    "ready_without_section3_fault": {
+      "kind": 1,
+      "pc": 1617309803,
+      "map": 2,
+      "address": 1617309803,
+      "size": 1,
+      "access": "execute"
+    },
+    "runtime_address": "0x60664fe0",
+    "hook_address": "0x6066306b"
+  },
+  "constructor_probe": {
+    "constructor_order": [
+      "0x6050a0b9",
+      "0x6050a253",
+      "0x6050a3f5",
+      "0x6050a5a6",
+      "0x6050a746",
+      "0x6050a8ee",
+      "0x6050aa9e",
+      "0x6050b5b2",
+      "0x6050bb4a",
+      "0x6050bb8e",
+      "0x6050bf81",
+      "0x6066370f"
+    ],
+    "registry_magic": "E2CR",
+    "runtime_zero": true,
+    "loader_bytes": 2576384,
+    "ready_flag_published_after_constructors": true,
+    "loaded_bank_and_code_preserved": true,
+    "native_instructions": 17092,
+    "storage_transfer_modeled": true
+  },
+  "physical_space_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Experimental relink and in-memory decoded candidate only.",
+    "Section references, cache/MPU/DMA, reload, boot, flash and recovery remain unqualified."
+  ],
+  "code_sha256": "c96b6f5e269c66003133e399a57109aafdf8a7ca59287f5eb5e24038c8ff403d",
+  "gates_sha256": "6b9c23e636fd3df106946fe090864d72f3a1d0643ec2076e1e88c1e83f808119",
+  "bank_sha256": "6a571908c51abe55f9a32b988a4e7373ea32d4c0936fdb9e14871dfbdef320f8",
+  "candidate_main_sha256": "08a84fbab5a1c2e76324879023e45c32adb2b279eb8d512c478962feda62020f",
+  "code_to_bank_slack": 2148,
+  "automatic_bank_install": false,
+  "source_sha256": {
+    "e120_lab/expanded_bundle.py": "8041d6ed6e1ac718b1e828868e85b58681597238ff67e5a2fafc83e123bec87b",
+    "e120_lab/complete_bundle.py": "80a1cfe6a3755f281b0431e8f2be1122ec1b048ae081217a1a4bb8ae86654743",
+    "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/job_owned_preset.s": "6982b5f7a380cf9af54bd9a84ec21b37c6a0b628773e33b6df7340d7e76e0426",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/preset_auto_prepare.s": "6e5bb721e68bee3a0e228ed8075c8c5fb3c3ec55bcbd527b9185670b12d2c448",
+    "e120_lab/asm/capture_recipe.s": "29715b6db7182db8da321808adb63df3f14d262829b713d8309fb052cbd57214",
+    "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
+    "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
+    "e120_lab/asm/recipe_bank.s": "61a97b6b694b8ca411dcf39c4e2fb8f12ba7641a7c8a0dec1d8ef984b59fdddf",
+    "e120_lab/asm/bank_import.s": "2500b904fe73f36fca574a72b06c1e4d0d5919e2e3568ae16a64f99f6d558f54",
+    "e120_lab/asm/preset_boot.s": "2d870b8d59a93cf5a63c1b08a30a89d47d563ee0fe1b7921de6487e8c1a5161d",
+    "e120_lab/asm/preset_baseline.s": "c8d8c2534c4ccb8b0f0945412dd8c14752df3d8a66d84a8448fc42c90f0f339a",
+    "e120_lab/asm/preset_runtime.s": "9bf7eaa5ee725065a2341772395dd445533a8083ec506841e3506b010bbb3c59",
+    "e120_lab/asm/preset_load_gates.s": "fb6afe5351102666168ffb7ba2bb4a5b2b9833672d6fef9582e4a083a481dab2",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

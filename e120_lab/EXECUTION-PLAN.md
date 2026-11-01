@@ -172,3 +172,30 @@ umgesetzt. Falls keine Route den ersten verbundenen Ablauf ohne unhaltbare
 Annahmen ermöglicht, folgt eine klare Machbarkeitsentscheidung statt weiterer
 kleinteiliger Fortschrittsmeldungen. Ein verlässlicher Fertigstellungstermin
 lässt sich vor dieser Entscheidung nicht angeben.
+
+## Umsetzungsstand nach der ersten parallelen Runde
+
+- Der [feste Selektor-Seed](BASELINE-SEED.md) erzeugt die neutrale Grundlage
+  ohne echten Kamera-Aufnahmeauftrag. Vier Format-/Farbraumfälle und ein
+  gebundenes Kornbild bestehen auch mit der korrigierten Engine.
+- Der [erweiterte Link-Kandidat](evidence/expanded-bundle.json) enthält die
+  Rezeptbank im Ladeabschnitt. Die originale Lade-/Konstruktorfolge, der neue
+  Registry-Ort und das Ready-Bit sind begrenzt nativ geprüft. Damit ist diese
+  Variante technisch weiter als eine reine Größenrechnung; automatischer
+  Bankstart und physische Platzierung bleiben offen.
+- Die [Rückkehrprüfung](MYSET-HOOK-CONTRACT.md) verwirft eine Aktivierung allein
+  anhand des Core-Rückgabewerts. Ein geeigneter Abschlusszustand muss tiefer
+  belegt werden; ein fertiger Myset-Hook wurde nicht eingebaut.
+- Ein realer [Emulatorfehler](MULQU-QUALIFICATION.md) wurde isoliert korrigiert.
+  Der Standard-Emulator bleibt unverändert. 47 Mikroproben und ausgewählte
+  Originalpfade sind separat erneut qualifiziert.
+- Zwei [Myset-Fortsetzungen](EXPOSURE-SLOT-STATE.md) erreichen die berechneten
+  Ausgabekopien, aber keinen vollständigen Rücklauf. Der festgelegte Prüfpunkt
+  ist damit erreicht: keine automatische weitere Kette von Initialisierern.
+
+Arbeitsentscheidung: feste neutrale Basis und eingebettete Bank sind die
+bevorzugte erste Variante. Der verbleibende kritische Schritt ist ein belegter
+Start-/Myset-Abschluss mit tatsächlicher Rezeptaktivierung. Als nächstes ist
+die tiefere Abschluss-/Ereignisfolge gezielt auf diese Grenze zu untersuchen;
+ein weiteres Adress-Mapping allein erfüllt diesen Auftrag nicht. Alle offenen
+Feinregler und die spätere visuelle Abstimmung bleiben im Produktziel erhalten.

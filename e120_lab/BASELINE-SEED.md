@@ -11,7 +11,10 @@ Er ist kein gültiger Bildauftrag und darf nie an die Aufnahmequeue oder den ISP
 übergeben werden. Die Kamera muss für echte Bilder weiterhin ihre normalen
 Aufträge und Puffer erzeugen.
 
-Der [Prüfbericht](evidence/baseline-seed.json) belegt vier Kombinationen aus den
+Der [erneut qualifizierte Prüfbericht](evidence/baseline-seed-qualified.json)
+verwendet den separat korrigierten MULQU-Emulator und bestätigt die gleichen
+Ergebnisse wie der [ursprüngliche Lauf](evidence/baseline-seed.json).
+Er belegt vier Kombinationen aus den
 Formaten `0x100`/`0x200` und Farbräumen 0/1. In jedem Fall erzeugt Originalcode
 den vollständigen 4184-Byte-Basisblock bytegleich zum bisherigen unabhängigen
 Vergleich über den originalen Packer. Die Vorlage bleibt unverändert. Eine

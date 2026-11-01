@@ -1,0 +1,1047 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "kind": "imm8",
+      "immediate": "0x0",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x0",
+      "operand": "0x1",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x0",
+      "operand": "0x3",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x0",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x1",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x1",
+      "operand": "0x1",
+      "stock": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x1",
+      "operand": "0x3",
+      "stock": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x1",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x7f",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x7f",
+      "operand": "0x1",
+      "stock": {
+        "d0": 127,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 127,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 127,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x7f",
+      "operand": "0x3",
+      "stock": {
+        "d0": 381,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 381,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 381,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x7f",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 4294967169,
+        "mdrq": 126,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294967169,
+        "mdrq": 126,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967169,
+        "mdrq": 126,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x80",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x80",
+      "operand": "0x1",
+      "stock": {
+        "d0": 4294967168,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 128,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 128,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x80",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294966912,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 384,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 384,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0x80",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 128,
+        "mdrq": 4294967168,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 4294967168,
+        "mdrq": 127,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967168,
+        "mdrq": 127,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xc4",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xc4",
+      "operand": "0x1",
+      "stock": {
+        "d0": 4294967236,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 196,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 196,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xc4",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294967116,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 588,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 588,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xc4",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 60,
+        "mdrq": 4294967236,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 4294967100,
+        "mdrq": 195,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967100,
+        "mdrq": 195,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xff",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xff",
+      "operand": "0x1",
+      "stock": {
+        "d0": 4294967295,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 255,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 255,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xff",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294967293,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 765,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 765,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm8",
+      "immediate": "0xff",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 1,
+        "mdrq": 4294967295,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 4294967041,
+        "mdrq": 254,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967041,
+        "mdrq": 254,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x0",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x0",
+      "operand": "0x1",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x0",
+      "operand": "0x3",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x0",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x1",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x1",
+      "operand": "0x1",
+      "stock": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 1,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x1",
+      "operand": "0x3",
+      "stock": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 3,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x1",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294967295,
+        "mdrq": 0,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x7fff",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x7fff",
+      "operand": "0x1",
+      "stock": {
+        "d0": 32767,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 32767,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 32767,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x7fff",
+      "operand": "0x3",
+      "stock": {
+        "d0": 98301,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 98301,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 98301,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x7fff",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 4294934529,
+        "mdrq": 32766,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294934529,
+        "mdrq": 32766,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294934529,
+        "mdrq": 32766,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x8000",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x8000",
+      "operand": "0x1",
+      "stock": {
+        "d0": 4294934528,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 32768,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 32768,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x8000",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294868992,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 98304,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 98304,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0x8000",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 32768,
+        "mdrq": 4294934528,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 4294934528,
+        "mdrq": 32767,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294934528,
+        "mdrq": 32767,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0xffff",
+      "operand": "0x0",
+      "stock": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "expected_low_high": {
+        "d0": 0,
+        "mdrq": 0,
+        "psw": 1
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0xffff",
+      "operand": "0x1",
+      "stock": {
+        "d0": 4294967295,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 65535,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 65535,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0xffff",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294967293,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 196605,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 196605,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "imm16",
+      "immediate": "0xffff",
+      "operand": "0xffffffff",
+      "stock": {
+        "d0": 1,
+        "mdrq": 4294967295,
+        "psw": 0
+      },
+      "alternate": {
+        "d0": 4294901761,
+        "mdrq": 65534,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294901761,
+        "mdrq": 65534,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    },
+    {
+      "kind": "signed8",
+      "immediate": "-0x80",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294966912,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294966912,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294966912,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "signed16",
+      "immediate": "-0x8000",
+      "operand": "0x3",
+      "stock": {
+        "d0": 4294868992,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate": {
+        "d0": 4294868992,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "expected_low_high": {
+        "d0": 4294868992,
+        "mdrq": 4294967295,
+        "psw": 2
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": true
+    },
+    {
+      "kind": "imm8_add",
+      "immediate": "0xc4",
+      "operand": "0x1",
+      "stock": {
+        "d0": 1636466276,
+        "mdrq": 4294967295,
+        "psw": 4
+      },
+      "alternate": {
+        "d0": 1636466532,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "expected_low_high": {
+        "d0": 1636466532,
+        "mdrq": 0,
+        "psw": 0
+      },
+      "alternate_matches_unsigned": true,
+      "stock_matches_unsigned": false
+    }
+  ],
+  "expected_unsigned": true,
+  "hardware_claim": false,
+  "source_sha256": {
+    "e120_lab/mulqu_engine.py": "d80d18fc0cf0aa983b7261bcc6bb2f27fae45258b29254cfacbe03ff3165e584",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "toolchains/mn103-gnu-build/sim/mn10300/semantics.c": "8cfa96983fdcab2e0ef238884dae703f0ca163356189685be86a55022c8b0c86"
+  }
+}

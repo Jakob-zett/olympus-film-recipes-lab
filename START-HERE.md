@@ -8,9 +8,21 @@ Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 Integration, Bildparameter, Speicher/Laden und Gegenprüfung werden parallel
 bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
-Kameratest-Freigabe. Der jüngste [Vorstufenlauf](e120_lab/evidence/myset-exposure-object-defaults.json)
-stoppt bei `0x605a2079` am fehlenden Lesezugriff auf `0x618a8028`;
-`full_prestage_returned` ist weiterhin falsch.
+Kameratest-Freigabe.
+
+**Ergebnisse der parallelen Umsetzung:** Eine [feste neutrale Grundlage](e120_lab/BASELINE-SEED.md)
+ersetzt für den Preset-Basisaufbau die bisherige Aufnahmeauftrag-Fixture.
+Vier Format-/Farbraumfälle und ein gebundenes Farb-/WB-/Ton-/Kornrezept
+bestehen auch nach [isolierter MULQU-Korrektur](e120_lab/MULQU-QUALIFICATION.md).
+Ein [größerer Link-Kandidat mit eingebetteter Bank](e120_lab/evidence/expanded-bundle.json)
+läuft durch originale Ladeanforderung, zwölf Konstruktoren und Ready-Publikation;
+physische Platzierung und automatischer Rezeptstart bleiben offen.
+Die [Myset-Rückkehrprüfung](e120_lab/MYSET-HOOK-CONTRACT.md) zeigt, weshalb
+Core-Status null allein kein ausreichender Erfolgspunkt ist. Zwei begrenzte
+[Fortsetzungen](e120_lab/EXPOSURE-SLOT-STATE.md) erreichen drei vollständig
+geschriebene Ausgabeblöcke, aber noch keinen Rücklauf: aktueller Stopp
+`0x6059cfaf`, `full_prestage_returned=false`. Weitere Zustandsnachbauten werden
+nicht automatisch fortgesetzt. Kein installierbares Preset und kein Kameratest.
 
 **Kernel-Exklusion nativ weitergeführt:** Die [Original-Sperr-/Restorefolge](e120_lab/KERNEL-EXCLUSION.md)
 läuft jetzt unter einem ausdrücklich deklarierten CPU0-Task ohne anstehenden

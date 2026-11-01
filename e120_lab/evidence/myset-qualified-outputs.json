@@ -1,0 +1,1791 @@
+{
+  "probe_completed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "entry": "0x602991f1",
+  "core_key": 53,
+  "result_status": "memory_fault",
+  "stop_pc": "0x6059cfaf",
+  "fault": {
+    "kind": 1,
+    "pc": 1616498607,
+    "map": 0,
+    "address": 1636450428,
+    "size": 1,
+    "access": "read"
+  },
+  "full_prestage_returned": false,
+  "current_before": {
+    "26": 2,
+    "41": 0,
+    "109": 0,
+    "111": 3,
+    "362": 0,
+    "569": 0
+  },
+  "current_after": {
+    "26": 3,
+    "41": 5,
+    "109": 0,
+    "111": 2,
+    "362": 0,
+    "569": 0
+  },
+  "write_inhibit": "00",
+  "verified_bank_copies": [
+    {
+      "operation": "save",
+      "bank": 0,
+      "bytes_verified": 74160,
+      "payload_sha256": "7e04840963e57e95dc95c21b03bbc937bf79bb41d3e444cf97ac53997265ff6d",
+      "instructions": 204110
+    },
+    {
+      "operation": "load",
+      "bank": 0,
+      "bytes_verified": 8240,
+      "payload_sha256": "a1138912210b66ecdcf6c68c63cd432e8d1176470cd82cdcfec018619ed8e699",
+      "instructions": 407455
+    },
+    {
+      "operation": "load",
+      "bank": 5,
+      "bytes_verified": 8240,
+      "payload_sha256": "a1138912210b66ecdcf6c68c63cd432e8d1176470cd82cdcfec018619ed8e699",
+      "instructions": 681026
+    }
+  ],
+  "user_banks_and_tail_unchanged": true,
+  "return_bank_changed": false,
+  "exposure_boundary_reached": true,
+  "exposure_entries": [
+    {
+      "entry": "0x605b3285",
+      "return_pc": "0x6021ee2a",
+      "current": {
+        "26": 3,
+        "41": 5,
+        "109": 0,
+        "111": 2,
+        "362": 0,
+        "569": 0
+      },
+      "instructions": 11353086
+    }
+  ],
+  "exposure_continued": true,
+  "exposure_startup_clear_modeled": true,
+  "exposure_context_initialized": true,
+  "charge_reset_declared": true,
+  "selector_startup_declared": true,
+  "focus_trace_reset_declared": true,
+  "focus_object_initialized": true,
+  "kernel_context_declared": true,
+  "snapshot_startup_declared": true,
+  "object_defaults_initialized": true,
+  "exposure_slots_initialized": true,
+  "exposure_output_copies": [
+    {
+      "destination": "0x618a1d40",
+      "bytes": 64,
+      "sha256": "b997ad7425ac1de3e50c5115eed695c84cae9f8d3cbd5774d1e2050904e2add1",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    },
+    {
+      "destination": "0x618a1d80",
+      "bytes": 58,
+      "sha256": "55814a8e10c21499623cf3cb7f8b30747bd591e8ceaafef8ba9099ceec33e1a9",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    },
+    {
+      "destination": "0x618a1dba",
+      "bytes": 16,
+      "sha256": "6090e2ad1a64148c311cc00499c1080ad8ef07b5cbfa2aca368c675866eb1415",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    }
+  ],
+  "kernel_context_after": {
+    "context": "000000",
+    "dispatch_flags": "00",
+    "shared_gate": "00"
+  },
+  "exposure_semaphore_events": [
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    }
+  ],
+  "exposure_semaphore_held": 1616589498,
+  "boundary_registers": {
+    "pc": "0x6059cfaf",
+    "sp": "0x18017c9c",
+    "d0": "0x6029",
+    "d1": "0x10",
+    "a0": "0x18017ef4",
+    "a1": "0x618a1dc8",
+    "mdr": "0x6058c508"
+  },
+  "final_masks": "7fffffff00000000000000000000000001a500000000",
+  "initialization": {
+    "initial": {
+      "registries": [
+        {
+          "name": "callbacks",
+          "entries": 311,
+          "distinct_keys": 311,
+          "native_instructions": 10216
+        },
+        {
+          "name": "rules",
+          "entries": 221,
+          "distinct_keys": 221,
+          "native_instructions": 8606
+        }
+      ],
+      "domains": [
+        {
+          "domain": "parameters",
+          "source": "0x600b0758",
+          "source_binding_instruction": "0x60076195",
+          "parsed_records": 453,
+          "allocated_payload_bytes": 4964,
+          "required_record": {
+            "record": "0x7b62",
+            "count": 1,
+            "width": 2,
+            "stock_payload": "0x600b1774",
+            "fixture_payload": "0x19a00b4e",
+            "stock_bytes": "0000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        },
+        {
+          "domain": "store35",
+          "source": "0x600f8314",
+          "source_binding_instruction": "0x6007628a",
+          "parsed_records": 95,
+          "allocated_payload_bytes": 11384,
+          "required_record": {
+            "record": "0x63a4",
+            "count": 1,
+            "width": 4,
+            "stock_payload": "0x600f8e44",
+            "fixture_payload": "0x19c00a24",
+            "stock_bytes": "00000000"
+          },
+          "existing_descriptors_preserved": true,
+          "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+        }
+      ],
+      "runtime_reset": {
+        "module_label": "STB_EXTERNAL",
+        "object_status_initializer": "0x60146478",
+        "state_initializer": "0x602b2d5e",
+        "enclosing_excerpt": [
+          "0x602b27d5",
+          "0x602b27dc"
+        ],
+        "native_instructions": 953,
+        "state_byte_61869538": 0,
+        "state_halfword_618696fc": 0,
+        "fallback_parameter_record": "0x63a4",
+        "fallback_value": "0x0",
+        "limitations": "Native reset state with unregistered object slots; no physical attachment state, worker initialization or subsequent device events proven."
+      },
+      "empty_runtime_lists": {
+        "list_initializer": "0x60548ae2",
+        "status_reset": "0x6054915a",
+        "list_pointers": [
+          "0xa1c3d5ac",
+          "0xa1c3d5fc",
+          "0xa1c3d5d4",
+          "0xa1c3d5c0",
+          "0xa1c3d5e8"
+        ],
+        "status_address": "0xa1c4678c",
+        "status_bytes": 52,
+        "native_instructions": 278,
+        "scope": "Native empty software-list/status scenario; no actual card or filesystem state, catalog loading or persistent deletion."
+      },
+      "edit_controls": {
+        "control_initializer": "0x6029d4f8",
+        "contexts_initializer": "0x6029d745",
+        "native_instructions": 246,
+        "control_word": 1,
+        "contexts": 2,
+        "scope": "Native reset values only; neither full MCON startup nor transaction completion is asserted."
+      },
+      "caches": {
+        "entry": "0x602cb509",
+        "stop_before": "0x602cb5d4",
+        "native_instructions": 12966,
+        "cleared_pointer_counts": [
+          1028,
+          19,
+          23,
+          22,
+          120,
+          263
+        ],
+        "bank_pointers": [
+          "0x196002ec",
+          "0x19613520",
+          "0x19612508"
+        ],
+        "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+      },
+      "current_mode_seed": {
+        "property": 111,
+        "requested_public": 2,
+        "return_d0": 111,
+        "native_instructions": 251178,
+        "model_events": [
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x60069606",
+            "caller_return": "0x604fa161",
+            "semaphore": 100,
+            "operation": "wait",
+            "modeled_result": 0
+          },
+          {
+            "entry": "0x600696f9",
+            "caller_return": "0x604fa201",
+            "semaphore": 100,
+            "operation": "release",
+            "modeled_result": 0
+          }
+        ]
+      }
+    },
+    "domains": [
+      {
+        "domain": "store9",
+        "source": "0x6009ecc0",
+        "source_binding_instruction": "0x60076220",
+        "parsed_records": 15,
+        "allocated_payload_bytes": 32,
+        "required_record": {
+          "record": "0xa011",
+          "count": 1,
+          "width": 1,
+          "stock_payload": "0x6009ecdc",
+          "fixture_payload": "0x19d10006",
+          "stock_bytes": "00"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+      },
+      {
+        "domain": "parameters_primary",
+        "source": "0x6009ed3c",
+        "source_binding_instruction": "0x60076189",
+        "parsed_records": 424,
+        "allocated_payload_bytes": 69936,
+        "required_record": {
+          "record": "0x2e1",
+          "count": 1,
+          "width": 1,
+          "stock_payload": "0x6009eea0",
+          "fixture_payload": "0x1a200142",
+          "stock_bytes": "00"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+      },
+      {
+        "domain": "store0e",
+        "source": "0x600b2448",
+        "source_binding_instruction": "0x600761d3",
+        "parsed_records": 128,
+        "allocated_payload_bytes": 285790,
+        "required_record": {
+          "record": "0xaa2",
+          "count": 1,
+          "width": 2,
+          "stock_payload": "0x600b24e4",
+          "fixture_payload": "0x1a400060",
+          "stock_bytes": "0000"
+        },
+        "existing_descriptors_preserved": true,
+        "limitation": "Exact ROM defaults copied into natively laid-out test RAM; device overrides, complete boot and semantic meanings of records remain unqualified."
+      }
+    ],
+    "native_layout": {
+      "moved_payloads": [
+        {
+          "domain": "mode",
+          "original_host_payload": "0x19600000",
+          "working_store": "0x61b3cac0",
+          "payload_start": "0x61b3cac8",
+          "working_bytes": 131072,
+          "records": 801,
+          "source_header": "0x600fb168",
+          "record_payload_preserved": true
+        },
+        {
+          "domain": "store35",
+          "original_host_payload": "0x19c00000",
+          "working_store": "0x61b2cac0",
+          "payload_start": "0x61b2cac8",
+          "working_bytes": 65536,
+          "records": 95,
+          "source_header": "0x600f830c",
+          "record_payload_preserved": true
+        },
+        {
+          "domain": "store9",
+          "original_host_payload": "0x19d10000",
+          "working_store": "0x61b5cac0",
+          "payload_start": "0x61b5cac8",
+          "working_bytes": 60,
+          "records": 15,
+          "source_header": "0x6009ecb8",
+          "record_payload_preserved": true
+        },
+        {
+          "domain": "store0e",
+          "original_host_payload": "0x1a400000",
+          "working_store": "0x61accac0",
+          "payload_start": "0x61accac8",
+          "working_bytes": 393216,
+          "records": 128,
+          "source_header": "0x600b2440",
+          "record_payload_preserved": true
+        }
+      ],
+      "old_fixture_counterexample": {
+        "record": "0x8e54",
+        "old_pointer": "0x19615582",
+        "native_pointer": "0x61b5204a",
+        "old_class": 5,
+        "native_class": 7
+      },
+      "original_descriptor_prefix": [
+        "0x60076189",
+        "0x60076373"
+      ],
+      "descriptor_pool_initially_free": true,
+      "native_store_classes": [
+        {
+          "record": "0x1372",
+          "store_class": 3,
+          "instructions": 41
+        },
+        {
+          "record": "0xa934",
+          "store_class": 3,
+          "instructions": 41
+        },
+        {
+          "record": "0x7d",
+          "store_class": 4,
+          "instructions": 45
+        },
+        {
+          "record": "0xf312",
+          "store_class": 4,
+          "instructions": 45
+        },
+        {
+          "record": "0x1c1",
+          "store_class": 6,
+          "instructions": 51
+        },
+        {
+          "record": "0xea21",
+          "store_class": 6,
+          "instructions": 51
+        },
+        {
+          "record": "0x1841",
+          "store_class": 7,
+          "instructions": 57
+        },
+        {
+          "record": "0xf331",
+          "store_class": 7,
+          "instructions": 57
+        }
+      ],
+      "record_caches": {
+        "entry": "0x602cb509",
+        "stop_before": "0x602cb5d4",
+        "native_instructions": 12966,
+        "cleared_pointer_counts": [
+          1028,
+          19,
+          23,
+          22,
+          120,
+          263
+        ],
+        "bank_pointers": [
+          "0x61b3cdb4",
+          "0x61b4ffe8",
+          "0x61b4efd0"
+        ],
+        "limitation": "Bounded original prefix only; command 3505 and actual cache enable state not qualified. Pending initializer frame is discarded before starting the edit."
+      },
+      "directory_sha256": "4b3a321eb029c7550ea9011b025520626dbc66b47803815d99e9a39ffb0beee6",
+      "limits": [
+        "This relocates declared laboratory defaults and runs the descriptor initializer prefix; it is not full boot or a physical memory ownership proof.",
+        "Initial free descriptor flags and complete working envelopes are fixture inputs. No checksum, storage load or save is claimed."
+      ]
+    },
+    "take_reset": {
+      "native_excerpt": [
+        "0x601c78d0",
+        "0x601c790d"
+      ],
+      "native_instructions": 11,
+      "flags_word": 0,
+      "preceding_initialization_and_later_writes_executed": false,
+      "scope": "Exact reset stores only; not a measured idle/ready state or full Take subsystem startup."
+    },
+    "pending_masks": {
+      "entry": "0x602a2337",
+      "bytes": 22,
+      "native_instructions": 51,
+      "first_mask": "0xffffffff",
+      "second_mask": "0x0",
+      "padding_preserved": true,
+      "original_prestage_flag_initializers": [
+        {
+          "entry": "0x602a0177",
+          "instructions": 4
+        },
+        {
+          "entry": "0x602a0181",
+          "instructions": 8
+        },
+        {
+          "entry": "0x602a029f",
+          "instructions": 8
+        }
+      ],
+      "prestage_flag_bytes": "000001800000"
+    },
+    "exposure": {
+      "initializer": "0x605ad611",
+      "initializer_instructions": 4910,
+      "fill": 165,
+      "native_record_bindings": [
+        {
+          "record": "0x9451",
+          "cache": "0x618aa3c8",
+          "payload": "0x19a00b76",
+          "count": 1
+        },
+        {
+          "record": "0xa03a",
+          "cache": "0x618aa3cc",
+          "payload": "0x19a00b82",
+          "count": 1
+        },
+        {
+          "record": "0xc59a",
+          "cache": "0x618aa3d0",
+          "payload": "0x19a0113c",
+          "count": 1
+        },
+        {
+          "record": "0xc10a",
+          "cache": "0x618aa3d4",
+          "payload": "0x19a010a4",
+          "count": 1
+        },
+        {
+          "record": "0xc36a",
+          "cache": "0x618aa3d8",
+          "payload": "0x19a0110c",
+          "count": 1
+        },
+        {
+          "record": "0xa07a",
+          "cache": "0x618aa3dc",
+          "payload": "0x19a00b8a",
+          "count": 1
+        },
+        {
+          "record": "0xc2ca",
+          "cache": "0x618aa3e0",
+          "payload": "0x19a010f4",
+          "count": 1
+        },
+        {
+          "record": "0xc0ca",
+          "cache": "0x618aa3e4",
+          "payload": "0x19a0109e",
+          "count": 1
+        },
+        {
+          "record": "0xc2ea",
+          "cache": "0x618aa3e8",
+          "payload": "0x19a010f8",
+          "count": 1
+        },
+        {
+          "record": "0xc2da",
+          "cache": "0x618aa3ec",
+          "payload": "0x19a010f6",
+          "count": 1
+        },
+        {
+          "record": "0xce0a",
+          "cache": "0x618aa3f0",
+          "payload": "0x19a0127e",
+          "count": 1
+        },
+        {
+          "record": "0xc0ba",
+          "cache": "0x618aa3f4",
+          "payload": "0x19a0109c",
+          "count": 1
+        },
+        {
+          "record": "0xc57a",
+          "cache": "0x618aa3f8",
+          "payload": "0x19a01138",
+          "count": 1
+        },
+        {
+          "record": "0xc4ba",
+          "cache": "0x618aa3fc",
+          "payload": "0x19a01122",
+          "count": 1
+        },
+        {
+          "record": "0xc12a",
+          "cache": "0x618aa400",
+          "payload": "0x19a010a8",
+          "count": 1
+        },
+        {
+          "record": "0xc54a",
+          "cache": "0x618aa404",
+          "payload": "0x19a01132",
+          "count": 1
+        },
+        {
+          "record": "0xa05a",
+          "cache": "0x618aa408",
+          "payload": "0x19a00b86",
+          "count": 1
+        },
+        {
+          "record": "0xce2a",
+          "cache": "0x618aa40c",
+          "payload": "0x19a01280",
+          "count": 1
+        },
+        {
+          "record": "0x9fea",
+          "cache": "0x618aa410",
+          "payload": "0x19a00b7c",
+          "count": 1
+        },
+        {
+          "record": "0xa06a",
+          "cache": "0x618aa414",
+          "payload": "0x19a00b88",
+          "count": 1
+        },
+        {
+          "record": "0xd0aa",
+          "cache": "0x618aa418",
+          "payload": "0x19a01282",
+          "count": 1
+        },
+        {
+          "record": "0xcdb1",
+          "cache": "0x618aa41c",
+          "payload": "0x19a01278",
+          "count": 1
+        },
+        {
+          "record": "0xcdca",
+          "cache": "0x618aa420",
+          "payload": "0x19a0127a",
+          "count": 1
+        },
+        {
+          "record": "0xcdda",
+          "cache": "0x618aa424",
+          "payload": "0x19a0127c",
+          "count": 1
+        },
+        {
+          "record": "0xc0d1",
+          "cache": "0x618aa428",
+          "payload": "0x19a010a0",
+          "count": 1
+        },
+        {
+          "record": "0xc35a",
+          "cache": "0x618aa42c",
+          "payload": "0x19a0110a",
+          "count": 1
+        },
+        {
+          "record": "0xd0ca",
+          "cache": "0x618aa430",
+          "payload": "0x19a01284",
+          "count": 1
+        },
+        {
+          "record": "0xd0da",
+          "cache": "0x618aa434",
+          "payload": "0x19a01286",
+          "count": 1
+        },
+        {
+          "record": "0xc531",
+          "cache": "0x618aa438",
+          "payload": "0x19a01130",
+          "count": 1
+        },
+        {
+          "record": "0xa081",
+          "cache": "0x618aa43c",
+          "payload": "0x19a00b8c",
+          "count": 1
+        },
+        {
+          "record": "0x1ef1",
+          "cache": "0x618aa440",
+          "payload": "0x19a00042",
+          "count": 1
+        },
+        {
+          "record": "0xc0e1",
+          "cache": "0x618aa444",
+          "payload": "0x19a010a1",
+          "count": 1
+        },
+        {
+          "record": "0xa091",
+          "cache": "0x618aa448",
+          "payload": "0x19a00b8d",
+          "count": 1
+        },
+        {
+          "record": "0xc0f1",
+          "cache": "0x618aa44c",
+          "payload": "0x19a010a2",
+          "count": 1
+        },
+        {
+          "record": "0xa04a",
+          "cache": "0x618aa450",
+          "payload": "0x19a00b84",
+          "count": 1
+        },
+        {
+          "record": "0xc56a",
+          "cache": "0x618aa454",
+          "payload": "0x19a01136",
+          "count": 1
+        },
+        {
+          "record": "0xc5aa",
+          "cache": "0x618aa458",
+          "payload": "0x19a0113e",
+          "count": 1
+        },
+        {
+          "record": "0xc55a",
+          "cache": "0x618aa45c",
+          "payload": "0x19a01134",
+          "count": 1
+        },
+        {
+          "record": "0xa02a",
+          "cache": "0x618aa460",
+          "payload": "0x19a00b80",
+          "count": 1
+        },
+        {
+          "record": "0xc58a",
+          "cache": "0x618aa464",
+          "payload": "0x19a0113a",
+          "count": 1
+        },
+        {
+          "record": "0xc4da",
+          "cache": "0x618aa468",
+          "payload": "0x19a01124",
+          "count": 1
+        },
+        {
+          "record": "0x80a1",
+          "cache": "0x618aa46c",
+          "payload": "0x61b3ccb0",
+          "count": 1
+        },
+        {
+          "record": "0x97a9",
+          "cache": "0x618aa470",
+          "payload": "0x61b52137",
+          "count": 1
+        },
+        {
+          "record": "0x8e81",
+          "cache": "0x618aa474",
+          "payload": "0x61b5204e",
+          "count": 1
+        },
+        {
+          "record": "0x30fa",
+          "cache": "0x618aa478",
+          "payload": "0x61b3cae6",
+          "count": 1
+        },
+        {
+          "record": "0x30ea",
+          "cache": "0x618aa47c",
+          "payload": "0x61b3cae4",
+          "count": 1
+        },
+        {
+          "record": "0x310a",
+          "cache": "0x618aa480",
+          "payload": "0x61b3cae8",
+          "count": 1
+        },
+        {
+          "record": "0x8d21",
+          "cache": "0x618aa484",
+          "payload": "0x61b5202f",
+          "count": 1
+        },
+        {
+          "record": "0x84d1",
+          "cache": "0x618aa488",
+          "payload": "0x61b3cd88",
+          "count": 1
+        },
+        {
+          "record": "0x88b2",
+          "cache": "0x618aa48c",
+          "payload": "0x61b4ef7c",
+          "count": 1
+        },
+        {
+          "record": "0xdd51",
+          "cache": "0x618aa490",
+          "payload": "0x61b52219",
+          "count": 1
+        },
+        {
+          "record": "0x9132",
+          "cache": "0x618aa494",
+          "payload": "0x61b52082",
+          "count": 1
+        },
+        {
+          "record": "0x80ca",
+          "cache": "0x618aa498",
+          "payload": "0x61b3ccb4",
+          "count": 1
+        },
+        {
+          "record": "0x3081",
+          "cache": "0x618aa49c",
+          "payload": "0x61b3cadf",
+          "count": 1
+        },
+        {
+          "record": "0x8281",
+          "cache": "0x618aa4a0",
+          "payload": "0x61b3cceb",
+          "count": 1
+        },
+        {
+          "record": "0x8291",
+          "cache": "0x618aa4a4",
+          "payload": "0x61b3ccec",
+          "count": 1
+        },
+        {
+          "record": "0x80ea",
+          "cache": "0x618aa4a8",
+          "payload": "0x61b3ccb8",
+          "count": 1
+        },
+        {
+          "record": "0x85f1",
+          "cache": "0x618aa4ac",
+          "payload": "0x61b4ef65",
+          "count": 1
+        },
+        {
+          "record": "0x3781",
+          "cache": "0x618aa4b0",
+          "payload": "0x61b3cafa",
+          "count": 1
+        },
+        {
+          "record": "0x96c1",
+          "cache": "0x618aa4b4",
+          "payload": "0x61b5211e",
+          "count": 1
+        },
+        {
+          "record": "0x97c1",
+          "cache": "0x618aa4b8",
+          "payload": "0x61b52139",
+          "count": 1
+        },
+        {
+          "record": "0x96da",
+          "cache": "0x618aa4bc",
+          "payload": "0x61b52120",
+          "count": 1
+        },
+        {
+          "record": "0x9dd1",
+          "cache": "0x618aa4c0",
+          "payload": "0x61b521aa",
+          "count": 1
+        },
+        {
+          "record": "0x9dea",
+          "cache": "0x618aa4c4",
+          "payload": "0x61b521ac",
+          "count": 1
+        },
+        {
+          "record": "0x9481",
+          "cache": "0x618aa4c8",
+          "payload": "0x61b520d4",
+          "count": 1
+        },
+        {
+          "record": "0xedca",
+          "cache": "0x618aa4cc",
+          "payload": "0x61b523f8",
+          "count": 1
+        },
+        {
+          "record": "0x82a9",
+          "cache": "0x618aa4d0",
+          "payload": "0x61b3cced",
+          "count": 1
+        },
+        {
+          "record": "0xeee1",
+          "cache": "0x618aa4d4",
+          "payload": "0x61b52435",
+          "count": 1
+        },
+        {
+          "record": "0xef09",
+          "cache": "0x618aa4d8",
+          "payload": "0x61b52437",
+          "count": 1
+        },
+        {
+          "record": "0xef19",
+          "cache": "0x618aa4dc",
+          "payload": "0x61b52438",
+          "count": 1
+        },
+        {
+          "record": "0xeef1",
+          "cache": "0x618aa4e0",
+          "payload": "0x61b52436",
+          "count": 1
+        },
+        {
+          "record": "0x8372",
+          "cache": "0x618aa4e4",
+          "payload": "0x61b3ccf4",
+          "count": 1
+        },
+        {
+          "record": "0x83c1",
+          "cache": "0x618aa4e8",
+          "payload": "0x61b3cd00",
+          "count": 1
+        },
+        {
+          "record": "0x8081",
+          "cache": "0x618aa4ec",
+          "payload": "0x61b3ccae",
+          "count": 1
+        },
+        {
+          "record": "0xf101",
+          "cache": "0x618aa4f0",
+          "payload": "0x61b524af",
+          "count": 1
+        },
+        {
+          "record": "0xc011",
+          "cache": "0x618aa4f4",
+          "payload": "0x61b521e4",
+          "count": 1
+        },
+        {
+          "record": "0x9699",
+          "cache": "0x618aa4f8",
+          "payload": "0x61b5211b",
+          "count": 1
+        },
+        {
+          "record": "0x8bea",
+          "cache": "0x618aa4fc",
+          "payload": "0x61b5201e",
+          "count": 1
+        },
+        {
+          "record": "0x80ba",
+          "cache": "0x618aa500",
+          "payload": "0x61b3ccb2",
+          "count": 1
+        },
+        {
+          "record": "0x9121",
+          "cache": "0x618aa504",
+          "payload": "0x61b52081",
+          "count": 1
+        },
+        {
+          "record": "0xc021",
+          "cache": "0x618aa508",
+          "payload": "0x61b521e5",
+          "count": 5
+        },
+        {
+          "record": "0x9681",
+          "cache": "0x618aa50c",
+          "payload": "0x61b5211a",
+          "count": 1
+        },
+        {
+          "record": "0x3091",
+          "cache": "0x618aa510",
+          "payload": "0x61b3cae0",
+          "count": 1
+        },
+        {
+          "record": "0x91b1",
+          "cache": "0x618aa514",
+          "payload": "0x61b520b3",
+          "count": 7
+        },
+        {
+          "record": "0x91e9",
+          "cache": "0x618aa518",
+          "payload": "0x61b520bc",
+          "count": 3
+        },
+        {
+          "record": "0x72c2",
+          "cache": "0x618aa51c",
+          "payload": "0x61b3cc78",
+          "count": 1
+        },
+        {
+          "record": "0x91f9",
+          "cache": "0x618aa520",
+          "payload": "0x61b520bf",
+          "count": 1
+        },
+        {
+          "record": "0x9209",
+          "cache": "0x618aa524",
+          "payload": "0x61b520c0",
+          "count": 1
+        },
+        {
+          "record": "0xe911",
+          "cache": "0x618aa528",
+          "payload": "0x61b52330",
+          "count": 1
+        },
+        {
+          "record": "0xf021",
+          "cache": "0x618aa52c",
+          "payload": "0x61b5245d",
+          "count": 1
+        },
+        {
+          "record": "0x810a",
+          "cache": "0x618aa530",
+          "payload": "0x61b3ccbc",
+          "count": 1
+        },
+        {
+          "record": "0x949a",
+          "cache": "0x618aa534",
+          "payload": "0x61b520d6",
+          "count": 1
+        },
+        {
+          "record": "0x9a9a",
+          "cache": "0x618aa538",
+          "payload": "0x61b52170",
+          "count": 1
+        },
+        {
+          "record": "0x8c61",
+          "cache": "0x618aa53c",
+          "payload": "0x61b52029",
+          "count": 1
+        },
+        {
+          "record": "0xf161",
+          "cache": "0x618aa540",
+          "payload": "0x61b524b8",
+          "count": 1
+        },
+        {
+          "record": "0x8551",
+          "cache": "0x618aa544",
+          "payload": "0x61b3cda9",
+          "count": 1
+        },
+        {
+          "record": "0xf061",
+          "cache": "0x618aa548",
+          "payload": "0x61b52479",
+          "count": 9
+        },
+        {
+          "record": "0xf072",
+          "cache": "0x618aa54c",
+          "payload": "0x61b52482",
+          "count": 9
+        },
+        {
+          "record": "0xf031",
+          "cache": "0x618aa550",
+          "payload": "0x61b5245e",
+          "count": 9
+        },
+        {
+          "record": "0x8131",
+          "cache": "0x618aa554",
+          "payload": "0x61b3ccc0",
+          "count": 1
+        },
+        {
+          "record": "0x8e41",
+          "cache": "0x618aa558",
+          "payload": "0x61b52048",
+          "count": 1
+        },
+        {
+          "record": "0xf0c1",
+          "cache": "0x618aa55c",
+          "payload": "0x61b524a8",
+          "count": 1
+        },
+        {
+          "record": "0x8e5a",
+          "cache": "0x618aa560",
+          "payload": "0x61b5204a",
+          "count": 1
+        },
+        {
+          "record": "0x93d1",
+          "cache": "0x618aa564",
+          "payload": "0x61b520cb",
+          "count": 1
+        },
+        {
+          "record": "0x8e01",
+          "cache": "0x618aa568",
+          "payload": "0x61b52044",
+          "count": 1
+        },
+        {
+          "record": "0x8df1",
+          "cache": "0x618aa56c",
+          "payload": "0x61b52043",
+          "count": 1
+        },
+        {
+          "record": "0x4501",
+          "cache": "0x618aa570",
+          "payload": "0x61b3cb18",
+          "count": 1
+        },
+        {
+          "record": "0xee71",
+          "cache": "0x618aa574",
+          "payload": "0x61b52405",
+          "count": 1
+        },
+        {
+          "record": "0xee91",
+          "cache": "0x618aa578",
+          "payload": "0x61b52407",
+          "count": 1
+        },
+        {
+          "record": "0x80da",
+          "cache": "0x618aa57c",
+          "payload": "0x61b3ccb6",
+          "count": 1
+        },
+        {
+          "record": "0x9aba",
+          "cache": "0x618aa580",
+          "payload": "0x61b52174",
+          "count": 1
+        },
+        {
+          "record": "0x83a1",
+          "cache": "0x618aa584",
+          "payload": "0x61b3ccf8",
+          "count": 1
+        },
+        {
+          "record": "0x9e01",
+          "cache": "0x618aa588",
+          "payload": "0x61b521af",
+          "count": 1
+        },
+        {
+          "record": "0x9b21",
+          "cache": "0x618aa58c",
+          "payload": "0x61b5217d",
+          "count": 1
+        },
+        {
+          "record": "0x81aa",
+          "cache": "0x618aa590",
+          "payload": "0x61b3ccd8",
+          "count": 1
+        },
+        {
+          "record": "0x94a1",
+          "cache": "0x618aa594",
+          "payload": "0x61b520d8",
+          "count": 1
+        },
+        {
+          "record": "0x8181",
+          "cache": "0x618aa598",
+          "payload": "0x61b3ccd5",
+          "count": 1
+        },
+        {
+          "record": "0x94ba",
+          "cache": "0x618aa59c",
+          "payload": "0x61b520da",
+          "count": 1
+        },
+        {
+          "record": "0x8171",
+          "cache": "0x618aa5a0",
+          "payload": "0x61b3ccd4",
+          "count": 1
+        },
+        {
+          "record": "0x8391",
+          "cache": "0x618aa5a4",
+          "payload": "0x61b3ccf7",
+          "count": 1
+        },
+        {
+          "record": "0x8451",
+          "cache": "0x618aa5a8",
+          "payload": "0x61b3cd7f",
+          "count": 1
+        },
+        {
+          "record": "0x7ea1",
+          "cache": "0x618aa5ac",
+          "payload": "0x61b3cc93",
+          "count": 4
+        },
+        {
+          "record": "0x9812",
+          "cache": "0x618aa5b0",
+          "payload": "0x61b5213e",
+          "count": 3
+        },
+        {
+          "record": "0x8eb9",
+          "cache": "0x618aa5b4",
+          "payload": "0x61b52053",
+          "count": 1
+        },
+        {
+          "record": "0x9961",
+          "cache": "0x618aa5b8",
+          "payload": "0x61b5215c",
+          "count": 1
+        },
+        {
+          "record": "0x8121",
+          "cache": "0x618aa5bc",
+          "payload": "0x61b3ccbf",
+          "count": 1
+        },
+        {
+          "record": "0x8062",
+          "cache": "0x618aa5c0",
+          "payload": "0x61b2eb60",
+          "count": 4
+        }
+      ],
+      "trace_word": 0,
+      "initialized_footprint": [
+        {
+          "arena": "exposure_initializer_globals",
+          "native_module_written_bytes": 1012,
+          "startup_clear_supplied": true,
+          "initialized_bytes": 1332,
+          "unmapped_bytes": 0,
+          "retained_ranges": [
+            [
+              "0x618aa090",
+              1332
+            ]
+          ]
+        },
+        {
+          "arena": "exposure_initializer_small_fields",
+          "native_module_written_bytes": 5,
+          "startup_clear_supplied": false,
+          "initialized_bytes": 5,
+          "unmapped_bytes": 1,
+          "retained_ranges": [
+            [
+              "0x61c48fc8",
+              3
+            ],
+            [
+              "0x61c48fcc",
+              2
+            ]
+          ]
+        }
+      ],
+      "startup_clear_model": {
+        "original_command_proof": {
+          "startup_callsite": "0x60027086",
+          "clear_function": "0x60027851",
+          "requested_start": "0x61829000",
+          "requested_end_exclusive": "0x61b83a40",
+          "bulk_bytes": 3514368,
+          "remainder_bytes": 2624,
+          "processing_pool_start": "0x6187dda8",
+          "processing_pool_bytes": 16816,
+          "pool_within_bulk_clear": true,
+          "clock_initial": "0x0",
+          "fifo_words": [
+            "0x510",
+            "0x0",
+            "0xc148000",
+            "0x203ff9ac",
+            "0xff",
+            "0x0"
+          ],
+          "native_instructions": 67,
+          "completion_status_not_modeled": true,
+          "expected_status_read_fault": {
+            "kind": 1,
+            "pc": 1610774769,
+            "map": 0,
+            "address": 2618294276,
+            "size": 4,
+            "access": "read"
+          },
+          "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+        },
+        "modeled_effect": [
+          "0x618aa090",
+          "0x618aa5c4"
+        ],
+        "hardware_completion_executed": false,
+        "scope": "Declared successful startup DMA-clear effect for this arena only, before its native initializer; subsequent events remain unmodeled."
+      },
+      "task_prefix": [
+        "0x605ae0db",
+        "0x605ae105"
+      ],
+      "task_context": "0x1f1007bc",
+      "task_prefix_instructions": 13,
+      "declared_recording_reset": {
+        "excerpt": [
+          "0x6023ce11",
+          "0x6023ce1e"
+        ],
+        "instructions": 3,
+        "flag": "0x61848332",
+        "value": 0,
+        "read_only": true,
+        "scope": "Only reset stores; not an observed live recording state or full subsystem startup."
+      },
+      "context_ring": {
+        "entry": "0x60582ade",
+        "argument_source": "0x60581d9a",
+        "argument": 3,
+        "table": "0x60631cb0",
+        "selected_row": 9,
+        "slot_bytes": 24,
+        "slots": 3,
+        "index": 0,
+        "slot_sha256": "ed36d18dc081ae94e0f0808b53ba7461bc0e87e13b489e632072833e24895fb2",
+        "flags": 3,
+        "fill": 165,
+        "native_instructions": 387,
+        "scope": "Original initializer called with its observed startup argument; surrounding module and subsequent live-context writes are not executed."
+      },
+      "charge_reset": {
+        "reset": "0x602b5c30",
+        "getter": "0x602b5c27",
+        "native_instructions": 8,
+        "state": 0,
+        "error_counter": 0,
+        "read_only": true,
+        "initial_fill": 165,
+        "hardware_readiness_proven": false,
+        "scope": "Native software reset/getter only; no physical charge operation, status response or full subsystem startup."
+      },
+      "selector_startup": {
+        "early_clear": {
+          "callsite": "0x60021068",
+          "clear_function": "0x60021408",
+          "requested_start": "0x61b83a40",
+          "requested_end": "0xa1c54d18",
+          "normalized_end": "0x61c54d18",
+          "bulk_bytes": 851968,
+          "command_words": [
+            "0x510",
+            "0x0",
+            "0xdc1d200",
+            "0x203ff867",
+            "0xff",
+            "0x0"
+          ],
+          "native_instructions": 76,
+          "expected_unknown_status": {
+            "kind": 1,
+            "pc": 1610749118,
+            "map": 0,
+            "address": 2618294276,
+            "size": 4,
+            "access": "read"
+          },
+          "hardware_completion_executed": false
+        },
+        "modeled_effect": [
+          "0xa1c2db94",
+          4
+        ],
+        "original_reset": [
+          "0x60527e8b",
+          "0x60527e98"
+        ],
+        "reset_instructions": 3,
+        "read_only": true,
+        "scope": "Explicit completed-clear scenario followed by original module stores; no physical DMA, full subsystem startup or later status update is executed."
+      },
+      "focus_trace_reset": {
+        "excerpt": [
+          "0x60449085",
+          "0x6044908c"
+        ],
+        "mask": 0,
+        "native_instructions": 2,
+        "read_only": true,
+        "scope": "Original mask reset only; full TakeFcs initialization and later mask changes remain unqualified."
+      },
+      "focus_object": {
+        "entry": "0x60449185",
+        "stop_before": "0x6006932d",
+        "receive_return": "0x60449440",
+        "queue": 103,
+        "pointer": "0xa1c1c3ec",
+        "object": "0xa1c1c3f0",
+        "object_bytes": 392,
+        "object_sha256": "d7f2685a1e4ffb861b12ae625758dab6c9ad645ced6f02a387136fe001c00b76",
+        "native_record_bindings": [
+          {
+            "record": "0x84d1",
+            "cache": "0xa1c1c598",
+            "payload": "0x61b3cd88",
+            "count": 1
+          },
+          {
+            "record": "0x88b2",
+            "cache": "0xa1c1c59c",
+            "payload": "0x61b4ef7c",
+            "count": 1
+          },
+          {
+            "record": "0x9a41",
+            "cache": "0xa1c1c5a0",
+            "payload": "0x61b5216c",
+            "count": 1
+          },
+          {
+            "record": "0x9121",
+            "cache": "0xa1c1c5a4",
+            "payload": "0x61b52081",
+            "count": 1
+          },
+          {
+            "record": "0x69f1",
+            "cache": "0xa1c1c5a8",
+            "payload": "0x61b3cbc8",
+            "count": 1
+          },
+          {
+            "record": "0x9a21",
+            "cache": "0xa1c1c5ac",
+            "payload": "0x61b5216a",
+            "count": 1
+          },
+          {
+            "record": "0xe8d1",
+            "cache": "0xa1c1c5b0",
+            "payload": "0x61b5232c",
+            "count": 1
+          },
+          {
+            "record": "0x3081",
+            "cache": "0xa1c1c5b4",
+            "payload": "0x61b3cadf",
+            "count": 1
+          },
+          {
+            "record": "0x8551",
+            "cache": "0xa1c1c5b8",
+            "payload": "0x61b3cda9",
+            "count": 1
+          },
+          {
+            "record": "0x9812",
+            "cache": "0xa1c1c5bc",
+            "payload": "0x61b5213e",
+            "count": 3
+          },
+          {
+            "record": "0x8df1",
+            "cache": "0xa1c1c5c0",
+            "payload": "0x61b52043",
+            "count": 1
+          },
+          {
+            "record": "0x8e01",
+            "cache": "0xa1c1c5c4",
+            "payload": "0x61b52044",
+            "count": 1
+          },
+          {
+            "record": "0x8081",
+            "cache": "0xa1c1c5c8",
+            "payload": "0x61b3ccae",
+            "count": 1
+          },
+          {
+            "record": "0x83c1",
+            "cache": "0xa1c1c5cc",
+            "payload": "0x61b3cd00",
+            "count": 1
+          },
+          {
+            "record": "0x8372",
+            "cache": "0xa1c1c5d0",
+            "payload": "0x61b3ccf4",
+            "count": 1
+          },
+          {
+            "record": "0xe951",
+            "cache": "0xa1c1c5d4",
+            "payload": "0x61b52334",
+            "count": 1
+          },
+          {
+            "record": "0x18b1",
+            "cache": "0xa1c1c5d8",
+            "payload": "0x61b3cacd",
+            "count": 1
+          },
+          {
+            "record": "0x8c31",
+            "cache": "0xa1c1c5dc",
+            "payload": "0x61b52024",
+            "count": 1
+          },
+          {
+            "record": "0x8a21",
+            "cache": "0xa1c1c5e0",
+            "payload": "0x61b4efac",
+            "count": 1
+          },
+          {
+            "record": "0x8391",
+            "cache": "0xa1c1c5e4",
+            "payload": "0x61b3ccf7",
+            "count": 1
+          },
+          {
+            "record": "0x85b1",
+            "cache": "0xa1c1c5e8",
+            "payload": "0x61b3cdaf",
+            "count": 1
+          },
+          {
+            "record": "0x99e1",
+            "cache": "0xa1c1c5ec",
+            "payload": "0x61b52164",
+            "count": 1
+          },
+          {
+            "record": "0x8c42",
+            "cache": "0xa1c1c5f0",
+            "payload": "0x61b52026",
+            "count": 1
+          },
+          {
+            "record": "0xece2",
+            "cache": "0xa1c1c5f4",
+            "payload": "0x61b5237e",
+            "count": 1
+          },
+          {
+            "record": "0xeee1",
+            "cache": "0xa1c1c5f8",
+            "payload": "0x61b52435",
+            "count": 1
+          },
+          {
+            "record": "0xeef1",
+            "cache": "0xa1c1c5fc",
+            "payload": "0x61b52436",
+            "count": 1
+          },
+          {
+            "record": "0xef09",
+            "cache": "0xa1c1c600",
+            "payload": "0x61b52437",
+            "count": 1
+          },
+          {
+            "record": "0xef19",
+            "cache": "0xa1c1c604",
+            "payload": "0x61b52438",
+            "count": 1
+          }
+        ],
+        "native_instructions": 1382,
+        "fill": 165,
+        "preinitialization": {
+          "excerpt": [
+            "0x60449085",
+            "0x604490a7"
+          ],
+          "region": "0xa1c1c578",
+          "region_bytes": 32,
+          "control": "0xa1c1c608",
+          "control_bytes": 9,
+          "native_instructions": 57,
+          "scope": "Original control reset and 32-byte region clear only; later mapping-table initialization and trace-buffer allocations are not executed."
+        },
+        "getter_fields": {
+          "8": 0,
+          "62": 255,
+          "63": 0
+        },
+        "queue_executed": false,
+        "scope": "Original task prefix and its 392-byte object/28 record bindings only; no task message, device response or complete TakeFcs lifecycle."
+      },
+      "scope": "Original initializer and task prologue only; no scheduling, queue message, live metering or device calibration."
+    },
+    "kernel_context": {
+      "configuration": "0x60041410",
+      "native_binding": "0x60032a3f..0x60032a53",
+      "native_ready_store": "0x600727c2..0x600727ce",
+      "marker": "0x77777777",
+      "task": "0x618022c0",
+      "context": [
+        0,
+        0,
+        0
+      ],
+      "dispatch_flags": 0,
+      "ready_head": "0x61801e00",
+      "inbox": "0xa1c64740",
+      "inbox_entries": 64,
+      "scope": "Declared CPU0 task with no pending callbacks/messages and current task at the ready head. The marker store is executed, not the complete boot. Shared gate bytes model uncontended readback."
+    },
+    "exposure_snapshot": {
+      "clear_request": {
+        "startup_callsite": "0x60027086",
+        "clear_function": "0x60027851",
+        "requested_start": "0x61829000",
+        "requested_end_exclusive": "0x61b83a40",
+        "bulk_bytes": 3514368,
+        "remainder_bytes": 2624,
+        "processing_pool_start": "0x6187dda8",
+        "processing_pool_bytes": 16816,
+        "pool_within_bulk_clear": true,
+        "clock_initial": "0x0",
+        "fifo_words": [
+          "0x510",
+          "0x0",
+          "0xc148000",
+          "0x203ff9ac",
+          "0xff",
+          "0x0"
+        ],
+        "native_instructions": 67,
+        "completion_status_not_modeled": true,
+        "expected_status_read_fault": {
+          "kind": 1,
+          "pc": 1610774769,
+          "map": 0,
+          "address": 2618294276,
+          "size": 4,
+          "access": "read"
+        },
+        "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+      },
+      "modeled_start": "0x618a9e44",
+      "modeled_bytes": 10,
+      "input": "0x618a9e4a",
+      "input_bytes": 4,
+      "result_bytes": 6,
+      "processing_spec": "0x618a1d18",
+      "processing_spec_bytes": 36,
+      "scope": "Only declared successful startup-clear effect for these exact 10-byte and 36-byte areas. No writer invocation or live exposure state is inferred."
+    },
+    "object_parameter_defaults": {
+      "copy_excerpt": [
+        "0x6014d8c7",
+        "0x6014d90b"
+      ],
+      "rom": "0x6019ac88",
+      "destination": "0xa1bffdcc",
+      "copied_bytes": 640,
+      "defaults_sha256": "84c51bdf886ab59880712b2a68678dfe02697ffa95095bd53fd7e75af45692ec",
+      "derive": "0x60147284",
+      "parameters": "0x6182d70c",
+      "halfwords": [
+        512,
+        512,
+        512
+      ],
+      "fill": 165,
+      "native_instructions": 1037,
+      "scope": "Original default-copy prefix and derived fields only; later live-object initialization, registration and physical parameters are not supplied."
+    },
+    "exposure_slots": {
+      "entry": "0x605a1ed7",
+      "native_instructions": 163,
+      "fill": 165,
+      "module_pointer": "0x618a7ea0",
+      "written_bytes": 140,
+      "unknown_holes_unmapped": true
+    }
+  },
+  "native_instructions": 11364043,
+  "quantum_checkpoints": [
+    {
+      "instructions": 1681026,
+      "pc": "0x602a492f"
+    },
+    {
+      "instructions": 2681026,
+      "pc": "0x602a492e"
+    },
+    {
+      "instructions": 3681026,
+      "pc": "0x60548d83"
+    },
+    {
+      "instructions": 4681026,
+      "pc": "0x6029e417"
+    },
+    {
+      "instructions": 5681026,
+      "pc": "0x6029e8ec"
+    },
+    {
+      "instructions": 6681026,
+      "pc": "0x6029e4f7"
+    },
+    {
+      "instructions": 7681026,
+      "pc": "0x602d9555"
+    },
+    {
+      "instructions": 8681026,
+      "pc": "0x6029e8e0"
+    },
+    {
+      "instructions": 9681026,
+      "pc": "0x6029e8df"
+    },
+    {
+      "instructions": 10681026,
+      "pc": "0x60180e90"
+    }
+  ],
+  "camera_accessed": false,
+  "ui_command_submitted": false,
+  "limits": [
+    "The original camera-set core called by the UI helper runs to the recorded boundary.",
+    "The native mask initializer produces all-ones then zero, not guessed zero-filled query masks.",
+    "Only declared reset Take flags and existing laboratory state are supplied; full operating-camera state is not known.",
+    "No UI command delivery, complete mode change or private recipe activation is asserted."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_ui_route.py": "3c75d4844f9a6a7b6d057cf8d45abff48e96d484f54e3c99a32b4438116b612d",
+    "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+    "e120_lab/settings_native_layout.py": "0b1a0dc7eea2f907beeb62e14447e6821a6e8582a4817a6ed64d0005307c1551",
+    "e120_lab/take_state.py": "5cbd3053e018890cad337182361b12a026639a5bb1907c5d7ca930a6f02762ef",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+    "e120_lab/pool_startup.py": "4465c26677784263de9a6e0f1fe071634c7dea9feac3e7885df66252e09be367",
+    "e120_lab/exposure_context.py": "c6ce2d94b287b7e1474153cb835bfd3e4f63882589e33a4b4adbcc4d14b1082f",
+    "e120_lab/charge_state.py": "1c2c7eaa5154fa2af1d7977787fef6f187f60081e0c2f17dadc47c4372c234e0",
+    "e120_lab/selector_state.py": "3212a953edc23f9f546de66a96eef157f5584311b5936cd42a5fe6331606df59",
+    "e120_lab/focus_trace_state.py": "a0e2166addc3ae9deafac7b5dbfc23f41abca3d32f7b89e46f6ffcc89574de81",
+    "e120_lab/focus_object.py": "02359fdba90e2f72bbaac2e895ebe8b65fea5a52d74ddfff2a01fcc5a4d17d70",
+    "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+    "e120_lab/exposure_snapshot.py": "381f5897270a78d48921cd5b6a038b79e98287507a0d119912843e58f803ec6a",
+    "e120_lab/object_parameter_defaults.py": "96acce15d9f13dc486926e51c500a6bdffb81fa6b9747e11199efcf941f73fbc",
+    "e120_lab/exposure_slot_state.py": "2b4f989c439b56b3a1866c435458c466acae4d2b1a3cd7826b5a4d7d5c2c6051",
+    "e120_lab/exposure_outputs.py": "c1b1d2942a32acc3efb0fac62323059871a67092204d7bbe270b298fc74bab11",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "e120_lab/engine_requalification.py": "842ebd5cc215bc7ff96f179fc695b302ef9c1edf7ce2ba9ff36207bb753c4d4b"
+  },
+  "engine_override": {
+    "path": "generated/mulqu-engine/penf-mn103-corrected",
+    "sha256": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "default_engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "build_manifest_sha256": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b",
+    "mode": "myset-outputs",
+    "default_engine_unchanged": true,
+    "scope": "Scoped rerun only; unrelated historical reports are not requalified."
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "native_probe": "conflict_helper + late_dispatch + command_edges",
+  "addresses": {
+    "ui_helper_core": "0x602991f1",
+    "normal_core": "0x602992e7",
+    "shortcut_core": "0x60299225",
+    "exposure_entry": "0x605b3285",
+    "historical_unresolved_read": "0x618a8028"
+  },
+  "conflict_helper": [
+    {
+      "core_key": 53,
+      "stored_impl_offset": 20,
+      "original_core_status": 1,
+      "helper_status": 0,
+      "events": [
+        "original_core_entered",
+        "original_rejection_observed",
+        "error_diagnostic_omitted"
+      ],
+      "only_diagnostic_output_modeled": true
+    },
+    {
+      "core_key": 54,
+      "stored_impl_offset": 20,
+      "original_core_status": 1,
+      "helper_status": 0,
+      "events": [
+        "original_core_entered",
+        "original_rejection_observed",
+        "error_diagnostic_omitted"
+      ],
+      "only_diagnostic_output_modeled": true
+    },
+    {
+      "core_key": 55,
+      "stored_impl_offset": 20,
+      "original_core_status": 1,
+      "helper_status": 0,
+      "events": [
+        "original_core_entered",
+        "original_rejection_observed",
+        "error_diagnostic_omitted"
+      ],
+      "only_diagnostic_output_modeled": true
+    },
+    {
+      "core_key": 56,
+      "stored_impl_offset": 20,
+      "original_core_status": 1,
+      "helper_status": 0,
+      "events": [
+        "original_core_entered",
+        "original_rejection_observed",
+        "error_diagnostic_omitted"
+      ],
+      "only_diagnostic_output_modeled": true
+    }
+  ],
+  "late_dispatch": [
+    {
+      "action": 0,
+      "previous_shortcut_flag": 0,
+      "requested_core_key": 53,
+      "core_calls": [
+        {
+          "entry": "0x602992e7",
+          "key": 53,
+          "status": 1
+        }
+      ],
+      "final_shortcut_flag": 0,
+      "diagnostic_returns": [
+        "0x608f8b9f",
+        "0x6077cd7c"
+      ],
+      "native_instructions": 36,
+      "successful_recall": false
+    },
+    {
+      "action": 0,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 53,
+      "core_calls": [
+        {
+          "entry": "0x602992e7",
+          "key": 53,
+          "status": 1
+        }
+      ],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x608f8b9f",
+        "0x6077cd7c"
+      ],
+      "native_instructions": 36,
+      "successful_recall": false
+    },
+    {
+      "action": 1,
+      "previous_shortcut_flag": 0,
+      "requested_core_key": 53,
+      "core_calls": [
+        {
+          "entry": "0x60299225",
+          "key": 53,
+          "status": 1
+        }
+      ],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x608f8bdb",
+        "0x6077cd7c"
+      ],
+      "native_instructions": 41,
+      "successful_recall": false
+    },
+    {
+      "action": 1,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 53,
+      "core_calls": [],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x6077cd7c"
+      ],
+      "native_instructions": 17,
+      "successful_recall": false
+    },
+    {
+      "action": 2,
+      "previous_shortcut_flag": 0,
+      "requested_core_key": 53,
+      "core_calls": [],
+      "final_shortcut_flag": 0,
+      "diagnostic_returns": [],
+      "native_instructions": 11,
+      "successful_recall": false
+    },
+    {
+      "action": 2,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 53,
+      "core_calls": [
+        {
+          "entry": "0x60299225",
+          "key": 0,
+          "status": 1
+        }
+      ],
+      "final_shortcut_flag": 0,
+      "diagnostic_returns": [
+        "0x608f8bbd",
+        "0x6077cda3"
+      ],
+      "native_instructions": 40,
+      "successful_recall": false
+    },
+    {
+      "action": 1,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 54,
+      "core_calls": [],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x6077cd7c"
+      ],
+      "native_instructions": 17,
+      "successful_recall": false
+    },
+    {
+      "action": 1,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 55,
+      "core_calls": [],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x6077cd7c"
+      ],
+      "native_instructions": 17,
+      "successful_recall": false
+    },
+    {
+      "action": 1,
+      "previous_shortcut_flag": 1,
+      "requested_core_key": 56,
+      "core_calls": [],
+      "final_shortcut_flag": 1,
+      "diagnostic_returns": [
+        "0x6077cd7c"
+      ],
+      "native_instructions": 17,
+      "successful_recall": false
+    }
+  ],
+  "command_edges": [
+    {
+      "command": "0x4018",
+      "reaches_response_boundary": true,
+      "response_status": 0,
+      "callback_pointer": "0x19f60000",
+      "response_body_executed": false,
+      "separate_return_continuation": true,
+      "next_transition": "0x607c0614",
+      "next_transition_executed": false
+    },
+    {
+      "command": "0x4019",
+      "reaches_response_boundary": false
+    }
+  ],
+  "tail_contract": {
+    "passed": true,
+    "rows": [
+      {
+        "address": "0x60299218",
+        "bytes": "0cf1e9",
+        "callee_status_propagated": false
+      },
+      {
+        "address": "0x6029921b",
+        "bytes": "cd125af0308c1cdfc010",
+        "callee_status_propagated": false
+      },
+      {
+        "address": "0x60299260",
+        "bytes": "cda05ae0140888",
+        "callee_status_propagated": false
+      },
+      {
+        "address": "0x6029936c",
+        "bytes": "cdf1fcc0100c8c1cdfc014",
+        "callee_status_propagated": false
+      }
+    ],
+    "conclusion": "callee status is overwritten before wrapper return"
+  },
+  "return_continuations": {
+    "passed": true,
+    "cases": [
+      {
+        "entry": "0x60299220",
+        "injected_register": "d0",
+        "injected": "0x0",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299220",
+        "injected_register": "d0",
+        "injected": "0x1",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299220",
+        "injected_register": "d0",
+        "injected": "0x9ec3",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299220",
+        "injected_register": "d0",
+        "injected": "0xffffffff",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299265",
+        "injected_register": "d0",
+        "injected": "0x0",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299265",
+        "injected_register": "d0",
+        "injected": "0x1",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299265",
+        "injected_register": "d0",
+        "injected": "0x9ec3",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299265",
+        "injected_register": "d0",
+        "injected": "0xffffffff",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299371",
+        "injected_register": "d0",
+        "injected": "0x0",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299371",
+        "injected_register": "d0",
+        "injected": "0x1",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299371",
+        "injected_register": "d0",
+        "injected": "0x9ec3",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      },
+      {
+        "entry": "0x60299371",
+        "injected_register": "d0",
+        "injected": "0xffffffff",
+        "returned_d0": "0x0",
+        "expected_d0": "0x0",
+        "actual_return_abi_preserved": true
+      }
+    ],
+    "callee_executed": false,
+    "conclusion": "All three admitted post-call tails discard hypothetical callee d0; this does not establish whether the callee defines d0 as an error status."
+  },
+  "hook_rule": "Post-call core d0 cannot certify deeper success; the pre-stage preserves its cleared d3 and the other tails clear their return register. Prove the deeper callback state before publishing.",
+  "full_myset_executed": false,
+  "successful_recall_proven": false,
+  "camera_accessed": false,
+  "limits": [
+    "Native evidence covers injected rejection and dispatch boundaries only.",
+    "4018 response delivery and later transition are separate boundaries.",
+    "This probe does not rerun full exposure; see myset-qualified-outputs.json for the later frontier.",
+    "No startup producer, RTOS delivery, or hardware success is claimed."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_hook_contract.py": "6e7a2f2338345d01e5256f79f4021916a898acc3dadf3599e227bcb76930f2ea",
+    "e120_lab/myset_ui_route.py": "3c75d4844f9a6a7b6d057cf8d45abff48e96d484f54e3c99a32b4438116b612d",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

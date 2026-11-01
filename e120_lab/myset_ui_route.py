@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -248,6 +248,15 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         from e120_lab.object_parameter_defaults import initialize as initialize_defaults,STATUS
         require(s.read(STATUS,4)==bytes(4),'Object-default scenario requires the previously declared unregistered reset state')
         initialization['object_parameter_defaults']=initialize_defaults(s,image)
+    if exposure_slots:
+        require(continue_exposure,'Slot initialization requires exposure continuation')
+        from e120_lab.exposure_slot_state import initialize as initialize_slots
+        initialization['exposure_slots']=initialize_slots(s,image)
+    outputs=None
+    if exposure_outputs:
+        require(exposure_slots,'Output copies require the slot-qualified scenario')
+        from e120_lab.exposure_outputs import ExposureOutputs
+        outputs=ExposureOutputs(s,image)
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
     s.write(CALLER,b'\xdd'+struct.pack('<i',0x602991F1-CALLER)+bytes((0xC0,16)))
     s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=core_key)
@@ -255,6 +264,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
     saved=s.read(records[0x85D4][0],records[0x85D4][1])
     while s.steps-start<32000000:
         hooks={CALLER+7,0x600760CA,*EXPOSURE,0x602CB9AD,0x602CB9E9}
+        if outputs:hooks.update(outputs.stops())
         if kernel_context:hooks.update((0x60036617,0x60039230))
         if pending:hooks.add(pending['return_pc'])
         result=lock.run_until(s,hooks,limit=min(1000000,32000000-(s.steps-start)))
@@ -264,6 +274,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
             continue
         if result['status']!='breakpoint':break
         pc=s.regs['pc']
+        if outputs and outputs.observe(pc):continue
         if pc in EXPOSURE:
             exposure_entries.append(dict(entry=hex(pc),return_pc=hex(s.regs['mdr']),
                 current={k:scalar(s,image,records,k) for k in before},instructions=s.steps-start))
@@ -327,6 +338,8 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         kernel_context_declared=kernel_context,
         snapshot_startup_declared=snapshot_startup,
         object_defaults_initialized=object_defaults,
+        exposure_slots_initialized=exposure_slots,
+        exposure_output_copies=outputs.events if outputs else [],
         kernel_context_after=(dict(context=s.read(0x6181581C,3).hex(),
             dispatch_flags=s.read(0x61815820,1).hex(),shared_gate=s.read(0x8FE00000,1).hex()) if kernel_context else None),
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
@@ -351,7 +364,9 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/focus_object.py'] if focus_object else []),
              *([ROOT/'e120_lab/kernel_exclusion.py'] if kernel_context else []),
              *([ROOT/'e120_lab/exposure_snapshot.py'] if snapshot_startup else []),
-             *([ROOT/'e120_lab/object_parameter_defaults.py'] if object_defaults else []))})
+             *([ROOT/'e120_lab/object_parameter_defaults.py'] if object_defaults else []),
+             *([ROOT/'e120_lab/exposure_slot_state.py'] if exposure_slots else []),
+             *([ROOT/'e120_lab/exposure_outputs.py'] if exposure_outputs else []))})
 
 
 def run(stock):
