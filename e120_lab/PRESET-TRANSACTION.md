@@ -22,7 +22,7 @@ Die bisherige unmittelbare `bank_select`-API bleibt erhalten.
 Frame: jeweils 64 mit `[d2,d3,a2,a3]`. Die APIs sind weiterhin explizite CPU0-
 Task-Aufrufe. Sie sind noch nicht in die tatsächlichen Myset-Caller eingehängt.
 
-### Erweiterung für Rückkehr ohne privates Rezept — Prüfung ausstehend
+### Geprüfte Rückkehr ohne privates Rezept
 
 Die neue Implementierung reserviert `prepare_owned(d0=0)` für das Lösen der
 privaten Rezeptbindung. ID 0 wird dadurch **kein** Eintrag im E1BK-Dateiformat.
@@ -39,7 +39,12 @@ einstellungen zurück: Das muss der originale Myset-Rückweg vorher leisten.
 [`preset_unbind.py`](preset_unbind.py) ist die dafür vorbereitete verbundene
 Native-Prüfung mit Cancel, fremdem Owner, belegtem Stage, zusätzlichem Leser,
 Capture während Pending-ID 0, erneuter Bankwahl und Bildverarbeitung nach Stop.
-Ein erfolgreicher Prüflauf für diese Erweiterung ist noch nicht dokumentiert.
+Der [verbundene Prüflauf](evidence/preset-unbind.json) besteht mit 1.745.497
+nativen Instruktionen und null verbleibenden eigenen Allokationen. Die eigene
+Bank bleibt nach Unbind verwendbar, während ältere Bildkopien nach erneuter
+Auswahl und endgültigem Stop noch ihre jeweiligen WB-/Farb-/Ton-/Kornwerte
+an die passenden ursprünglichen Konfigurationsstufen liefern. Die originalen
+Modus-/ART-Variantendaten werden durch das Lösen der privaten Bindung nicht verändert.
 
 Der erste vollständige Versuch bestand die Unbind-/Cancel-/Leserprüfungen und
 die drei Verarbeitungsstufen von Rezept A. Danach rief die Probe fälschlich auch
@@ -48,7 +53,9 @@ nicht vorhandenes Objekt. Die korrigierte Probe prüft B über den vorhandenen
 normalen Weg: WB, Farbkoeffizienten, eigene Tonkurve, wiederholtes Prepare und
 Freigaben bleiben Pflichtprüfungen. A behält alle drei Korn-/Farbstufen.
 Zusätzlich bleiben spätere Firmwareabschnitte nach `0x60664000` ungemappt,
-wie bereits in der bisherigen Transaktionsprobe. Der Wiederholungslauf steht aus.
+wie bereits in der bisherigen Transaktionsprobe. Der korrigierte Wiederholungslauf
+ist der oben verlinkte bestandene Bericht. Erfolgreiche JPEG-Ausgabe oder ein
+vollständiger Original-Myset-Rückweg werden damit nicht behauptet.
 
 ## Zwei unterschiedliche Fehlerphasen
 

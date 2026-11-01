@@ -17,7 +17,8 @@ from penf_code_space_audit import pointer_candidates, branch_candidates
 from tools.penf_code_space_reference_audit import containing_asset, jpeg_layout
 
 PREVIOUS = ROOT/'e120_lab/evidence/bundle-references.json'
-LINKED = ROOT/'e120_lab/evidence/complete-bundle.json'
+LINKED = ROOT/'e120_lab/evidence/complete-bundle-unbind.json'
+SUBPROGRAM = ROOT/'e120_lab/evidence/subprogram-payload.json'
 CALLS = {0x60442834:('cd3c66a018',0x60448E70,24),
          0x6026E488:('cd2c948010',0x602678B4,16),
          0x602A442B:('cd24948008',0x6029D84F,8)}
@@ -97,8 +98,13 @@ def resource_case(block, offset):
 def run(stock):
     _,blocks=select_e120(stock);image=blocks[0].payload
     previous=json.loads(PREVIOUS.read_text());linked=json.loads(LINKED.read_text())
+    subprogram=json.loads(SUBPROGRAM.read_text())
     require(all(r['main_sha256']==sha(image) and r['stock_sha256']==sha(stock) for r in (previous,linked)),
             'Evidence belongs to another firmware')
+    require(subprogram['stock_sha256']==sha(stock) and subprogram['main_sha256']==sha(image)
+            and subprogram['passed'] and not subprogram['free_space_proven'],
+            'Embedded-payload evidence does not match its declared scope/firmware')
+    payload_rows={(r['offset'],r['little_endian_candidate']):r for r in subprogram['rows']}
     require(linked['code_sha256']==bundle.CODE_SHA and linked['gates_sha256']==bundle.GATES_SHA,
             'Linked placement report does not describe the current module')
     prior={(r['component'],r['offset'],r['value']):r for r in previous['rows']}
@@ -115,7 +121,15 @@ def run(stock):
                     offset=int(hit['offset'],16)
                     require(struct.unpack_from('<I',block.payload,offset)[0]==int(hit['value'],16),'Scan mismatch')
                     old=prior.get((hex(block.kind),hit['offset'],hit['value']))
-                    if block.kind==0x106:
+                    embedded=payload_rows.get((hit['offset'],hit['value'])) if block.kind==0x100 else None
+                    if embedded is not None:
+                        require(not embedded['placement_reference_resolved'],
+                                'Local decoder evidence must not approve placement')
+                        row.update(classification='bounded_embedded_program_payload',resolved=False,
+                                   evidence_kind='same_firmware_bounded_payload_and_decoder',
+                                   payload_provenance=subprogram['payload_provenance'],
+                                   local_decoding=embedded)
+                    elif block.kind==0x106:
                         row.update(resource_case(block,offset))
                     elif old is not None:
                         row.update(classification=old['classification'],resolved=old['resolved'],
@@ -140,9 +154,10 @@ def run(stock):
         limits=['Every alignment, all three decoded components and four address forms are scanned.',
                 'Relative transfer scans cover Main and the relocated helper; matches are not inferred executable automatically.',
                 'Prior local classifications retain their original scope and are tied to identical firmware and the recorded evidence hash.',
+                'Embedded-program provenance and local H8 decoding narrow three Main matches but leave their placement-reference status unresolved.',
                 'Unclassified payloads, computed accesses, DMA, cache/MPU permissions, later writes and reload lifetime remain open.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
-            (Path(__file__),PREVIOUS,LINKED,Path(bundle.__file__),ROOT/'tools/penf_code_space_audit.py',
+            (Path(__file__),PREVIOUS,LINKED,SUBPROGRAM,Path(bundle.__file__),ROOT/'tools/penf_code_space_audit.py',
              ROOT/'tools/penf_code_space_reference_audit.py',ENGINE)})
 
 

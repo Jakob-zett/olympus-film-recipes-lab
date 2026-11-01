@@ -11,8 +11,11 @@ Code 1.213.145 native Instruktionen aus; alle fünf Importfehler erhalten die
 aktive Auswahl unverändert.
 
 Die Berichte qualifizieren ausschließlich die jeweils darin gehashten
-Codeversionen. Die jüngste Prepare-ID-0-Erweiterung ist kompiliert; ihr
-zusätzlicher Integrationslauf ist noch nicht abgeschlossen.
+Codeversionen. Der zusätzliche [Prepare-ID-0-Integrationslauf](evidence/preset-unbind.json)
+für die jüngste Erweiterung besteht. Ebenso besteht die erneute
+[Lade-/Gate-Regression](evidence/complete-bundle-unbind.json) mit dem 7644-Byte-
+Code und den unveränderten 419 Gate-Bytes. Die bisherige vollständige
+Prepare-/Commit-/Fehlerfolge wird mit diesem Code zusätzlich erneut geprüft.
 
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
 führt 4.968.135 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
@@ -131,12 +134,13 @@ Prüfberichte; ein modifiziertes Firmware-Containerfile wird nicht exportiert.
 Bereiche in allen drei Firmwarekomponenten, jeweils als Laufzeitadresse,
 ungecacheten Alias, logische Flashadresse und Flashalias, an jedem Byteoffset.
 Relative Sprung-/Aufrufmuster werden außerdem in Main und im bekannten
-relokierten Hilfscode gesucht. [Bericht](evidence/complete-bundle-space.json).
+relokierten Hilfscode gesucht. [Aktueller Bericht](evidence/complete-bundle-space-unbind.json).
 
 47 Rohmuster ergeben 17 lokale MN103-Instruktionsfälle, 14 JPEG-Entropiefälle,
 einen GIF-Bilddatenfall und den originalen exklusiven Abschnitts-Endwert.
 Die 33 klassifizierten Fälle sind keine Belegung dieser Speicherbereiche.
-14 Fälle bleiben offen: vier Main-Payloadstellen, acht Ressourcen-Payloadstellen,
+14 Fälle bleiben offen: vier Main-Payloadstellen (davon drei inzwischen als
+eingebetteter Programmpayload eingegrenzt), acht Ressourcen-Payloadstellen,
 ein Feld im CMIO-Tuningblock und ein Treffer in Komponente `0x101`.
 Es gibt keine rohen relativen Sprung-/Aufrufkandidaten in den zwei Bereichen.
 

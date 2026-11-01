@@ -4,14 +4,19 @@ Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
-**Neue Grenze und vorbereitete Rückkehr:** Mit dem ausdrücklich modellierten
+**Neue Grenze und geprüfte private Rückkehr:** Mit dem ausdrücklich modellierten
 Start-Löschauftrag erreicht der Myset-Core nun den Konfigurationsring bei
 `0xa1c47c84`. Dessen [Originalinitialisierer und Getter](e120_lab/EXPOSURE-STATE.md)
-sind in zwei Reset- und zwölf Getter-Fällen geprüft; der um diesen Reset
-erweiterte Gesamtlauf steht aus. Für die Rückkehr ist zusätzlich
+sind in zwei Reset- und zwölf Getter-Fällen geprüft. Der verbundene Lauf erreicht
+nach dem zusätzlich geprüften Software-Ladestatus nun den nächsten offenen
+Statuszugriff bei `0xa1c2db94`. Für die Rückkehr ist zusätzlich
 [Prepare-ID 0](e120_lab/PRESET-TRANSACTION.md) implementiert, um nur die private
 Rezeptbindung zu lösen und Bank/Bildkopien zu erhalten. Der native Integrationstest
-dieser Erweiterung läuft noch; kein abgeschlossener Myset-Anschluss behauptet.
+dieser Erweiterung besteht mit 1.745.497 Instruktionen und ohne eigene Speicherlecks.
+Das qualifiziert die private API, noch keinen abgeschlossenen Myset-Anschluss.
+Laden/Start und alle 21 Gate-Fälle bestehen erneut für diesen Code.
+Die aktualisierte Bereichsprüfung bestätigt weiterhin 47 Rohmuster,
+33 begrenzte Einordnungen und 14 offene Fälle; keine physische Speicherfreigabe.
 
 **Belichtungsfunktion jetzt betreten:** Der [native Initialisierer](e120_lab/EXPOSURE-STATE.md)
 bindet 127 Records; zwei Speicherfüllungen ergeben identische gültige Daten.
@@ -84,8 +89,8 @@ Ein tatsächlicher Aufnahmeauftrag, Task-/Startanschluss und vollständige
 Owner-Lebensdauer auf der Kamera müssen noch angeschlossen werden.
 
 **Neuester Integrationsstand:** Das [gemeinsame Modul](e120_lab/COMPLETE-BUNDLE.md)
-verlinkt die eigenen Routinen einschließlich der noch zu qualifizierenden
-Rückkehr-Erweiterung in einen 7644-Byte-Codeblock mit expliziter Registry.
+verlinkt die eigenen Routinen einschließlich der privaten Rückkehr-API
+in einen 7644-Byte-Codeblock mit expliziter Registry.
 Vier vorgeschaltete Prüfungen verhindern Aufrufe vor Abschnitt-3-Bereitschaft.
 Der originale Ladeaufruf und die Konstruktorliste bestehen im begrenzten nativen
 Test; der Transfer bleibt modelliert. Ein weiterer Lauf entfernt alle neun alten

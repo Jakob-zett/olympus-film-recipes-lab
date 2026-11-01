@@ -92,8 +92,32 @@ Slot bei den gültigen Indizes 0/1/2 ohne Datenänderung.
 [Nachweis](evidence/exposure-context.json).
 
 `--exposure-context` fügt diesen nativen Reset zum verbundenen Myset-Prüfweg
-hinzu. Der erweiterte Gesamtlauf ist noch separat zu prüfen; die Teilprüfung
-belegt weder den gesamten Modulstart noch spätere Live-Updates des Rings.
+hinzu. Der [erweiterte Lauf](evidence/myset-exposure-context.json) erreicht
+11.354.457 Originalinstruktionen und stoppt im Getter `0x602b5c27` an
+`0x61869788`. Der Konfigurationsring wird somit passiert; vollständiger
+Modulstart, spätere Live-Updates und ein zurückgekehrter Myset-Core bleiben offen.
+
+### Softwarezustand der Ladesteuerung
+
+Die Originaldiagnose bezeichnet `0x61869788` als `charge_state` und
+`0x6186978e` als `charge_err_counter`. [`charge_state.py`](charge_state.py)
+führt den Reset `0x602b5c30` und Getter `0x602b5c27` in begrenzten nativen
+Codefenstern aus. Zwei Füllwerte ergeben null für beide Softwarewörter;
+vier Getter-Fälle geben die vorgegebenen 16-Bit-Werte unverändert zurück.
+[Nachweis](evidence/charge-state.json).
+
+`--charge-reset` stellt ausschließlich diese originalen Resetwerte lesend
+für die Fortsetzung bereit. Spätere Änderungen müssen ausdrücklich untersucht
+werden. Es wird kein physischer Ladezustand, kein erfolgreicher Ladevorgang
+und kein vollständiger Start dieses Subsystems simuliert. Der
+[um diese Voraussetzung erweiterte Lauf](evidence/myset-exposure-charge-reset.json)
+erreicht 11.355.292 Originalinstruktionen und stoppt im nächsten Zugriff
+bei `0x60528398` auf `0xa1c2db94`. Der Myset-Core ist noch nicht zurückgekehrt.
+Die Belichtungs-Sperre ist am Stopp weiterhin gehalten. Der nächste offene
+Bereich enthält zusammengehörige Statusbytes bei `0xa1c2db94..97`;
+ein Initialisierer schreibt die ersten beiden, ein zusätzlicher Zweig liest
+auch die anderen beiden. Diese Voraussetzung darf nicht durch pauschales
+Nullfüllen ersetzt werden.
 
 ## Sperre und tatsächlicher Funktionsaufruf
 
@@ -176,6 +200,15 @@ PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
   --exposure-startup-clear --exposure-context \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/new-myset-exposure-context.json
+
+PYTHONPATH=. python3 -m e120_lab.charge_state \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-charge-state.json
+
+PYTHONPATH=. python3 -m e120_lab.myset_ui_route --prestage --continue-exposure \
+  --exposure-startup-clear --exposure-context --charge-reset \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/new-myset-exposure-charge-reset.json
 ```
 
 Keine Kamera-, Medien- oder Firmware-Update-Zugriffe.
