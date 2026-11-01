@@ -54,13 +54,35 @@ als erfolgreich angenommen. Der laufende Writer oder aktuelle Kameradaten
 werden damit nicht behauptet. Der Inhalt wird vor Beginn des Myset-Cores
 bereitgestellt; es wird kein hängender nativer Aufruf nachträglich repariert.
 
-Der [verbundene Lauf](evidence/myset-exposure-kernel-snapshot.json) führt
+Die Fortsetzung benötigt außerdem den 36-Byte-Block bei `0x618a1d18`.
+Die originale Routine `0x6058aac1` kopiert ihn aus einem Aufruferpuffer;
+`0x6058aad7` liest ihn vollständig aus. `0x6058aab8` verändert nur sein
+erstes Byte. Zwei vollständige Kopierfälle und sechs Flagänderungen bestätigen
+Umfang und Nachbarbytes. [Nachweis](evidence/exposure-processing-snapshot.json).
+Die Kopierer werden dabei auch mit nichtzero Daten geprüft; deren semantische
+Bedeutung wird nicht aus den Testmustern abgeleitet.
+
+Das aktuelle `--snapshot-startup`-Szenario umfasst nun zusätzlich genau diese
+36 Bytes. Auch sie liegen im nativ nachgewiesenen Bulk-Löschauftrag. Es bleibt
+eine ausdrücklich deklarierte Wirkung des erfolgreichen Startup-Clears,
+kein beobachteter aktueller Kamera- oder fertig berechneter Verarbeitungszustand.
+
+Der frühere [verbundene Lauf](evidence/myset-exposure-kernel-snapshot.json) führt
 11.359.511 Originalinstruktionen aus und stoppt anschließend beim Lesen des
 Halbworts `0x618a1d18` bei `0x6058aae0`. Zu diesem Zeitpunkt sind die drei
 Kontextbytes, die Dispatchflags und das Gate wieder null. Die frühere
 Exklusion ist also tatsächlich verlassen, aber der gesamte Original-Myset-
 Aufruf ist noch nicht zurückgekehrt. Die übergeordnete Belichtungs-Sperre
 bleibt entsprechend ihrem offenen Ablauf getrennt im Bericht sichtbar.
+
+Die [neueste Fortsetzung](evidence/myset-exposure-object-defaults.json) enthält
+zusätzlich den 36-Byte-Snapshot und die originale Kopie von 640 ROM-Defaultbytes
+mit abgeleiteten Parametern für den ausdrücklich unregistrierten Objektzustand.
+[Zwei Default-Fälle und eine Gegenprobe](evidence/object-parameter-defaults.json)
+prüfen diesen begrenzten Aufbau. Der verbundene Lauf stoppt jetzt bei
+`0x605a2079` am fehlenden Lesezugriff auf `0x618a8028`. Die längere Ausführung
+ist kein Nachweis eines vollständigen Myset-Rücklaufs. Weitere Initialisierung
+wird anhand des [Integrationsplans](EXECUTION-PLAN.md) auf ihren Nutzen geprüft.
 
 ```sh
 PYTHONPATH=. python3 -m e120_lab.kernel_exclusion \

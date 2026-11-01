@@ -1,0 +1,174 @@
+# E120 Plan bis zum ersten aussagekräftigen Kameratest
+
+Stand: 1. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
+Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
+Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
+Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
+
+## Ziel und erster Durchstich
+
+Das Produktziel bleibt: eigene kameraseitige Rezepte mit umfassender
+Feinabstimmung und überzeugender Nähe zu Classic Chrome, Classic Negative und
+Acros. Bestehende Olympus-Modi und Myset-Daten bleiben erhalten. Neue
+Menünamen sind für die gewünschte Myset-Bedienung nicht erforderlich.
+
+Der erste Durchstich ist ein einziges Testrezept: Myset auswählen, ein Bild
+mit eigener Farbsteuerung, Tonkurve, Weißabgleich und Körnung aufnehmen und
+den vorherigen Zustand wiederherstellen. Körnung bleibt Bestandteil dieses
+Meilensteins. Teiltests ohne Korn dienen nur der Fehlerisolierung.
+Ein technisch funktionierendes Testrezept ist noch kein abgestimmter Fuji-Look.
+
+## Verifizierter Ausgangspunkt
+
+- Branch `experiment/e120-offline-hsl`, letzter Commit `8979e1a`; zusätzliche
+  uncommittete Zustandsproben sind vorhanden und müssen separat eingeordnet werden.
+- Native Bausteine für Rezeptbank, Auswahl, Bildkopien, Farb-/Ton-/WB-/Korn-
+  Konfiguration und Freigabe existieren. Automatischer Start und Myset-Hooks fehlen.
+- Das aktuelle Modul enthält 7644 Codebytes; vor der Registry bleiben nur
+  36 Bytes. Eine zusätzliche eingebettete Bank benötigt eine neue Größenplanung.
+- Die Platzierungsprüfung enthält 47 Rohmuster, davon 33 begrenzt eingeordnet
+  und 14 offen. Offene Muster sind keine 14 bestätigten Speicherfehler.
+- Der jüngste Myset-Vorstufenlauf stoppt bei `0x605a2079` mit einem Lesezugriff
+  auf `0x618a8028`; `full_prestage_returned` ist weiterhin falsch.
+- Der gespeicherte Prüflauf `checks-kernel-exclusion.json` gilt für seinen
+  dokumentierten Quellstand. Er ersetzt keine Prüfung der aktuellen Änderungen.
+- Originalfirmware im Labor: E120 1.4. Kameraversion und unabhängige
+  Wiederherstellung bleiben unbekannt. Kein Bild aus modifizierter Kamera vorhanden.
+
+Belege: [Gesamtmodul](COMPLETE-BUNDLE.md), [Myset-Ereignisfolge](MYSET-UI-ROUTE.md),
+[Reglerinventar](CONTROL-SURFACE.md), [Validierungsgrenzen](../docs/safety/VALIDATION.md).
+
+## Parallele Arbeitsaufteilung
+
+| Spur | Verantwortungsbereich | Konkretes Ergebnis |
+| --- | --- | --- |
+| A Integration | Myset-Vorwechsel, Abschluss, Rückkehr, Startkontext | Kleinstmöglicher begründeter Hook-Vertrag und verbundener Test |
+| B Bildparameter | Ein gemeinsamer Bildstand für Farbe, Ton, WB und Korn | Abnahmefälle und Liste der tatsächlich eingebundenen bzw. fehlenden Regler |
+| C Laden und Speicher | Platzierung, Größenvarianten, Boot-/Reload-Verträge, Paket und Recovery | Entscheidung, ob ein Kandidat verantwortbar vorbereitet werden kann |
+| D Gegenprüfung | Behauptungen, Testlücken, Fehlerfälle, kürzere Alternativen | Unabhängiger Befund zu jedem Integrationsmeilenstein |
+| Hauptagent | Architekturentscheidungen, zusammenhängende Änderungen, Integration | Ein gemeinsamer Stand mit reproduzierbaren Ergebnissen |
+
+Subagenten bekommen begrenzte Aufträge mit Eingaben, höchstens zwei entscheidenden
+Experimenten pro Hypothese und einem konkreten Ergebnis. Sie ändern unterschiedliche
+Dateien; gemeinsame Assembler-/Linker-/Runtime-Änderungen integriert der Hauptagent.
+Native Emulatorläufe zunächst einzeln ausführen: parallele Analyse ist sinnvoll,
+Speicherüberlastung durch mehrere schwere Läufe wäre ein Zeitverlust.
+
+## Etappen und Abnahme
+
+### 0 Ausgangspunkt sichern und Architektur entscheiden
+
+Aktuelle Änderungen und ihre Evidenzhashes prüfen; einen reproduzierbaren
+Ausgangsstand sichern. Historische Prüfreports nicht als aktuellen Erfolg ausgeben.
+Eine kompakte Statusübersicht führt nur offene Entscheidungen und deren Belege.
+
+A untersucht, ob sich eine begrenzte native Erfolgs-/Fehlergrenze für Myset
+beweisen lässt. Alternative: eine Auswahl am fertig gebildeten Aufnahmeauftrag,
+aber nur falls Rezeptidentität und Rückkehr dort eindeutig nachgewiesen werden.
+Property 41, UI-Nullstatus und Shortcut-Flag allein sind keine Erfolgssignale.
+
+C vergleicht die bestehende Dateiimportkette mit einer fest eingebetteten
+Rezeptbank. Die eingebettete Variante ist bevorzugt, falls sie nachweislich
+weniger Integrationsarbeit verursacht. Format, Codegröße und Platzierung müssen
+gemeinsam geprüft werden; die 1984-Byte-Bank passt nicht in den 36-Byte-Rest.
+Das bestehende Bankformat möglichst beibehalten, statt voreilig ein neues zu bauen.
+
+Abnahme: schriftliche Entscheidung zu Hook, Startkontext, Bankquelle und
+Speicherbedarf, jeweils mit Beleg oder einer konkret begrenzten offenen Hypothese.
+
+### 1 Einen vollständigen nativen Steuerungsablauf verbinden
+
+Start mit gültigem E120-Auftrag, Basisaufbau, Bankbereitstellung, Myset-Auswahl,
+Bild-Schnappschuss und Rückkehr automatisch im verbundenen Test ausführen.
+Die Rezeptaktivierung darf nicht auf einer nur scheinbar erfolgreichen
+UI-Antwort beruhen. Die ursprüngliche frühe Einstellungsänderung mitbehandeln.
+
+Abnahme: normaler Wechsel, wiederholter Aufruf, Rückkehr zum bisherigen privaten
+Rezept oder Olympus-Zustand, verweigerter Wechsel und Fehler nach Teiländerung.
+Alte Bilder behalten ihre Parameter. Fehler dürfen keinen halben neuen Look
+als erfolgreich aktiv melden; nachgewiesene Wiederherstellung oder ein ausdrücklich
+gesperrter Fehlerzustand ist erforderlich. Kein erfundener Erfolg externer Aufrufe.
+
+Auch diese Etappe erhält einen harten Entscheidungsprüfpunkt: nach höchstens
+zwei gezielten verbundenen Probes bewerten, ob der Hook-Vertrag tatsächlich
+näher an seiner Abnahme ist. Falls lediglich neue Initialisierungsabhängigkeiten
+auftauchen, die Route wechseln oder ihre derzeit fehlende Testbarkeit benennen;
+keine automatische Fortsetzung der Zustandsnachbauten.
+
+### 2 Farbe und Körnung im selben Bildpfad absichern
+
+B bereitet diese Fälle parallel vor; der Hauptagent verbindet sie mit Etappe 1.
+Nichtneutrale HSL-, Tonkurven-, WB- und Kornwerte müssen bis zu den jeweiligen
+nativen Verbrauchern desselben Bildauftrags gelangen. Korn an/aus, Farbkanäle,
+mehrstufige Verarbeitung, Pufferbesitz und Freigaben gemeinsam prüfen.
+
+Zusätzliche Regler werden ausdrücklich klassifiziert: bereits profilgebunden,
+nur als Olympus-Einstellung nutzbar, lediglich lokalisiert oder noch unbekannt.
+Absolute WB-Auswahl, Schärfung, Rauschfilter, Mono-Filter/-Tonung, Korngröße und
+weitere gewünschte Feinregler verschwinden nicht stillschweigend aus dem Ziel.
+
+Abnahme: ein verbundener Ablauf mit einer nichtneutralen Definition und einer
+Kontrollvariante, korrekte Bildisolation sowie benannte Hardwaregrenzen.
+Dies belegt Parameterbesitz und das Erreichen der Verbraucher unter den
+getesteten Annahmen; reale Ausführungsreihenfolge, Hardware-Pufferlebensdauer
+und sichtbares Korn bleiben bis zu entsprechenden Beobachtungen offen.
+Ein vollständiger ISP-/JPEG-Emulator ist keine Voraussetzung. Konfigurations-
+transport wird weiterhin nicht als sichtbare Pixelwirkung bezeichnet.
+
+### 3 Einen überprüfbaren Testkandidaten herstellen
+
+C arbeitet ab Beginn parallel. Hook-/Bankentscheidung und endgültige Codegröße
+müssen vor der finalen Qualifikation feststehen. Offene Speicherreferenzen
+begründet klassifizieren, Ladegrenzen, Alignment, Cache-/DMA-Annahmen und
+Lebensdauer prüfen. Inter-CPU-Zugriffe entweder ausschließen oder absichern;
+CPU0-Labortests allein beweisen das nicht.
+
+Abnahme: exakt gehashter Kandidat, vollständiger Stock-Diff, reproduzierbarer
+Build, originale Eingriffsbytes, modellgeprüfte Lade-/Startfolge und ein
+konkretes Test-/Rückkehrverfahren. Bekannte Blocker bleiben Blocker; Unsicherheit
+wird nicht durch einen grünen Paketprüfsummencheck aufgelöst.
+
+Der frühere Ein-Koeffizienten-Kandidat ist kein Ersatz für dieses Presetsystem.
+Ein zusätzliches Flash-Experiment damit wäre nur bei einer konkreten,
+entscheidungsrelevanten Fragestellung zu rechtfertigen.
+
+### 4 Separat freigegebener Kameratest und Look-Abstimmung
+
+Vor der Freigabe die tatsächliche Kameraversion feststellen und die Grenzen
+des Rückkehrwegs klären. Eine vorhandene Stock-Datei garantiert keine Rettung
+nach einem defekten Start. Bei unzureichender Wiederherstellung bleibt eine
+Risikoentscheidung offen; mehr Emulatorläufe ersetzen diese Entscheidung nicht.
+
+Erst nach ausdrücklicher Freigabe: eng begrenzte Aufnahmefolge mit kontrollierter
+Belichtung und WB, Stock-Vergleich, Myset-Auswahl/Rückkehr und Korn an/aus.
+Das erste echte JPEG entscheidet über Pixelwirkung. Danach einen Chrome-
+inspirierten Look anhand heller/dunkler Bildbereiche, Hauttönen und Farben
+abstimmen; anschließend weitere Regler und die anderen beiden Looks ausbauen.
+Desktop-Referenzen dürfen unterstützen, sind aber kein eigener Hauptarbeitsstrang.
+
+## Regeln gegen weitere Endlosschleifen
+
+- Die erste Integrationsentscheidung erhält zwei Arbeitsblöcke von jeweils
+  höchstens 90 Minuten aktiver Analyse-/Implementierungsarbeit. Das ist ein
+  Prüfpunkt, keine Fertigstellungsprognose. Danach Fortschritt und Weg neu bewerten.
+- Jeder neue Zustandsnachbau muss eine konkret benannte Hook-/Lebensdauerfrage
+  beantworten. Nur die nächste unbekannte Adresse zu erreichen genügt nicht.
+- Nach zwei entscheidungslosen Experimenten dieselbe Hypothese nicht weiter
+  verfolgen: Alternative bewerten oder präzise benennen, welche Beobachtung fehlt.
+- Keine vollständige Betriebssystem- oder ISP-Emulation als Selbstzweck.
+  Erfolgspfad, relevante Fehler, Aufrufkontext und Bildbesitz dürfen dennoch
+  nicht durch fiktive Nullzustände oder Erfolgsrückgaben ersetzt werden.
+- Keine drei Looks abstimmen, bevor der erste tatsächlich kameraseitig anwendbar
+  ist. Keine neuen Menüs oder SD-Persistenz als Vorbedingung des ersten Tests.
+- Tests nach relevanten Änderungen ausführen; unveränderte Großprüfungen nicht
+  für bloße Dokumentationsänderungen wiederholen.
+- Fortschritt als erfüllte Abnahmekriterien melden, nicht als Zahl neuer Probes,
+  ausgeführter Instruktionen oder unbegründeten Prozentwert.
+
+## Nächste konkrete Arbeit
+
+Zuerst Etappe 0 parallel bearbeiten. Danach wird genau eine Integrationsroute
+umgesetzt. Falls keine Route den ersten verbundenen Ablauf ohne unhaltbare
+Annahmen ermöglicht, folgt eine klare Machbarkeitsentscheidung statt weiterer
+kleinteiliger Fortschrittsmeldungen. Ein verlässlicher Fertigstellungstermin
+lässt sich vor dieser Entscheidung nicht angeben.

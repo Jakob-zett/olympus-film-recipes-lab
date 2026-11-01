@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_sha256": "1ccdf2070f127603480d66e73389dfbee6aa0a416b860fe6f5ac73afd2f1faf8",
+  "cases": [
+    {
+      "source_format": "0x100",
+      "color_space": 0,
+      "seed_sha256": "6f766a363cdb0bf676cecdce6546df41e036d38d6e6cd2e127e583ce7b6fab23",
+      "native_packed_oracle_equal": true,
+      "baseline_bytes": 4184,
+      "only_nonzero_seed_offsets": [
+        10,
+        29
+      ],
+      "final_owned_allocations": 0
+    },
+    {
+      "source_format": "0x100",
+      "color_space": 1,
+      "seed_sha256": "2500d5b6c477f093e1179c9d1d43d5e7530906c6c74e6d3cada8ef5e9ec03656",
+      "native_packed_oracle_equal": true,
+      "baseline_bytes": 4184,
+      "only_nonzero_seed_offsets": [
+        10,
+        29,
+        1063
+      ],
+      "final_owned_allocations": 0
+    },
+    {
+      "source_format": "0x200",
+      "color_space": 1,
+      "seed_sha256": "624d9217a43ef44135d8044d57b5a045217d13bb3bba09600c29cba93202c067",
+      "native_packed_oracle_equal": true,
+      "baseline_bytes": 4184,
+      "only_nonzero_seed_offsets": [
+        10,
+        29,
+        1063
+      ],
+      "final_owned_allocations": 0
+    },
+    {
+      "source_format": "0x200",
+      "color_space": 0,
+      "seed_sha256": "6adb2922a6a0c71ba0aac5422afc0a45a3a4b195795abcbe1d39ab15be1bc1bb",
+      "native_packed_oracle_equal": true,
+      "baseline_bytes": 4184,
+      "only_nonzero_seed_offsets": [
+        10,
+        29
+      ],
+      "final_owned_allocations": 0
+    }
+  ],
+  "processing": [
+    {
+      "wb_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x606625c0",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "6c314211b68ace7449bdac9dffea66369136af52261f020d70fc0afbbbd4c27d",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x606625c0",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            256,
+            0,
+            0
+          ],
+          "color_sha256": "4cd2b854b06d494e4cafc793e325e7ecaa0bc23f505a7f2af12c4f5aaeeb3e5f",
+          "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1e000d20",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "a9d2573d3da4e2eb68d43abbe5dd04265a72ac8c3fcd4bcf2e47032253501f27",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ],
+      "internal_prepare_kept_recipe": true,
+      "job_source_owner_zero": true,
+      "run_failure": {
+        "run_result": "0x9ec3",
+        "native_worker_excerpt": [
+          "0x604f27e4",
+          "0x604f27f6"
+        ],
+        "original_allocator_executed": true,
+        "successful_pixels_modeled": false,
+        "finish_called": false
+      },
+      "cleanup": {
+        "native_cleanup": "0x604f322c",
+        "free_order": [
+          "0x1d010000",
+          "0x1e000000",
+          "0x1d000000"
+        ],
+        "authoring_bank_retained": false,
+        "owners_already_unmapped": true
+      }
+    }
+  ],
+  "seed_unmapped_before_processing": true,
+  "native_instructions": 3027559,
+  "camera_request_required_for_baseline": false,
+  "automatic_start_hook_installed": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "The immutable seed specifies a fixed neutral authoring baseline, not current camera exposure or WB.",
+    "The seed is accepted only by the baseline selectors; it is not a valid queued image operation.",
+    "Original runtime globals, CPU0/task context, allocation, cache and service assumptions remain those of the linked harness.",
+    "Native consumers execute under explicit fixtures; full camera scheduling and ISP/JPEG pixels remain unproved.",
+    "Automatic start event, physical placement and Myset binding remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/baseline_seed.py": "3477af20840e3a3a84d2a44f77c95c1d71589c892d5f81569a3ee65e8b613a9f",
+    "e120_lab/complete_bundle.py": "80a1cfe6a3755f281b0431e8f2be1122ec1b048ae081217a1a4bb8ae86654743",
+    "e120_lab/preset_runtime.py": "559e1209ece9d1d957ff033982688dc5eedcc8278d123c785da1d79b02373035",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/asm/preset_baseline.s": "c8d8c2534c4ccb8b0f0945412dd8c14752df3d8a66d84a8448fc42c90f0f339a",
+    "e120_lab/asm/preset_runtime.s": "9bf7eaa5ee725065a2341772395dd445533a8083ec506841e3506b010bbb3c59",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

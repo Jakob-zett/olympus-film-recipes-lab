@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -228,6 +228,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
     require(not focus_object or continue_exposure,'Focus object requires exposure continuation')
     require(not kernel_context or continue_exposure,'Kernel context requires exposure continuation')
     require(not snapshot_startup or continue_exposure,'Snapshot startup requires exposure continuation')
+    require(not object_defaults or continue_exposure,'Object defaults require exposure continuation')
     _,blocks=select_e120(stock);image=blocks[0].payload
     s,records,lock,initialization=setup(image)
     initialization['take_reset']=attach_reset_flags(s,image)
@@ -243,6 +244,10 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
     if snapshot_startup:
         from e120_lab.exposure_snapshot import initialize as initialize_snapshot
         initialization['exposure_snapshot']=initialize_snapshot(s,image)
+    if object_defaults:
+        from e120_lab.object_parameter_defaults import initialize as initialize_defaults,STATUS
+        require(s.read(STATUS,4)==bytes(4),'Object-default scenario requires the previously declared unregistered reset state')
+        initialization['object_parameter_defaults']=initialize_defaults(s,image)
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
     s.write(CALLER,b'\xdd'+struct.pack('<i',0x602991F1-CALLER)+bytes((0xC0,16)))
     s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=core_key)
@@ -321,6 +326,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         focus_object_initialized=focus_object,
         kernel_context_declared=kernel_context,
         snapshot_startup_declared=snapshot_startup,
+        object_defaults_initialized=object_defaults,
         kernel_context_after=(dict(context=s.read(0x6181581C,3).hex(),
             dispatch_flags=s.read(0x61815820,1).hex(),shared_gate=s.read(0x8FE00000,1).hex()) if kernel_context else None),
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
@@ -344,7 +350,8 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/focus_trace_state.py'] if focus_trace_reset else []),
              *([ROOT/'e120_lab/focus_object.py'] if focus_object else []),
              *([ROOT/'e120_lab/kernel_exclusion.py'] if kernel_context else []),
-             *([ROOT/'e120_lab/exposure_snapshot.py'] if snapshot_startup else []))})
+             *([ROOT/'e120_lab/exposure_snapshot.py'] if snapshot_startup else []),
+             *([ROOT/'e120_lab/object_parameter_defaults.py'] if object_defaults else []))})
 
 
 def run(stock):
@@ -383,6 +390,7 @@ def main():
     parser.add_argument('--focus-object',action='store_true',help='Execute the original TakeFcs object/cache startup up to its first receive')
     parser.add_argument('--kernel-context',action='store_true',help='Declare the qualified CPU0 task/no-reschedule fixture and run original exclusion code')
     parser.add_argument('--snapshot-startup',action='store_true',help='Declare the verified startup-clear effect for the exposure input/result snapshot')
+    parser.add_argument('--object-defaults',action='store_true',help='Execute original ROM/default parameter initialization for the declared unregistered-object state')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
     require(not args.continue_exposure or args.prestage,'--continue-exposure requires --prestage')
     require(not args.exposure_startup_clear or args.continue_exposure,'Startup clear requires --continue-exposure')
@@ -393,11 +401,13 @@ def main():
     require(not args.focus_object or args.continue_exposure,'Focus object requires --continue-exposure')
     require(not args.kernel_context or args.continue_exposure,'Kernel context requires --continue-exposure')
     require(not args.snapshot_startup or args.continue_exposure,'Snapshot startup requires --continue-exposure')
+    require(not args.object_defaults or args.continue_exposure,'Object defaults require --continue-exposure')
     result=prestage(args.stock.read_bytes(),core_key=args.core_key,continue_exposure=args.continue_exposure,
         exposure_startup_clear=args.exposure_startup_clear,exposure_context=args.exposure_context,
         charge_reset=args.charge_reset,selector_startup=args.selector_startup,
         focus_trace_reset=args.focus_trace_reset,focus_object=args.focus_object,
-        kernel_context=args.kernel_context,snapshot_startup=args.snapshot_startup) if args.prestage else run(args.stock.read_bytes())
+        kernel_context=args.kernel_context,snapshot_startup=args.snapshot_startup,
+        object_defaults=args.object_defaults) if args.prestage else run(args.stock.read_bytes())
     args.out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('passed','probe_completed','stop_pc','full_prestage_returned') if k in result}))
 

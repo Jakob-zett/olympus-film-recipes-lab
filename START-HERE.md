@@ -4,6 +4,14 @@ Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Aktueller Arbeitsplan:** [Ein vollständiger Myset-Presetablauf bis zum Kameratest](e120_lab/EXECUTION-PLAN.md).
+Integration, Bildparameter, Speicher/Laden und Gegenprüfung werden parallel
+bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
+aufgeführten Etappen sind historische Einzelbelege und keine kumulative
+Kameratest-Freigabe. Der jüngste [Vorstufenlauf](e120_lab/evidence/myset-exposure-object-defaults.json)
+stoppt bei `0x605a2079` am fehlenden Lesezugriff auf `0x618a8028`;
+`full_prestage_returned` ist weiterhin falsch.
+
 **Kernel-Exklusion nativ weitergeführt:** Die [Original-Sperr-/Restorefolge](e120_lab/KERNEL-EXCLUSION.md)
 läuft jetzt unter einem ausdrücklich deklarierten CPU0-Task ohne anstehenden
 Wechsel. Verschachtelung, Interrupt- und Bootpfad sowie Fehler-/Wechselgrenzen
