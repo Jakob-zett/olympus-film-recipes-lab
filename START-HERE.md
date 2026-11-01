@@ -4,6 +4,13 @@ Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Kernel-Exklusion nativ weitergeführt:** Die [Original-Sperr-/Restorefolge](e120_lab/KERNEL-EXCLUSION.md)
+läuft jetzt unter einem ausdrücklich deklarierten CPU0-Task ohne anstehenden
+Wechsel. Verschachtelung, Interrupt- und Bootpfad sowie Fehler-/Wechselgrenzen
+sind getrennt geprüft. Der verbundene Lauf erreicht `0x6058aae0` mit wieder
+freigegebenen Dispatch-/Gatezuständen; dort fehlt noch `0x618a1d18`.
+Ein vollständiger Myset-Aufruf oder echter Kamera-/RTOS-Zustand ist nicht belegt.
+
 **Originalablauf bis zur Kernelschutzfunktion:** Der [TakeFcs-Aufbau](e120_lab/EXPOSURE-STATE.md)
 ist um Original-Trace-Reset, 392 Objektbytes, 28 Record-Bindungen und den
 32-Byte-Nachbarbereich ergänzt. Die Teilprüfungen bestehen. Der verbundene

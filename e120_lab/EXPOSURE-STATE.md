@@ -190,6 +190,12 @@ Das vorhandene Modell ist auf andere Caller, Argumente und eine zusätzliche
 Hardware-Gate-Folge begrenzt und wurde hier nicht erweitert oder umgangen.
 Die Kernelvoraussetzungen dieses neuen Paares bleiben zu qualifizieren.
 
+Inzwischen prüft die [separate Kernelprobe](KERNEL-EXCLUSION.md) die Original-
+Routinen unter einem ausdrücklich deklarierten CPU0-Task ohne anstehenden
+Wechsel. Der verbundene Lauf verlässt das Exklusionspaar vollständig und
+erreicht den nächsten noch fehlenden Wert `0x618a1d18`. Ein tatsächlicher
+Taskwechsel, voller Boot und erfolgreicher Original-Myset-Abschluss bleiben offen.
+
 ## Sperre und tatsächlicher Funktionsaufruf
 
 Die originale Belichtungsfunktion nimmt Semaphore 26. Das explizite,
