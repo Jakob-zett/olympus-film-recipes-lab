@@ -7,9 +7,10 @@ Die neue Untersuchung liegt auf `experiment/e120-native-preset-marker`.
 **Arbeitsentscheidung:** Die bestehende native Speicher-/Commit-/Snapshot-Kette
 zuerst nutzen, statt die eigene Preset-Runtime weiter auszubauen. Dafür gibt es
 jetzt konkrete positive Bank-, Commit- und [Aufnahme-/Job-Transportnachweise](NATIVE-MARKER-CAPTURE.md).
-Noch fehlen Speicherbesitz, vollständiger Auslöseweg und die gemeinsame
-Verbraucher-Anbindung; ein kleinerer Firmware-Hack ist damit noch nicht fertig
-und auch nicht sicher zugesagt.
+Die [gemeinsame Verbraucher-Anbindung](NATIVE-MARKER-RECIPES.md) besteht jetzt
+ebenfalls in begrenzter nativer Diagnosekomposition. Speicherbesitz, vollständiger
+Auslöse-/Konverterweg und Start-/Kameraplatzierung fehlen; ein kleinerer
+Firmware-Hack ist damit noch nicht fertig und auch nicht sicher zugesagt.
 
 ## Was der Upstream tatsächlich macht
 
@@ -138,10 +139,11 @@ mit vier Parametergruppen nicht.
 
 Die verbleibenden semantischen Leser/Schreiber und Reset-/Reload-Regeln
 für einen Marker bleiben vor Kameranutzung zu klären. Als nächste begrenzte
-Implementierungsprobe nach dem bestandenen Bildverweis-Transport zwei feste
-Definitionen mit HSL, Ton, WB und Korn an die nativen Verbraucher anbinden.
-Frühe Kornentscheidung und Cache-Wechsel sind Teil derselben Abnahme. Erst
-mit diesen Verträgen wird ein Kamerakandidat aufgebaut. Wenn ein Vertrag scheitert, wird die
+Implementierungsprobe sind nach dem bestandenen Bildverweis- und Verbraucher-
+Transport die Auswahl-/Speicherquelle sowie der ausgelassene Parameterkonverter
+zu entscheiden. Die Modulgrößen stehen für eine konkrete Start-/Platzierungs-
+prüfung fest. Erst mit diesen Verträgen wird ein Kamerakandidat aufgebaut.
+Wenn ein Vertrag scheitert, wird die
 konkrete fehlende Voraussetzung benannt, statt erneut einen allgemeinen
 Runtime-/RTOS-Nachbau zu beginnen.
 

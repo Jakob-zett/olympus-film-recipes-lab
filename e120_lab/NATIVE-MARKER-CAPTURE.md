@@ -7,7 +7,9 @@ Stand: 1. November 2026. [Implementierung](native_marker_capture.py),
 Die kleine Alternative verbindet jetzt originale Commit-Ausführung, markierte
 Aufnahme und originalen Bildauftrag in einem gemeinsamen Laborzustand. Alte,
 neue und wiederverwendete Aufnahmebesitzer behalten die erwartete Kennung.
-Die Bildverarbeitung benutzt diese Kennung noch nicht für eigene Parameter.
+Die anschließende [Verbraucherprobe](NATIVE-MARKER-RECIPES.md) verwendet diese
+Kennung inzwischen für zwei feste HSL-/Ton-/WB-/Korn-Definitionen. Der hier
+dokumentierte Transporttest bleibt bewusst ohne solche Verbraucheränderungen.
 
 ## Speicher und Anschlüsse
 
@@ -93,6 +95,10 @@ physische Platzierung und Recovery fehlen. Keine Kamera wird angesprochen;
 kein modifiziertes Firmwareimage wird exportiert.
 
 ## Nächste begrenzte Integration
+
+Diese erste Integration ist inzwischen als [begrenzte native Probe](NATIVE-MARKER-RECIPES.md)
+bestanden. Die folgenden Anforderungen erklären ihre Abnahme; weiter offene
+Kamera-/Auslöse-/Speichergates sind dort zusammengefasst.
 
 Zwei unveränderliche Testdefinitionen mit unterschiedlichen HSL-, Ton-, WB-
 und Kornwerten an denselben Bildverweis anschließen. Bereits geprüfte native

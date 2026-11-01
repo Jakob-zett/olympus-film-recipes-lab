@@ -1,0 +1,617 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "consumer_code_bytes": 1372,
+  "consumer_code_sha256": "62db136b2502a4d0a4f92c0d04ff0c8e3a5801a32ae9f3a066400189e1186e2c",
+  "constructor": {
+    "key": "0x1010068",
+    "native_list": [
+      "0x60488920",
+      "0x6048c10a",
+      "0x6048c483"
+    ],
+    "texture_references": 2
+  },
+  "stages": [
+    {
+      "sequence": "A",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "a6fabfc0d9b681531f11b1629e0ca21f823585bd30da66f21877f760e2c315c0",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        256,
+        0,
+        0
+      ],
+      "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+      "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c001388",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-repeat",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "a6fabfc0d9b681531f11b1629e0ca21f823585bd30da66f21877f760e2c315c0",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-repeat",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        256,
+        0,
+        0
+      ],
+      "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+      "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-repeat",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c001388",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "B",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail": [
+          396,
+          510,
+          256,
+          256
+        ]
+      },
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 1,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "ccd1b11e355ed509608fe52cba2a243218764aae4d7cb0721e421adad5ce5060",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "B",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail": [
+          396,
+          510,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 1,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        768,
+        0,
+        0
+      ],
+      "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+      "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "B",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail": [
+          396,
+          510,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 1,
+      "tone": "0x1c0023e0",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "6a1f0e5015c7e785113abe583e2690ebde801c019a29234cbefda5c17de146a1",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-return",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 0,
+      "stage": "0x0",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "a6fabfc0d9b681531f11b1629e0ca21f823585bd30da66f21877f760e2c315c0",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-return",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x100",
+      "bank": 0,
+      "tone": "0x1b80035c",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        256,
+        0,
+        0
+      ],
+      "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+      "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "A-return",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c001388",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "final-B-direct",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail": [
+          396,
+          510,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c0023e0",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "6a1f0e5015c7e785113abe583e2690ebde801c019a29234cbefda5c17de146a1",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "final-B-repeat",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail": [
+          396,
+          510,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c0023e0",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "6a1f0e5015c7e785113abe583e2690ebde801c019a29234cbefda5c17de146a1",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    },
+    {
+      "sequence": "final-A-return",
+      "wb": {
+        "source_shift_preserved": "06fa",
+        "main": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail": [
+          344,
+          500,
+          256,
+          256
+        ]
+      },
+      "kind": 3,
+      "stage": "0x101",
+      "bank": 0,
+      "tone": "0x1c001388",
+      "mono": 0,
+      "source0": [
+        1024,
+        1024,
+        1024
+      ],
+      "source1": [
+        1024,
+        1024,
+        1024
+      ],
+      "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+      "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+      "selected_tone_written": true,
+      "other_bank_unchanged": true
+    }
+  ],
+  "immutable_definition_bytes": 8368,
+  "extra_recipe_heap_allocations": 0,
+  "native_generation_ids": true,
+  "source_lease_field_untouched": true,
+  "old_image_after_new_selection": true,
+  "same_job_A_repeat_B_A_tested": true,
+  "direct_final_stage_same_bank_B_B_A_tested": true,
+  "neutral_ordinary_request_color_mixer_wb_equal_stock": true,
+  "cold_texture_built": false,
+  "pixels_rendered": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Connected native marker commit/capture/early key/CREATE/Prepare and individual request/configuration stages.",
+    "Full capture trigger, parameter converter and successful sequential ISP processing remain unexecuted.",
+    "Warm texture identity and geometry are explicit fixtures; pixel pointers are unmapped.",
+    "Descriptor tables derive from pinned native ordinary selectors at fixed space0/format0x200; broader input formats remain unqualified.",
+    "Two definitions are immutable after explicit native tag initialization; no startup hook, editor or nonvolatile persistence.",
+    "Existing narrowly checked RTOS/context-ID/heap models remain; no physical concurrency, code placement or recovery proof."
+  ],
+  "source_sha256": {
+    "e120_lab/native_marker_recipe_probe.py": "f2de7e08bbc5609e8635419be81b9c24d2f54dc94e5994587239f72c17f2aae3",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/native_marker_route.s": "3e92fc5561c6cf9c9c9e519145651579423895531fe9e4eea37e28aa550a8401",
+    "e120_lab/asm/native_marker_capture.s": "7c3a6ef24169157c30f1930768bbe1a2f87236718d3578e7e19422bbe041ee38",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "e120_lab/native_marker_consumers.py": "7151d2f1e1b29f5cc6449abe172672801f745675f2c3de5694ded41f22688a9b",
+    "e120_lab/native_marker_route.py": "151cac6eb60ad1c85d58e5294dfbf0319c7c9c6bd161ca3ed2555b5772b6e74e",
+    "e120_lab/native_marker_capture.py": "c15a326242c2f2c0fe11444cb9bdc225c4727449f1b45ad716f44c7aa47ce65a",
+    "e120_lab/native_marker_commit.py": "cc43cf4d3e2c530a2f442888a43cd511d063fb2efdbc279e2c2ae422aa206697",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/preset_cache.py": "cfa38469fc09f87893c11ea5658f0a1b26e0a5919a98350d038020a287051051",
+    "e120_lab/job_owned_grain.py": "d5a26f760ef9614b911faf8d9b16d4cc3b0b827afbf399242cd802958e72c636",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637"
+  },
+  "engine_override": {
+    "path": "~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/mulqu-engine/penf-mn103-corrected",
+    "sha256": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "default_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "manifest_sha256": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b",
+    "default_unchanged": true
+  }
+}

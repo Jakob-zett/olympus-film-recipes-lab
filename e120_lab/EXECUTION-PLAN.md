@@ -23,10 +23,21 @@ verbundenen Laborlauf: native Commit-Ausführung, Aufnahme A/B, Freigabe,
 Wiederverwendung und Kopie in den originalen Job. Die originalen Metadaten-
 und Job-/Companion-Ergebnisse stimmen mit Stock überein. Vollständiger
 Aufnahmetrigger und Parameterkonverter bleiben ausdrücklich Ausschnittgrenzen.
-Nächste begrenzte Implementierungsprobe: zwei feste Definitionen mit allen vier
-Parametergruppen über diesen Verweis anbinden, frühe Kornentscheidung vor dem
-Konstruktor und Cache-Wechsel einschließen. Die offenen Besitz-/Reset-/Reload-
-Nachweise aus Punkt 1 bleiben Voraussetzung für jeden späteren Kamerakandidaten.
+Auch die [gemeinsame Verbraucherprobe](NATIVE-MARKER-RECIPES.md) besteht jetzt:
+zwei feste Definitionen, frühzeitige Korn-Auswahl vor dem Konstruktor, HSL,
+Ton, WB und Korn in denselben nativen Aufträgen; A/A/B/A und unmittelbare
+Schlussstufenwechsel in derselben Bank. Der neutrale normale Modus ist gegen
+entfernte Consumer-Hooks bytegleich. Die Stufen bleiben Diagnosekompositionen,
+kein erfolgreich durchlaufender ISP-/JPEG-Auftrag.
+
+**Nächste begrenzte Entscheidungen:** (a) Quelle der Auswahl und dauerhaftes
+Myset-Speichern festlegen: Kandidatenzelle qualifizieren oder den vom Nutzer
+angebotenen Ersatz eines vorhandenen Modus als belegte Abkürzung prüfen;
+(b) den ausgelassenen Parameterkonverter hinsichtlich Überschreiben der frühen
+Kornauswahl/Jobparameter eingrenzen; (c) Start und physische Platzierung für
+die jetzt konkret bekannten Modulgrößen prüfen. Je Hypothese weiter höchstens
+zwei gezielte Probes. Die offenen Besitz-/Reset-/Reload-Nachweise bleiben
+Voraussetzung für jeden späteren Kamerakandidaten.
 
 **Bedienentscheidung nach Nutzerhinweis:** Selten verwendete Wahlrad-/Modusplätze
 dürfen als mögliche Vereinfachung untersucht werden. Bevorzugt wird zunächst

@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "code_bytes": 163,
+  "code_sha256": "20c0fd614f82e8003d466aa36e0ad4717f5fcc5bf082d64993d62c6ac9f81bd8",
+  "cases": [
+    {
+      "selection": {
+        "marker": "0xe120fe01",
+        "key": "0x1010068",
+        "stock_key_bytes": "00000300",
+        "changed_key_bytes": "01016800",
+        "original_return_registers_equal": true
+      },
+      "constructor": {
+        "key": "0x1010068",
+        "native_list": [
+          "0x60488920",
+          "0x6048c10a",
+          "0x6048c483"
+        ],
+        "texture_references": 2
+      },
+      "original_prepare_and_destroy": true
+    },
+    {
+      "selection": {
+        "marker": "0xe120fd02",
+        "key": "0x1010068",
+        "stock_key_bytes": "00000300",
+        "changed_key_bytes": "01016800",
+        "original_return_registers_equal": true
+      },
+      "constructor": {
+        "key": "0x1010068",
+        "native_list": [
+          "0x60488920",
+          "0x6048c10a",
+          "0x6048c483"
+        ],
+        "texture_references": 2
+      },
+      "original_prepare_and_destroy": true
+    },
+    {
+      "selection": {
+        "marker": "0xe120ff00",
+        "key": "0x3",
+        "stock_key_bytes": "00000300",
+        "changed_key_bytes": "00000300",
+        "original_return_registers_equal": true
+      },
+      "constructor": {
+        "key": "0x3",
+        "native_list": [
+          "0x6049a171",
+          "0x6049a1d1"
+        ],
+        "texture_references": 1
+      },
+      "original_prepare_and_destroy": true
+    }
+  ],
+  "zero_and_invalid_gain_controls": [
+    {
+      "gain": 0,
+      "key": {
+        "marker": "0xe120fe01",
+        "key": "0x3",
+        "stock_key_bytes": "00000300",
+        "changed_key_bytes": "00000300",
+        "original_return_registers_equal": true
+      }
+    },
+    {
+      "gain": 1025,
+      "key": {
+        "marker": "0xe120fe01",
+        "key": "0x3",
+        "stock_key_bytes": "00000300",
+        "changed_key_bytes": "00000300",
+        "original_return_registers_equal": true
+      }
+    }
+  ],
+  "existing_other_mode_preserved": {
+    "marker": "0xe120fe01",
+    "key": "0x5",
+    "stock_key_bytes": "00000500",
+    "changed_key_bytes": "00000500",
+    "original_return_registers_equal": true
+  },
+  "old_image_uses_captured_not_latest_marker": true,
+  "source_headers_only": true,
+  "render_consumers_connected": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Header converter, constructor, Prepare and destructor execute natively in the connected capture lab.",
+    "Warm texture identity/refcount is explicit; geometry/texture bytes are unreadable and no cold build or pixels are supplied.",
+    "Two definition headers only, not full recipes; A/B have gains256/768, marker3 is unsupported by this route.",
+    "Only native ordinary key3 is redirected; zero/invalid gain, unknown marker and other native keys retain stock routing.",
+    "Full caller ordering and the metadata parameter converter between CREATE and Prepare remain unexecuted.",
+    "No permanent bank-cell ownership, boot/NV lifecycle, physical code placement or recovery qualification."
+  ],
+  "source_sha256": {
+    "e120_lab/native_marker_route.py": "151cac6eb60ad1c85d58e5294dfbf0319c7c9c6bd161ca3ed2555b5772b6e74e",
+    "e120_lab/asm/native_marker_route.s": "3e92fc5561c6cf9c9c9e519145651579423895531fe9e4eea37e28aa550a8401",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/native_marker_capture.py": "c15a326242c2f2c0fe11444cb9bdc225c4727449f1b45ad716f44c7aa47ce65a",
+    "e120_lab/native_marker_commit.py": "cc43cf4d3e2c530a2f442888a43cd511d063fb2efdbc279e2c2ae422aa206697",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/grain_cache.py": "8d5bf4a086158696e82ee13ba727bbcf87fd3ace49c7576526c66f2bddd0dd4a",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/asm/native_marker_capture.s": "7c3a6ef24169157c30f1930768bbe1a2f87236718d3578e7e19422bbe041ee38",
+    "e120_lab/asm/native_marker_commit.s": "7950140e88d21a5f1b8dc0e4ff1e63916523aa58d544780905ebb9829ca27319",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7"
+  }
+}

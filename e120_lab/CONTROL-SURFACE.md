@@ -1,5 +1,13 @@
 # E120-Reglerinventar
 
+**Aktueller Integrationsstand, 1. November:** Der kleine
+[Marker-/Verbraucherpfad](NATIVE-MARKER-RECIPES.md) verbindet zwei feste
+HSL-/Ton-/WB-/Korn-Definitionen mit Aufnahme-Kennung, früher Konstruktorwahl
+und nativen Konfigurationsverbrauchern. Wechsel und neutrale Gegenprobe
+bestehen unter den dokumentierten Diagnosegrenzen. Die älteren Absätze unten
+beschreiben Teilpfade und frühere Prototypen. Ein vollständiger Kamerapfad,
+persistente freie Profilregler und sichtbare Fuji-Ähnlichkeit fehlen weiterhin.
+
 **Integrationsgrenze:** Die [Prüfung des äußeren Aufrufwegs](CAPTURE-ORDER.md)
 hat eine zu späte Körnungseinbindung nachgewiesen. Auswahlposition und normaler
 WB-Einstieg sind korrigiert; die vollständige frühe Presetbindung mit allen

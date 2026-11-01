@@ -47,9 +47,10 @@ Erfolg des übergeordneten UI-Wechsels noch einen nichtflüchtigen Schreibvorgan
 Die anschließende [Aufnahme-/Jobprobe](NATIVE-MARKER-CAPTURE.md) verbindet diese
 Veröffentlichung inzwischen mit bildgebundener Erfassung und Übertragung in
 den Job, unter ihren erklärten Ausschnitt-/Lebensdauergrenzen. HSL, Tonkurve,
-Weißabgleich und Korn bleiben notwendige nächste Verbraucher desselben
-Bildverweises. Die älteren separaten Verbrauchertests
-werden durch diese Veröffentlichung weder ersetzt noch zu einem Gesamtbeweis.
+Weißabgleich und Korn sind inzwischen in der anschließenden
+[gemeinsamen Verbraucherprobe](NATIVE-MARKER-RECIPES.md) an denselben Bildverweis
+gebunden. Die Veröffentlichung allein ersetzt deren eigene Prüfung nicht;
+auch zusammen beweisen sie noch keinen vollständigen Kamerapfad.
 Physischer Code-/Datenspeicher und Recovery sind ebenfalls nicht qualifiziert.
 
 ## Reproduktion
