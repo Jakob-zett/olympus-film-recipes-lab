@@ -37,10 +37,10 @@ def capture(h,row):
     h.call(current.GET,0,4,{'d0':PROPERTY})
     value = s.regs['d0']
     require(value in (0,1,2),'Capture input outside reviewed ART choices')
-    s.regs = dict(SAVED,pc=PRODUCER,sp=SP,psw=0x800,d2=row['pointer'])
+    s.regs = dict(SAVED,pc=PRODUCER,sp=getattr(h,'stack',SP),psw=0x800,d2=row['pointer'])
     result = s.run({END},limit=50000)
     expected = bytearray(before);expected[19170] = value
-    require(result['status'] == 'breakpoint' and s.regs['pc'] == END and s.regs['sp'] == SP and
+    require(result['status'] == 'breakpoint' and s.regs['pc'] == END and s.regs['sp'] == getattr(h,'stack',SP) and
             s.read(row['pointer'],BLOCK_BYTES) == expected,'ART producer did not change exactly its metadata byte')
     return dict(captured_variant=value,only_metadata_byte_19170_changed=True)
 

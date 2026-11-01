@@ -190,15 +190,15 @@ class Harness(capture.Harness):
                 result = self.s.run(set(),limit=1)
                 require(result['status'] == 'instruction_limit','Cannot advance native Prepare')
             else:raise ValueError('Image-job Prepare observation bound')
-            require(self.s.regs['sp'] == SP and all(self.s.regs[k] == v for k,v in SAVED.items()),
+            require(self.s.regs['sp'] == self.stack and all(self.s.regs[k] == v for k,v in SAVED.items()),
                     'Original Prepare caller ABI differs')
             return self.s.regs['d0'],entered
         finally:self.heap.stops = old
 
     def caller_prepare(self,*,pause_copy=False):
-        self.s.write(SP+28,struct.pack('<I',cycle.OUTER))
-        self.s.write(SP+36,struct.pack('<I',cycle.OUTER+192))
-        self.s.regs = dict(SAVED,pc=0x604F2DAA,sp=SP,psw=0x800)
+        self.s.write(self.stack+28,struct.pack('<I',cycle.OUTER))
+        self.s.write(self.stack+36,struct.pack('<I',cycle.OUTER+192))
+        self.s.regs = dict(SAVED,pc=0x604F2DAA,sp=self.stack,psw=0x800)
         return self.finish_caller(pause_copy=pause_copy)
 
     def cleanup_job(self):

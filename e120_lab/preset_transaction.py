@@ -6,11 +6,11 @@ from pathlib import Path
 import struct
 
 from e120_lab.lab import ROOT,require,select_e120,sha
-from e120_lab.native_probe import ENGINE
+from e120_lab.native_probe import ENGINE,CALLER
 from e120_lab import complete_bundle as bundle,preset_runtime as managed
 from e120_lab import recipe_bank_native as native,recipe_bank as bank,preset_publication as pub
 from e120_lab import preset_transport as pt,preset_layout as layout,pipeline_probe as pipeline
-from e120_lab import image_job_bridge as bridge
+from e120_lab import image_job_bridge as bridge,job_owned_preset as own
 from e120_lab.initialization_probe import startup_data
 
 INHIBIT=0x61874628
@@ -38,8 +38,45 @@ def run(stock,directory):
     require(h.start(baseline['base_request'])==0 and h.install(data)==0 and h.choose_owned(1)==0,
             'Transaction fixture could not activate A')
     template=s.read(pub.word(s,pub.OWNER+pt.SOURCE_CURRENT),layout.SIZE)
+    blocked_captures=[]
+    def busy_capture(expected_state,*,nested=False,row=None,wanted=0x9EC2):
+        require(h.root()[0]==expected_state,'Busy probe has wrong runtime state')
+        registers,caller,stack=dict(s.regs),s.read(CALLER,7),h.stack
+        saved_frame=s.read(stack-0x800,0x800)
+        before_live=dict(h.live)
+        if nested:h.stack-=0x4000
+        try:
+            sample=h.allocate() if row is None else row
+            before_count=h.heap.snapshot_allocations
+            h.capture_selected(sample)
+            association=h.association(sample['handle'])
+            require(association[1]==0 and association[3]==wanted,
+                    'Busy capture created a recipe, fell back, or replaced an earlier error')
+            h.construct_job(sample)
+            require(h.caller_prepare()==(wanted,0) and own.SNAPSHOT not in h.live and
+                    h.heap.snapshot_allocations==before_count,
+                    'Busy capture entered original Prepare or allocated a private snapshot')
+            cleanup=h.cleanup_job();h.release(sample)
+            require(h.live==before_live,'Busy capture leaked a job or recipe allocation')
+            blocked_captures.append(dict(state=expected_state,status=hex(wanted),
+                original_prepare_entered=False,separate_stack=nested,cleanup=cleanup))
+        finally:
+            if nested:
+                require(s.read(stack-0x800,0x800)==saved_frame,'Nested capture changed pending parent frame')
+                h.stack=stack;s.write(CALLER,caller);s.regs=registers
+
+    # A selection already in progress must not silently capture its previous
+    # recipe. Re-enter using a disjoint stack and actual native metadata/jobs.
+    h.call(h.symbols['preset_runtime_choose_owned'],0xF0,64,{'d0':2},stops={h.symbols['bank_select']})
+    busy_capture(4,nested=True)
+    h.drive(None);require(s.regs['d0']==0 and h.choose_owned(1)==0,'Selection did not resume after rejected capture')
     active=h.selection();old_payload=s.read(active[1],layout.SIZE)
     first=h.allocate();h.capture_selected(first)
+    failed_row=h.allocate();h.fail_payload=True
+    try:h.capture_selected(failed_row)
+    finally:h.fail_payload=False
+    require(h.association(failed_row['handle'])[1]==0 and h.association(failed_row['handle'])[3]==0x9EC3,
+            'Original allocation-failure capture was not latched')
     require(h.runtime('prepare_owned',{'d0':2})==0 and h.root()[0]==7 and h.root()[6]==2,
             'Prepared change did not reserve pending ID 2')
     staged=pub.word(s,native.DESTINATION+pub.STAGE)
@@ -47,6 +84,12 @@ def run(stock,directory):
             and h.selection()==active and s.read(active[1],layout.SIZE)==old_payload,
             'Preparation changed active recipe or produced wrong pending bytes')
     pending=s.read(staged,layout.SIZE)
+    captured=h.association(first['handle'])[1];saved_capture=s.read(captured,layout.SIZE)
+    h.capture_selected(first)
+    require(h.association(first['handle'])[1]==captured and s.read(captured,layout.SIZE)==saved_capture,
+            'Busy gate invalidated an already captured recipe')
+    busy_capture(7)
+    busy_capture(7,row=failed_row,wanted=0x9EC3)
     for operation,args in (('choose_owned',{'d0':3}),('prepare_owned',{'d0':3}),('stop',{})):
         require(h.runtime(operation,args)==0x9EC2 and h.root()[0]==7 and h.selection()==active and
                 s.read(staged,layout.SIZE)==pending,'Pending stage was replaced or stopped')
@@ -83,13 +126,18 @@ def run(stock,directory):
            stops={h.symbols['bank_commit_select']})
     require(h.root()[0]==8 and pub.word(s,native.DESTINATION+pub.STAGE)==0 and
             h.selection()==(0,0,0),'Late-failure checkpoint is not after publication')
+    busy_capture(8,nested=True)
     s.write(INHIBIT,b'\x01')
     h.drive(None)
     require(s.regs['d0']==0x9EC5 and h.root()[0]==9 and h.root()[5:7]==(0,3) and
             h.selection()==(0,0,0),'Late failure was misreported as an intact/active old recipe')
+    busy_capture(9)
     require(h.choose_owned(1)==0x9EC2 and h.runtime('finish',{'d0':0})==0x9EC2,
             'Failed publication allowed ordinary selection/cancel')
-    require(h.runtime('stop')==0 and all(p not in h.live for p in (*managed.OWNERS,managed.BANK_STORAGE)) and
+    h.call(h.symbols['preset_runtime_stop'],0xF0,64,{},stops={0x60483148})
+    busy_capture(3,nested=True)
+    h.drive(None)
+    require(s.regs['d0']==0 and all(p not in h.live for p in (*managed.OWNERS,managed.BANK_STORAGE)) and
             h.root()==(0,)*8,'Explicit failed-state teardown leaked or left pending state')
     s.write(INHIBIT,b'\0')
     processed=[]
@@ -99,20 +147,27 @@ def run(stock,directory):
         result=bridge.check_processing(h,dict(baseline,tone=struct.pack('<256H',*recipe.tone)),witness,recipe.grain)
         h.release(row);processed.append(dict(private_id=recipe.identifier,result=result))
     require(not h.live,'Transaction test leaked an allocation')
-    return dict(passed=True,stock_sha256=sha(stock),code_sha256=sha(linked[0]),
+    stock_row=h.allocate();h.capture_selected(stock_row)
+    require(h.association(stock_row['handle'])[1]==0 and h.association(stock_row['handle'])[3]==0,
+            'Idle runtime blocked ordinary unselected capture')
+    h.release(stock_row)
+    return dict(passed=True,stock_sha256=sha(stock),code_sha256=sha(linked[0]),gates_sha256=sha(linked[2]),
         pending_does_not_change_active=True,original_inhibited_myset_executed=True,
         cancel_preserves_previous_recipe=True,reader_and_write_inhibit_block_commit=True,
         retry_then_commit=True,late_failure_status='0x9ec5',late_failure_requires_teardown=True,
         original_late_setter_failure_executed=True,captures_survive_transaction_and_teardown=True,
-        processing=processed,final_owned_allocations=0,native_instructions=s.steps-h.start_steps,
+        blocked_new_captures=blocked_captures,existing_capture_preserved_while_pending=True,
+        idle_stock_capture_unchanged=True,processing=processed,final_owned_allocations=0,native_instructions=s.steps-h.start_steps,
         camera_accessed=False,myset_hook_installed=False,
         limits=['Prepare/finish are explicit native APIs; successful original Myset recall is not claimed or replaced by a fake success.',
                 'Only the actual inhibited original Myset return is executed between prepare/cancel. Successful commit is requested by the laboratory caller.',
                 'The late failure uses a deliberate same-core write-inhibit change at the exact post-publication boundary; actual failed setters execute.',
-                'Production capture blocking during a Myset transition, automatic event hookup, RTOS/inter-CPU races, durable state and successful JPEGs remain open.'],
+                'Busy capture uses the real producer gate but bounded producer excerpts; full shutter/UI behavior, automatic Myset event hookup, RTOS/inter-CPU races, durable state and successful JPEGs remain open.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),Path(managed.__file__),Path(native.__file__),Path(bundle.__file__),
-             ROOT/'e120_lab/asm/recipe_bank.s',ROOT/'e120_lab/asm/preset_runtime.s',ENGINE)})
+             ROOT/'e120_lab/asm/recipe_bank.s',ROOT/'e120_lab/asm/preset_runtime.s',
+             bundle.GATE_ASM,ROOT/'e120_lab/preset_selection.py',ROOT/'e120_lab/art_variant.py',
+             ROOT/'e120_lab/image_job_bridge.py',ENGINE)})
 
 
 def main():

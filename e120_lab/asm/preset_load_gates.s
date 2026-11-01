@@ -48,8 +48,41 @@ gate_producer:
     SAVE
     READY
     beq producer_stock
+    mov (runtime_storage),d0
+    cmp 3,d0
+    beq producer_busy
+    cmp 4,d0
+    beq producer_busy
+    cmp 7,d0
+    bcc producer_busy
     RESTORE
     jmp selected_producer
+producer_busy:
+    /* Only same-CPU exclusion is asserted. Never replace a bound image or an
+     * earlier error. The original caller prefix/registers are still replayed. */
+    and 0xf7ff,psw
+    mov (16,sp),a0
+    mov (a0),d0
+    call image_registry_entry,[],4
+    cmp 0,d0
+    bne producer_stock
+    mov (4,a0),d0
+    cmp 0,d0
+    bne producer_stock
+    mov (12,a0),d0
+    cmp 0,d0
+    bne producer_stock
+    movhu (a1),d0
+    btst 4,d0
+    beq producer_stock
+    mov (12,a1),d0
+    cmp 0,d0
+    beq producer_stock
+    mov (a0),d1
+    cmp d0,d1
+    bne producer_stock
+    mov 0x9ec2,d0
+    mov d0,(12,a0)
 producer_stock:
     RESTORE
     mov d0,(20,sp)

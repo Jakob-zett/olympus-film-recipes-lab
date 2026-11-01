@@ -29,7 +29,7 @@ SOURCES = (life.ASM,own.ASM,grain.ASM,cycle.ASM,capture.ASM,bridge.ASM,
            ROOT/'e120_lab/asm/preset_baseline.s',ROOT/'e120_lab/asm/preset_runtime.s')
 GATE_ASM = ROOT/'e120_lab/asm/preset_load_gates.s'
 CODE_SHA = '886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa'
-GATES_SHA = '83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0'
+GATES_SHA = '6074b00479a383601a688aa28fe5fff2ac2007fafcb013f47b5e351867d59aaf'
 GATE_SITES = ((0x6029C270,'gate_setter','selection_setter_hook',bytes.fromhex('878e1cf1e2')),
     (0x60237CE2,'gate_producer','selection_producer_hook',bytes.fromhex('4214431871')),
     (0x6022E17A,'gate_metadata_new','image_metadata_new_hook',bytes.fromhex('f1e004fa74344d')),
@@ -68,7 +68,8 @@ def build(image,directory):
                    cwd=directory,check=True,capture_output=True,text=True)
     symbols=listing(directory/'complete.elf');code=(directory/'complete.bin').read_bytes()
     require(EXTENSION+len(code)<=REGISTRY,'Code overlaps explicit registry data')
-    gate_defs=dict(native_section_ready=0x60041F97,
+    gate_defs=dict(native_section_ready=0x60041F97,runtime_storage=RUNTIME_STORAGE,
+        image_registry_entry=symbols['image_registry_entry'],
         native_setter_resume=0x6029C275,native_producer_resume=0x60237CE7,
         native_metadata_new_resume=0x6022E181,native_metadata_free_resume=0x6022E759,
         selected_setter=symbols['selection_setter_hook'],selected_producer=symbols['selection_producer_hook'],
@@ -163,6 +164,13 @@ def gates_probe(image,modified,built):
             rows.append(dict(site=hex(at),flags=hex(flags),original_prefix_state_preserved=True,
                              section3_unmapped=True))
         s=gate_state(modified,at,4);before=dict(s.regs)
+        if at==0x60237CE2:
+            missing=s.run(set(),limit=1000)
+            require(missing['status']=='memory_fault' and missing['fault']['access']=='read' and
+                    missing['fault']['address']==RUNTIME_STORAGE,'Producer did not require loaded runtime state')
+            rows.append(dict(site=hex(at),flags='0x4',missing_runtime_data_fault=missing['fault']))
+            s=gate_state(modified,at,4)
+            s.ram('declared_ready_runtime',RUNTIME_STORAGE,struct.pack('<I',2))
         result=s.run(set(),limit=1000)
         require(result['status']=='memory_fault' and result['fault']['access']=='execute' and
                 result['fault']['address']==built[1][target],'Ready gate did not target linked extension')

@@ -79,15 +79,15 @@ class Harness(bridge.Harness):
         s = self.s
         before = s.read(row['pointer'],handles.BLOCK_BYTES)
         s.write(handles.HANDLE_ARGUMENT,struct.pack('<I',row['handle']))
-        s.regs = dict(SAVED,pc=0x60237CE2,sp=SP,psw=0x800,d0=0,a0=SETTINGS,a1=handles.HANDLE_ARGUMENT)
+        s.regs = dict(SAVED,pc=0x60237CE2,sp=self.stack,psw=0x800,d0=0,a0=SETTINGS,a1=handles.HANDLE_ARGUMENT)
         self.drive(None,{0x60237CF1})
-        require(s.regs['sp'] == SP and pub.word(s,SP+16) == row['pointer'],
+        require(s.regs['sp'] == self.stack and pub.word(s,self.stack+16) == row['pointer'],
                 'Original producer entrance lost image metadata')
         s.regs['pc'] = mode.PRODUCER
         self.drive(None,{mode.PRODUCER_END})
         raw = s.read(row['pointer']+18475,1)[0]
         expected = bytearray(before);expected[18475] = raw
-        require(s.regs['sp'] == SP and s.read(row['pointer'],handles.BLOCK_BYTES) == expected,
+        require(s.regs['sp'] == self.stack and s.read(row['pointer'],handles.BLOCK_BYTES) == expected,
                 'Selected capture changed undeclared metadata bytes')
         variant = art_variant.capture(self,row)
         return dict(handle=row['handle'],raw_mode=raw,variant=variant,

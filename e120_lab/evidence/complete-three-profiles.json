@@ -12,7 +12,7 @@
   ],
   "code_bytes": 1344,
   "code_sha256": "7b9c3bd695815f33d893ae85ff96dd134373e1f3cccf8468d9ced07be2fca34c",
-  "native_instructions": 5178042,
+  "native_instructions": 5178063,
   "malformed_cases": [
     {
       "case": "truncated",
@@ -482,20 +482,20 @@
     "e120_lab/asm/recipe_bank.s": "61a97b6b694b8ca411dcf39c4e2fb8f12ba7641a7c8a0dec1d8ef984b59fdddf",
     "e120_lab/recipe_bank.py": "dc2aef9e62d6f9034b973c6134406bd1cbc9692ed9b456e8fe9eeeee6eb40af0",
     "e120_lab/asm/preset_selection.s": "39d87876a3359bfc7bd4a3d19aeab372a0b794c67e8e6f5a2aed3e28e58e91c2",
-    "e120_lab/preset_selection.py": "a788b1d39abb84f34ac4bc68bc3eff1549113a1327dba825aef9a8dfa883f587",
+    "e120_lab/preset_selection.py": "779cec354404273843fe485f4f4868b128e8ff2e64f3a862a15d7e8655ae15b1",
     "e120_lab/asm/image_job_bridge.s": "3ed629aafd22525e6d13c9203aa46adafc1c98326c3ca0c4a3015063904d7d27",
-    "e120_lab/image_job_bridge.py": "49ca208b3838d7b3cc4fa9652866fb5e64de0d6458629e9f1e6024005fa55ad7",
+    "e120_lab/image_job_bridge.py": "2b25a026b835e737a5cbcccc70ca673243683a01a5f45f1e07c961cabff66628",
     "e120_lab/pipeline_probe.py": "3ebb27868e3e106a982831d0b87588646b4468cc46e1251f6a7368ec61b1f616",
     "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
     "e120_lab/runtime.py": "e2be99a050fdfc2698a0dde6a81c853add637d553734894122df8cbec9a38d95",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
     "e120_lab/complete_bundle_functional.py": "610ec0eddc06fc01cfb1fba2a0c72a33a2794f283f61039653c062eab4799345",
-    "e120_lab/complete_bundle.py": "c102fe19c6968ae7d71786c5547242e97d9495aed5ec70f2739cbfd736f578a5",
+    "e120_lab/complete_bundle.py": "3fdb6c25a1538dd0b4986208c4695d283359e5f30532992ce9db5ab40df71198",
     "e120_lab/bank_import_connected.py": "8f0f6d5ecdba0fc6c637c28e9a362d0308a195a7c9ac2644d741798baf15fb85",
     "e120_lab/capture_recipe.py": "93da9927affb3d8c72b0ce7eb4043ee3467107eb4c5601ea08993283a8f4149d"
   },
   "linked_code_sha256": "886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa",
-  "gates_sha256": "83a137a93b4209ca8de0ae38ad8691d27db939fd2119c5a02b1967a105ad03e0",
+  "gates_sha256": "6074b00479a383601a688aa28fe5fff2ac2007fafcb013f47b5e351867d59aaf",
   "removed_legacy_extensions": [
     "shared_source_validation",
     "image_recipe_extension",
@@ -506,7 +506,7 @@
     "selection_and_capture_code",
     "native_bank_code"
   ],
-  "linked_replay_instructions": 4968114,
+  "linked_replay_instructions": 4968135,
   "linked_registry": "0x60663e00",
   "full_boot_replayed": false,
   "replay_kind": "three_profiles",

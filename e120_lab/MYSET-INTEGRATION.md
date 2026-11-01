@@ -100,3 +100,19 @@ geprüft. Der vorherige Look bleibt dabei erhalten. Ein später Aktivierungsfehl
 wird getrennt erkennbar und kann aufgeräumt werden. Ein erfolgreicher kompletter
 Original-Myset-Abruf, automatische Event-Hooks, Capture-Sperren während des
 Wechsels und der private Rückkehrzustand sind damit noch nicht implementiert.
+
+## Weitere lokale UI-Aufrufspuren
+
+Der UI-Helfer `0x6092dbcc` führt über `0x606f13ec` zu einem Singleton-Zeiger
+bei `0x615e2564`. Dessen Konstruktor `0x606f144c` setzt die VTable
+`0x60aed2e4`; die im direkten Myset-Zweig beobachteten Slots +80/+108 enthalten
+`0x606f1620` (getCustomState-Pfad) bzw. `0x606f14c3` (changeMode-Pfad).
+Die Texte `getCustomState`/`changeMode` werden an den UI-Helfer gegeben;
+sie sind keine dadurch bewiesenen Namen separater Komponenten.
+
+Die tieferen Wrapper `0x608f8b84`, `0x608f8ba2` und `0x608f8bc0` stehen dagegen
+in der VTable `0x60b9483c` an +48/+52/+56; der Konstruktor `0x608f8aec` bestätigt
+diese Basis. Das passt zu den virtuellen Aufrufen des Load-Custom-Zweigs bei
+`0x6077cd34`. Diese Einordnung beruht auf Originaloperanden und Tabellenbytes;
+Singleton-Aufbau, CPU-/Taskkontext und vollständiger UI-Aufruf sind noch nicht
+nativ qualifiziert. Die nächsten Kandidaten sind `0x606f14c3` und `0x606f1620`.

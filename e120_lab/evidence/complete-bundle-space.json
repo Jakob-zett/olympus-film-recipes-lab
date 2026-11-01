@@ -6,7 +6,7 @@
     {
       "name": "gates",
       "start": "0x603d7b10",
-      "end_exclusive": "0x603d7c66"
+      "end_exclusive": "0x603d7cb3"
     },
     {
       "name": "extension",
@@ -1282,8 +1282,8 @@
   "source_sha256": {
     "e120_lab/complete_bundle_space.py": "78fa980c70e0e9ddce2f2e081b1887d7926c097e3e0d981fdb77833fa8284ca0",
     "e120_lab/evidence/bundle-references.json": "1e9b56373025b3b58b62db6656b583c4306107dc0a5f5ceafbadf5da6657be55",
-    "e120_lab/evidence/complete-bundle.json": "0f980ca5ce8d3412a161bddd64fe3c6956263174eadc952ccc3a0b4997ff2f78",
-    "e120_lab/complete_bundle.py": "fdf5711aaac1a6f9de140bacb88f17b7626f864dd530a9d1428fb03a28869558",
+    "e120_lab/evidence/complete-bundle.json": "18fa92362a337421a46669d232541f52b0e75ad90bbf6956b7e6ed61256ec091",
+    "e120_lab/complete_bundle.py": "3fdb6c25a1538dd0b4986208c4695d283359e5f30532992ce9db5ab40df71198",
     "tools/penf_code_space_audit.py": "8a9c4fa9237526a3a0633a7d059e10d3e817a6d1919c1c0978ad57d923df1898",
     "tools/penf_code_space_reference_audit.py": "ec3d2d716de2f5d073cf82932b2fb66d4a5337c5b11f36f02d95497a40440944",
     "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"

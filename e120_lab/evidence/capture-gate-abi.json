@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "code_sha256": "886f86887fc64983d5f4906f26ef58773a72bd836d63b7e30a0ca782d0785ffa",
+  "gates_sha256": "6074b00479a383601a688aa28fe5fff2ac2007fafcb013f47b5e351867d59aaf",
+  "cases": [
+    {
+      "state": 3,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 86
+    },
+    {
+      "state": 4,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 88
+    },
+    {
+      "state": 7,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 90
+    },
+    {
+      "state": 8,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 90
+    },
+    {
+      "state": 9,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 90
+    },
+    {
+      "state": 7,
+      "input_psw": "0xb",
+      "existing_payload": "0x0",
+      "previous_error": "0x0",
+      "result_error": "0x9ec2",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 90
+    },
+    {
+      "state": 7,
+      "input_psw": "0x80b",
+      "existing_payload": "0x44000000",
+      "previous_error": "0x68",
+      "result_error": "0x68",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 76
+    },
+    {
+      "state": 7,
+      "input_psw": "0x80b",
+      "existing_payload": "0x0",
+      "previous_error": "0x9ec3",
+      "result_error": "0x9ec3",
+      "all_prefix_registers_equal": true,
+      "caller_frame_and_metadata_equal": true,
+      "instructions": 79
+    }
+  ],
+  "camera_accessed": false,
+  "limits": [
+    "Declared live handle/registry row and exact producer prefix only; full capture interleaves are in preset_transaction.",
+    "Existing payload pointer is deliberately unmapped to prove the gate does not dereference or overwrite a prior binding.",
+    "IRQ preservation is checked for enabled and disabled inputs; inter-CPU coherence and actual camera scheduling are not modeled."
+  ],
+  "source_sha256": {
+    "e120_lab/capture_gate_abi.py": "a344ee469b67c5e1695c378f9789254654976e66060c3b2bea080722ab139034",
+    "e120_lab/complete_bundle.py": "3fdb6c25a1538dd0b4986208c4695d283359e5f30532992ce9db5ab40df71198",
+    "e120_lab/asm/preset_load_gates.s": "fb6afe5351102666168ffb7ba2bb4a5b2b9833672d6fef9582e4a083a481dab2",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

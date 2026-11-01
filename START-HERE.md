@@ -4,6 +4,13 @@ Stand: 31. Oktober 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Capture während des Wechsels:** Der [originale Producer-Eingang](e120_lab/TRANSACTION-CAPTURE.md)
+weist neue ungebundene Bildaufträge während Auswahl, Pending, Finish, spätem
+Fehler und Stop ab. Bereits erfasste Rezeptkopien und frühere Fehler bleiben
+erhalten. Getrennte Interleave-Stacks, ursprüngliche Prepare-Fehlerweitergabe,
+normaler Drei-Preset-Betrieb und die erweiterte S2-Platzierungsprüfung bestehen.
+Der vollständige Myset-/Shutter-/UI-Anschluss fehlt weiterhin.
+
 **Vorbereiteter Rezeptwechsel:** [Prepare/Commit/Cancel](e120_lab/PRESET-TRANSACTION.md)
 trennt das Vorbereiten von der Aktivierung. Ein tatsächlich gesperrter Original-
 Myset-Aufruf lässt sich abbrechen, ohne den alten Look zu ersetzen. Leser und

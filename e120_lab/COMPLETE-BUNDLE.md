@@ -4,14 +4,14 @@ Der Kandidat verbindet die bisherigen eigenen Routinen für Bildbesitz,
 Jobkopie, Farbe/Tonkurve/Korn, Auswahl, Rezeptbank und Dateiimport in einem
 gemeinsam verlinkten Codebereich. **Kein ladbares Firmware-Release.**
 
-Prüfberichte: [Laden/Start und 20 Gate-Fälle](evidence/complete-bundle.json),
+Prüfberichte: [Laden/Start und 21 Gate-Fälle](evidence/complete-bundle.json),
 [verbundener Funktionslauf](evidence/complete-bundle-functional.json).
 Beide Läufe bestehen. Der Funktionslauf führt nach Umstellung auf den neuen
 Code 1.213.145 native Instruktionen aus; alle fünf Importfehler erhalten die
 aktive Auswahl unverändert.
 
 Der zusätzliche [Drei-Preset-Lauf](evidence/complete-three-profiles.json)
-führt 4.968.114 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
+führt 4.968.135 Instruktionen am neuen Ladeort aus. Er wählt und erfasst erst
 alle drei Rezepte und verarbeitet danach die älteren Bilder: Kornwerte 256
 und 768 sowie jeweils eigene WB-/Farb-/Tonwerte erreichen die drei Stufen;
 das dritte Rezept verwendet den gewöhnlichen Weg ohne Korn. Wiederholtes
@@ -47,6 +47,11 @@ Cancel vor dem geplanten Myset-Anschluss. Der neue Lauf prüft Abbruch, Leser-
 und Schreibsperren, späten Fehler und Teardown. Die bisherige unmittelbare
 Bankauswahl ist mit dem aktuellen Modul erneut für alle drei Rezepte geprüft.
 
+Der [Producer-Schutz während Transaktionen](TRANSACTION-CAPTURE.md) ist am
+originalen Einstieg angeschlossen. Die bisherigen Presets bestehen erneut;
+neu erfasste Bilder werden in den Übergangszuständen ausdrücklich abgewiesen,
+bereits gebundene Bilder bleiben erhalten.
+
 ## Aufbau
 
 - Eigener Code: 7560 Bytes ab `0x60662000`.
@@ -54,7 +59,7 @@ Bankauswahl ist mit dem aktuellen Modul erneut für alle drei Rezepte geprüft.
 - Eigener Laufzeitzustand: 32 Bytes ab `0x60663fe0`, vom Kandidaten ausdrücklich mit null initialisiert.
 - Vorgeschlagenes Ende des dritten Ladeabschnitts: `0x60664000`, also 8192
   Bytes mehr als ursprünglich. Der nächste Abschnitt bleibt unverändert.
-- Vier Bereitschaftsprüfungen: zusammen 342 Bytes ab `0x603d7b10` im zweiten
+- Vier Bereitschaftsprüfungen: zusammen 419 Bytes ab `0x603d7b10` im zweiten
   Abschnitt. Sie liegen bei ihren Aufrufern und verwenden den originalen
   Bereitschaftsgetter `0x60041f97` aus Abschnitt 1.
 - Originale Liste der elf Abschnitt-3-Konstruktoren bleibt erhalten. Ein

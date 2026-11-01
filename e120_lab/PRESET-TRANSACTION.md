@@ -53,7 +53,7 @@ Reservewörter zurück, damit ein Neustart keinen alten Transaktionszustand erbt
 5. Bereits unter A/B erfasste Bilder nach dem vollständigen Teardown weiterhin
    durch ihre drei Farb-/Korn-Konfigurationsstufen führen.
 
-Der [Gesamtlauf](evidence/preset-transaction.json) besteht mit 1.856.381
+Der [Gesamtlauf](evidence/preset-transaction.json) besteht mit 2.718.301
 nativen Instruktionen und null verbleibenden eigenen Allokationen.
 Erfolg des ursprünglichen Myset-Abrufs wird
 hier nicht simuliert: Nur sein tatsächlicher gesperrter Rücklauf liegt zwischen
@@ -65,10 +65,17 @@ PYTHONPATH=. python3 -m e120_lab.preset_transaction \
   --out generated/new-preset-transaction
 ```
 
+## Capture während der Transaktion
+
+Die [Producer-Absicherung](TRANSACTION-CAPTURE.md) weist neue ungebundene
+Bildaufträge in den Übergangs-/Fehlerzuständen ab. Bestehende Bildkopien und
+frühere Fehler bleiben erhalten. Sechs Fälle einschließlich getrennter
+Interleave-Stacks sind im aktuellen Transaktionslauf geprüft.
+
 ## Noch notwendiger Myset-Anschluss
 
 Die echte Ereignisbindung, der gespeicherte vorherige Rezeptzustand beim
-temporären Myset, Capture-Sperren während eines laufenden Myset-Wechsels und
+temporären Myset, der vollständige Shutter-/UI-Anschluss und
 die Behandlung später Aktivierungsfehler sind noch offen. Ebenso fehlen
 RTOS-/Inter-CPU-Nachweis, dauerhafte Speicherung, erfolgreiche JPEGs und die
 physische Lade-/Recovery-Freigabe. Kein Kamerazugriff oder Firmware-Export.
