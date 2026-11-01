@@ -5,30 +5,43 @@ Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
-## Verbindlicher nächster Schritt nach dem Restore-Anschluss
+## Verbindlicher nächster Schritt: Architektur am Upstream messen
 
-1. **Aktion 0 korrigieren und gezielt nachweisen.** Die derzeitige Formel
-   `Current[41] == key-52` ist falsch: der normale Core stellt den vorherigen
-   Wert wieder her. Dazu den echten Inhibit-Ausgang und den geladenen
-   Einstellungszustand beachten. Dieser Fehler blockiert eine Freigabe.
-2. **Wirksame Einstellungen vom Transferblock unterscheiden.** Mode, Variante
-   und WB über die Original-Save-/Apply- und Getter-Pfade vergleichen. CRC32
-   und 8224 übereinstimmende Bankbytes beweisen allein keinen vollständigen
-   Original-/Hardwareerfolg.
-3. **Erst danach den finalen Stand platzieren und paketieren.** Physische
-   Speicherbesitzer, Ladeweg, Inter-CPU-Annahmen, Kameraversion und Recovery
-   bleiben gesonderte Voraussetzungen; kein Kamerazugriff ist autorisiert.
+Jakob-zett hat die wachsende Komplexität gegenüber dem ursprünglichen Repo kritisiert.
+Vor weiterer eigener Laufzeitverwaltung ist deshalb der kürzeste Weg erneut
+zu prüfen. Das vollständige Ziel mit Farbe, Tonkurve, WB, Körnung und Myset-
+Bedienung bleibt bestehen; ein einzelner HSL-Tabellenpatch ersetzt es nicht.
 
-Aktueller Integrationsstand: frühe Sicherung, Bestätigung direkt nach nativer
-Bank-0-Kopie und ein getrennter Shortcut-Restore-Koordinator sind verbunden.
-Die echte Inhibit-Ablehnung ist nativ geprüft. Der positive Restore-Abschluss
-verwendet ausdrücklich einen vorgegebenen Original-Core-Return; der vollständige
-Originalerfolg ist weiterhin offen. Details und konkrete Scope-Flags stehen in
-[MYSET-RESTORE-FLOW.md](MYSET-RESTORE-FLOW.md) und den verlinkten Berichten.
+1. **Upstream-Mechanismen konkret wiederverwenden.** Der PEN-F-HSL-Patch besitzt
+   bereits COLOR1–3, Speicherung, Recall und bildgebundene Parameter. Dessen
+   `editor_storage`, `settings_lifecycle` und `image_parameters` mit den belegten
+   E120-Myset-/Snapshot-Pfaden vergleichen. Die PEN-F-Releaseversion enthält
+   ausdrücklich keine Körnungsänderungen.
+2. **Zwei begrenzte Alternativproben.** Prüfen, ob zusätzliche Parameter über
+   vorhandene, nachweislich geeignete native Speicher-/Snapshot-Strukturen
+   transportiert werden können; alternativ vorhandene Bildpfad-Auswahl mit
+   festen Rezeptdaten nutzen. Keine freien Zellen, Modusisolation oder
+   per-image-Lebensdauer bloß annehmen. Pro Hypothese höchstens zwei gezielte
+   Probes, dann konkrete Entscheidung und Komponentenvergleich.
+3. **Keine stillschweigende Verkleinerung.** Korn oder Tonkurve nicht weglassen,
+   OEM-Modi nicht ungefragt ersetzen, keine Desktop-Presets als Endergebnis.
+   Falls ein direkterer Weg Abstriche erfordert, diese an einem konkreten
+   Ergebnis benennen. Bestehenden experimentellen Code als Vergleich erhalten.
+4. **Nur begründete Integrationsarbeit fortsetzen.** Wenn der eigene Runtime-
+   Ansatz erforderlich bleibt, erklären, welche native Voraussetzung fehlt.
+   Weitere Emulatorfälle allein dürfen nicht als Nähe zum Kameratest gelten.
 
-Die folgenden älteren Umsetzungsabschnitte dokumentieren die Entwicklung;
-diese Liste bestimmt die nächste Arbeit und verhindert Wiederholungen bereits
-abgeschlossener Teilproben.
+Die gerade laufende Aktion-0-Korrektur ist abgeschlossen und nativ begrenzt
+geprüft: vorheriger Bankwert statt fester Formel, echte Inhibit-Auswertung,
+Zielbank-Readback und isolierte Bildkopien. Sie ist im
+[Normal-Apply-Nachweis](MYSET-NORMAL-APPLY.md) dokumentiert. Der vollständige
+Originalerfolg, wirksame Mode-/Variant-/WB-Readbacks, physische Platzierung,
+Inter-CPU-Verhalten, Kameraversion und Recovery bleiben offen. Keine Kamera
+wird angesprochen oder geflasht.
+
+Die folgenden Abschnitte enthalten auch historische Entscheidungen; diese
+Liste bestimmt die nächste Arbeit. Der aktuelle Upstream-Vergleich verwendet
+lokal den Ausgangscommit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
 ## Ziel und erster Durchstich
 
@@ -417,3 +430,13 @@ einen Kameratest freigegeben werden. Nächste Änderung: den tatsächlichen
 vorherigen Wert und den Original-Inhibit-Ausgang berücksichtigen; nicht einfach
 eine andere feste Banknummer als Erfolgsnachweis verwenden. Aktion 1 und der
 neue getrennte Aktion-2-Koordinator sind davon getrennt zu bewerten.
+
+
+## Aktion-0-Guard korrigiert
+
+Der zuvor bestätigte Fehler ist durch den direkten Normal-Core-Aufruf mit
+Erhalt des tatsächlichen alten Property-41-Werts und zusätzlichem Zielbank-
+Readback korrigiert. Die echte Inhibit-Ablehnung hält den bereits frühen
+veränderten Zustand pending. Original-Prefix und -Tail sowie Bank-2-Kopie
+laufen im Test; `0x6029ed00` bleibt im positiven Zweig ausdrücklich ausgelassen.
+Dies behebt den konkreten Guard-Fehler, nicht die übrigen Freigabevoraussetzungen.

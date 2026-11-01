@@ -56,11 +56,15 @@ PYTHONPATH=. python3 -m e120_lab.myset_late_adapter \
 ```
 
 
-## Bestätigter offener Fehler im normalen Zweig
+## Korrigierter Fehler im normalen Zweig
 
-Die Aktion-0-Formel `key-52` ist kein korrekter allgemeiner Readback: Der
-normale Core stellt den vor seinem Aufruf gelesenen Property-41-Wert wieder
-her (`0x602992f8`, `0x60299333..0x60299338`). Dieser Zweig bleibt ein Release-
-Blocker. Die bisherige positive Probe qualifiziert ausschließlich den
-übersprungenen Shortcut-Core bei Aktion 1. Der neue Aktion-2-Restore wird im
-[separaten Koordinator](MYSET-RESTORE-FLOW.md) behandelt.
+Die frühere Aktion-0-Formel `key-52` war kein korrekter allgemeiner Readback:
+Der normale Core stellt den vorherigen Property-41-Wert wieder her. Der
+[Normal-Apply-Wrapper](MYSET-NORMAL-APPLY.md) liest diesen Wert vor dem Core,
+erfasst dessen echte Inhibit-Ablehnung und prüft zusätzlich den dichten
+Zielbankblock. Bei Ablehnung wird der bereits frühe Pending-Zustand erhalten;
+eine ursprüngliche Teiländerung wird nicht als rückgängig ausgegeben.
+
+Die ältere positive Probe oben gilt weiterhin nur für den übersprungenen
+Shortcut-Core bei Aktion 1. Aktuelle Normal- und Restore-Nachweise haben eigene,
+explizit begrenzte Testbedingungen.

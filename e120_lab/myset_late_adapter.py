@@ -23,10 +23,13 @@ def build(directory,symbols):
     definitions=dict(adapter_busy=BUSY,runtime_storage=expanded.RUNTIME,native_write_inhibit=INHIBIT,
         capture_registry=expanded.REGISTRY,
         original_late_dispatch=ORIGINAL,native_public_get=0x6029C1EF,
+        original_normal_core=0x602992E7,native_current_get=0x602CB5F2,native_mcon_vtable=0x60B9483C,
+        native_current_bank_pointer=0x61871808,native_saved_bank_pointer=0x61871804,
         preset_runtime_finish=symbols['preset_runtime_finish'])
     subprocess.run([str(bundle.build_tools.AS),'-o','late.o',str(ASM)],cwd=directory,check=True,capture_output=True,text=True)
+    subprocess.run([str(bundle.build_tools.AS),'-o','normal.o',str(ROOT/'e120_lab/asm/myset_normal_apply.s')],cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.LD),f'-Ttext={ENTRY:#x}','--entry=myset_late_adapter',
-        *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','late.elf','late.o'],
+        *[f'--defsym={k}={v:#x}' for k,v in definitions.items()],'-o','late.elf','late.o','normal.o'],
         cwd=directory,check=True,capture_output=True,text=True)
     subprocess.run([str(bundle.build_tools.OBJCOPY),'-O','binary','--only-section=.text','late.elf','late.bin'],
         cwd=directory,check=True,capture_output=True,text=True)
@@ -134,7 +137,7 @@ def probe(stock,directory):
                 'Current-bank readback is a guard, not proof of peripheral/Exposure/JPEG success.',
                 'The lab entry uses F0/64 and is not a drop-in patch for the original late ABI00/8.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
-            (Path(__file__),ASM,ROOT/'e120_lab/myset_early_adapter.py',ROOT/'e120_lab/asm/myset_early_adapter.s',
+            (Path(__file__),ASM,ROOT/'e120_lab/asm/myset_normal_apply.s',ROOT/'e120_lab/myset_early_adapter.py',ROOT/'e120_lab/asm/myset_early_adapter.s',
              Path(startup.__file__),Path(expanded.__file__),ROOT/'e120_lab/preset_runtime.py',
              ROOT/'e120_lab/runtime.py',ROOT/'tools/penf_boot_emulator.py',ENGINE)})
 

@@ -20,7 +20,7 @@ symbols; no `0x1D9x` laboratory address is used in the linker definitions.
 | runtime | `0x60665FE0` / 32 bytes |
 | linked section end | `0x60666000` |
 
-The link produced 9,864 bytes of combined code and 1,308 bytes of seed
+The link produced 10,152 bytes of combined code and 1,020 bytes of seed
 slack. The readiness gates were rebuilt with the relocated runtime address;
 all original function entries remain fixed, while only the reviewed extension,
 gate sites, loader endpoint, and constructor append are changed in the

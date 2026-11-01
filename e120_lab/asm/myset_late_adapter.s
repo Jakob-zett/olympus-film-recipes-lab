@@ -6,7 +6,7 @@
  * This does not certify hardware completion or support shortcut restoration.
  */
 .text
-.globl myset_late_adapter,myset_late_adapter_end,late_original_return
+.globl myset_late_adapter,myset_late_adapter_end,late_original_return,late_normal_return
 myset_late_adapter:
     mov d0,(4,sp)
     mov d1,(8,sp)
@@ -66,6 +66,8 @@ late_pending_id:
     mov (4,sp),d0
     mov (8,sp),d1
     mov (12,sp),a0
+    cmp 0,d1
+    beq late_normal
     call original_late_dispatch,[],8
 late_original_return:
     movbu (native_write_inhibit),d0
@@ -74,20 +76,29 @@ late_original_return:
     mov 41,d0
     call native_public_get,[d2,d3,a2,a3],20
     mov (4,sp),d1
-    add -52,d1
-    mov (8,sp),d2
-    cmp 0,d2
-    beq late_expected_bank
-    add 4,d1
+    add -48,d1
 late_expected_bank:
     cmp d1,d0
     bne late_retry
+late_commit:
     mov 1,d0
     call preset_runtime_finish,[d2,d3,a2,a3],64
     cmp 0,d0
     bne late_finish_error
     mov 0,d1
     mov d1,(4,a3)
+    mov d1,(8,a3)
+    bra late_release
+late_normal:
+    call myset_normal_apply,[d2,d3,a2,a3],64
+late_normal_return:
+    cmp 0,d0
+    beq late_commit
+    cmp 1,d0
+    beq late_retry
+    cmp 0x9ec2,d0
+    beq late_retry_status
+    mov 4,d1
     mov d1,(8,a3)
     bra late_release
 late_finish_error:

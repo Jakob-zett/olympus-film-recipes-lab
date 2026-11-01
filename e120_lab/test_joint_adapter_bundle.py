@@ -52,7 +52,8 @@ class JointAdapterBundleTests(unittest.TestCase):
         self.assertNotEqual(recipes[0].grain, recipes[1].grain)
         self.assertIn('e120_lab/expanded_bundle.py', report['source_sha256'])
         code=artifacts['code']
-        for target,abi in ((0x60299225,bytes((0xC0,16))), (0x602CB9E9,bytes((0xC0,12)))):
+        for target,abi in ((0x60299225,bytes((0xC0,16))), (0x602CB9E9,bytes((0xC0,12))),
+                           (0x602992E7,bytes((0xC0,20)))):
             calls=[]
             for i,op in enumerate(code):
                 width=4 if op==0xdd else 2 if op==0xcd else 0
