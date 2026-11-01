@@ -14,7 +14,7 @@ import penf_emulator
 
 MYSET_MODES=('myset','myset-outputs','myset-diagnostic-off','myset-saved-current',
              'myset-display-peer','myset-quiet-peer','myset-notifications','myset-write-defined',
-             'myset-inactive-charge')
+             'myset-inactive-charge','myset-filename-output')
 
 
 def run(stock,engine,manifest,mode,directory):
@@ -40,7 +40,7 @@ def run(stock,engine,manifest,mode,directory):
                 snapshot_startup=True,object_defaults=True,exposure_slots=True,
                 exposure_outputs=depth>=1,diagnostic_reset=depth>=2,seed_current_bank=depth>=3,
                 display_peer=depth>=4,quiet_input=depth>=5,notifications=depth>=6,
-                first_writes=depth>=7,inactive_charge=depth>=8)
+                first_writes=depth>=7,inactive_charge=depth>=8,filename_output=depth>=9)
         else:raise ValueError('Unknown qualification mode')
     require(sha(engine.read_bytes())==digest and sha(ENGINE.read_bytes())==old_digest,
             'An engine changed during the probe')

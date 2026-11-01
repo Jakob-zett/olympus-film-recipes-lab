@@ -10,6 +10,13 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Aktuelle Originalgrenze:** Die [beiden Recording-Setter](e120_lab/FILENAME-MEMORY.md)
+für Filename-Memory und vier Custom-Bytes sind für die beobachteten Kontexte
+0/1 nativ geprüft. Der verbundene Lauf erreicht danach
+`api_rec_Update_FocusRingDirection` (Ziel `0x68`, Kommando `0x16`) und hält
+vor dieser bislang nicht qualifizierten Anfrage. Weiterhin kein vollständiger
+Myset-Rücklauf, kein Kamera-Zugriff und kein aufspielbares Preset.
+
 **Neuester verbundener Lauf:** Der [Dienstverbund](e120_lab/MYSET-SERVICES.md)
 führt Display-Dispatch, Handler und Antwortaufbau im selben Zustand aus;
 RPC-Transport und Task-Vorfilter bleiben erklärte Modelle. Der Fall ohne

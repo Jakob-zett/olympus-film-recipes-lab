@@ -238,3 +238,19 @@ lesbar. Der verbleibende indirekte Zugriff bei `0x6004261c` wird damit bewusst
 nicht zugelassen. Keine neue Annahme über dessen Objektinhalt wird getroffen.
 Der nächste Schritt braucht einen konkreten Setter-/Objektvertrag; die Regeln
 für unbekannte Eingaben, MMIO und schreibgeschützte Daten bleiben bestehen.
+
+Die Hook-Grenze bleibt ausdrücklich streng: Der Schutz neuer Aufnahmen muss
+vor der frühen ursprünglichen Einstellungsänderung aktiv werden. Eine reine
+Absichtsregistrierung ohne diesen Schutz und eine Rezeptaktivierung bereits
+nach dem frühen Return werden nicht übernommen. Der späte Dispatcher kann
+den Shortcut-Core überspringen und muss dennoch den Abschluss koordinieren.
+Keys 53–55 gehören zu den drei privaten IDs; Key 56 bleibt ein ursprüngliches
+Myset ohne zusätzliches Rezept. Eine fehlgeschlagene Anwendung darf weder
+eine neue Bindung veröffentlichen noch eine ungeprüfte Rückkehr vortäuschen.
+
+Der geprüfte [Recording-Setter-Vertrag](FILENAME-MEMORY.md) stellt lediglich
+die tatsächlich geschriebenen zwei beziehungsweise vier Bytes der Kontexte
+0/1 bereit. Der nachfolgende RPC zur Aktualisierung der Fokusringrichtung
+wurde als neue, abzuweisende Anfrage identifiziert. Dieser Befund bestätigt,
+dass selbst ein aus Current gespeichertes Myset weitere ursprüngliche
+Subsysteme aufruft. Ein Display-Erfolg ist deshalb kein Myset-Abschluss.

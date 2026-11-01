@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False,diagnostic_reset=False,seed_current_bank=False,display_peer=False,quiet_input=False,notifications=False,first_writes=False,inactive_charge=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False,diagnostic_reset=False,seed_current_bank=False,display_peer=False,quiet_input=False,notifications=False,first_writes=False,inactive_charge=False,filename_output=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -296,6 +296,11 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         lock=ChargeNoopLock()
         initialization['inactive_charge_request']=initialize_charge_request(s,image)
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
+    filename=None
+    if filename_output:
+        require(inactive_charge,'Recording output contract requires the reviewed service scenario')
+        from e120_lab.filename_memory import FilenameMemory,ENTRY as FILENAME_ENTRY
+        filename=FilenameMemory(s,image)
     write_guard=None
     if first_writes:
         require(notifications,'First-write outputs require the reviewed notification scenario')
@@ -312,6 +317,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         if peer:hooks.update(peer.hooks())
         if notifications:hooks.add(notify_ring.PUBLISH)
         if inactive_charge:hooks.update((0x60069429,0x6006932D))
+        if filename:hooks.update(filename.hooks())
         if notification_pending:hooks.add(notification_pending['return_pc'])
         if kernel_context:hooks.update((0x60036617,0x60039230))
         if pending:hooks.add(pending['return_pc'])
@@ -324,6 +330,9 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
             if write_guard and write_guard.admit(result):continue
             break
         pc=s.regs['pc']
+        if filename and pc in filename.hooks():
+            if filename.handle():continue
+            break
         if notification_pending and pc==notification_pending['return_pc']:
             prior=notification_pending;now=notify_ring.contents(s)
             require(now['count']==prior['count']+1 and s.read(prior['write'],8)==prior['event'],
@@ -429,6 +438,7 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         native_first_writes=write_guard.events if write_guard else [],
         first_write_range=write_guard.range_proof if write_guard else None,
         charge_command_events=getattr(lock,'charge_events',[]),
+        filename_output_events=filename.events if filename else [],
         kernel_context_after=(dict(context=s.read(0x6181581C,3).hex(),
             dispatch_flags=s.read(0x61815820,1).hex(),shared_gate=s.read(0x8FE00000,1).hex()) if kernel_context else None),
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
@@ -461,7 +471,8 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/display_peer.py',ROOT/'e120_lab/display_receiver.py'] if display_peer else []),
              *([ROOT/'e120_lab/notification_ring.py'] if notifications else []),
              *([ROOT/'e120_lab/native_first_write.py'] if first_writes else []),
-             *([ROOT/'e120_lab/charge_noop.py'] if inactive_charge else []))})
+             *([ROOT/'e120_lab/charge_noop.py'] if inactive_charge else []),
+             *([ROOT/'e120_lab/filename_memory.py'] if filename_output else []))})
 
 
 def run(stock):
