@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53):
+def prestage(stock,core_key=53,continue_exposure=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -224,10 +224,15 @@ def prestage(stock,core_key=53):
     s,records,lock,initialization=setup(image)
     initialization['take_reset']=attach_reset_flags(s,image)
     initialization['pending_masks']=initialize_pending_masks(s,image)
+    if continue_exposure:
+        from e120_lab.exposure_state import initialize,ExposureLock
+        initialization['exposure']=initialize(s,image)
+        require(lock.held is None,'Cannot replace a held rec-mem model')
+        lock=ExposureLock()
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
     s.write(CALLER,b'\xdd'+struct.pack('<i',0x602991F1-CALLER)+bytes((0xC0,16)))
     s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=core_key)
-    start=s.steps;checkpoints=[];copies=[];pending=None
+    start=s.steps;checkpoints=[];copies=[];pending=None;exposure_entries=[]
     saved=s.read(records[0x85D4][0],records[0x85D4][1])
     while s.steps-start<32000000:
         hooks={CALLER+7,0x600760CA,*EXPOSURE,0x602CB9AD,0x602CB9E9}
@@ -238,6 +243,14 @@ def prestage(stock,core_key=53):
             continue
         if result['status']!='breakpoint':break
         pc=s.regs['pc']
+        if pc in EXPOSURE:
+            exposure_entries.append(dict(entry=hex(pc),return_pc=hex(s.regs['mdr']),
+                current={k:scalar(s,image,records,k) for k in before},instructions=s.steps-start))
+            if continue_exposure:
+                one=s.run(set(),limit=1)
+                require(one['status']=='instruction_limit','Cannot enter original exposure callback')
+                continue
+            break
         if pending and pc==pending['return_pc']:
             require(s.read(pending['destination'],len(pending['expected']))==pending['expected'],
                     'Pre-stage original bank copy differs')
@@ -267,10 +280,12 @@ def prestage(stock,core_key=53):
     after={key:scalar(s,image,records,key) for key in before}
     final_saved=s.read(records[0x85D4][0],len(saved))
     require(final_saved[2056*4:]==saved[2056*4:],'Pre-stage changed user Myset banks or saved tail')
-    reached_exposure=result['status']=='breakpoint' and s.regs['pc'] in EXPOSURE
+    reached_exposure=bool(exposure_entries)
     if reached_exposure:
-        require([(row['operation'],row['bank']) for row in copies]==[('save',0),('load',0),('load',core_key-48)] and after[41]==core_key-48,
+        require([(row['operation'],row['bank']) for row in copies]==[('save',0),('load',0),('load',core_key-48)] and exposure_entries[0]['current'][41]==core_key-48,
                 f'Pre-stage bank order or selected bank differs: {copies}, Current[41]={after[41]}')
+    if result['status']=='breakpoint' and s.regs['pc']==CALLER+7:
+        returned(s,result)
     return dict(probe_completed=True,stock_sha256=sha(stock),entry='0x602991f1',core_key=core_key,
         result_status=result['status'],stop_pc=hex(s.regs['pc']),fault=result.get('fault'),
         full_prestage_returned=result['status']=='breakpoint' and s.regs['pc']==CALLER+7,
@@ -278,6 +293,9 @@ def prestage(stock,core_key=53):
         verified_bank_copies=copies,user_banks_and_tail_unchanged=True,
         return_bank_changed=final_saved[:2056*4]!=saved[:2056*4],
         exposure_boundary_reached=reached_exposure,
+        exposure_entries=exposure_entries,exposure_continued=continue_exposure,
+        exposure_semaphore_events=getattr(lock,'exposure_events',[]),
+        exposure_semaphore_held=getattr(lock,'exposure_held',None),
         boundary_registers={k:hex(s.regs[k]) for k in ('pc','sp','d0','d1','a0','a1','mdr')},
         final_masks=s.read(0x61864CC4,22).hex(),initialization=initialization,
         native_instructions=s.steps-start,quantum_checkpoints=checkpoints,
@@ -288,7 +306,7 @@ def prestage(stock,core_key=53):
                 'No UI command delivery, complete mode change or private recipe activation is asserted.'],
         source_sha256={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in
             (Path(__file__),ROOT/'e120_lab/myset_recall.py',ROOT/'e120_lab/settings_native_layout.py',
-             ROOT/'e120_lab/take_state.py',ENGINE)})
+             ROOT/'e120_lab/take_state.py',ENGINE,*([ROOT/'e120_lab/exposure_state.py'] if continue_exposure else []))})
 
 
 def run(stock):
@@ -318,8 +336,10 @@ def main():
     parser.add_argument('--stock',type=Path,required=True);parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--prestage',action='store_true',help='Trace the actual camera-set core with original pending-mask initialization')
     parser.add_argument('--core-key',type=int,choices=(53,54,55,56),default=53)
+    parser.add_argument('--continue-exposure',action='store_true',help='Execute original exposure callback with its native initializer and declared semaphore model')
     args=parser.parse_args();require(not args.out.exists(),'Choose a new report')
-    result=prestage(args.stock.read_bytes(),args.core_key) if args.prestage else run(args.stock.read_bytes())
+    require(not args.continue_exposure or args.prestage,'--continue-exposure requires --prestage')
+    result=prestage(args.stock.read_bytes(),args.core_key,args.continue_exposure) if args.prestage else run(args.stock.read_bytes())
     args.out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('passed','probe_completed','stop_pc','full_prestage_returned') if k in result}))
 

@@ -60,6 +60,11 @@ Olympus-Einstellung ausgegeben werden. Die private Prepare/Cancel-API allein
 setzt solche ursprünglichen Kameraänderungen nicht zurück. Die vollständige
 Belichtungs-Neuberechnung und die Rückkehr des Cores sind noch nicht geprüft.
 
+Die [erweiterte Belichtungsprobe](EXPOSURE-STATE.md) führt inzwischen über
+diese Eintrittsgrenze hinaus: mit originaler Initialisierung und explizitem
+Sperrmodell bis zum noch nicht gelieferten Nachrichtenfeld `0x618aa1a4`.
+Auch dieser Lauf erreicht noch keinen vollständigen Abruf.
+
 ## Kommando 0x4018 und spätere Verarbeitung
 
 Nach der Vorstufe baut der Backendpfad ein 32-Byte-Kommando durch den Original-

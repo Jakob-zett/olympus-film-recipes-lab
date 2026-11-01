@@ -4,6 +4,14 @@ Stand: 1. November 2026. Lokaler Forschungszweig `experiment/e120-offline-hsl`.
 Ausgangspunkt: [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis/tree/539fcf1fa9eda5fdef8ede4deeab94a4691d94c3),
 Commit `539fcf1fa9eda5fdef8ede4deeab94a4691d94c3`.
 
+**Belichtungsfunktion jetzt betreten:** Der [native Initialisierer](e120_lab/EXPOSURE-STATE.md)
+bindet 127 Records; zwei Speicherfüllungen ergeben identische gültige Daten.
+321 vom begrenzten Aufbau nicht initialisierte Bytes bleiben unzugänglich.
+Der durchgehende Myset-Lauf erreicht nach 11.353.371 Originalinstruktionen
+ein noch fehlendes Nachrichtenfeld bei `0x618aa1a4`; die Belichtungs-Sperre ist
+dabei noch gehalten. Der Paketabsender ist eingegrenzt, Übergabe und voller
+Myset-Abschluss sind offen. Kein erfolgreicher Abruf und keine Ladefreigabe.
+
 **Myset-Ereignisbindung:** Die [UI-/Vorstufenprüfung](e120_lab/MYSET-UI-ROUTE.md)
 zeigt einen frühen Einstellungswechsel vor dem Steuerkommando. Die Vorstufe
 sichert Bank 0 und lädt Bank 5; die originale Belichtungs-Neuberechnung bleibt
