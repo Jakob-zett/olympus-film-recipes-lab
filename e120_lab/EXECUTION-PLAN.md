@@ -221,3 +221,20 @@ muss ausdrücklich benannt bleiben; ein pauschales erfolgreiches Return ist
 unzulässig. Anschließend den vollständigen Original-Return und Settings-Readback
 prüfen, bevor die private Prepare-/Commit-/Rückkehrfolge daran angeschlossen wird.
 Normaler Abruf, erster Shortcut, Wechsel und Rückkehr bleiben getrennte Fälle.
+
+## Verbundene Dienste und verbleibende Originalgrenze
+
+Der [Dienstverbund](MYSET-SERVICES.md) verbindet jetzt native Display-Ausführung
+und Antwortaufbau mit dem tatsächlichen suspendierten Myset-Aufrufer. Das ist
+eine begrenzte Transport-Simulation, kein vollständiger RTOS-/Kameranachweis.
+Unbekannte Anfragen werden abgewiesen. Der Original-FIFO behält die erzeugte
+Benachrichtigung; für Queue 6 gilt ausdrücklich das Szenario ohne weitere
+Eingaben. Der Blitzbefehl ist nur bei nativ zurückgesetztem Software-Ladeauftrag
+vollständig geprüft, der aktive Gegenfall stoppt vor seiner echten Send-Anfrage.
+
+Die neue Ausgaberegel lässt ausschließlich belegte absolute Originalstores
+in ungemappte Zellen des bekannten RAM-Bereichs zu und macht sie erst danach
+lesbar. Der verbleibende indirekte Zugriff bei `0x6004261c` wird damit bewusst
+nicht zugelassen. Keine neue Annahme über dessen Objektinhalt wird getroffen.
+Der nächste Schritt braucht einen konkreten Setter-/Objektvertrag; die Regeln
+für unbekannte Eingaben, MMIO und schreibgeschützte Daten bleiben bestehen.

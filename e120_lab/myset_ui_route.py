@@ -215,7 +215,7 @@ def initialize_pending_masks(state,image):
                 original_prestage_flag_initializers=flag_steps,prestage_flag_bytes='000001800000')
 
 
-def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False,diagnostic_reset=False,seed_current_bank=False):
+def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=False,exposure_context=False,charge_reset=False,selector_startup=False,focus_trace_reset=False,focus_object=False,kernel_context=False,snapshot_startup=False,object_defaults=False,exposure_slots=False,exposure_outputs=False,diagnostic_reset=False,seed_current_bank=False,display_peer=False,quiet_input=False,notifications=False,first_writes=False,inactive_charge=False):
     from e120_lab.myset_recall import setup,EXPOSURE
     from e120_lab.take_state import attach_reset_flags
     from e120_lab.edit_refresh import scalar
@@ -278,14 +278,41 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
             saved_payload_sha256=sha(s.read(records[0x85D4][0],records[0x85D4][1])),
             storage_backend_used=False)
         print(json.dumps(dict(native_current_bank_saved=bank,instructions=s.steps-begin)),flush=True)
+    peer=None
+    if display_peer:
+        require(diagnostic_reset and seed_current_bank,'Display peer requires the qualified saved-current scenario')
+        from e120_lab.display_peer import DisplayPeer
+        peer=DisplayPeer(s,image,quiet_input=quiet_input)
+    require(not quiet_input or peer is not None,'Quiet-input scenario requires the service peer')
+    if notifications:
+        require(quiet_input,'Notification fixture requires the reviewed quiet-input scenario')
+        from e120_lab import notification_ring as notify_ring
+        require(lock.held is None and lock.exposure_held is None,'Cannot replace an active lock model')
+        lock=notify_ring.NotificationLock()
+        initialization['notification_ring']=notify_ring.initialize(s,image,context=0)
+    if inactive_charge:
+        require(notifications,'Inactive-charge scenario requires the reviewed notification model')
+        from e120_lab.charge_noop import ChargeNoopLock,initialize as initialize_charge_request
+        lock=ChargeNoopLock()
+        initialization['inactive_charge_request']=initialize_charge_request(s,image)
     before={key:scalar(s,image,records,key) for key in (26,41,109,111,362,569)}
+    write_guard=None
+    if first_writes:
+        require(notifications,'First-write outputs require the reviewed notification scenario')
+        from e120_lab.native_first_write import NativeFirstWrite
+        write_guard=NativeFirstWrite(s,image)
     s.write(CALLER,b'\xdd'+struct.pack('<i',0x602991F1-CALLER)+bytes((0xC0,16)))
     s.regs=dict(SAVED,pc=CALLER,sp=SP,psw=0x800,d0=core_key)
     start=s.steps;checkpoints=[];copies=[];pending=None;exposure_entries=[]
+    published=[];notification_pending=None
     saved=s.read(records[0x85D4][0],records[0x85D4][1])
     while s.steps-start<32000000:
         hooks={CALLER+7,0x600760CA,*EXPOSURE,0x602CB9AD,0x602CB9E9}
         if outputs:hooks.update(outputs.stops())
+        if peer:hooks.update(peer.hooks())
+        if notifications:hooks.add(notify_ring.PUBLISH)
+        if inactive_charge:hooks.update((0x60069429,0x6006932D))
+        if notification_pending:hooks.add(notification_pending['return_pc'])
         if kernel_context:hooks.update((0x60036617,0x60039230))
         if pending:hooks.add(pending['return_pc'])
         result=lock.run_until(s,hooks,limit=min(1000000,32000000-(s.steps-start)))
@@ -293,8 +320,29 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
             checkpoints.append(dict(instructions=s.steps-start,pc=hex(s.regs['pc'])))
             print(json.dumps(dict(prestage_instructions=s.steps-start,pc=hex(s.regs['pc']))),flush=True)
             continue
-        if result['status']!='breakpoint':break
+        if result['status']!='breakpoint':
+            if write_guard and write_guard.admit(result):continue
+            break
         pc=s.regs['pc']
+        if notification_pending and pc==notification_pending['return_pc']:
+            prior=notification_pending;now=notify_ring.contents(s)
+            require(now['count']==prior['count']+1 and s.read(prior['write'],8)==prior['event'],
+                    'Original notification publisher failed to retain its event')
+            published.append(dict(event=hex(struct.unpack_from('<I',prior['event'])[0]),
+                context=hex(struct.unpack_from('<I',prior['event'],4)[0]),native_published=True))
+            notification_pending=None
+            continue
+        if notifications and pc==notify_ring.PUBLISH:
+            require(notification_pending is None,'Nested notification publication')
+            queued=notify_ring.contents(s)
+            require(queued['count']<queued['capacity'],'Notification FIFO full; do not hide an event drop')
+            notification_pending=dict(return_pc=s.regs['mdr'],count=queued['count'],
+                write=int(queued['write_pointer'],16),event=s.read(s.regs['sp']+20,8))
+            one=s.run(set(),limit=1);require(one['status']=='instruction_limit','Cannot enter native publisher')
+            continue
+        if peer and pc in peer.hooks():
+            if peer.handle():continue
+            break
         if outputs and outputs.observe(pc):continue
         if pc in EXPOSURE:
             exposure_entries.append(dict(entry=hex(pc),return_pc=hex(s.regs['mdr']),
@@ -329,7 +377,11 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
             require(one['status']=='instruction_limit','Cannot advance original pre-stage copy')
             continue
         break
-    require(lock.held is None and pending is None,'Pre-stage stopped inside a lock or bank copy')
+    completed=result['status']=='breakpoint' and s.regs['pc']==CALLER+7
+    if completed:
+        require(lock.held is None and pending is None and notification_pending is None and
+                not getattr(lock,'notification_held',False) and not getattr(lock,'charge_held',False) and
+                getattr(lock,'exposure_held',None) is None,'Pre-stage returned inside a lock or bank copy')
     after={key:scalar(s,image,records,key) for key in before}
     final_saved=s.read(records[0x85D4][0],len(saved))
     require(final_saved[2056*4:]==saved[2056*4:],'Pre-stage changed user Myset banks or saved tail')
@@ -344,6 +396,10 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
                     s.read(0x8FE00000,1)==b'\0','Myset returned with kernel exclusion still held')
     return dict(probe_completed=True,stock_sha256=sha(stock),entry='0x602991f1',core_key=core_key,
         result_status=result['status'],stop_pc=hex(s.regs['pc']),fault=result.get('fault'),
+        unmodeled_semaphore=result.get('unmodeled_semaphore'),
+        pending_internal_operation=dict(record_lock=lock.held,bank_copy=bool(pending),
+            notification_copy=bool(notification_pending),notification_lock=getattr(lock,'notification_held',False),
+            charge_lock=getattr(lock,'charge_held',False)),
         full_prestage_returned=result['status']=='breakpoint' and s.regs['pc']==CALLER+7,
         current_before=before,current_after=after,write_inhibit=s.read(0x61874628,1).hex(),
         verified_bank_copies=copies,user_banks_and_tail_unchanged=True,
@@ -363,6 +419,16 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
         exposure_output_copies=outputs.events if outputs else [],
         diagnostic_default_off=diagnostic_reset,
         target_bank_saved_from_current=seed_current_bank,
+        display_peer_events=peer.events if peer else [],
+        unqualified_rpc_requests=peer.rejected if peer else [],
+        display_transport_modeled=bool(peer),
+        input_poll_events=peer.poll_events if peer else [],
+        input_queue_explicitly_empty=quiet_input,
+        native_notifications=published,
+        notification_ring_after=notify_ring.contents(s) if notifications else None,
+        native_first_writes=write_guard.events if write_guard else [],
+        first_write_range=write_guard.range_proof if write_guard else None,
+        charge_command_events=getattr(lock,'charge_events',[]),
         kernel_context_after=(dict(context=s.read(0x6181581C,3).hex(),
             dispatch_flags=s.read(0x61815820,1).hex(),shared_gate=s.read(0x8FE00000,1).hex()) if kernel_context else None),
         exposure_semaphore_events=getattr(lock,'exposure_events',[]),
@@ -391,7 +457,11 @@ def prestage(stock,core_key=53,continue_exposure=False,exposure_startup_clear=Fa
              *([ROOT/'e120_lab/object_parameter_defaults.py'] if object_defaults else []),
              *([ROOT/'e120_lab/exposure_slot_state.py'] if exposure_slots else []),
              *([ROOT/'e120_lab/exposure_outputs.py'] if exposure_outputs else []),
-             *([ROOT/'e120_lab/exposure_diagnostics.py'] if diagnostic_reset else []))})
+             *([ROOT/'e120_lab/exposure_diagnostics.py'] if diagnostic_reset else []),
+             *([ROOT/'e120_lab/display_peer.py',ROOT/'e120_lab/display_receiver.py'] if display_peer else []),
+             *([ROOT/'e120_lab/notification_ring.py'] if notifications else []),
+             *([ROOT/'e120_lab/native_first_write.py'] if first_writes else []),
+             *([ROOT/'e120_lab/charge_noop.py'] if inactive_charge else []))})
 
 
 def run(stock):

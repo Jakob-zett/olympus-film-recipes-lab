@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "cases": [
+    {
+      "initial_request": 0,
+      "native_no_send_return": true,
+      "stop_pc": "0x18000007",
+      "software_request_after": "00",
+      "command_returned": true,
+      "charge_lock_held": false,
+      "events": [
+        {
+          "operation": "wait",
+          "return_pc": "0x602b5ac7"
+        },
+        {
+          "operation": "release",
+          "return_pc": "0x602b5bce"
+        }
+      ]
+    },
+    {
+      "initial_request": 1,
+      "native_no_send_return": false,
+      "stop_pc": "0x60069429",
+      "software_request_after": "00",
+      "command_returned": false,
+      "charge_lock_held": true,
+      "events": [
+        {
+          "operation": "wait",
+          "return_pc": "0x602b5ac7"
+        }
+      ]
+    }
+  ],
+  "camera_accessed": false,
+  "limits": [
+    "Only command 0x100 with null callback arguments is admitted under the declared semaphore model.",
+    "Reset request zero is a software scenario, not measured capacitor readiness.",
+    "An active request reaches the original send boundary and is not completed or acknowledged."
+  ],
+  "source_sha256": {
+    "e120_lab/charge_noop.py": "d62bbc54426ee7526d5bc3302279ad7844f960a4a8c9252c56ed43dc84c2f9f7",
+    "e120_lab/notification_ring.py": "8feeddfd903534c7a289ec45ded5027588950d789ed03b081954e8828c6551e9",
+    "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+    "e120_lab/rec_mem_lock.py": "667359649f6230772ebd8bcf561ab93a3379484d13a0b1d3ec16eeb1cb4ac7ba",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

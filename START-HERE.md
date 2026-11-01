@@ -10,6 +10,15 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Neuester verbundener Lauf:** Der [Dienstverbund](e120_lab/MYSET-SERVICES.md)
+führt Display-Dispatch, Handler und Antwortaufbau im selben Zustand aus;
+RPC-Transport und Task-Vorfilter bleiben erklärte Modelle. Der Fall ohne
+weitere Eingaben, der originale Benachrichtigungs-FIFO und ein nativ wirkungsloser
+Blitz-Abschaltbefehl sind zusätzlich abgegrenzt. Zwei RAM-Ausgaben werden erst
+nach echten Originalstores lesbar. Unbekannte Eingaben bleiben ungemappt.
+Der vollständige Vorstufenaufruf ist weiterhin offen, aktuell bei `0x6004261c`.
+236 Werkzeug-/Unit-Tests bestehen; keine Kameratest-Freigabe.
+
 **Neuester Integrationsstand:** Ein [einziger Firmware-Startaufruf](e120_lab/EMBEDDED-START.md)
 übernimmt nun die eingebettete Grundlage und Bank. Neun Fehlerfälle, erneuter
 Start, Wiedereintritt und ein nach vollständigem Runtime-Abbau weiterverarbeitetes
