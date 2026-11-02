@@ -10,7 +10,7 @@ Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 **Aktuelle Arbeitsentscheidung nach der Timing-Prüfung.** Die [direkte Konfigurations-Neuberechnung](OEM-START.md) besteht die erste Rezeptanwendung, Wiederholung und Rückkehr zum ursprünglichen Grainy-Film-Zustand im selben Cache. Die vorherige Bereitschaft erst nach einer nativen Kennungsvergabe konnte für die erste Aufnahme zu spät kommen. Der aktuelle Kandidat benötigt diese Vergabe nicht. Der vollständige Refresh der unterstützten Grainy-Film-Anfragen betrifft auch die nativen Modi I/II. Deren Leistung und weitere Quellparameter bleiben Teil der Qualifikation.
 
-Der aktuelle Main-Hash ist `fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede`. Native Paketprüfung und unabhängiger Review-Neuaufbau gehören zu diesem Hash. Nächste offene Arbeit bleibt der vollständige Capture-/Parameterkonverterpfad sowie die Bewertung des Myset-Abrufs. Der aktuelle Kamerastand 1.2, die Wahl der Spender-Modi, 20 ungeklärte lokale Speicherreferenzen und Recovery bleiben Freigabepunkte. Die historischen Entscheidungslisten darunter werden durch diesen Absatz ergänzt.
+Der aktuelle Main-Hash ist `fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede`. Native Paketprüfung und unabhängiger Review-Neuaufbau gehören zu diesem Hash. Nächste offene Arbeit bleibt der vollständige Capture-/Parameterkonverterpfad sowie die Bewertung des Myset-Abrufs. Der aktuelle Kamerastand 1.2, die Wahl der Spender-Modi, 19 ungeklärte lokale Speicherreferenzen und Recovery bleiben Freigabepunkte. Die historischen Entscheidungslisten darunter werden durch diesen Absatz ergänzt.
 
 
 **Kamerastand inzwischen bestätigt.** Jakob-zett hat im Menü Firmware 1.2 abgelesen. Der untersuchte E120-Stand bleibt 1.4. Ein offizielles Update wurde als Möglichkeit angeboten, seine Durchführung steht aus. Die gehashten 1.4-Adressen passen erst nach bestätigtem Übergang oder nach einem eigenen 1.2-Port zur Kamera. Der vorhandene Mac verwendet macOS 27.0.1. Die aktuelle Herstellerliste für OM Workspace nennt macOS 13–15 und 26. Der Update-Rechner und der offizielle Ablauf werden vor einer Geräteaktion geklärt. [Erfasste Angaben](evidence/camera-test-context.json)
@@ -24,11 +24,26 @@ Die Heap-Service-Hypothese wurde durch zusätzliche Haltepunkte ausgeschlossen.
 Die einmalige Gegenprobe mit dem originalen Reset von Metadaten +18598 umgeht
 den unbekannten Befehl, erzeugt WB-Basiswerte und Matrix und stoppt danach an
 einem fehlenden Scratch-Schreibbereich bei `0x61892ed8`. Prepare bleibt unerreicht.
-Nächster gezielter Ansatz sind Auswahl, Grenzen und Initialisierung dieses
-102-Byte-Arbeitsbereichs, danach höchstens eine entsprechende Fortsetzungsprobe.
+Die nächste begrenzte Arbeit ist inzwischen durchgeführt: sechs originale
+Adress-/Löschfälle bestehen. Die Fortsetzung mit genau der ausgewählten
+102-Byte-Zeile erreicht den Task-ID-Getter aus `0x60509b6c`, weiterhin vor Prepare.
+Ein erster Driver-Abbruch wurde durch eine reine Grenzerfassung ersetzt; die
+Wiederholung liefert keinen unbekannten Dienstwert. Nächster gezielter Ansatz
+ist die Einordnung dieses Aufrufers, höchstens zwei konkrete Probes ohne
+allgemeinen RTOS-Nachbau. Die letzte Zielrunde ist damit Fortschritt: neue
+native Eingrenzung und ein lokal erklärter Speicher-Rohworttreffer.
 Weitere allgemeine RTOS-Rekonstruktion entfällt.
 Die korrigierten Ausschnittnachweise und der unabhängige Review-Neuaufbau bleiben
 gültig; ein vollständiger Aufnahmeerfolg wird daraus nicht abgeleitet.
+
+**Myset-Parallelprüfung.** Die bereits vorhandene Belichtungsprobe hat ihren
+Sperr-/Einstiegsvertrag qualifiziert, erreicht aber keinen vollständigen Abruf.
+Ein weiterer enger Ansatz ist der originale Nachrichtenvertrag: Sender
+`0x6023d243` (40-Byte-Paket, Queue 101, Byte36) → Handler `0x605aeeb3` für Typ
+`0x400` → Feld `0x618aa1a4`. Erst der belegte Senderinhalt könnte die derzeit
+fehlende Eingabe rechtfertigen. Kein Host-Nullwert und kein fingierter Queue-
+Erfolg darf diesen Vertrag ersetzen. Das ist ein nächster Prüfauftrag, kein
+neu bestandener Ablauf.
 
 ## Historische Zwischenstände
 

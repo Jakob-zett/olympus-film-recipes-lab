@@ -16,9 +16,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "2f3a96aa93b4ea0a6436c6d3233100c05443666009bb810b7ab58fc2d9c27ac93d3aa81b",
-      "disassembly_window": "60196bbe:\t54                                  \tasl2\td0\n60196bbf:\t43 66                               \tmov\ta0,(102,sp)\n60196bc1:\t60                                  \tmov\td0,(a0)\n60196bc2:\t09 bb 81                            \tmov\td2,(0x81bb)\n60196bc5:\t0b 7a b5                            \tmovhu\td2,(0xb57a)\n60196bc8:\t8f c2                               \tmov\t-62,d3\n60196bca:\td9                                  \tlne\t\n60196bcb:\tc2 7a                               \tbge\t0x60196c45\n60196bcd:\tc9 3d                               \tbne\t0x60196c0a\n60196bcf:\t3a a8 1b                            \tmovhu\t(0x1ba8),d2\n60196bd2:\tb5 b4                               \tcmp\t180,a1\n60196bd4:\t5b d5                               \tmov\t(213,sp),d3",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "60196bbe:\t54                                  \tasl2\td0\n60196bbf:\t43 66                               \tmov\ta0,(102,sp)\n60196bc1:\t60                                  \tmov\td0,(a0)\n60196bc2:\t09 bb 81                            \tmov\td2,(0x81bb)\n60196bc5:\t0b 7a b5                            \tmovhu\td2,(0xb57a)\n60196bc8:\t8f c2                               \tmov\t-62,d3\n60196bca:\td9                                  \tlne\t\n60196bcb:\tc2 7a                               \tbge\t0x60196c45\n60196bcd:\tc9 3d                               \tbne\t0x60196c0a\n60196bcf:\t3a a8 1b                            \tmovhu\t(0x1ba8),d2\n60196bd2:\tb5 b4                               \tcmp\t180,a1\n60196bd4:\t5b d5                               \tmov\t(213,sp),d3"
     },
     {
       "component": "0x100",
@@ -27,11 +27,16 @@
       "value": "0x606647dc",
       "prior_local_classification": null,
       "previously_locally_explained": false,
-      "classification": "unresolved_main_literal",
-      "resolved": false,
+      "classification": "instruction_overlap",
+      "resolved": true,
+      "instruction_address": "0x604dc04b",
+      "instruction_bytes": "fcdc47666060",
+      "actual_operand": "0x60606647",
+      "actual_operand_label": "aulDstAEOut[0]     ",
+      "following_call": "0x604daa28",
+      "reason": "Raw four-byte hit starts at MOV opcode byte; actual immediate points to an existing diagnostic label outside the extension",
       "surrounding_bytes": "31666060cddce9000c276c17f16f73fcdc47666060cdd7e9000cf80304fcdc5b666060cd",
-      "disassembly_window": "\n~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/decoded/e120-main.bin:     file format binary\n\n\nDisassembly of section .data:\n\n604dc04c <.data+0x4bb02c>:\n604dc04c:\tdc 47 66 60 60                      \tjmp\t0xc0ae2693\n604dc051:\tcd d7 e9 00 0c                      \tcall\t0x604daa28,[],12\n604dc056:\tf8 03 04                            \tmov\t(4,a3),d0\n604dc059:\tfc dc 5b 66 60 60                   \tmov\t1616930395,a0\n604dc05f:\tcd c9 e9 00 0c                      \tcall\t0x604daa28,[],12",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "\n~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/decoded/e120-main.bin:     file format binary\n\n\nDisassembly of section .data:\n\n604dc04b <.data+0x4bb02b>:\n604dc04b:\tfc dc 47 66 60 60                   \tmov\t1616930375,a0\n604dc051:\tcd d7 e9 00 0c                      \tcall\t0x604daa28,[],12\n604dc056:\tf8 03 04                            \tmov\t(4,a3),d0\n604dc059:\tfc dc 5b 66 60 60                   \tmov\t1616930395,a0\n604dc05f:\tcd c9 e9 00                       \tcall\t0x604daa28,[],12"
     },
     {
       "component": "0x106",
@@ -108,9 +113,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
-      "disassembly_window": "60044983:\t94                                  \tmov\ta1,a0\n60044984:\t40                                  \tinc\td0\n60044985:\t06 19 88                            \tmovbu\td1,(0x8819)\n60044988:\t6b                                  \tmov\td2,(a3)\n60044989:\t88                                  \tmov\td2,d0\n6004498a:\t14                                  \textbu\td0\n6004498b:\t94                                  \tmov\ta1,a0\n6004498c:\t01 00 6b                            \tmov\td0,(0x6b00)\n6004498f:\t01 16 d4                            \tmov\td0,(0xd416)\n60044992:\t47 0c                               \tmov\ta1,(12,sp)\n60044994:\t0d 10 79                            \tmov\td3,(0x7910)\n60044997:\t30 80                             \tmov\t(0x80),d0",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "60044983:\t94                                  \tmov\ta1,a0\n60044984:\t40                                  \tinc\td0\n60044985:\t06 19 88                            \tmovbu\td1,(0x8819)\n60044988:\t6b                                  \tmov\td2,(a3)\n60044989:\t88                                  \tmov\td2,d0\n6004498a:\t14                                  \textbu\td0\n6004498b:\t94                                  \tmov\ta1,a0\n6004498c:\t01 00 6b                            \tmov\td0,(0x6b00)\n6004498f:\t01 16 d4                            \tmov\td0,(0xd416)\n60044992:\t47 0c                               \tmov\ta1,(12,sp)\n60044994:\t0d 10 79                            \tmov\td3,(0x7910)\n60044997:\t30 80                             \tmov\t(0x80),d0"
     },
     {
       "component": "0x100",
@@ -121,9 +126,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "0488249e2183184cae595000167441830c309440150235ac70c60c2fc814811934f4a082",
-      "disassembly_window": "60f3e07f:\t30 94 40                            \tmov\t(0x4094),d0\n60f3e082:\t15                                  \textbu\td1\n60f3e083:\t02 35 ac                            \tmovbu\td0,(0xac35)\n60f3e086:\t70                                  \tmov\t(a0),d0\n60f3e087:\tc6 0c                               \tbcc\t0x60f3e093\n60f3e089:\t2f c8 14                            \tmov\t5320,d3\n60f3e08c:\t81                                  \tmov\td0,d1\n60f3e08d:\t19                                  \texth\td1\n60f3e08e:\t34 f4 a0                            \tmovbu\t(0xa0f4),d0\n60f3e091:\t82                                  \tmov\td0,d2\n60f3e092:\t01 df e1                            \tmov\td0,(0xe1df)\n60f3e095:\td0                                  \tllt\t",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "60f3e07f:\t30 94 40                            \tmov\t(0x4094),d0\n60f3e082:\t15                                  \textbu\td1\n60f3e083:\t02 35 ac                            \tmovbu\td0,(0xac35)\n60f3e086:\t70                                  \tmov\t(a0),d0\n60f3e087:\tc6 0c                               \tbcc\t0x60f3e093\n60f3e089:\t2f c8 14                            \tmov\t5320,d3\n60f3e08c:\t81                                  \tmov\td0,d1\n60f3e08d:\t19                                  \texth\td1\n60f3e08e:\t34 f4 a0                            \tmovbu\t(0xa0f4),d0\n60f3e091:\t82                                  \tmov\td0,d2\n60f3e092:\t01 df e1                            \tmov\td0,(0xe1df)\n60f3e095:\td0                                  \tllt\t"
     },
     {
       "component": "0x100",
@@ -134,9 +139,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "f32b5d58a8b6c76b045714dc4467fb97f2219440933064fffd21ba62cf495befaa4f8fc4",
-      "disassembly_window": "60f4e08a:\t94                                  \tmov\ta1,a0\n60f4e08b:\t40                                  \tinc\td0\n60f4e08c:\t93                                  \tmov\ta0,a3\n60f4e08d:\t30 64 ff                            \tmov\t(0xff64),d0\n60f4e090:\tfd 21 ba 62 cf 49                   \tudf02\t1238327994,d1\n60f4e096:\t5b ef                               \tmov\t(239,sp),d3\n60f4e098:\taa 4f                               \tcmp\t79,d2\n60f4e09a:\t8f c4                               \tmov\t-60,d3\n60f4e09c:\t86                                  \tmov\td1,d2\n60f4e09d:\tbb                                  \tcmp\ta2,a3\n60f4e09e:\t56                                  \tasl2\td2\n60f4e09f:\tc3                                \tble\t0x60f4e0e4",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "60f4e08a:\t94                                  \tmov\ta1,a0\n60f4e08b:\t40                                  \tinc\td0\n60f4e08c:\t93                                  \tmov\ta0,a3\n60f4e08d:\t30 64 ff                            \tmov\t(0xff64),d0\n60f4e090:\tfd 21 ba 62 cf 49                   \tudf02\t1238327994,d1\n60f4e096:\t5b ef                               \tmov\t(239,sp),d3\n60f4e098:\taa 4f                               \tcmp\t79,d2\n60f4e09a:\t8f c4                               \tmov\t-60,d3\n60f4e09c:\t86                                  \tmov\td1,d2\n60f4e09d:\tbb                                  \tcmp\ta2,a3\n60f4e09e:\t56                                  \tasl2\td2\n60f4e09f:\tc3                                \tble\t0x60f4e0e4"
     },
     {
       "component": "0x101",
@@ -264,9 +269,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "6150928061c892806140938061b893806130948061a89480612095806198958061109680",
-      "disassembly_window": "6003e346:\t80 61                               \tmov\t97,d0\n6003e348:\t20 95                               \tadd\t-107,a0\n6003e34a:\t80 61                               \tmov\t97,d0\n6003e34c:\t98                                  \tmov\ta2,a0\n6003e34d:\t95 80                               \tmov\t128,a1\n6003e34f:\t61                                  \tmov\td0,(a1)\n6003e350:\t10                                  \textb\td0\n6003e351:\t96                                  \tmov\ta1,a2\n6003e352:\t80 61                               \tmov\t97,d0\n6003e354:\t88                                  \tmov\td2,d0\n6003e355:\t96                                  \tmov\ta1,a2\n6003e356:\t80                                \tmov\t97,d0",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "6003e346:\t80 61                               \tmov\t97,d0\n6003e348:\t20 95                               \tadd\t-107,a0\n6003e34a:\t80 61                               \tmov\t97,d0\n6003e34c:\t98                                  \tmov\ta2,a0\n6003e34d:\t95 80                               \tmov\t128,a1\n6003e34f:\t61                                  \tmov\td0,(a1)\n6003e350:\t10                                  \textb\td0\n6003e351:\t96                                  \tmov\ta1,a2\n6003e352:\t80 61                               \tmov\t97,d0\n6003e354:\t88                                  \tmov\td2,d0\n6003e355:\t96                                  \tmov\ta1,a2\n6003e356:\t80                                \tmov\t97,d0"
     },
     {
       "component": "0x100",
@@ -277,9 +282,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "94b0ec9f5ca5b4c08f557117f979dad002119480abc3e986b69afc6915ffd94d3f02c1e7",
-      "disassembly_window": "601b50be:\t86                                  \tmov\td1,d2\n601b50bf:\tb6                                  \tcmp\ta1,a2\n601b50c0:\t9a fc                               \tmov\t252,a2\n601b50c2:\t69                                  \tmov\td2,(a1)\n601b50c3:\t15                                  \textbu\td1\n601b50c4:\tff                                  \tbreak\t\n601b50c5:\td9                                  \tlne\t\n601b50c6:\t4d                                  \tinc\ta3\n601b50c7:\t3f                                  \tmov\tsp,a3\n601b50c8:\t02 c1 e7                            \tmovbu\td0,(0xe7c1)\n601b50cb:\t37 01 87                            \tmovbu\t(0x8701),d3\n601b50ce:\t7c                                  \tmov\t(a0),d3",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "601b50be:\t86                                  \tmov\td1,d2\n601b50bf:\tb6                                  \tcmp\ta1,a2\n601b50c0:\t9a fc                               \tmov\t252,a2\n601b50c2:\t69                                  \tmov\td2,(a1)\n601b50c3:\t15                                  \textbu\td1\n601b50c4:\tff                                  \tbreak\t\n601b50c5:\td9                                  \tlne\t\n601b50c6:\t4d                                  \tinc\ta3\n601b50c7:\t3f                                  \tmov\tsp,a3\n601b50c8:\t02 c1 e7                            \tmovbu\td0,(0xe7c1)\n601b50cb:\t37 01 87                            \tmovbu\t(0x8701),d3\n601b50ce:\t7c                                  \tmov\t(a0),d3"
     },
     {
       "component": "0x100",
@@ -290,9 +295,9 @@
       "previously_locally_explained": false,
       "classification": "unresolved_main_literal",
       "resolved": false,
+      "reason": "bounded disassembly does not establish pointer ownership",
       "surrounding_bytes": "0085988000dd96800051948000b19b80003994800005988000199880002d988000c59b80",
-      "disassembly_window": "610c2308:\t00                                  \tclr\td0\n610c2309:\t05 98 80                            \tmov\td1,(0x8098)\n610c230c:\t00                                  \tclr\td0\n610c230d:\t19                                  \texth\td1\n610c230e:\t98                                  \tmov\ta2,a0\n610c230f:\t80 00                               \tmov\t0,d0\n610c2311:\t2d 98 80                            \tmov\t-32616,d1\n610c2314:\t00                                  \tclr\td0\n610c2315:\tc5 9b                               \tbhi\t0x610c22b0\n610c2317:\t80 00                               \tmov\t0,d0\n610c2319:\td1                                  \tlgt\t\n610c231a:\t9a 80                               \tmov\t128,a2",
-      "reason": "bounded disassembly does not establish pointer ownership"
+      "disassembly_window": "610c2308:\t00                                  \tclr\td0\n610c2309:\t05 98 80                            \tmov\td1,(0x8098)\n610c230c:\t00                                  \tclr\td0\n610c230d:\t19                                  \texth\td1\n610c230e:\t98                                  \tmov\ta2,a0\n610c230f:\t80 00                               \tmov\t0,d0\n610c2311:\t2d 98 80                            \tmov\t-32616,d1\n610c2314:\t00                                  \tclr\td0\n610c2315:\tc5 9b                               \tbhi\t0x610c22b0\n610c2317:\t80 00                               \tmov\t0,d0\n610c2319:\td1                                  \tlgt\t\n610c231a:\t9a 80                               \tmov\t128,a2"
     },
     {
       "component": "0x106",
@@ -403,23 +408,25 @@
     }
   ],
   "classification_counts": {
-    "unresolved_main_literal": 8,
+    "unresolved_main_literal": 7,
+    "instruction_overlap": 1,
     "jpeg_entropy": 3,
     "opaque_resource_payload": 11,
     "unresolved_component_payload": 1
   },
-  "resolved_count": 3,
+  "resolved_count": 4,
   "placement_approved": false,
   "physical_space_proven": false,
   "camera_accessed": false,
   "firmware_exported": false,
   "limits": [
     "JPEG decoding proves only that a literal lies inside a decoded entropy span.",
-    "Main and opaque resource matches remain unresolved; no free-space or ownership claim is made.",
+    "One exact main hit is explained as instruction overlap; other main and opaque resource matches remain unresolved.",
+    "No free-space or physical ownership claim is made.",
     "No native whole-image run, loader write, firmware export or camera operation was performed."
   ],
   "source_sha256": {
-    "e120_lab/oem_space_review.py": "8dee974831cb896714e787d21873f7158835c1d40651215a57ea1b2330e0881c",
+    "e120_lab/oem_space_review.py": "bcd2f14c1e90ebd70e34d04b4a9fd95a395819ff30fbeb5b80bd19a2c33bab30",
     "e120_lab/evidence/oem-mode-layout.json": "b792a4cf38419875e17a4bb5c55c2cc364d335b9bf907895e412fb127ff20bf1",
     "tools/penf_code_space_reference_audit.py": "ec3d2d716de2f5d073cf82932b2fb66d4a5337c5b11f36f02d95497a40440944",
     "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",

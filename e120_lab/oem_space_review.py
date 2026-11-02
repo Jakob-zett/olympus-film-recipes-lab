@@ -1,7 +1,7 @@
 """Bounded fresh review of outstanding OEM layout literal matches.
 
-Resource JPEG syntax is decoded where the asset boundary is unambiguous. Main
-and opaque/resource payload matches remain unresolved; no ownership conclusion
+Resource JPEG syntax and one bounded instruction-overlap case are decoded.
+Other main and opaque/resource matches remain unresolved; no ownership conclusion
 is inferred from bytes or absence alone.
 """
 import argparse
@@ -70,6 +70,28 @@ def resource_review(block, offset):
                     asset_boundary='bounded', reason=f'JPEG-review:{type(exc).__name__}')
 
 
+def instruction_overlap(image, offset):
+    # This exact hit begins in the opcode byte of an immediate MOV, not at
+    # its operand. Adjacent diagnostic labels and the original call provide
+    # a bounded instruction context, rather than a guessed global decoder.
+    if offset != 0x4BB02C:
+        return None
+    start = offset-1
+    require(image[start:start+11] == bytes.fromhex('fcdc47666060cdd7e9000c'),
+            'Reviewed MOV/call instruction context differs')
+    operand = int.from_bytes(image[start+2:start+6], 'little')
+    require(operand == 0x60606647 and not 0x60662000 <= operand < 0x60665000,
+            'Actual instruction operand enters the proposed extension')
+    label = b'aulDstAEOut[0]     \0'
+    text = image[operand-BASE:operand-BASE+len(label)]
+    require(text == label, 'Diagnostic label differs')
+    return dict(classification='instruction_overlap', resolved=True,
+                instruction_address=hex(BASE+start), instruction_bytes=image[start:start+6].hex(),
+                actual_operand=hex(operand), actual_operand_label=text[:-1].decode('ascii'),
+                following_call='0x604daa28',
+                reason='Raw four-byte hit starts at MOV opcode byte; actual immediate points to an existing diagnostic label outside the extension')
+
+
 def run(stock, out):
     layout = json.loads(LAYOUT.read_text())
     _, blocks = select_e120(stock)
@@ -91,9 +113,11 @@ def run(stock, out):
         if source['component'] == '0x106':
             row.update(resource_review(block, offset))
         elif source['component'] == '0x100':
-            row.update(classification='unresolved_main_literal', resolved=False,
-                       surrounding_bytes=window(block.payload, offset), disassembly_window=disassembly(offset),
-                       reason='bounded disassembly does not establish pointer ownership')
+            decoded = instruction_overlap(block.payload, offset)
+            row.update(decoded or dict(classification='unresolved_main_literal', resolved=False,
+                       reason='bounded disassembly does not establish pointer ownership'))
+            row.update(surrounding_bytes=window(block.payload, offset),
+                       disassembly_window=disassembly(offset-1 if decoded else offset))
         else:
             row.update(classification='unresolved_component_payload', resolved=False,
                        reason='component is outside the bounded main/resource proof')
@@ -108,7 +132,8 @@ def run(stock, out):
         'placement_approved': False, 'physical_space_proven': False,
         'camera_accessed': False, 'firmware_exported': False,
         'limits': ['JPEG decoding proves only that a literal lies inside a decoded entropy span.',
-                   'Main and opaque resource matches remain unresolved; no free-space or ownership claim is made.',
+                   'One exact main hit is explained as instruction overlap; other main and opaque resource matches remain unresolved.',
+                   'No free-space or physical ownership claim is made.',
                    'No native whole-image run, loader write, firmware export or camera operation was performed.'],
         'source_sha256': {str(path.relative_to(ROOT)): sha(path.read_bytes()) for path in
                           (Path(__file__), LAYOUT, ROOT/'tools/penf_code_space_reference_audit.py',

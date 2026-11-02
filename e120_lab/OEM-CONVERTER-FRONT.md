@@ -61,13 +61,41 @@ Die tatsächliche Auswahl und Lebensdauer seiner Zeile bleiben zu klären.
 Auch dieser Versuch erreicht Prepare nicht. Keine fehlende Ressource wurde
 als erfolgreich beantwortet.
 
-Die zwei Fälle trennen somit einen durch unvorbereitete Metadaten aktivierten
-arithmetischen Pfad von einer zusätzlichen Scratch-Voraussetzung. Nächste
-begrenzte Arbeit: Auswahl, Grenzen und Initialisierung dieses 102-Byte-
-Arbeitsbereichs belegen; anschließend höchstens eine entsprechende Fortsetzungs-
-probe. Andere aktive Metadatenwerte und der reale Aufnahmeerzeuger bleiben offen.
-Ein allgemeiner RTOS-Nachbau oder geratenes Nullsetzen weiterer Felder ist
-keine Fortsetzung dieser Probe.
+## Scratch-Auswahl und eine Fortsetzungsprobe
+
+[Werkzeug](oem_scratch_probe.py), [sechs native Fälle](evidence/oem-scratch-layout.json),
+[Fortsetzungsgrenze](evidence/oem-converter-scratch.json).
+Der Getter `0x604ff073` liefert aus Kontext +24 die Auswahl 0/1/2.
+Die originale Rechnung ergibt `0x61892d40 + Auswahl*204 + Kanal*102`.
+
+| Kontext +24 | Auswahl | Kanal 0 | Kanal 1 |
+|---|---:|---|---|
+| 19 | 0 | `0x61892d40` | `0x61892da6` |
+| 16 | 1 | `0x61892e0c` | `0x61892e72` |
+| 0 (sonstige Werte) | 2 | `0x61892ed8` | `0x61892f3e` |
+
+Alle sechs Fälle führen den originalen Getter, die originale Adressrechnung
+und den vollständigen Löschhelfer aus. Genau 102 Bytes werden null; beide
+16-Byte-Randmarkierungen bleiben unverändert. Der nächste absolute globale
+Basiswert im Code ist `0x61892fa4`, genau 612 Bytes weiter. Dies belegt logische
+Adressfälle. Kanal 1 ist ein deklarierter Testeingang; eine allgemeine Begrenzung
+sämtlicher Aufrufer auf 0/1 und physischer Besitz werden daraus nicht abgeleitet.
+
+Die vollständige Fortsetzung verwendet den tatsächlich belegten Kanal-0-Aufruf
+bei `0x604f2a7a` und Kontext +24 =0. Nur dessen 102-Byte-Zeile wird mit Randmarken
+bereitgestellt. Nach 9.223 Konverterinstruktionen bleiben diese unverändert.
+Die Ausführung stoppt jetzt beim Task-ID-Getter `0x60031be2` mit Rückkehradresse
+`0x60509b6c`. Für diesen zweiten Aufrufer wurde kein Task-Wert oder Erfolg geliefert.
+Die bereits eingegrenzten Diagnoseaufrufe aus `0x604f0526` behalten ihr ausdrücklich
+deklariertes Task-7-Modell. Prepare wird weiterhin nicht erreicht.
+
+Der erste Versuch wurde durch die strenge Aufruferprüfung des bisherigen Drivers
+als Ausnahme beendet. Die Wiederholung desselben Szenarios erfasst diese Grenze
+als `unmodeled_service` mit Registern; sie führt keinen zusätzlichen Dienst aus.
+Die unvorbereiteten Metadaten, aktiven Alternativpfade, physische Scratch-Zuordnung
+und der reale Aufnahmeerzeuger bleiben offen. Nächster begrenzter Ansatz ist die
+semantische Einordnung dieses Task-Getters. Ein allgemeiner RTOS-Nachbau oder
+geratenes Nullsetzen weiterer Felder ist keine Fortsetzung dieser Probe.
 
 ```sh
 PYTHONPATH=. python3 -m e120_lab.oem_converter_front \
@@ -79,6 +107,11 @@ PYTHONPATH=. python3 -m e120_lab.oem_converter_front \
 PYTHONPATH=. python3 -m e120_lab.oem_converter_reset \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/fresh-oem-converter-reset \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+PYTHONPATH=. python3 -m e120_lab.oem_scratch_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-scratch --continue-converter \
   --engine generated/mulqu-engine/penf-mn103-corrected \
   --manifest generated/mulqu-engine/manifest.json
 ```

@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "rows": [
+    {
+      "context_value": 19,
+      "native_selector": 0,
+      "channel": 0,
+      "address": "0x61892d40",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    },
+    {
+      "context_value": 19,
+      "native_selector": 0,
+      "channel": 1,
+      "address": "0x61892da6",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    },
+    {
+      "context_value": 16,
+      "native_selector": 1,
+      "channel": 0,
+      "address": "0x61892e0c",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    },
+    {
+      "context_value": 16,
+      "native_selector": 1,
+      "channel": 1,
+      "address": "0x61892e72",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    },
+    {
+      "context_value": 0,
+      "native_selector": 2,
+      "channel": 0,
+      "address": "0x61892ed8",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    },
+    {
+      "context_value": 0,
+      "native_selector": 2,
+      "channel": 1,
+      "address": "0x61892f3e",
+      "bytes": 102,
+      "native_clear_returned": true,
+      "guards_unchanged": true
+    }
+  ],
+  "logical_extent": [
+    "0x61892d40",
+    "0x61892fa4"
+  ],
+  "physical_ownership_proven": false,
+  "limits": [
+    "Six native address/clear cases, not a physical allocation or concurrency proof.",
+    "Channels 0/1 are declared inputs; the complete converter call at 0x604f2a7a supplies channel0."
+  ],
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "source_sha256": {
+    "e120_lab/oem_scratch_probe.py": "4ac3505c12459336c97e1b5bca0488099061f1aed381209b836183ba3cfb3038",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

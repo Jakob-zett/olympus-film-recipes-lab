@@ -15,11 +15,20 @@ zurück. Der Konverter stoppt bei einem nicht unterstützten Prozessorbefehl
 Das ist ein offener Nachweis mit unvollständigen Eingängen, kein beobachteter
 Kamerafehler. Eine zusätzliche Kontrolle mit dem originalen Reset-Fragment für
 Metadaten +18598 umgeht diesen Befehl und erzeugt native WB-Basiswerte und Matrix.
-Sie stoppt anschließend beim Scratch-Schreibzugriff auf `0x61892ed8`, ebenfalls
-vor Prepare. [Details und Reproduktion](OEM-CONVERTER-FRONT.md).
-Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-corrected-v3/README.md)
-trennt vier bestandene Reports von diesen zwei Grenzberichten. Der Generator prüft
+Sie stoppte zunächst beim Scratch-Schreibzugriff auf `0x61892ed8`.
+Sechs native Adress-/Löschfälle bestätigen jetzt die 102-Byte-Zeilen und ihre
+Randmarkierungen. Die einmalige Fortsetzung mit der ausgewählten Zeile erreicht
+einen weiteren Task-ID-Getter-Aufrufer bei `0x60509b6c`; dafür wird kein Ergebnis
+erfunden. Prepare bleibt unerreicht. [Details und Reproduktion](OEM-CONVERTER-FRONT.md).
+Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-scratch-qualified/README.md)
+trennt fünf bestandene Reports von drei Grenzberichten. Der Generator prüft
 ihre Quellbindungen und baut den Kandidaten unabhängig erneut.
+
+Der Platzierungsreview erklärt jetzt einen weiteren Rohworttreffer als
+Überlappung eines MOV-Opcodes. Der tatsächliche Operand `0x60606647` zeigt auf
+die vorhandene Diagnosezeichenfolge `aulDstAEOut[0]`. Unter den 23 gezielt
+nachgeprüften Treffern sind damit vier lokal erklärt; **19 bleiben offen**.
+Das ist keine physische Besitzfreigabe. [Bericht](evidence/oem-space-review.json)
 
 **Aktueller Prüfstand.** Der nachgelagerte Kennungsentwurf konnte die erste Aufnahme noch mit dem ursprünglichen Look verarbeiten. Die direkte Neuberechnung beseitigt diese Abhängigkeit im geprüften Ablauf. Der aktuelle Link umfasst 1926 Codebytes. Die Rezeptdaten liegen unveränderlich bei `0x60662a00` und `0x60663a58`. Der originale Kaltstart erreicht mit seinen elf Konstruktoren den Bereitschaftszustand. [Prüfbericht](evidence/oem-cache.json)
 

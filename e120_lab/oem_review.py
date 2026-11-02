@@ -15,10 +15,12 @@ REPORTS = {
     'settings': ROOT/'e120_lab/evidence/oem-mode-recipes.json',
     'space': ROOT/'e120_lab/evidence/oem-space-review.json',
     'preflight': ROOT/'e120_lab/evidence/oem-cache-preflight.json',
+    'scratch_layout': ROOT/'e120_lab/evidence/oem-scratch-layout.json',
 }
 CONTEXT = ROOT/'e120_lab/evidence/camera-test-context.json'
 FRONT = ROOT/'e120_lab/evidence/oem-converter-front.json'
 RESET = ROOT/'e120_lab/evidence/oem-converter-reset.json'
+SCRATCH = ROOT/'e120_lab/evidence/oem-converter-scratch.json'
 
 
 def read_boundary(path):
@@ -43,6 +45,7 @@ def build(output, stock):
     preflight = reports['preflight']
     front = read_boundary(FRONT)
     reset = read_boundary(RESET)
+    scratch = read_boundary(SCRATCH)
     require(front['candidate_main_sha256'] == runtime['candidate_main_sha256']
             and front['stock_sha256'] == runtime['stock_sha256']
             and front['parameter_accessor']['returned_pointer'] == '0x1d000024'
@@ -64,6 +67,16 @@ def build(output, stock):
             and reset['converter_entry']['fault']['address'] == 0x61892ED8
             and reset['reached_prepare'] is False and reset['full_converter_returned'] is False,
             'Reset control boundary changed; review description needs updating')
+    require(scratch['candidate_main_sha256'] == runtime['candidate_main_sha256']
+            and scratch['stock_sha256'] == runtime['stock_sha256']
+            and scratch['scratch_row_fixture']['address'] == '0x61892ed8'
+            and scratch['scratch_row_fixture']['bytes'] == 102
+            and scratch['scratch_row_fixture']['guards_unchanged'] is True
+            and scratch['converter_entry']['status'] == 'unmodeled_service'
+            and scratch['converter_entry']['pc'] == '0x60031be2'
+            and scratch['converter_entry']['boundary_registers']['mdr'] == '0x60509b6c'
+            and scratch['reached_prepare'] is False and scratch['full_converter_returned'] is False,
+            'Scratch continuation changed; review description needs updating')
     require(len({report['stock_sha256'] for report in reports.values()}) == 1,
             'Reports describe different stock packages')
     require(runtime['package']['restored_full_container_sha256'] == runtime['stock_sha256'],
@@ -82,8 +95,14 @@ def build(output, stock):
             and not runtime['generation_hooks_installed'], 'Original cache return or initialization scope differs')
     require(settings['new_setting_cells'] == 0 and len(settings['bank_saves']) == 2,
             'Different mode-selection architecture')
-    require(space['reviewed_count'] == 23 and space['resolved_count'] == 3,
+    require(space['reviewed_count'] == 23 and space['resolved_count'] == 4
+            and space['classification_counts']['instruction_overlap'] == 1,
             'Unexpected space-review scope')
+    scratch_layout = reports['scratch_layout']
+    require(len(scratch_layout['rows']) == 6 and
+            scratch_layout['logical_extent'] == ['0x61892d40', '0x61892fa4'] and
+            all(row['native_clear_returned'] and row['guards_unchanged']
+                for row in scratch_layout['rows']), 'Scratch address/clear coverage differs')
     require(not output.exists(), 'Choose a fresh review directory')
     require(sha(stock) == runtime['stock_sha256'], 'Review input has changed')
     _, blocks = select_e120(stock)
@@ -100,16 +119,18 @@ def build(output, stock):
     evidence_files = {name+'.json': path.read_bytes() for name, path in REPORTS.items()}
     evidence_files['converter-boundary.json'] = FRONT.read_bytes()
     evidence_files['converter-reset-boundary.json'] = RESET.read_bytes()
+    evidence_files['converter-scratch-boundary.json'] = SCRATCH.read_bytes()
     source_hashes = {str(Path(__file__).relative_to(ROOT)): sha(Path(__file__).read_bytes())}
     source_hashes[str(CONTEXT.relative_to(ROOT))] = sha(CONTEXT.read_bytes())
     for report in reports.values():
         source_hashes.update(report['source_sha256'])
     source_hashes.update(front['source_sha256'])
     source_hashes.update(reset['source_sha256'])
+    source_hashes.update(scratch['source_sha256'])
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 2',
+        'format': 'E120 OEM recipe review 3',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -136,6 +157,14 @@ def build(output, stock):
             'boundary':reset['converter_entry'],
             'limits':reset['limits'],
         },
+        'converter_scratch_diagnostic': {
+            'qualification_passed':False,
+            'scratch_row_fixture':scratch['scratch_row_fixture'],
+            'reached_prepare':scratch['reached_prepare'],
+            'full_converter_returned':scratch['full_converter_returned'],
+            'boundary':scratch['converter_entry'],
+            'limits':scratch['limits'],
+        },
         'verified_scope': [
             'Original loader callback with exact modeled NAND bytes and original constructor list',
             'Recipe active at the first tested job, with fixed immutable definitions',
@@ -144,11 +173,12 @@ def build(output, stock):
             'Relocated A/B color, tone, WB and grain configuration with inactive fallback',
             'Three-component container checksums, complete diff and exact stock restoration',
             'Stock E120 validation-only acceptance and rejection of stale checksum with no storage requests',
+            'Six native scratch selector/address/102-byte-clear cases with unchanged guards',
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
             {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks.'},
-            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. Partly poisoned metadata reaches unsupported instruction 0x6013424a. The original reset fragment avoids it but stops at an unmapped scratch write to 0x61892ed8. Neither case reaches Prepare.'},
+            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. Partly poisoned metadata reaches unsupported instruction 0x6013424a. Native reset plus the selected scratch-row fixture reaches an unmodeled task-ID query at 0x60031be2 from 0x60509b6c. No complete converter or Prepare entry is proven.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
             {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
              'unresolved_local_literals':space['reviewed_count']-space['resolved_count']},
@@ -165,7 +195,7 @@ def build(output, stock):
         '# E120 Rezept-Review\n\n'
         'Der Teststand verbindet zwei feste Rezeptdefinitionen mit original gespeicherten Bildmodus-Werten. '
         'Farbe, Tonkurve, Weißabgleich und Körnung erreichen ihre nativen Konfigurationsverbraucher. '
-        'Vier bestandene Prüfreports und zwei gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
+        'Fünf bestandene Prüfreports und drei gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
         'Der korrigierte Ausschnitttest verwendet den nativen Parameterzeiger Job +36. '
         'Die Nullsetzung betrifft Job +5740; das WB-Quellfeld bei Job +5704 bleibt erhalten. '
         'Die frühere Aussage einer WB-Nullsetzung entstand durch die falsche Basis im Test. '
@@ -179,6 +209,12 @@ def build(output, stock):
         'und Matrix werden erzeugt; der nächste Stopp liegt beim Scratch-Schreibzugriff auf '
         '0x61892ed8. Auch diese Kontrolle erreicht Prepare nicht. Ihr Bericht steht in '
         'converter-reset-boundary.json.\n\n'
+        'Sechs originale Adress-/Löschproben bestätigen drei Auswahlbereiche mit je zwei '
+        '102-Byte-Zeilen. Die Fortsetzung mit genau der ausgewählten Zeile lässt die '
+        'Randmarkierungen unverändert und stoppt bei einer noch unqualifizierten Task-ID-'
+        'Abfrage aus 0x60509b6c. Es wird kein Ergebnis für diesen Aufrufer geliefert. '
+        'Auch diese Probe erreicht Prepare nicht. Ihre physische Speicherzuordnung und '
+        'Nebenläufigkeit bleiben offen.\n\n'
         'Die aktuelle Variante verwendet feste Definitionen und berechnet die unterstützten Grainy-Film-'
         'Konfigurationen für jede Anfrage vollständig neu. Das erste getestete Rezeptbild ist damit bereits '
         'aktiv. Die Auswirkung dieser Neuberechnung auf Geschwindigkeit und die vollständige reale Aufnahme '
