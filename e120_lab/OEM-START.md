@@ -10,6 +10,10 @@ Das vollständige E120-Paket mit drei Komponenten wurde im Speicher neu verpackt
 
 Die Main-Kennung lautet `e5085beab6fbad931d3aab60f5d0d4340ed02f67e611c5ef4b5993fd512e2dff`. Der vollständige Paket-Hash lautet `7a0fc50da974f22d9c399408a8ef6fc275e336fe450d2cb901c0e533af519fbe`.
 
+Die originale E120-Updateprüfung akzeptiert das vollständige Kandidatenpaket im Validierungsmodus. Die absichtlich veraltete Main-Prüfsumme wird mit `0x3211` abgewiesen. In beiden Läufen bleibt die Liste der angeforderten Speicher-Schreibvorgänge leer. [Native Paketprüfung](evidence/oem-package-preflight.json)
+
+Der abschließende Review-Generator prüft die Evidenz- und Quellhashes und baut den Kandidaten unabhängig erneut. Seine Ausgabe enthält vier Prüfreports, die vollständigen Änderungsspannen, die Paketidentitäten und neun ausstehende Freigabeanforderungen. [Review-Werkzeug](oem_review.py)
+
 Der Platzierungsreview führt 20 ungeklärte Worttreffer. Vollständiger Myset-Abschluss, der vordere Parameterkonverter, physische Speicher- und Cache-Eigenschaften, die aktuelle Kameraversion und ein erreichbarer Wiederherstellungsweg gehören zu den verbleibenden Voraussetzungen. Die endgültige Spender-Moduswahl muss deren Verwendung in Myset 4 berücksichtigen. [Platzierungsreview](evidence/oem-space-review.json)
 
 Reproduktion der aktuellen Variante:

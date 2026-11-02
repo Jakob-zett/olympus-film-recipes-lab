@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "e5085beab6fbad931d3aab60f5d0d4340ed02f67e611c5ef4b5993fd512e2dff",
+  "candidate_full_container_sha256": "7a0fc50da974f22d9c399408a8ef6fc275e336fe450d2cb901c0e533af519fbe",
+  "candidate_validation": {
+    "instructions": 430645674,
+    "pc": "0x18000007",
+    "result": 0,
+    "returned": true,
+    "modeled_services": [
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      }
+    ],
+    "status": "breakpoint",
+    "fault": null,
+    "mode": 2,
+    "input_bytes": 69599232,
+    "input_sha256": "7a0fc50da974f22d9c399408a8ef6fc275e336fe450d2cb901c0e533af519fbe",
+    "writes": [],
+    "camera_accessed": false,
+    "storage_backend_executed": false
+  },
+  "stale_checksum_control": {
+    "instructions": 132194708,
+    "pc": "0x18000007",
+    "result": 12817,
+    "returned": true,
+    "modeled_services": [
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x600232e6",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x600232e6",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x6002306c",
+        "result": 0
+      },
+      {
+        "kind": "model",
+        "name": "diagnostic output suppressed",
+        "entry": "0x600232e6",
+        "result": 0
+      }
+    ],
+    "status": "breakpoint",
+    "fault": null,
+    "mode": 2,
+    "input_bytes": 69599232,
+    "input_sha256": "babafcb08d91c60cf69f20be3e8b77f9693f8cdffcc579842a4575d7d93ee2fa",
+    "writes": [],
+    "camera_accessed": false,
+    "storage_backend_executed": false
+  },
+  "camera_accessed": false,
+  "storage_backend_executed": false,
+  "firmware_exported": false,
+  "limits": [
+    "The stock updater entry executes with the exact candidate and validation-only mode.",
+    "File selection, physical update mode, NAND operations and failed-boot recovery require separate evidence."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_package_preflight.py": "c2a03bb40cd147f836ae889315df84574c11004fdc8b76897dff9799b2ba3c43",
+    "e120_lab/update_probe.py": "43dabf44557ccdfa18bf1d51b49097e74c82ed8c8ba6147d533dc95eaa0e89b0",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/oem_linked.py": "5e5778b94ffcb7023b7ade9534c1d1dc411721dca37b2f339234f516dcb64e8d",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/oem_generation_reserve.s": "5ce43c6ffe71cbc4bef721d7ed7f0365fa37d2a78ae4271b0b3ec2a90755417d",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}
