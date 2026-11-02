@@ -1,11 +1,33 @@
 # E120 Plan bis zum ersten aussagekräftigen Kameratest
 
-Stand: 1. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
+Stand: 2. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
 Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
+
+**Aktuelle Arbeitsvariante:** [vorhandene Picture Modes als Rezeptplätze](OEM-MODE-RECIPES.md),
+separat auf `experiment/e120-oem-mode-reuse`. Die Original-Speicherfunktion
+übernimmt zwei gültige Picture-Mode-Werte; native Bank-/Filter-/Kopier-/
+Commit-Primitiven stellen sie für die Bildverarbeitung wieder her. Die neue
+Auswahl braucht weder Zelle 931/Part 1 noch private Aufnahmetabelle oder
+Commit-Publisher. Beide Looks erreichen ihre vier Verbraucher auch nach dem
+originalen WB-Clear im Konverterabschnitt `0x604f2d2a..0x604f2dbc`.
+
+Die Wahl betrifft die Spender-Modi auch außerhalb von Myset. Eine endgültige
+Modusbelegung und unveränderte Wirkung von Myset 4 bei gleicher Moduswahl
+werden nicht behauptet. Der geschützte Marker-Ansatz bleibt separat erhalten.
+Der volle normale Core wurde bis `0x605b3285` beobachtet: Bank schon geladen,
+Current noch unverändert; kein erfundener Erfolg. Persistenzmedium, voller
+UI-Abruf und der vordere Parameterkonverter bleiben offen.
+
+**Jetzt zuerst:** OEM-Adapter, Verbraucher, Allokation und feste Definitionen
+gemeinsam für Abschnitt 3 linken; Loadergrenze, Konstruktor-ABI, Taggenerator-
+Voraussetzungen und Reload testen. Der frische Drei-Komponenten-Scan des
+vorgeschlagenen Bereichs liefert 55 Rohworttreffer, davon 23 ohne vorhandene
+lokale Erklärung. Statische Kapazität ist keine physische Freigabe. Dieser
+Absatz aktualisiert die historischen Entscheidungslisten unten.
 
 Der [Architekturvergleich](UPSTREAM-REUSE-REVIEW.md) enthält jetzt zwei konkrete
 native Ergebnisse: direkte PEN-F-Zellübernahme kollidiert mit E120-Filtern;

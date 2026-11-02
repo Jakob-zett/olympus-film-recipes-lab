@@ -1,0 +1,516 @@
+{
+  "measurement_complete": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "parts": [
+    {
+      "name": "OEM bridge",
+      "start": "0x60662000",
+      "bytes": 408,
+      "end": "0x60662198"
+    },
+    {
+      "name": "consumers",
+      "start": "0x60662198",
+      "bytes": 1372,
+      "end": "0x606626f4"
+    },
+    {
+      "name": "allocation",
+      "start": "0x606626f4",
+      "bytes": 57,
+      "end": "0x6066272d"
+    },
+    {
+      "name": "definition A",
+      "start": "0x60662730",
+      "bytes": 4184,
+      "end": "0x60663788"
+    },
+    {
+      "name": "definition B",
+      "start": "0x60663788",
+      "bytes": 4184,
+      "end": "0x606647e0"
+    }
+  ],
+  "start": "0x60662000",
+  "measured_end": "0x606647e0",
+  "proposed_loader_end": "0x60665000",
+  "next_section": "0x60673000",
+  "slack_before_constructor_wrapper": 2080,
+  "proposed_transfer_bytes": 2576384,
+  "all_seven_runtime_sites_in_original_section3": [
+    "0x60485cf5",
+    "0x604f777c",
+    "0x604f2db5",
+    "0x604b500e",
+    "0x604acc37",
+    "0x604860e4",
+    "0x60486f63"
+  ],
+  "literal_matches": [
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x21021",
+      "value": "0x60662000",
+      "prior_local_classification": "original_section_endpoint",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x175b9e",
+      "value": "0x60664354",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x4bb01b",
+      "value": "0x606631dc",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x4bb02c",
+      "value": "0x606647dc",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x9407d5",
+      "value": "0x60662c08",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x31ac47",
+      "value": "0x60662872",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x494dd5",
+      "value": "0x606628bb",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x4f32dc",
+      "value": "0x60662c3c",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x54a284",
+      "value": "0x606624dd",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x56472c",
+      "value": "0x6066379a",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x5aa1ac",
+      "value": "0x6066299c",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x6237a7",
+      "value": "0x606641a6",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x68ae67",
+      "value": "0x60663b0b",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "uncached",
+      "offset": "0x421814",
+      "value": "0xa0663ccd",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "uncached",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "uncached",
+      "offset": "0xbe1f8f",
+      "value": "0xa06630d6",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "prior_local_classification": "bounded_embedded_program_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0x65deb1",
+      "value": "0x40942c60",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0x7a3942",
+      "value": "0x40942c04",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0x8c2578",
+      "value": "0x40942c04",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0xf1a8c9",
+      "value": "0x40941083",
+      "prior_local_classification": "gif_image_data",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0xf1d05e",
+      "value": "0x4094300c",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0xf2d068",
+      "value": "0x409421f2",
+      "prior_local_classification": "opaque_main_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x101",
+      "address_form": "flash",
+      "offset": "0xea850b",
+      "value": "0x40942200",
+      "prior_local_classification": "unclassified_component_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x2c3aee",
+      "value": "0x409432bb",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x55e657",
+      "value": "0x409437b1",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x98710b",
+      "value": "0x40943c00",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0xa60ab0",
+      "value": "0x409429e6",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0xb6b71a",
+      "value": "0x40943636",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x1d31f",
+      "value": "0x80943061",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "prior_local_classification": "cmio_payload_unresolved",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x24d468",
+      "value": "0x80942ccd",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x28340b",
+      "value": "0x809424cd",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x3d9ddf",
+      "value": "0x80942821",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x99eb8b",
+      "value": "0x809410c9",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x9a12e9",
+      "value": "0x809410b0",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x106bc97",
+      "value": "0x809411c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x106dccb",
+      "value": "0x809411c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x106dfea",
+      "value": "0x809412c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x1070ca1",
+      "value": "0x809423c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x10717f3",
+      "value": "0x809411c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x107696e",
+      "value": "0x809411c8",
+      "prior_local_classification": "mn103_instruction_bytes",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x10a12e4",
+      "value": "0x80943900",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x2c0297",
+      "value": "0x80941b65",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x39dd2b",
+      "value": "0x8094220a",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x3a36eb",
+      "value": "0x80941bc0",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x47f728",
+      "value": "0x80942566",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x4a8d99",
+      "value": "0x809411ee",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x665b98",
+      "value": "0x80941f2b",
+      "prior_local_classification": "jpeg_entropy",
+      "previously_locally_explained": true
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x989cc3",
+      "value": "0x80943c00",
+      "prior_local_classification": null,
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xb82f48",
+      "value": "0x80942eeb",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false
+    }
+  ],
+  "literal_count": 55,
+  "without_prior_local_explanation": 23,
+  "raw_main_branches": [],
+  "raw_relocated_helper_branches": [],
+  "constructor_append": "0x60661fcc",
+  "original_constructor_count": 11,
+  "new_constructor_registered": false,
+  "relinked": false,
+  "physical_space_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Measured lab code lengths, preliminary aligned order, no physical relink. Constructor wrapper is not included.",
+    "All three original components scanned for little-endian words under four address mappings; raw matches are not proof of actual references.",
+    "Prior matching classifications apply to local bytes only. Calculated references, ownership, cache/DMA and reload remain unqualified."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_mode_layout.py": "6174749eaca1abf7bf5c17fe9100a5a616c93d0908de5d7c7875b967f30180ec",
+    "e120_lab/evidence/complete-bundle-space-unbind.json": "d4980ede46e7447f1f4f0eee9486ea9b9d4a9096033995326dc716892d90ec75",
+    "tools/penf_code_space_audit.py": "8a9c4fa9237526a3a0633a7d059e10d3e817a6d1919c1c0978ad57d923df1898"
+  },
+  "native_route_report_sha256": "0615a0f3cfc92d4295769bdfaae821f85b4a8b7a2754336ef8ba46f82f0580f3"
+}

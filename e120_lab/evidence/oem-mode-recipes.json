@@ -1,0 +1,405 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_lab_sha256": "08692c8c02c7160618f2dd3c066f5885309de46a51089c00dbac513bbeafe7af",
+  "module_bytes": [
+    408,
+    1372,
+    57
+  ],
+  "bank_saves": [
+    {
+      "key": 53,
+      "normal_bank": 1,
+      "shortcut_bank": 5,
+      "public": 1,
+      "raw": 2,
+      "original_save_instructions": 2758871
+    },
+    {
+      "key": 54,
+      "normal_bank": 2,
+      "shortcut_bank": 6,
+      "public": 5,
+      "raw": 4,
+      "original_save_instructions": 2757194
+    }
+  ],
+  "normal_core_observation": {
+    "entry": "0x602992e7",
+    "input_key": 53,
+    "status": "breakpoint",
+    "pc": "0x605b3285",
+    "fault": null,
+    "instructions": 214857,
+    "core_returned": false,
+    "return_d0": null,
+    "active_raw": 2,
+    "staged_raw": 2779096485,
+    "current_raw": 3,
+    "no_success_injected": true
+  },
+  "recall_primitive_sequences": [
+    {
+      "bank": 1,
+      "live": 2,
+      "previous_staged": 2779096485,
+      "staged": 2,
+      "current": 2,
+      "changed_ids": 84,
+      "enclosing_myset_recall_completed": false
+    },
+    {
+      "bank": 2,
+      "live": 4,
+      "previous_staged": 2,
+      "staged": 4,
+      "current": 4,
+      "changed_ids": 1,
+      "enclosing_myset_recall_completed": false
+    }
+  ],
+  "cases": [
+    {
+      "raw": 2,
+      "tail": {
+        "entry": "0x604f2d2a",
+        "stop": "0x604f2dbc",
+        "native_wb_clear": true,
+        "marker": "0xe120fe01",
+        "main_gains": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail_gains": [
+          344,
+          500,
+          256,
+          256
+        ],
+        "key_and_worker_list_preserved": true
+      },
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "a6fabfc0d9b681531f11b1629e0ca21f823585bd30da66f21877f760e2c315c0",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            256,
+            0,
+            0
+          ],
+          "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+          "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1c001388",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ]
+    },
+    {
+      "raw": 4,
+      "tail": {
+        "entry": "0x604f2d2a",
+        "stop": "0x604f2dbc",
+        "native_wb_clear": true,
+        "marker": "0xe120fd02",
+        "main_gains": [
+          532,
+          382,
+          256,
+          256
+        ],
+        "thumbnail_gains": [
+          396,
+          510,
+          256,
+          256
+        ],
+        "key_and_worker_list_preserved": true
+      },
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "ccd1b11e355ed509608fe52cba2a243218764aae4d7cb0721e421adad5ce5060",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            768,
+            0,
+            0
+          ],
+          "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+          "mixer_sha256": "caed71797bbb88ecb6999d678095d6a5e260c5b5d0f92e3144a88bef8446c87d",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1c0023e0",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "6a1f0e5015c7e785113abe583e2690ebde801c019a29234cbefda5c17de146a1",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ]
+    },
+    {
+      "raw": 2,
+      "tail": {
+        "entry": "0x604f2d2a",
+        "stop": "0x604f2dbc",
+        "native_wb_clear": true,
+        "marker": "0xe120fe01",
+        "main_gains": [
+          460,
+          374,
+          256,
+          256
+        ],
+        "thumbnail_gains": [
+          344,
+          500,
+          256,
+          256
+        ],
+        "key_and_worker_list_preserved": true
+      },
+      "stages": [
+        {
+          "kind": 0,
+          "stage": "0x0",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "a6fabfc0d9b681531f11b1629e0ca21f823585bd30da66f21877f760e2c315c0",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x100",
+          "bank": 0,
+          "tone": "0x1b80035c",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            256,
+            0,
+            0
+          ],
+          "color_sha256": "058f2b7b12e736db33ce132b10ebdd1a9b9f0e4f8aab9c7cfb90476077142541",
+          "mixer_sha256": "950d917e4961521e02ddc3ae79ab99f6121d6c52ad63dea799646b5f22a6bdf8",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        },
+        {
+          "kind": 3,
+          "stage": "0x101",
+          "bank": 0,
+          "tone": "0x1c001388",
+          "mono": 0,
+          "source0": [
+            1024,
+            1024,
+            1024
+          ],
+          "source1": [
+            1024,
+            1024,
+            1024
+          ],
+          "color_sha256": "9e4685b828dabf25d64f8ba8a2ce6b7d6e9fe71f50419cdee9d430edc6e203db",
+          "mixer_sha256": "3f4a513f8d05beaeaaf72f29ab382c585b27f7cc5beb3aac4af9e2aa2c9aa341",
+          "selected_tone_written": true,
+          "other_bank_unchanged": true
+        }
+      ]
+    }
+  ],
+  "neutral": {
+    "entry": "0x604f2d2a",
+    "stop": "0x604f2dbc",
+    "native_wb_clear": true,
+    "marker": "0xe120ff00",
+    "main_gains": [
+      512,
+      384,
+      256,
+      256
+    ],
+    "thumbnail_gains": [
+      384,
+      512,
+      256,
+      256
+    ],
+    "key_and_worker_list_preserved": true
+  },
+  "ambiguous_owner_neutral": {
+    "entry": "0x604f2d2a",
+    "stop": "0x604f2dbc",
+    "native_wb_clear": true,
+    "marker": "0xe120ff00",
+    "main_gains": [
+      512,
+      384,
+      256,
+      256
+    ],
+    "thumbnail_gains": [
+      384,
+      512,
+      256,
+      256
+    ],
+    "key_and_worker_list_preserved": true
+  },
+  "context_mismatch_and_null_rejected": true,
+  "new_setting_cells": 0,
+  "private_marker_rows": 0,
+  "private_publisher_bytes": 0,
+  "capture_lifecycle_hooks": 0,
+  "actual_normal_ui_recall_complete": false,
+  "nv_backend_tested": false,
+  "firmware_exported": false,
+  "camera_accessed": false,
+  "limits": [
+    "Normal bank keys resolved natively; full native save entry executes, recall is a composed sequence of native primitives.",
+    "Original LIVE -> shadow -> staged -> Current proved in RAM, no persisted camera state/power cycle.",
+    "In this variant raw2/public1 and raw4/public5 acquire alternative looks everywhere, not only when selected via Myset.",
+    "These are provisional lab choices, not finalized GUI labels; Myset4 is not written by the test.",
+    "Original mode capture uses two excerpts. The rest of the parameter converter before 604f2d2a remains unqualified.",
+    "Uncontended lock, two original heap allocations, ready texture and source-geometry fixtures; no completed pixels or hardware.",
+    "Exact live metadata pointer and valid owner lifetime required; aliases, startup, physical placement and recovery remain open."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_mode_recipe_probe.py": "eed113e18ff7af1a9fd6b54d76c7ab602ab5f880573b3fcbc31710b49f38f1b9",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "e120_lab/oem_mode_recipe.py": "7bac13b3c5014b1ea9991cd5f4ddb73103bd874fd7610e91f87369683c9fd1cf",
+    "e120_lab/native_marker_consumers.py": "7151d2f1e1b29f5cc6449abe172672801f745675f2c3de5694ded41f22688a9b",
+    "e120_lab/capture_handles.py": "65543d49e34a67af08e594e2156a5ad7766a870bdc5894b4b19d095bc833e154",
+    "e120_lab/mode_capture.py": "84d1d90454c9b5988b8505c95a6ffb7706d56890611fd075f06b61d2e1e4ec9f",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/settings_native_layout.py": "0b1a0dc7eea2f907beeb62e14447e6821a6e8582a4817a6ed64d0005307c1551",
+    "e120_lab/staged_settings.py": "3bac328ed8a1a59be104024431feef66be30981399c1f509cd279f920386b927",
+    "e120_lab/job_owned_grain.py": "d5a26f760ef9614b911faf8d9b16d4cc3b0b827afbf399242cd802958e72c636",
+    "e120_lab/preset_layout.py": "221c8ebd4b11b2cb86ada744ca878530e389dcd735b008aaf2de3f3b96084c5d",
+    "e120_lab/preset_transport.py": "c29fe08977579e91cfb39e1c4ee0333b1f16a49a1318b72532edf92de29d6e19"
+  },
+  "engine_override": {
+    "sha256": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "default_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "manifest_sha256": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b"
+  }
+}
