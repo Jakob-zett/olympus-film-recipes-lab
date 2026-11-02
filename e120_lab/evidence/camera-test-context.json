@@ -1,0 +1,23 @@
+{
+  "recorded_on": "2026-11-02",
+  "camera_model": "Olympus OM-D E-M10 Mark II",
+  "current_body_firmware": "1.2",
+  "firmware_source": "User read the current camera Setup/Firmware display",
+  "development_firmware": "1.4",
+  "official_update_offered_by_user": true,
+  "official_update_completed": false,
+  "camera_update_performed_by_agent": false,
+  "host_observation": {
+    "macos": "27.0.1",
+    "om_workspace_installed": "2.5.0.2",
+    "source": "Read-only sw_vers and application Info.plist",
+    "manufacturer_listed_macos": ["13", "14", "15", "26"],
+    "host_version_listed": false
+  },
+  "official_sources": {
+    "firmware_index": "https://support.jp.omsystem.com/en/support/imsg/digicamera/download/software/firm/e1/",
+    "workspace_requirements": "https://download.omsystem.com/pages/owdownload/en/",
+    "update_procedure": "https://support.jp.omsystem.com/en/support/imsg/digicamera/qa/contents/ow/ow_a2.html",
+    "mac_driver_procedure": "https://explore.omsystem.com/us/en/firmware-update-instructions-mac"
+  }
+}

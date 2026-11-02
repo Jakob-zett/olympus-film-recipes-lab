@@ -30,6 +30,8 @@ LOADER_END = 0x60042041
 SOURCES = (oem.ASM, consumers.ASM, grain.ASM, life.ASM,
            ROOT / 'e120_lab/asm/oem_generation_constructor.s')
 RESERVE_ASM = ROOT / 'e120_lab/asm/oem_generation_reserve.s'
+CACHE_ASM = ROOT / 'e120_lab/asm/oem_cache_force.s'
+CACHE_HOOK = (0x60477961,'oem_bind_hook',bytes.fromhex('96f1d3504310'))
 RESERVE_BASES = (0x60662A00, 0x60662A00 + layout.SIZE)
 RESERVE_HOOKS = (
     (0x6047B7FE, 'oem_hsl_reserve', bytes.fromhex('2c0103dd1c0b0400a00c')),
@@ -50,7 +52,7 @@ def _listing(path):
             for r in rows.splitlines() if len(r.split()) == 3}
 
 
-def _fixed_payloads(image, bases, reserve):
+def _fixed_payloads(image, bases, reserve, cache_force):
     """Derive the exact A/B payloads used by oem_mode_recipe_probe."""
     helpers, _ = pipeline_probe.load_helpers(image)
     runtime, _ = initialization_probe.startup_data(image)
@@ -86,13 +88,14 @@ def _fixed_payloads(image, bases, reserve):
     return tuple(payloads)
 
 
-def build(image, directory, *, reserve=False):
+def build(image, directory, *, reserve=False, cache_force=False):
     require(sha(image) == MAIN_SHA, 'Exact E120 1.4 main required')
     require(not directory.exists(), 'Choose a new build directory')
     directory.mkdir(parents=True)
     objects = []
-    bases = RESERVE_BASES if reserve else (DESCRIPTOR_A, DESCRIPTOR_B)
-    sources = (*SOURCES[:-1], RESERVE_ASM) if reserve else SOURCES
+    require(not (reserve and cache_force),'Choose one initialization strategy')
+    bases = RESERVE_BASES if reserve or cache_force else (DESCRIPTOR_A, DESCRIPTOR_B)
+    sources = (*SOURCES[:-1], RESERVE_ASM if reserve else CACHE_ASM) if reserve or cache_force else SOURCES
     for index, source in enumerate(sources):
         obj = f'part{index}.o'
         subprocess.run([str(tools.AS), '-o', obj, str(source)], cwd=directory,
@@ -113,10 +116,12 @@ def build(image, directory, *, reserve=False):
     if reserve:
         defs.update(native_unlock=0x604BC31D, hsl_resume=0x6047B808,
                     rgb_resume=0x6047B836, tone_resume=0x6047B864)
+    if cache_force:
+        defs['native_bind_resume'] = 0x60477967
     def fmt(value):
         return value if isinstance(value, str) else f'{value:#x}'
     command = [str(tools.LD), f'-Ttext={START:#x}',
-               '--entry=oem_key_hook' if reserve else '--entry=preset_registry_constructor',
+               '--entry=oem_key_hook' if reserve or cache_force else '--entry=preset_registry_constructor',
                *[f'--defsym={k}={fmt(v)}' for k, v in defs.items()],
                '-o', 'oem-linked.elf', *objects]
     subprocess.run(command, cwd=directory, check=True, capture_output=True, text=True)
@@ -128,10 +133,10 @@ def build(image, directory, *, reserve=False):
     require(START + len(code) <= bases[0] and bases[1] + layout.SIZE <= END,
             'Linked code or descriptor exceeds its assigned range')
     require(END < NEXT, 'Loader end crossed next section')
-    payload_a, payload_b = _fixed_payloads(image, bases, reserve)
+    payload_a, payload_b = _fixed_payloads(image, bases, reserve, cache_force)
     require(DESCRIPTOR_A % 16 == 0 and DESCRIPTOR_B > DESCRIPTOR_A,
             'Descriptor alignment/order invalid')
-    return dict(code=code, symbols=symbols, bases=bases, reserve=reserve, payload_a=payload_a,
+    return dict(code=code, symbols=symbols, bases=bases, reserve=reserve, cache_force=cache_force,payload_a=payload_a,
                 payload_b=payload_b, code_sha256=sha(code),
                 payload_a_sha256=sha(payload_a), payload_b_sha256=sha(payload_b))
 
@@ -179,7 +184,7 @@ def candidate(image, built):
             'Constructor append is not empty')
     require(image[CTOR_COUNT-BASE-2:CTOR_COUNT-BASE+4] == b'\xfc\xce' + struct.pack('<I', 44),
             'Original constructor count differs')
-    if not built['reserve']:
+    if not (built['reserve'] or built['cache_force']):
         struct.pack_into('<I', out, CTOR_APPEND-BASE, symbols['preset_registry_constructor'])
         struct.pack_into('<I', out, CTOR_COUNT-BASE, 48)
     # Exact 10-byte allocation guard: preserve the original call ABI while
@@ -194,7 +199,8 @@ def candidate(image, built):
                 bytes.fromhex('4304fa00bc00'))
     _patch_call(out, image, oem.PREPARE_SITE, symbols['oem_prepare_hook'],
                 bytes.fromhex('dd2f33f9fff064'))
-    jumps = (*consumers.SITES, *RESERVE_HOOKS) if built['reserve'] else consumers.SITES
+    jumps = (*consumers.SITES, *RESERVE_HOOKS) if built['reserve'] else (
+        (*consumers.SITES,CACHE_HOOK) if built['cache_force'] else consumers.SITES)
     for address, name, expected in jumps:
         _patch_jump(out, image, address, symbols[name], expected)
     out[START-BASE:END-BASE] = bytes([0xff]) * (END-START)
@@ -205,10 +211,11 @@ def candidate(image, built):
     # The prior lifecycle candidate reserves the 32-byte job tail; retain
     # those two size-operand bytes while replacing its standalone call target.
     allowed.update(range(LOADER_END-BASE, LOADER_END-BASE+4))
-    if not built['reserve']:
+    if not (built['reserve'] or built['cache_force']):
         allowed.update(range(CTOR_APPEND-BASE, CTOR_APPEND-BASE+4))
         allowed.update(range(CTOR_COUNT-BASE, CTOR_COUNT-BASE+4))
-    for address, _, expected in (*HOOKS, *(RESERVE_HOOKS if built['reserve'] else ())):
+    for address, _, expected in (*HOOKS, *(RESERVE_HOOKS if built['reserve'] else ()),
+                                 *((CACHE_HOOK,) if built['cache_force'] else ())):
         allowed.update(range(address-BASE, address-BASE+len(expected)))
     allowed.update(range(0x60485CF5-BASE, 0x60485CF5-BASE+10))
     # Read back every final target and ABI before returning the candidate.

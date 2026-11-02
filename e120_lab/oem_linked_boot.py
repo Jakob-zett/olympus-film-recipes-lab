@@ -64,7 +64,9 @@ def transferred_state(image, modified, built, startup_mode):
         if expected != last:
             step = state.run(set(), limit=1)
             require(step['status'] == 'instruction_limit', 'Cannot advance constructor entry')
-    require(tags(state, built['bases']) == [[0, 0, 0], [0, 0, 0]] and state.read(section.LOADED_FLAGS, 1) == bytes(1),
+    expected_tags = [[int.from_bytes(built[name][offset:offset+4],'little') for offset in FIELDS]
+                     for name in ('payload_a','payload_b')]
+    require(tags(state, built['bases']) == expected_tags and state.read(section.LOADED_FLAGS, 1) == bytes(1),
             'Fresh descriptor IDs or section flag were already set')
     return state, dict(transfer=transfer, constructor_order=observed,
                        ctor_entry_interrupts_enabled=bool(state.regs['psw'] & 0x800))
@@ -134,7 +136,7 @@ def initialize(state, modified, seed):
                 released_locks=True, native_ready_bit=4, repeated_request_skipped_initializers=True)
 
 
-def exercise_recipes(image, modified, built, boot, directory, *, active=True):
+def exercise_recipes(image, modified, built, boot, directory, *, active=True, return_fixture=False):
     # Reuse the original camera-record, heap, texture and mode-snapshot
     # fixtures. Replace ALL standalone hook/recipe mappings before execution.
     h = recipe.Harness(image, directory)
@@ -145,7 +147,7 @@ def exercise_recipes(image, modified, built, boot, directory, *, active=True):
     runtime = bytearray(modified)
     runtime[section.START-BASE:oem_linked.END-BASE] = initialized
     h.s.write(BASE, bytes(runtime))
-    if active:
+    if active and not built.get('cache_force',False):
         h.s.write(own.GENERATIONS, boot.read(own.GENERATIONS, 12))
     h.gs = h.oem_symbols = built['symbols']
     for address in (oem.CODE, consumers.CODE, life.HOOK, consumers.DESCRIPTOR_A, consumers.DESCRIPTOR_B):
@@ -189,7 +191,7 @@ def exercise_recipes(image, modified, built, boot, directory, *, active=True):
             int.from_bytes(h.s.read(recipe.CACHE+96,2),'little') == 1, 'Metadata pool or texture reference leaked')
     require(h.s.read(oem_linked.START, oem_linked.END-oem_linked.START) ==
             boot.read(oem_linked.START, oem_linked.END-oem_linked.START), 'Processing modified the linked extension')
-    return result
+    return (result,h) if return_fixture else result
 
 
 def run(stock, output):

@@ -1,5 +1,32 @@
 # Startprüfung für die E120-Rezepte
 
+**Aktueller Prüfstand.** Der nachgelagerte Kennungsentwurf konnte die erste Aufnahme noch mit dem ursprünglichen Look verarbeiten. Die direkte Neuberechnung beseitigt diese Abhängigkeit im geprüften Ablauf. Der aktuelle Link umfasst 1926 Codebytes. Die Rezeptdaten liegen unveränderlich bei `0x60662a00` und `0x60663a58`. Der originale Kaltstart erreicht mit seinen elf Konstruktoren den Bereitschaftszustand. [Prüfbericht](evidence/oem-cache.json)
+
+Die unterstützten Kind-0-/Kind-3-Anfragen der nativen Grainy-Film-Schlüssel I/II erhalten eine vollständige Konfigurations-Neuberechnung. Damit werden auch A/B-Wechsel ohne vorherige Kennungsinitialisierung wirksam. Die getestete Rückkehr von A zur originalen Grainy-Film-Konfiguration im selben Companion stimmt mit einer frisch berechneten Originalkonfiguration überein. Die ursprünglichen Grainy-Film-Modi werden ebenfalls neu konfiguriert. Geschwindigkeit, vollständige reale Aufnahme und weitere Eingangsvarianten bleiben zu prüfen.
+
+Die Probe mit alleinigen RGB-/Ton-/HSL-Refreshbits ließ bei der Rückkehr noch private Cachewerte zurück. Der vollständige Refresh hat diese Gegenprobe bestanden. Die reale Capture-Reihenfolge vor den getesteten Einstiegspunkten gehört weiterhin zur Hardware- und Integrationsprüfung.
+
+Der aktuelle Main-Hash lautet `fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede`. Der vollständige Paket-Hash lautet `96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d`. Das vollständige Paket besteht die originale E120-Prüfung im Validierungsmodus. Eine veraltete Prüfsumme wird mit `0x3211` abgewiesen. Beide Läufe fordern null Speicher-Schreibvorgänge an. [Paketprüfung](evidence/oem-cache-preflight.json)
+
+Die Kamera steht laut aktueller Menüablesung auf Firmware 1.2. Der Entwicklungsstand basiert auf 1.4. Die offizielle Herstellerliste führt 1.4 für die E-M10 II. Vor einem Kameraexperiment sind die Firmwarebasis, Spender-Modi und Verwendung in Myset 4 sowie die offenen Speicher- und Recovery-Fragen zu klären. Der vorhandene Mac läuft mit macOS 27.0.1, die Hersteller-Systemanforderungen nennen derzeit macOS 13–15 und 26. [Erfasster Kamerastand](evidence/camera-test-context.json)
+
+Reproduktion:
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.oem_cache_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-cache \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+PYTHONPATH=. python3 -m e120_lab.oem_review \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-review
+```
+
+## Vorheriger Kennungsentwurf
+
+Die nachfolgenden Ergebnisse beschreiben den zuvor geprüften Kandidaten `e5085beab6fb…` und erklären den Vergleich mit der aktuellen Variante.
+
 Stand: 2. November 2026. Der aktuelle Entwurf reserviert die Rezeptkennungen innerhalb der bereits gehaltenen Olympus-Verarbeitungssperre. Der native Ladeablauf führt seine elf Original-Konstruktoren aus und setzt sein Ready-Bit, während die zusätzlichen Bildverarbeitungssperren und Zähler im Kaltstarttest ungemappt sind. Bis zur vollständigen Kennungsvergabe bleiben die ursprünglichen Spender-Modi aktiv. [Prüfbericht](evidence/oem-reserve.json)
 
 Die drei reservierten Kanäle betreffen RGB, Ton und HSL. Die erste reguläre Kennungsvergabe reserviert je zwei zusätzliche, von null verschiedene Werte. Der jeweilige Originalaufrufer erhält seine ursprüngliche Kennung. Die geprüften Register und sein Descriptor stimmen mit dem Stock-Vergleich überein. Wiederholte Aufrufe behalten die Rezeptkennungen. Zählerüberlauf und eine neue Übertragung mit weiterlaufenden Zählern bestehen ebenfalls.

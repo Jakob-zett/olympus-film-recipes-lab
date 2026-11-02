@@ -17,7 +17,9 @@ def run(stock, evidence_path, output):
     require(sha(stock) == evidence['stock_sha256'], 'Wrong source package')
     _, blocks = select_e120(stock)
     image = blocks[0].payload
-    built = link.build(image, output/'link', reserve=True)
+    strategy = evidence.get('initialization_strategy','native_reservation')
+    built = link.build(image, output/'link', reserve=strategy=='native_reservation',
+                       cache_force=strategy=='per_request_rebuild')
     modified = link.candidate(image,built)
     main = container.replace_payload(blocks[0],modified)
     candidate = container.reconstruct((main,*blocks[1:]))
@@ -35,7 +37,7 @@ def run(stock, evidence_path, output):
             'Stale original checksum was accepted or requested storage')
     sources = (Path(__file__),ROOT/'e120_lab/update_probe.py',ROOT/'e120_lab/runtime.py',
                ROOT/'e120_lab/oem_linked.py',ROOT/'tools/oly_container.py',*link.SOURCES[:-1],
-               link.RESERVE_ASM,penf_emulator.ENGINE)
+               link.CACHE_ASM if strategy=='per_request_rebuild' else link.RESERVE_ASM,penf_emulator.ENGINE)
     return dict(passed=True,stock_sha256=sha(stock),main_sha256=sha(image),
                 candidate_main_sha256=sha(modified),candidate_full_container_sha256=sha(candidate),
                 candidate_validation=positive,stale_checksum_control=negative,

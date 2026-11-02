@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "e5085beab6fbad931d3aab60f5d0d4340ed02f67e611c5ef4b5993fd512e2dff",
+  "first_constructor_key": 2,
+  "first_image": {
+    "entry": "0x604f2d2a",
+    "stop": "0x604f2dbc",
+    "native_wb_clear": true,
+    "marker": "0xe120ff00",
+    "main_gains": [
+      512,
+      384,
+      256,
+      256
+    ],
+    "thumbnail_gains": [
+      384,
+      512,
+      256,
+      256
+    ],
+    "key_and_worker_list_preserved": true
+  },
+  "producer": {
+    "original_ids": {
+      "rgb": 2001,
+      "tone": 3001,
+      "hsl": 1001
+    },
+    "counters": [
+      1003,
+      2003,
+      3003
+    ],
+    "tags": [
+      [
+        2002,
+        3002,
+        1002
+      ],
+      [
+        2003,
+        3003,
+        1003
+      ]
+    ],
+    "complete_registers_and_original_descriptor_equal_stock": true
+  },
+  "next_image": {
+    "entry": "0x604f2d2a",
+    "stop": "0x604f2dbc",
+    "native_wb_clear": true,
+    "marker": "0xe120fe01",
+    "main_gains": [
+      460,
+      374,
+      256,
+      256
+    ],
+    "thumbnail_gains": [
+      344,
+      500,
+      256,
+      256
+    ],
+    "key_and_worker_list_preserved": true
+  },
+  "readiness_change_does_not_reclassify_existing_job": true,
+  "required_before_first_recipe": "All channel reservations must finish before the key converter chooses the job.",
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Native entries and the producer tail are composed in the observed caller order.",
+    "The first real capture can already have ready tags from earlier preview or processing; that scheduling is not proved here.",
+    "A cold first donor-mode image can retain its stock look. A complete natural capture workflow remains to qualify."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_activation_order.py": "456711f53a39a73cc249bbe3e6408294a9c440b19e3cc8eb95174e66958f07f4",
+    "e120_lab/oem_reserve_probe.py": "10f6079c80e73afbc38229d482603f2a98a1cdd4a63253e728e10271b84eb635",
+    "e120_lab/oem_linked.py": "5e5778b94ffcb7023b7ade9534c1d1dc411721dca37b2f339234f516dcb64e8d",
+    "e120_lab/oem_mode_recipe_probe.py": "eed113e18ff7af1a9fd6b54d76c7ab602ab5f880573b3fcbc31710b49f38f1b9",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/oem_generation_reserve.s": "5ce43c6ffe71cbc4bef721d7ed7f0365fa37d2a78ae4271b0b3ec2a90755417d",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

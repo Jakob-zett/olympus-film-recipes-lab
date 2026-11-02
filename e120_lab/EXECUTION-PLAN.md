@@ -8,6 +8,14 @@ Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
 
 
+**Aktuelle Arbeitsentscheidung nach der Timing-Prüfung.** Die [direkte Konfigurations-Neuberechnung](OEM-START.md) besteht die erste Rezeptanwendung, Wiederholung und Rückkehr zum ursprünglichen Grainy-Film-Zustand im selben Cache. Die vorherige Bereitschaft erst nach einer nativen Kennungsvergabe konnte für die erste Aufnahme zu spät kommen. Der aktuelle Kandidat benötigt diese Vergabe nicht. Der vollständige Refresh der unterstützten Grainy-Film-Anfragen betrifft auch die nativen Modi I/II. Deren Leistung und weitere Quellparameter bleiben Teil der Qualifikation.
+
+Der aktuelle Main-Hash ist `fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede`. Native Paketprüfung und unabhängiger Review-Neuaufbau gehören zu diesem Hash. Nächste offene Arbeit bleibt der vollständige Capture-/Parameterkonverterpfad sowie die Bewertung des Myset-Abrufs. Der aktuelle Kamerastand 1.2, die Wahl der Spender-Modi, 20 ungeklärte lokale Speicherreferenzen und Recovery bleiben Freigabepunkte. Die historischen Entscheidungslisten darunter werden durch diesen Absatz ergänzt.
+
+
+**Kamerastand inzwischen bestätigt.** Jakob-zett hat im Menü Firmware 1.2 abgelesen. Der untersuchte E120-Stand bleibt 1.4. Ein offizielles Update wurde als Möglichkeit angeboten, seine Durchführung steht aus. Die gehashten 1.4-Adressen passen erst nach bestätigtem Übergang oder nach einem eigenen 1.2-Port zur Kamera. Der vorhandene Mac verwendet macOS 27.0.1. Die aktuelle Herstellerliste für OM Workspace nennt macOS 13–15 und 26. Der Update-Rechner und der offizielle Ablauf werden vor einer Geräteaktion geklärt. [Erfasste Angaben](evidence/camera-test-context.json)
+
+
 **Aktueller Abschluss des Ladeversuchs.** Die [Startprüfung](OEM-START.md) enthält jetzt den nachgelagerten Kennungsentwurf. Seine elf Original-Konstruktoren erreichen das Ready-Bit ohne Bildverarbeitungssperren. Die Rezepte bleiben bis zur regulären Kennungsvergabe inaktiv. Der native Vergleich der ursprünglichen Producer-Register, der inaktive Modus und die aktivierten A/B-Verbraucher bestehen. Das vollständige Drei-Komponenten-Paket lässt sich im Speicher exakt auf das Original zurückführen. Ein unabhängig neu gebautes Review bindet Quellcode, vollständige Änderungsliste und Paketidentität.
 
 Der exakte Drei-Komponenten-Kandidat ist inzwischen durch die originale E120-Updateprüfung im Validierungsmodus akzeptiert. Eine veraltete Main-Prüfsumme wird abgewiesen. Beide Läufe fordern null Speicher-Schreibvorgänge an. Der unabhängige Review-Neuaufbau bestätigt Main-, Code- und vollständigen Paket-Hash. Die fotografischen Testwerte und die Hardware-Freigabepunkte stehen im Review.
