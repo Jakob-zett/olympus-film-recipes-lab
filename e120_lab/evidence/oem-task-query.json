@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "input": {
+        "cpu": 0,
+        "configuration": "0x60041410",
+        "native_binding": "0x60032a3f..0x60032a53",
+        "task_pointer_table": "0x6003df74",
+        "declared_task_slot": 6,
+        "task": "0x61802590",
+        "declared_identifier": 7,
+        "declared_context_flags": [
+          0,
+          0
+        ],
+        "scheduler_startup_proven": false
+      },
+      "result": "0x0",
+      "output": "0700",
+      "output_untouched_on_error": false,
+      "instructions": 29
+    },
+    {
+      "input": {
+        "cpu": 0,
+        "configuration": "0x60041410",
+        "native_binding": "0x60032a3f..0x60032a53",
+        "task_pointer_table": "0x6003df74",
+        "declared_task_slot": 6,
+        "task": "0x61802590",
+        "declared_identifier": 7,
+        "declared_context_flags": [
+          1,
+          0
+        ],
+        "scheduler_startup_proven": false
+      },
+      "result": "0xffffffe7",
+      "output": "efbe",
+      "output_untouched_on_error": true,
+      "instructions": 15
+    },
+    {
+      "input": {
+        "cpu": 0,
+        "configuration": "0x60041410",
+        "native_binding": "0x60032a3f..0x60032a53",
+        "task_pointer_table": "0x6003df74",
+        "declared_task_slot": 6,
+        "task": "0x61802590",
+        "declared_identifier": 7,
+        "declared_context_flags": [
+          0,
+          1
+        ],
+        "scheduler_startup_proven": false
+      },
+      "result": "0xffffffe7",
+      "output": "efbe",
+      "output_untouched_on_error": true,
+      "instructions": 23
+    }
+  ],
+  "scope": "Native query plus CPU configuration binding on declared pointer/ID/context fields; no RTOS result substitution or complete scheduler startup.",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "source_sha256": {
+    "e120_lab/oem_task_probe.py": "adf68d3e646790827e505512ca39c5ede85f5104a151426faf37d90826733242",
+    "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

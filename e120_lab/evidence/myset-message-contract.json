@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "mode": 2,
+      "submode": 2,
+      "flags": "0x0",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50200a5a5",
+      "byte36": 2,
+      "byte37": 0,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 36,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "02",
+        "stored_byte37": "00",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    },
+    {
+      "mode": 2,
+      "submode": 1,
+      "flags": "0x0",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50100a5a5",
+      "byte36": 1,
+      "byte37": 0,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 37,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "01",
+        "stored_byte37": "00",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    },
+    {
+      "mode": 1,
+      "submode": 0,
+      "flags": "0x0",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50100a5a5",
+      "byte36": 1,
+      "byte37": 0,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 35,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "01",
+        "stored_byte37": "00",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    },
+    {
+      "mode": 1,
+      "submode": 0,
+      "flags": "0x100",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50300a5a5",
+      "byte36": 3,
+      "byte37": 0,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 36,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "03",
+        "stored_byte37": "00",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    },
+    {
+      "mode": 2,
+      "submode": 2,
+      "flags": "0x2000",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50201a5a5",
+      "byte36": 2,
+      "byte37": 1,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 37,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "02",
+        "stored_byte37": "01",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    },
+    {
+      "mode": 1,
+      "submode": 0,
+      "flags": "0x2100",
+      "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50301a5a5",
+      "byte36": 3,
+      "byte37": 1,
+      "queue_regs": {
+        "d0": "0x65",
+        "d1": "0x10",
+        "a0": "0x18017fd4",
+        "a1": "0xffffffff",
+        "d2": "0x22334455",
+        "d3": "0x66778899"
+      },
+      "envelope_words": [
+        "0x6d",
+        "0xb",
+        "0x400",
+        "0x1f500000"
+      ],
+      "malloc_requested_bytes": 40,
+      "allocation_guards_unchanged": true,
+      "only_packet_bytes_36_37_changed": true,
+      "queue_envelope_checked": true,
+      "packet_pointer": "0x1f500000",
+      "malloc_entry": "0x600233df",
+      "queue_entry": "0x601c85c3",
+      "native_instructions": 37,
+      "queue_delivered": false,
+      "handler_prefix": {
+        "status": "breakpoint",
+        "fault": null,
+        "prefix_reached": true,
+        "prefix_pc": "0x605aeec6",
+        "stored_byte36": "03",
+        "stored_byte37": "01",
+        "destination_prefix": "a5a5a5a5",
+        "native_instructions": 6
+      }
+    }
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "queue_delivered": false,
+  "full_myset_returned": false,
+  "getter_executed": false,
+  "limits": [
+    "Only sender through first queue call and handler prefix 0x605aeeb3..0x605aeec6 are run.",
+    "No queue, RTOS acknowledgement, task lifetime, or successful getter is modeled.",
+    "Multiple source cases establish only the local packet-byte contract."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_message_contract.py": "a3175161ffc0d729857e433150c26d17b3f73a1b2d95fba98ff1f5fe85ad6e06",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}

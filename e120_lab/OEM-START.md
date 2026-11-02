@@ -20,9 +20,18 @@ Sechs native Adress-/Löschfälle bestätigen jetzt die 102-Byte-Zeilen und ihre
 Randmarkierungen. Die einmalige Fortsetzung mit der ausgewählten Zeile erreicht
 einen weiteren Task-ID-Getter-Aufrufer bei `0x60509b6c`; dafür wird kein Ergebnis
 erfunden. Prepare bleibt unerreicht. [Details und Reproduktion](OEM-CONVERTER-FRONT.md).
-Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-scratch-qualified/README.md)
-trennt fünf bestandene Reports von drei Grenzberichten. Der Generator prüft
+Die inzwischen nativ ausgeführten Task-Abfragen bestehen auf deklarierten
+CPU0-/Task-Eingängen und zeigen zwei korrekte Kontext-Ablehnungen. Kandidat und
+bytegenaue Originalfirmware erreichen anschließend dieselbe Diagnosegrenze
+`0x08010004` vor Prepare. Das ist keine vollständige Aufnahmeäquivalenz.
+Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-native-task-controls/README.md)
+trennt sieben bestandene Reports von fünf Grenzberichten. Der Generator prüft
 ihre Quellbindungen und baut den Kandidaten unabhängig erneut.
+
+Der [Myset-Nachrichtenvertrag](MYSET-MESSAGE-CONTRACT.md) besteht für sechs
+deklarierte Quellfälle: originale Paketbytes, Heap-Ränder, Queue-Envelope und
+Handlerprefix. Queue-Zustellung, vollständiger Handler und Getter sowie der
+Myset-Core-Rücklauf bleiben ausdrücklich unvollständig.
 
 Der Platzierungsreview erklärt jetzt einen weiteren Rohworttreffer als
 Überlappung eines MOV-Opcodes. Der tatsächliche Operand `0x60606647` zeigt auf

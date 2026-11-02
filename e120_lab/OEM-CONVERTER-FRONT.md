@@ -97,6 +97,44 @@ und der reale Aufnahmeerzeuger bleiben offen. Nächster begrenzter Ansatz ist di
 semantische Einordnung dieses Task-Getters. Ein allgemeiner RTOS-Nachbau oder
 geratenes Nullsetzen weiterer Felder ist keine Fortsetzung dieser Probe.
 
+## Native Task-Abfrage und bytegenauer Stock-Vergleich
+
+[Task-Werkzeug](oem_task_probe.py), [drei API-Fälle](evidence/oem-task-query.json),
+[Kandidatengrenze](evidence/oem-converter-native-task.json),
+[Stock-Werkzeug](oem_stock_converter_control.py), [Stock-Grenze](evidence/oem-stock-converter.json).
+
+Der originale Getter `0x60031be2` liest den CPU0-Konfigurationszeiger, zwei
+Kontextflags und die Kennung des aktuellen Task-Objekts. Die CPU-Konfiguration
+wird durch das Originalfragment `0x60032a3f..0x60032a53` gebunden. Zeigerslot6
+der Originaltabelle und Task-ID7 sind deklarierte Eingänge; ein gestarteter
+Scheduler oder die tatsächliche Kamera-Taskidentität werden nicht behauptet.
+Im normalen Kontext liefert Originalcode 0 und schreibt ID7. Zwei unzulässige
+Kontexte liefern `0xffffffe7`; das Ausgabeziel bleibt jeweils unverändert.
+
+Die Konverterfortsetzung führt jetzt alle sechs beobachteten Task-Abfragen
+nativ aus. Für diese Aufrufe gibt es keine eingesetzten Rückgabewerte mehr.
+Sie erreicht nach 9.393 Instruktionen die Diagnosefunktion `0x600241d7` mit
+Code `0x08010004` und Rückkehradresse `0x6050af83`. Der Range-Check bei
+`0x6050c547` lehnt die angefragte Kennung0 ab (gültiger lokaler Teil 1–32).
+Die Diagnose wird vor ihrer eigenen Ausführung beobachtet; Prepare bleibt
+unerreicht. Der historische Python-Symbolname `ASSERT` beschreibt diesen
+beobachteten Aufruf nicht ausreichend: die Funktion besitzt einen nichtfatalen
+Rückkehrpfad und formatiert ansonsten Diagnoseausgaben.
+
+Die Gegenprobe verwendet bytegenaue Originalfirmware, die originale Jobgröße
+14.888 und ihren nativen Header-Schlüssel2. Nur die entsprechenden Labor-
+Erwartungen für Header/Heap/Workerliste unterscheiden sich. Keine Firmware-
+Rückgabe oder originale Fehlerprüfung wird ersetzt. Sie erreicht dieselbe
+Diagnose mit gleichem Code und gleichem Rückkehrpunkt. Das grenzt den aktuellen
+Stopp als gemeinsamen Befund dieses Laboreingangs ein. Es beweist weder
+vollständige Stock-/Kandidatenäquivalenz noch einen fertigen Aufnahmeweg.
+
+Nächste begrenzte Entscheidung: den belegten Diagnose-Ausgabeschalter und
+seinen frühen nativen Return getrennt prüfen, anschließend höchstens eine
+Fortsetzung mit beobachteten Diagnosecodes. Der bei der Kennungsprüfung
+berechnete Fehlerwert darf dabei nicht ersetzt werden. Der reale Capture-
+Erzeuger, weitere Metadaten und tatsächliche Task-/Ressourcenlebensdauer bleiben offen.
+
 ```sh
 PYTHONPATH=. python3 -m e120_lab.oem_converter_front \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
@@ -112,6 +150,16 @@ PYTHONPATH=. python3 -m e120_lab.oem_converter_reset \
 PYTHONPATH=. python3 -m e120_lab.oem_scratch_probe \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
   --out generated/fresh-oem-scratch --continue-converter \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+PYTHONPATH=. python3 -m e120_lab.oem_task_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-native-task --continue-converter \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+PYTHONPATH=. python3 -m e120_lab.oem_stock_converter_control \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-stock-converter \
   --engine generated/mulqu-engine/penf-mn103-corrected \
   --manifest generated/mulqu-engine/manifest.json
 ```

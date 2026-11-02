@@ -16,11 +16,15 @@ REPORTS = {
     'space': ROOT/'e120_lab/evidence/oem-space-review.json',
     'preflight': ROOT/'e120_lab/evidence/oem-cache-preflight.json',
     'scratch_layout': ROOT/'e120_lab/evidence/oem-scratch-layout.json',
+    'task_query': ROOT/'e120_lab/evidence/oem-task-query.json',
+    'message_contract': ROOT/'e120_lab/evidence/myset-message-contract.json',
 }
 CONTEXT = ROOT/'e120_lab/evidence/camera-test-context.json'
 FRONT = ROOT/'e120_lab/evidence/oem-converter-front.json'
 RESET = ROOT/'e120_lab/evidence/oem-converter-reset.json'
 SCRATCH = ROOT/'e120_lab/evidence/oem-converter-scratch.json'
+NATIVE_TASK = ROOT/'e120_lab/evidence/oem-converter-native-task.json'
+STOCK_CONTROL = ROOT/'e120_lab/evidence/oem-stock-converter.json'
 
 
 def read_boundary(path):
@@ -46,6 +50,7 @@ def build(output, stock):
     front = read_boundary(FRONT)
     reset = read_boundary(RESET)
     scratch = read_boundary(SCRATCH)
+    native_task, stock_control = read_boundary(NATIVE_TASK), read_boundary(STOCK_CONTROL)
     require(front['candidate_main_sha256'] == runtime['candidate_main_sha256']
             and front['stock_sha256'] == runtime['stock_sha256']
             and front['parameter_accessor']['returned_pointer'] == '0x1d000024'
@@ -77,6 +82,22 @@ def build(output, stock):
             and scratch['converter_entry']['boundary_registers']['mdr'] == '0x60509b6c'
             and scratch['reached_prepare'] is False and scratch['full_converter_returned'] is False,
             'Scratch continuation changed; review description needs updating')
+    for report in (native_task, stock_control):
+        result = report['converter_entry']
+        require(result['pc'] == '0x600241d7' and result['status'] == 'breakpoint'
+                and result['return_d0'] == 0x08010004
+                and result['boundary_registers']['mdr'] == '0x6050af83'
+                and len(result['native_task_queries']) == 6 and result['task_models'] == []
+                and all(query['result'] == 0 and query['identifier'] == 7
+                        for query in result['native_task_queries'])
+                and report['reached_prepare'] is False and report['full_converter_returned'] is False,
+                'Native-task diagnostic boundary changed; review needs updating')
+    require(native_task['candidate_main_sha256'] == runtime['candidate_main_sha256']
+            and stock_control['candidate_main_sha256'] == runtime['main_sha256']
+            and stock_control['byte_exact_stock_control'] is True
+            and stock_control['original_job_bytes'] == 14888
+            and stock_control['stock_constructor_key'] == 2,
+            'Native-task comparison is missing its byte-exact stock control')
     require(len({report['stock_sha256'] for report in reports.values()}) == 1,
             'Reports describe different stock packages')
     require(runtime['package']['restored_full_container_sha256'] == runtime['stock_sha256'],
@@ -103,6 +124,15 @@ def build(output, stock):
             scratch_layout['logical_extent'] == ['0x61892d40', '0x61892fa4'] and
             all(row['native_clear_returned'] and row['guards_unchanged']
                 for row in scratch_layout['rows']), 'Scratch address/clear coverage differs')
+    require([row['result'] for row in reports['task_query']['cases']] ==
+            ['0x0','0xffffffe7','0xffffffe7'], 'Native query error controls differ')
+    message = reports['message_contract']
+    require(len(message['cases']) == 6 and not message['queue_delivered']
+            and not message['full_myset_returned'] and not message['getter_executed']
+            and all(row['malloc_requested_bytes'] == 40 and row['allocation_guards_unchanged']
+                    and row['only_packet_bytes_36_37_changed'] and row['queue_envelope_checked']
+                    and row['handler_prefix']['prefix_reached'] for row in message['cases']),
+            'Local message contract scope or checks differ')
     require(not output.exists(), 'Choose a fresh review directory')
     require(sha(stock) == runtime['stock_sha256'], 'Review input has changed')
     _, blocks = select_e120(stock)
@@ -120,6 +150,8 @@ def build(output, stock):
     evidence_files['converter-boundary.json'] = FRONT.read_bytes()
     evidence_files['converter-reset-boundary.json'] = RESET.read_bytes()
     evidence_files['converter-scratch-boundary.json'] = SCRATCH.read_bytes()
+    evidence_files['converter-native-task-boundary.json'] = NATIVE_TASK.read_bytes()
+    evidence_files['stock-converter-boundary.json'] = STOCK_CONTROL.read_bytes()
     source_hashes = {str(Path(__file__).relative_to(ROOT)): sha(Path(__file__).read_bytes())}
     source_hashes[str(CONTEXT.relative_to(ROOT))] = sha(CONTEXT.read_bytes())
     for report in reports.values():
@@ -127,10 +159,12 @@ def build(output, stock):
     source_hashes.update(front['source_sha256'])
     source_hashes.update(reset['source_sha256'])
     source_hashes.update(scratch['source_sha256'])
+    source_hashes.update(native_task['source_sha256'])
+    source_hashes.update(stock_control['source_sha256'])
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 3',
+        'format': 'E120 OEM recipe review 4',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -165,6 +199,15 @@ def build(output, stock):
             'boundary':scratch['converter_entry'],
             'limits':scratch['limits'],
         },
+        'converter_native_task_comparison': {
+            'qualification_passed':False,
+            'same_diagnostic_code_and_return':True,
+            'candidate_boundary':native_task['converter_entry'],
+            'stock_boundary':stock_control['converter_entry'],
+            'declared_task':native_task['declared_native_task'],
+            'stock_original_job_bytes':stock_control['original_job_bytes'],
+            'scope':'The same nonfatal diagnostic boundary on shared declared metadata; neither converter reaches Prepare. This is not complete stock/candidate equivalence.',
+        },
         'verified_scope': [
             'Original loader callback with exact modeled NAND bytes and original constructor list',
             'Recipe active at the first tested job, with fixed immutable definitions',
@@ -174,11 +217,13 @@ def build(output, stock):
             'Three-component container checksums, complete diff and exact stock restoration',
             'Stock E120 validation-only acceptance and rejection of stale checksum with no storage requests',
             'Six native scratch selector/address/102-byte-clear cases with unchanged guards',
+            'Native task-ID query on one declared CPU0 context plus two rejected-context controls',
+            'Six sender-envelope/packet/handler-prefix message contracts; queue delivery remains unexecuted',
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
-            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks.'},
-            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. Partly poisoned metadata reaches unsupported instruction 0x6013424a. Native reset plus the selected scratch-row fixture reaches an unmodeled task-ID query at 0x60031be2 from 0x60509b6c. No complete converter or Prepare entry is proven.'},
+            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. The new message-0x400 contract proves sender bytes and handler prefix only, without queue delivery or complete handler/getter.'},
+            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. Native task queries now execute; stock and candidate reach diagnostic 0x08010004 from 0x6050af83 for query0. No complete converter or Prepare entry is proven. The logger is nonfatal; its output gate needs a bounded continuation.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
             {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
              'unresolved_local_literals':space['reviewed_count']-space['resolved_count']},
@@ -195,7 +240,7 @@ def build(output, stock):
         '# E120 Rezept-Review\n\n'
         'Der Teststand verbindet zwei feste Rezeptdefinitionen mit original gespeicherten Bildmodus-Werten. '
         'Farbe, Tonkurve, Weißabgleich und Körnung erreichen ihre nativen Konfigurationsverbraucher. '
-        'Fünf bestandene Prüfreports und drei gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
+        'Sieben bestandene Prüfreports und fünf gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
         'Der korrigierte Ausschnitttest verwendet den nativen Parameterzeiger Job +36. '
         'Die Nullsetzung betrifft Job +5740; das WB-Quellfeld bei Job +5704 bleibt erhalten. '
         'Die frühere Aussage einer WB-Nullsetzung entstand durch die falsche Basis im Test. '
@@ -215,6 +260,16 @@ def build(output, stock):
         'Abfrage aus 0x60509b6c. Es wird kein Ergebnis für diesen Aufrufer geliefert. '
         'Auch diese Probe erreicht Prepare nicht. Ihre physische Speicherzuordnung und '
         'Nebenläufigkeit bleiben offen.\n\n'
+        'Die Task-ID-Abfrage führt jetzt Originalcode auf deklarierten CPU0-Eingängen aus. '
+        'Zwei unzulässige Kontexte werden mit unverändertem Ausgabeziel abgewiesen. '
+        'Sowohl der Kandidat als auch bytegenaue Originalfirmware mit ursprünglicher Jobgröße '
+        'erreichen danach den gleichen nichtfatalen Diagnoseaufruf 0x08010004. Das belegt die '
+        'gemeinsame Grenze dieses Laboreingangs, keine vollständige Gleichheit und keinen '
+        'fertigen Konverterlauf.\n\n'
+        'Der zusätzliche Myset-Nachrichtentest prüft sechs deklarierte Quellfälle: '
+        'Originalsender, 40-Byte-Paket mit Randmarkierungen, 16-Byte-Envelope für Queue101/Typ0x400 '
+        'und originaler Empfängerprefix. Queue-Zustellung, vollständiger Handler und Myset-Rückkehr '
+        'wurden dabei nicht ausgeführt.\n\n'
         'Die aktuelle Variante verwendet feste Definitionen und berechnet die unterstützten Grainy-Film-'
         'Konfigurationen für jede Anfrage vollständig neu. Das erste getestete Rezeptbild ist damit bereits '
         'aktiv. Die Auswirkung dieser Neuberechnung auf Geschwindigkeit und die vollständige reale Aufnahme '

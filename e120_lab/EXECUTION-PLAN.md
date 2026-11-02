@@ -32,6 +32,15 @@ Wiederholung liefert keinen unbekannten Dienstwert. Nächster gezielter Ansatz
 ist die Einordnung dieses Aufrufers, höchstens zwei konkrete Probes ohne
 allgemeinen RTOS-Nachbau. Die letzte Zielrunde ist damit Fortschritt: neue
 native Eingrenzung und ein lokal erklärter Speicher-Rohworttreffer.
+Die Task-Eingrenzung ist inzwischen durchgeführt: drei native API-Fälle
+einschließlich zweier Kontext-Ablehnungen bestehen. Im Konverter werden sechs
+Task-Abfragen nativ ausgeführt. Er erreicht danach die Diagnose `0x08010004`
+aus `0x6050af83` für Kennung0. Bytegenaue Stock-Firmware mit originaler Jobgröße
+erreicht dieselbe Grenze. Das ist Fortschritt, keine vollständige Äquivalenz.
+Der Python-Name `ASSERT` war für den Logger zu eng: ein belegter Ausgabe-
+Schalter erlaubt einen frühen nativen Return. Nächste begrenzte Arbeit sind
+dieser Schalter/Return-Vertrag und höchstens eine Fortsetzung unter Beobachtung
+der Diagnosecodes. Der berechnete Kennungsfehler darf nicht ersetzt werden.
 Weitere allgemeine RTOS-Rekonstruktion entfällt.
 Die korrigierten Ausschnittnachweise und der unabhängige Review-Neuaufbau bleiben
 gültig; ein vollständiger Aufnahmeerfolg wird daraus nicht abgeleitet.
@@ -42,8 +51,12 @@ Ein weiterer enger Ansatz ist der originale Nachrichtenvertrag: Sender
 `0x6023d243` (40-Byte-Paket, Queue 101, Byte36) → Handler `0x605aeeb3` für Typ
 `0x400` → Feld `0x618aa1a4`. Erst der belegte Senderinhalt könnte die derzeit
 fehlende Eingabe rechtfertigen. Kein Host-Nullwert und kein fingierter Queue-
-Erfolg darf diesen Vertrag ersetzen. Das ist ein nächster Prüfauftrag, kein
-neu bestandener Ablauf.
+Erfolg darf diesen Vertrag ersetzen. Der [lokale Nachrichtenvertrag](MYSET-MESSAGE-CONTRACT.md)
+ist jetzt für sechs Fälle nativ geprüft: Paketbyte36/37, 40-Byte-Heap mit Rändern,
+16-Byte-Envelope mit Typ0x400 und Handlerprefix bis zum tatsächlichen Feld-Write.
+Queue-Zustellung, vollständiger Handler und Getter bleiben unqualifiziert.
+Nächste Probe: dieses originale Paket an den vorhandenen Belichtungszustand
+anschließen, ohne Queue-/Core-Erfolg zu erfinden.
 
 ## Historische Zwischenstände
 
