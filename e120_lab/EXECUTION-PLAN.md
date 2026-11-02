@@ -7,6 +7,13 @@ Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
 
+
+**Aktueller Abschluss des Ladeversuchs.** Die [Startprüfung](OEM-START.md) enthält jetzt den nachgelagerten Kennungsentwurf. Seine elf Original-Konstruktoren erreichen das Ready-Bit ohne Bildverarbeitungssperren. Die Rezepte bleiben bis zur regulären Kennungsvergabe inaktiv. Der native Vergleich der ursprünglichen Producer-Register, der inaktive Modus und die aktivierten A/B-Verbraucher bestehen. Das vollständige Drei-Komponenten-Paket lässt sich im Speicher exakt auf das Original zurückführen. Ein unabhängig neu gebautes Review bindet Quellcode, vollständige Änderungsliste und Paketidentität.
+
+**Nächste begrenzte Entscheidungsproben.** Zuerst den ursprünglichen SourceOwner-/Parametererzeuger (`0x6047fd3d`, zweiter Erzeuger `0x60480047`) in seine echten Aufrufer einordnen und die Aktivierung vor dem ersten Rezept klären. Danach den vollständigen Myset-Abschluss und den vorderen Metadatenkonverter mit jeweils höchstens zwei gezielten Probes behandeln. Neue unbestätigte RTOS-Erfolge sind keine Fortsetzung dieses Plans. Die 20 verbleibenden lokalen Speicherreferenzen, physische Kohärenz und Recovery bleiben Anforderungen der Hardware-Freigabe.
+
+Die vorläufigen Spender-Modi wirken auch außerhalb der Mysets. Ihre endgültige Wahl sowie die Verwendung derselben Modi in Myset 4 sind vor einem Kameratest zu klären. Kameraversion und aktuelle Recovery-Erreichbarkeit werden weiterhin als unbekannt geführt.
+
 **Aktuelle Arbeitsvariante:** [vorhandene Picture Modes als Rezeptplätze](OEM-MODE-RECIPES.md),
 separat auf `experiment/e120-oem-mode-reuse`. Die Original-Speicherfunktion
 übernimmt zwei gültige Picture-Mode-Werte; native Bank-/Filter-/Kopier-/

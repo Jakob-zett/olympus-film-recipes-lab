@@ -30,9 +30,9 @@ def words(state, address):
     return struct.unpack('<3I', state.read(address, 12))
 
 
-def tags(state):
+def tags(state, bases=DESCRIPTORS):
     return [[int.from_bytes(state.read(base + offset, 4), 'little') for offset in FIELDS]
-            for base in DESCRIPTORS]
+            for base in bases]
 
 
 def transferred_state(image, modified, built, startup_mode):
@@ -52,17 +52,19 @@ def transferred_state(image, modified, built, startup_mode):
     state.write(CALLER, b'\xdd' + struct.pack('<i', POST_WAIT - CALLER) + bytes((0xE0, 44)))
     state.regs = dict(SAVED, pc=CALLER, sp=SP, psw=0x800, a2=3, d3=4)
     entries = struct.unpack_from('<11I', image, section.CTOR_TABLE - BASE)
-    new_constructor = built['symbols']['preset_registry_constructor']
+    new_constructor = built['symbols'].get('preset_registry_constructor')
+    last = new_constructor or PUBLISH_READY
     observed = []
-    for expected in (*entries, new_constructor):
-        result = state.run({*entries, new_constructor, PUBLISH_READY}, limit=500000)
+    for expected in (*entries, last):
+        result = state.run({*entries, last, PUBLISH_READY}, limit=500000)
         require(result['status'] == 'breakpoint' and state.regs['pc'] == expected,
                 f'Constructor order changed at {state.regs["pc"]:#x}: {result.get("fault")}')
-        observed.append(hex(expected))
-        if expected != new_constructor:
+        if expected != PUBLISH_READY:
+            observed.append(hex(expected))
+        if expected != last:
             step = state.run(set(), limit=1)
             require(step['status'] == 'instruction_limit', 'Cannot advance constructor entry')
-    require(tags(state) == [[0, 0, 0], [0, 0, 0]] and state.read(section.LOADED_FLAGS, 1) == bytes(1),
+    require(tags(state, built['bases']) == [[0, 0, 0], [0, 0, 0]] and state.read(section.LOADED_FLAGS, 1) == bytes(1),
             'Fresh descriptor IDs or section flag were already set')
     return state, dict(transfer=transfer, constructor_order=observed,
                        ctor_entry_interrupts_enabled=bool(state.regs['psw'] & 0x800))
@@ -132,7 +134,7 @@ def initialize(state, modified, seed):
                 released_locks=True, native_ready_bit=4, repeated_request_skipped_initializers=True)
 
 
-def exercise_recipes(image, modified, built, boot, directory):
+def exercise_recipes(image, modified, built, boot, directory, *, active=True):
     # Reuse the original camera-record, heap, texture and mode-snapshot
     # fixtures. Replace ALL standalone hook/recipe mappings before execution.
     h = recipe.Harness(image, directory)
@@ -143,7 +145,8 @@ def exercise_recipes(image, modified, built, boot, directory):
     runtime = bytearray(modified)
     runtime[section.START-BASE:oem_linked.END-BASE] = initialized
     h.s.write(BASE, bytes(runtime))
-    h.s.write(own.GENERATIONS, boot.read(own.GENERATIONS, 12))
+    if active:
+        h.s.write(own.GENERATIONS, boot.read(own.GENERATIONS, 12))
     h.gs = h.oem_symbols = built['symbols']
     for address in (oem.CODE, consumers.CODE, life.HOOK, consumers.DESCRIPTOR_A, consumers.DESCRIPTOR_B):
         require(not any(r.address <= address < r.address+len(r.data) for r in h.s.regions), 'Old lab mapping still accessible')
@@ -153,16 +156,18 @@ def exercise_recipes(image, modified, built, boot, directory):
         (5, 4, recipe.route.KEY, oem.MARKER_B, recipe.PRESETS[1].wb),
         (2, 3, 3, oem.NEUTRAL, (0, 0)),
     )):
+        if not active:
+            key, marker, wb = raw, oem.NEUTRAL, (0, 0)
         select(h.s, h.rec, public)
         owner = h.allocate()
         h.capture_original(owner, raw)
         h.construct(owner, raw, key)
         tail = h.converter_tail(owner, marker, wb)
         stages = []
-        for kind, stage in (((0,0), (3,0x100), (3,0x101)) if i < 2 else ((0,0),)):
+        for kind, stage in (((0,0), (3,0x100), (3,0x101)) if i < 2 and active else ((0,0),)):
             record, color, _ = h.configure(kind, stage, bank=0)
-            if i < 2:
-                base = DESCRIPTORS[i]
+            if i < 2 and active:
+                base = built['bases'][i]
                 if kind == 0:
                     require(int.from_bytes(h.s.read(preset_cache.REQUEST+960,4),'little') == base,
                             'Packer did not bind relocated descriptor')

@@ -1,5 +1,34 @@
 # Startprüfung für die E120-Rezepte
 
+Stand: 2. November 2026. Der aktuelle Entwurf reserviert die Rezeptkennungen innerhalb der bereits gehaltenen Olympus-Verarbeitungssperre. Der native Ladeablauf führt seine elf Original-Konstruktoren aus und setzt sein Ready-Bit, während die zusätzlichen Bildverarbeitungssperren und Zähler im Kaltstarttest ungemappt sind. Bis zur vollständigen Kennungsvergabe bleiben die ursprünglichen Spender-Modi aktiv. [Prüfbericht](evidence/oem-reserve.json)
+
+Die drei reservierten Kanäle betreffen RGB, Ton und HSL. Die erste reguläre Kennungsvergabe reserviert je zwei zusätzliche, von null verschiedene Werte. Der jeweilige Originalaufrufer erhält seine ursprüngliche Kennung. Die geprüften Register und sein Descriptor stimmen mit dem Stock-Vergleich überein. Wiederholte Aufrufe behalten die Rezeptkennungen. Zählerüberlauf und eine neue Übertragung mit weiterlaufenden Zählern bestehen ebenfalls.
+
+Code und Daten sind für Abschnitt 3 gelinkt. Der Code umfasst 2127 Bytes. Die Rezeptdaten beginnen bei `0x60662a00` und `0x60663a58`. Beide Rezepte und der neutrale Modus erreichen die nativen Verbraucher auch an diesen Adressen. Der Versuch setzt die eigentliche Bildverarbeitung weiterhin aus definierten Eingangsgrenzen zusammen. Die Einordnung der ursprünglichen Erzeugeraufrufe vor dem ersten angeforderten Rezept bleibt ein offener Integrationsschritt.
+
+Das vollständige E120-Paket mit drei Komponenten wurde im Speicher neu verpackt, geparst und bytegenau auf das Original zurückgeführt. Die unabhängige Review-Erzeugung baut Code und Tabellen erneut und vergleicht sowohl den Main-Hash als auch den vollständigen Paket-Hash. Das Review-Verzeichnis enthält Änderungsliste, Quellbindungen, Prüfergebnisse und die ausstehenden Kameratest-Voraussetzungen. [Review-Erzeugung](oem_review.py)
+
+Die Main-Kennung lautet `e5085beab6fbad931d3aab60f5d0d4340ed02f67e611c5ef4b5993fd512e2dff`. Der vollständige Paket-Hash lautet `7a0fc50da974f22d9c399408a8ef6fc275e336fe450d2cb901c0e533af519fbe`.
+
+Der Platzierungsreview führt 20 ungeklärte Worttreffer. Vollständiger Myset-Abschluss, der vordere Parameterkonverter, physische Speicher- und Cache-Eigenschaften, die aktuelle Kameraversion und ein erreichbarer Wiederherstellungsweg gehören zu den verbleibenden Voraussetzungen. Die endgültige Spender-Moduswahl muss deren Verwendung in Myset 4 berücksichtigen. [Platzierungsreview](evidence/oem-space-review.json)
+
+Reproduktion der aktuellen Variante:
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.oem_reserve_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-reserve \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+PYTHONPATH=. python3 -m e120_lab.oem_review \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-review
+```
+
+## Vorheriger Konstruktorversuch
+
+Die folgenden Beobachtungen gehören zum früheren Link mit einem zwölften Konstruktor bei Commit `23124a5`. Sie dokumentieren den Anlass der Änderung.
+
 Der gemeinsame Link belegt 1856 Bytes in Abschnitt 3 ab `0x60662000`. Die zwei Definitionen beginnen bei `0x60662800` und `0x60663858`. Der ursprüngliche Speicher-Callback teilt die angeforderten `0x275000` Bytes in drei Transfers. Der Emulator liefert die Bytes der geprüften lokalen Datei anstelle des NAND-Treibers. Zielinhalt und Randbytes stimmen nach der Rückkehr des Callbacks mit den Erwartungen überein.
 
 Die ursprünglichen elf Konstruktoren und ein neuer zwölfter liefen im nativen Konstruktorlauf. Unter der Voraussetzung freier Software- und Hardware-Sperren und verfügbarer Zähler erzeugte der zwölfte Konstruktor genau sechs neue Kennungen. Der Test vergleicht den gesamten geladenen Abschnitt und prüft danach die Veröffentlichung des Ready-Bits. Ein erneuter normaler Ladeaufruf bei gesetztem Ready-Bit übersprang die Initialisierung. Eine getrennte Übertragung mit weiterlaufenden Zählern lieferte neue Kennungen. Eine echte Entladung mit laufenden Aufnahmen bleibt offen.

@@ -29,6 +29,13 @@ LOADER_END = 0x60042041
 
 SOURCES = (oem.ASM, consumers.ASM, grain.ASM, life.ASM,
            ROOT / 'e120_lab/asm/oem_generation_constructor.s')
+RESERVE_ASM = ROOT / 'e120_lab/asm/oem_generation_reserve.s'
+RESERVE_BASES = (0x60662A00, 0x60662A00 + layout.SIZE)
+RESERVE_HOOKS = (
+    (0x6047B7FE, 'oem_hsl_reserve', bytes.fromhex('2c0103dd1c0b0400a00c')),
+    (0x6047B82C, 'oem_rgb_reserve', bytes.fromhex('2c0103ddee0a0400a00c')),
+    (0x6047B85A, 'oem_tone_reserve', bytes.fromhex('2c0103ddc00a0400a00c')),
+)
 HOOKS = (
     (0x60485CF8, 'allocation_hook', bytes.fromhex('dde7d6b9ff0004')),
     (oem.KEY_CONVERTER, 'oem_key_hook', bytes.fromhex('4304fa00bc00')),
@@ -43,16 +50,16 @@ def _listing(path):
             for r in rows.splitlines() if len(r.split()) == 3}
 
 
-def _fixed_payloads(image):
+def _fixed_payloads(image, bases, reserve):
     """Derive the exact A/B payloads used by oem_mode_recipe_probe."""
     helpers, _ = pipeline_probe.load_helpers(image)
     runtime, _ = initialization_probe.startup_data(image)
     presets = (
-        (((2, 's', 17), (4, 'l', -17)), (-2, 3), 256, 256),
-        (((2, 's', -17), (4, 'l', 17)), (1, -1), 768, 768),
+        (((2, 's', 17), (4, 'l', -17)), (-2, 3), 256),
+        (((2, 's', -17), (4, 'l', 17)), (1, -1), 768),
     )
     payloads = []
-    for index, (edits, wb, gain, raw_gain) in enumerate(presets):
+    for index, (edits, wb, gain) in enumerate(presets):
         witness = transport.WitnessPreset(f'OEM-{index}', edits, wb)
         binding = transport.prepare(image, helpers, runtime, witness, 0, 0x200, index)
         tone = tuple(v + min(v, 1023-v) // (32 if index == 0 else 16)
@@ -60,14 +67,18 @@ def _fixed_payloads(image):
         extra, _ = layout.native_extra(image, binding['base_request'])
         descriptor = binding['extras'][0].data
         color = binding['extras'][1].data
-        slot = (DESCRIPTOR_A, DESCRIPTOR_B)[index]
+        slot = bases[index]
         raw = layout.compile_payload(pub.SLOTS[0], descriptor, extra, color,
-                                     struct.pack('<256H', *tone), wb, raw_gain)
+                                     struct.pack('<256H', *tone), wb, gain)
         data = bytearray(raw)
         struct.pack_into('<I', data, 8, slot + layout.TONE_OFFSET)
         struct.pack_into('<I', data, 16, slot + layout.TABLE_OFFSET)
         for off in (4, 12, 20):
             data[off:off+4] = bytes(4)
+        if reserve:
+            # The OEM selector checks this magic before choosing the grain
+            # route and before binding a recipe to the processing job.
+            data[140:144] = bytes(4)
         payloads.append(bytes(data))
     require(len(payloads) == 2 and all(len(p) == layout.SIZE for p in payloads),
             'Fixed payload extent differs')
@@ -75,21 +86,23 @@ def _fixed_payloads(image):
     return tuple(payloads)
 
 
-def build(image, directory):
+def build(image, directory, *, reserve=False):
     require(sha(image) == MAIN_SHA, 'Exact E120 1.4 main required')
     require(not directory.exists(), 'Choose a new build directory')
     directory.mkdir(parents=True)
     objects = []
-    for index, source in enumerate(SOURCES):
+    bases = RESERVE_BASES if reserve else (DESCRIPTOR_A, DESCRIPTOR_B)
+    sources = (*SOURCES[:-1], RESERVE_ASM) if reserve else SOURCES
+    for index, source in enumerate(sources):
         obj = f'part{index}.o'
         subprocess.run([str(tools.AS), '-o', obj, str(source)], cwd=directory,
                        check=True, capture_output=True, text=True)
         objects.append(obj)
     defs = dict(
         native_slots=0x618471A8, marker_a=oem.MARKER_A, marker_b=oem.MARKER_B,
-        recipe_a=DESCRIPTOR_A, recipe_b=DESCRIPTOR_B,
+        recipe_a=bases[0], recipe_b=bases[1],
         native_key_resume=oem.KEY_TAIL, native_prepare=oem.PREPARE,
-        descriptor_a_addr=DESCRIPTOR_A, descriptor_b_addr=DESCRIPTOR_B,
+        descriptor_a_addr=bases[0], descriptor_b_addr=bases[1],
         owned_snapshot_get='marker_descriptor_get', native_malloc=life.MALLOC,
         native_config_resume=0x604B5015, native_mixer_resume=0x604ACC3E,
         native_prepare_reset=0x60482A9B, native_prepare_resume=0x604860ED,
@@ -97,10 +110,13 @@ def build(image, directory):
         native_rgb_generation=0x6047B80C, native_tone_generation=0x6047B83A,
         native_hsl_generation=0x6047B7DE,
     )
+    if reserve:
+        defs.update(native_unlock=0x604BC31D, hsl_resume=0x6047B808,
+                    rgb_resume=0x6047B836, tone_resume=0x6047B864)
     def fmt(value):
         return value if isinstance(value, str) else f'{value:#x}'
     command = [str(tools.LD), f'-Ttext={START:#x}',
-               '--entry=preset_registry_constructor',
+               '--entry=oem_key_hook' if reserve else '--entry=preset_registry_constructor',
                *[f'--defsym={k}={fmt(v)}' for k, v in defs.items()],
                '-o', 'oem-linked.elf', *objects]
     subprocess.run(command, cwd=directory, check=True, capture_output=True, text=True)
@@ -109,12 +125,13 @@ def build(image, directory):
                    check=True, capture_output=True, text=True)
     symbols = _listing(directory / 'oem-linked.elf')
     code = (directory / 'oem-linked.bin').read_bytes()
-    require(START + len(code) <= CODE_LIMIT, 'Linked code overlaps descriptor A')
+    require(START + len(code) <= bases[0] and bases[1] + layout.SIZE <= END,
+            'Linked code or descriptor exceeds its assigned range')
     require(END < NEXT, 'Loader end crossed next section')
-    payload_a, payload_b = _fixed_payloads(image)
+    payload_a, payload_b = _fixed_payloads(image, bases, reserve)
     require(DESCRIPTOR_A % 16 == 0 and DESCRIPTOR_B > DESCRIPTOR_A,
             'Descriptor alignment/order invalid')
-    return dict(code=code, symbols=symbols, payload_a=payload_a,
+    return dict(code=code, symbols=symbols, bases=bases, reserve=reserve, payload_a=payload_a,
                 payload_b=payload_b, code_sha256=sha(code),
                 payload_a_sha256=sha(payload_a), payload_b_sha256=sha(payload_b))
 
@@ -151,6 +168,7 @@ def _assert_target(data, address, symbol, mode, frame=b''):
 def candidate(image, built):
     require(sha(image) == MAIN_SHA, 'Exact E120 1.4 main required')
     code, symbols = built['code'], built['symbols']
+    base_a, base_b = built['bases']
     out = bytearray(image)
     require(image[START-BASE:END-BASE] == bytes([0xff]) * (END-START),
             'Original section range is not fill')
@@ -159,10 +177,11 @@ def candidate(image, built):
     struct.pack_into('<I', out, LOADER_END-BASE, END)
     require(image[CTOR_APPEND-BASE:CTOR_APPEND-BASE+4] == b'\xff' * 4,
             'Constructor append is not empty')
-    struct.pack_into('<I', out, CTOR_APPEND-BASE, symbols['preset_registry_constructor'])
     require(image[CTOR_COUNT-BASE-2:CTOR_COUNT-BASE+4] == b'\xfc\xce' + struct.pack('<I', 44),
             'Original constructor count differs')
-    struct.pack_into('<I', out, CTOR_COUNT-BASE, 48)
+    if not built['reserve']:
+        struct.pack_into('<I', out, CTOR_APPEND-BASE, symbols['preset_registry_constructor'])
+        struct.pack_into('<I', out, CTOR_COUNT-BASE, 48)
     # Exact 10-byte allocation guard: preserve the original call ABI while
     # changing only its requested job size and target.
     allocation_guard = bytes.fromhex('2c283adde7d6b9ff0004')
@@ -175,26 +194,28 @@ def candidate(image, built):
                 bytes.fromhex('4304fa00bc00'))
     _patch_call(out, image, oem.PREPARE_SITE, symbols['oem_prepare_hook'],
                 bytes.fromhex('dd2f33f9fff064'))
-    for address, name, expected in consumers.SITES:
+    jumps = (*consumers.SITES, *RESERVE_HOOKS) if built['reserve'] else consumers.SITES
+    for address, name, expected in jumps:
         _patch_jump(out, image, address, symbols[name], expected)
     out[START-BASE:END-BASE] = bytes([0xff]) * (END-START)
     out[START-BASE:START-BASE+len(code)] = code
-    out[DESCRIPTOR_A-BASE:DESCRIPTOR_A-BASE+layout.SIZE] = built['payload_a']
-    out[DESCRIPTOR_B-BASE:DESCRIPTOR_B-BASE+layout.SIZE] = built['payload_b']
+    out[base_a-BASE:base_a-BASE+layout.SIZE] = built['payload_a']
+    out[base_b-BASE:base_b-BASE+layout.SIZE] = built['payload_b']
     allowed = set(range(START-BASE, END-BASE))
     # The prior lifecycle candidate reserves the 32-byte job tail; retain
     # those two size-operand bytes while replacing its standalone call target.
     allowed.update(range(LOADER_END-BASE, LOADER_END-BASE+4))
-    allowed.update(range(CTOR_APPEND-BASE, CTOR_APPEND-BASE+4))
-    allowed.update(range(CTOR_COUNT-BASE, CTOR_COUNT-BASE+4))
-    for address, _, expected in HOOKS:
+    if not built['reserve']:
+        allowed.update(range(CTOR_APPEND-BASE, CTOR_APPEND-BASE+4))
+        allowed.update(range(CTOR_COUNT-BASE, CTOR_COUNT-BASE+4))
+    for address, _, expected in (*HOOKS, *(RESERVE_HOOKS if built['reserve'] else ())):
         allowed.update(range(address-BASE, address-BASE+len(expected)))
     allowed.update(range(0x60485CF5-BASE, 0x60485CF5-BASE+10))
     # Read back every final target and ABI before returning the candidate.
     _assert_target(out, 0x60485CF8, symbols['allocation_hook'], 'call', allocation_guard[8:])
     _assert_target(out, oem.KEY_CONVERTER, symbols['oem_key_hook'], 'jump')
     _assert_target(out, oem.PREPARE_SITE, symbols['oem_prepare_hook'], 'call', bytes((0xF0, 100)))
-    for address, name, expected in consumers.SITES:
+    for address, name, expected in jumps:
         _assert_target(out, address, symbols[name], 'jump')
     changed = [i for i, (a, b) in enumerate(zip(image, out)) if a != b]
     require(set(changed) <= allowed, 'Candidate escaped strict allowlist')
