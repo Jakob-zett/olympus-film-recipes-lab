@@ -196,24 +196,32 @@ class Harness(handles.Harness):
         s=self.s;meta=row['pointer']
         s.write(cap.OUTER+188,struct.pack('<2I',meta,life.JOB));s.write(meta+19185,b'\0')
         s.write(life.JOB+5704,bytes((6,250)))
-        for offset,value in ((16,life.JOB),(24,meta),(28,cap.OUTER),(36,cap.OUTER+192)):
+        parameters=life.JOB+36
+        clear_target=parameters+5704
+        s.write(clear_target,bytes.fromhex('efbe'))
+        for offset,value in ((16,parameters),(24,meta),(28,cap.OUTER),(36,cap.OUTER+192)):
             s.write(SP+offset,struct.pack('<I',value))
         key=cap.word(s,life.JOB+12176);count=int.from_bytes(s.read(life.JOB+12182,2),'little')
         original_list=s.read(life.JOB+11852,count*12)
         s.regs=dict(SAVED,pc=0x604F2D2A,sp=SP,psw=0x800)
         r=s.run({0x604F2D31},limit=16)
-        require(r['status']=='breakpoint' and s.regs['pc']==0x604F2D31 and s.read(life.JOB+5704,2)==bytes(2),
-                'Original converter did not clear WB as inspected')
+        require(r['status']=='breakpoint' and s.regs['pc']==0x604F2D31 and
+                s.read(clear_target,2)==bytes(2) and s.read(life.JOB+5704,2)==bytes((6,250)),
+                'Original source-relative clear or independent WB shift differs')
         r=s.run({0x604F2DBC},limit=160000)
         require(r['status']=='breakpoint' and s.regs['pc']==0x604F2DBC and s.regs['d0']==0 and s.regs['sp']==SP,
                 f'Converter tail/Prepare failed: {r.get("fault")}')
         require(cap.word(s,life.JOB+life.JOB_BYTES)==marker and cap.word(s,life.JOB+12176)==key and
-                s.read(life.JOB+11852,len(original_list))==original_list and s.read(life.JOB+5704,2)==bytes(2),
+                s.read(life.JOB+11852,len(original_list))==original_list and
+                s.read(life.JOB+5704,2)==bytes((6,250)),
                 'Wrong marker, changed constructor list/key, or WB source not restored')
         main=struct.unpack('<4H',s.read(life.JOB+12190,8));thumb=struct.unpack('<4H',s.read(life.JOB+12198,8))
-        require(main==pt.expected_wb(pt.BASE_GAINS,*wb) and thumb==pt.expected_wb(pt.THUMB_GAINS,*wb),
+        effective_shift=(6,-6) if marker==cap.NEUTRAL else wb
+        require(main==pt.expected_wb(pt.BASE_GAINS,*effective_shift) and
+                thumb==pt.expected_wb(pt.THUMB_GAINS,*effective_shift),
                 'Original converter WB clear defeated recipe shift')
-        return dict(entry='0x604f2d2a',stop='0x604f2dbc',native_wb_clear=True,marker=hex(marker),
+        return dict(entry='0x604f2d2a',stop='0x604f2dbc',source_pointer=hex(parameters),
+                    source_relative_5704_cleared=True,wb_source_preserved=True,marker=hex(marker),
                     main_gains=main,thumbnail_gains=thumb,key_and_worker_list_preserved=True)
 
     def destroy(self):

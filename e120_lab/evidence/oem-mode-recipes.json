@@ -66,7 +66,9 @@
       "tail": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fe01",
         "main_gains": [
           460,
@@ -153,7 +155,9 @@
       "tail": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fd02",
         "main_gains": [
           532,
@@ -240,7 +244,9 @@
       "tail": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fe01",
         "main_gains": [
           460,
@@ -326,17 +332,19 @@
   "neutral": {
     "entry": "0x604f2d2a",
     "stop": "0x604f2dbc",
-    "native_wb_clear": true,
+    "source_pointer": "0x1d000024",
+    "source_relative_5704_cleared": true,
+    "wb_source_preserved": true,
     "marker": "0xe120ff00",
     "main_gains": [
-      512,
-      384,
+      640,
+      376,
       256,
       256
     ],
     "thumbnail_gains": [
-      384,
-      512,
+      480,
+      504,
       256,
       256
     ],
@@ -345,17 +353,19 @@
   "ambiguous_owner_neutral": {
     "entry": "0x604f2d2a",
     "stop": "0x604f2dbc",
-    "native_wb_clear": true,
+    "source_pointer": "0x1d000024",
+    "source_relative_5704_cleared": true,
+    "wb_source_preserved": true,
     "marker": "0xe120ff00",
     "main_gains": [
-      512,
-      384,
+      640,
+      376,
       256,
       256
     ],
     "thumbnail_gains": [
-      384,
-      512,
+      480,
+      504,
       256,
       256
     ],
@@ -380,7 +390,7 @@
     "Exact live metadata pointer and valid owner lifetime required; aliases, startup, physical placement and recovery remain open."
   ],
   "source_sha256": {
-    "e120_lab/oem_mode_recipe_probe.py": "eed113e18ff7af1a9fd6b54d76c7ab602ab5f880573b3fcbc31710b49f38f1b9",
+    "e120_lab/oem_mode_recipe_probe.py": "91e2eab17119cd184f7c3be3529243bb422aeed0bdaeb19b60d4b76c1f72380e",
     "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
     "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
     "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",

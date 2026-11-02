@@ -60,10 +60,16 @@ Capture-Zeile vorkommt. Zeile +16 ist dabei der Ressourcengriff, kein Modusfeld.
   aus erfasstem Rohmodus, originalem gewöhnlichem Schlüssel und gültiger fester
   Korndefinition wählt die Erweiterung vor CREATE den Grainy-Film-Auftrag.
 - Der Konverterabschnitt `0x604f2d2a..0x604f2dbc` läuft nun einschließlich
-  der echten WB-Nullsetzung, seiner Originalhelfer und des Prepare-Calls.
-  Der Versuchs-Shift +6/−6 wird bei `0x604f2d2d` nachweislich null. Erst danach
-  übernimmt der Adapter die Rezeptkennung nach Job +14888. Der WB-Consumer
-  benutzt temporär die Rezept-Shifts und stellt den originalen Nullwert wieder her.
+  seiner Originalhelfer und des Prepare-Calls. **Korrektur des Testaufbaus:**
+  Der originale Accessor `0x604860dd` liefert den Parameterzeiger Job +36.
+  Die Nullsetzung bei `0x604f2d2d` betrifft daher Parameter +5704 = Job +5740,
+  nicht den WB-Shift bei Job +5704. Der frühere Ausschnitttest hatte die
+  Jobbasis eingesetzt und daraus fälschlich eine WB-Nullsetzung abgeleitet.
+  Die wiederholten Tests setzen die richtige Basis ein und prüfen beide
+  Speicherstellen getrennt. Der Quell-Shift +6/−6 bleibt erhalten. Der Adapter
+  übernimmt die Rezeptkennung nach Job +14888; der WB-Consumer benutzt temporär
+  die Rezept-Shifts und stellt danach +6/−6 wieder her. Der neutrale Kontrollfall
+  berechnet seine Gains aus dem erhaltenen Quell-Shift.
 - Der konstruierte Schlüssel und die Einträge der nativen Auftragsliste bleiben
   in diesem Abschnitt gleich. Der Konverter **vor** `0x604f2d2a` ist damit noch
   nicht als Ganzes qualifiziert; fehlende direkte Stores schließen Änderungen

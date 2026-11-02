@@ -15,6 +15,26 @@ Der aktuelle Main-Hash ist `fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca
 
 **Kamerastand inzwischen bestätigt.** Jakob-zett hat im Menü Firmware 1.2 abgelesen. Der untersuchte E120-Stand bleibt 1.4. Ein offizielles Update wurde als Möglichkeit angeboten, seine Durchführung steht aus. Die gehashten 1.4-Adressen passen erst nach bestätigtem Übergang oder nach einem eigenen 1.2-Port zur Kamera. Der vorhandene Mac verwendet macOS 27.0.1. Die aktuelle Herstellerliste für OM Workspace nennt macOS 13–15 und 26. Der Update-Rechner und der offizielle Ablauf werden vor einer Geräteaktion geklärt. [Erfasste Angaben](evidence/camera-test-context.json)
 
+**Begrenzte Konverterproben abgeschlossen.** Der [vollständige Einstieg](OEM-CONVERTER-FRONT.md)
+liefert jetzt eine reproduzierbare Grenze: native Header-Erzeugung und Job-
+Konstruktion kehren zurück, der Konverter stoppt bei `0x6013424a` vor Prepare.
+Der unbekannte Befehl wird nicht ersetzt. Die Metadaten sind teilweise noch
+vergiftet; der arithmetische Zweig kann deshalb ein Fixture-Artefakt sein.
+Die Heap-Service-Hypothese wurde durch zusätzliche Haltepunkte ausgeschlossen.
+Die einmalige Gegenprobe mit dem originalen Reset von Metadaten +18598 umgeht
+den unbekannten Befehl, erzeugt WB-Basiswerte und Matrix und stoppt danach an
+einem fehlenden Scratch-Schreibbereich bei `0x61892ed8`. Prepare bleibt unerreicht.
+Nächster gezielter Ansatz sind Auswahl, Grenzen und Initialisierung dieses
+102-Byte-Arbeitsbereichs, danach höchstens eine entsprechende Fortsetzungsprobe.
+Weitere allgemeine RTOS-Rekonstruktion entfällt.
+Die korrigierten Ausschnittnachweise und der unabhängige Review-Neuaufbau bleiben
+gültig; ein vollständiger Aufnahmeerfolg wird daraus nicht abgeleitet.
+
+## Historische Zwischenstände
+
+Die folgenden Absätze dokumentieren frühere Entscheidungen. Den aktuellen
+Arbeitsstand und die offenen Voraussetzungen legen die Absätze darüber und
+[OEM-START.md](OEM-START.md) fest.
 
 **Aktueller Abschluss des Ladeversuchs.** Die [Startprüfung](OEM-START.md) enthält jetzt den nachgelagerten Kennungsentwurf. Seine elf Original-Konstruktoren erreichen das Ready-Bit ohne Bildverarbeitungssperren. Die Rezepte bleiben bis zur regulären Kennungsvergabe inaktiv. Der native Vergleich der ursprünglichen Producer-Register, der inaktive Modus und die aktivierten A/B-Verbraucher bestehen. Das vollständige Drei-Komponenten-Paket lässt sich im Speicher exakt auf das Original zurückführen. Ein unabhängig neu gebautes Review bindet Quellcode, vollständige Änderungsliste und Paketidentität.
 
@@ -29,8 +49,11 @@ separat auf `experiment/e120-oem-mode-reuse`. Die Original-Speicherfunktion
 übernimmt zwei gültige Picture-Mode-Werte; native Bank-/Filter-/Kopier-/
 Commit-Primitiven stellen sie für die Bildverarbeitung wieder her. Die neue
 Auswahl braucht weder Zelle 931/Part 1 noch private Aufnahmetabelle oder
-Commit-Publisher. Beide Looks erreichen ihre vier Verbraucher auch nach dem
-originalen WB-Clear im Konverterabschnitt `0x604f2d2a..0x604f2dbc`.
+Commit-Publisher. Beide Looks erreichen ihre vier Verbraucher im
+Konverterabschnitt `0x604f2d2a..0x604f2dbc`. Die frühere WB-Clear-Aussage war
+ein Testbasisfehler: Der echte Parameterzeiger liegt bei Job +36. Die
+Nullsetzung trifft Job +5740; der WB-Quellshift bei Job +5704 bleibt erhalten.
+Die korrigierten Verbraucher- und Speicherwegproben bestehen erneut.
 
 Die Wahl betrifft die Spender-Modi auch außerhalb von Myset. Eine endgültige
 Modusbelegung und unveränderte Wirkung von Myset 4 bei gleicher Moduswahl

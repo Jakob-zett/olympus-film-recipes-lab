@@ -111,7 +111,9 @@
       "prepare": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fe01",
         "main_gains": [
           460,
@@ -199,7 +201,9 @@
       "prepare": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fd02",
         "main_gains": [
           532,
@@ -287,17 +291,19 @@
       "prepare": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120ff00",
         "main_gains": [
-          512,
-          384,
+          640,
+          376,
           256,
           256
         ],
         "thumbnail_gains": [
-          384,
-          512,
+          480,
+          504,
           256,
           256
         ],
@@ -334,7 +340,9 @@
       "prepare": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fe01",
         "main_gains": [
           460,
@@ -377,7 +385,9 @@
       "prepare": {
         "entry": "0x604f2d2a",
         "stop": "0x604f2dbc",
-        "native_wb_clear": true,
+        "source_pointer": "0x1d000024",
+        "source_relative_5704_cleared": true,
+        "wb_source_preserved": true,
         "marker": "0xe120fe01",
         "main_gains": [
           460,
@@ -420,17 +430,19 @@
     "prepare": {
       "entry": "0x604f2d2a",
       "stop": "0x604f2dbc",
-      "native_wb_clear": true,
+      "source_pointer": "0x1d000024",
+      "source_relative_5704_cleared": true,
+      "wb_source_preserved": true,
       "marker": "0xe120ff00",
       "main_gains": [
-        512,
-        384,
+        640,
+        376,
         256,
         256
       ],
       "thumbnail_gains": [
-        384,
-        512,
+        480,
+        504,
         256,
         256
       ],
@@ -1021,7 +1033,7 @@
     "e120_lab/oem_cache_probe.py": "e857bcff077e340b915e0c8b9befdde309ef3226e720c3c735e26d98da40bf50",
     "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
     "e120_lab/oem_linked_boot.py": "76f82bbed81e4c2427c92686e9c0cb9f077f4f71c681574ffb743bdc548efbec",
-    "e120_lab/oem_mode_recipe_probe.py": "eed113e18ff7af1a9fd6b54d76c7ab602ab5f880573b3fcbc31710b49f38f1b9",
+    "e120_lab/oem_mode_recipe_probe.py": "91e2eab17119cd184f7c3be3529243bb422aeed0bdaeb19b60d4b76c1f72380e",
     "e120_lab/preset_cache.py": "cfa38469fc09f87893c11ea5658f0a1b26e0a5919a98350d038020a287051051",
     "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
     "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",

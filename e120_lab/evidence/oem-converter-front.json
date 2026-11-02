@@ -1,0 +1,124 @@
+{
+  "probe_completed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "context_type": "0x1003",
+  "extra_resource_flag": false,
+  "full_fixture": true,
+  "parameter_accessor": {
+    "entry": "0x604860dd",
+    "status": "breakpoint",
+    "pc": "0x18000007",
+    "fault": null,
+    "steps": 4,
+    "returned": true,
+    "return_d0": 486539264,
+    "task_models": [],
+    "boundary_registers": {
+      "d0": "0x1d000000",
+      "d1": "0x0",
+      "a0": "0x1d000024",
+      "a1": "0x0",
+      "sp": "0x18018000",
+      "mdr": "0x18000007"
+    },
+    "returned_pointer": "0x1d000024"
+  },
+  "header_entry": {
+    "entry": "0x604f26a1",
+    "status": "breakpoint",
+    "pc": "0x18000007",
+    "fault": null,
+    "steps": 655,
+    "returned": true,
+    "return_d0": 0,
+    "task_models": [
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "task": 7
+      }
+    ],
+    "boundary_registers": {
+      "d0": "0x0",
+      "d1": "0x0",
+      "a0": "0x1ba02000",
+      "a1": "0xbdb753c0",
+      "sp": "0x18018000",
+      "mdr": "0x604f2753"
+    }
+  },
+  "header_bytes": "0f3e4f600020a01b010168000000000000100001000000000000000000000000",
+  "converter_entry": {
+    "entry": "0x604f2866",
+    "status": "instruction_fault",
+    "pc": "0x6013424a",
+    "fault": {
+      "kind": 2,
+      "pc": 1611874890,
+      "map": 0,
+      "address": 0,
+      "size": 0,
+      "access": null
+    },
+    "steps": 10046,
+    "returned": false,
+    "return_d0": 32767,
+    "task_models": [
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "task": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "task": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "task": 7
+      }
+    ],
+    "boundary_registers": {
+      "d0": "0x7fff",
+      "d1": "0xfffe",
+      "a0": "0x0",
+      "a1": "0x4055d589",
+      "sp": "0x18017f50",
+      "mdr": "0x604fa6ee"
+    }
+  },
+  "job_fields_at_boundary": {
+    "main_wb": "0000000000000000",
+    "thumbnail_wb": "0000000000000000",
+    "matrix": "000000000000000000000000000000000000",
+    "source_wb_shift": "0000"
+  },
+  "key_and_worker_list_preserved": true,
+  "reached_prepare": false,
+  "full_converter_returned": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Context type 0x1003, size-selector byte1, scene3, fixed-point scale256 and declared calibration vectors are lab inputs.",
+    "Optional metadata feature flags are declared off, except flag19163 when extra_resource_flag is true; feature-on resource paths remain unqualified.",
+    "Ready texture identity is a borrowed fixture; the opaque texture contents and cold texture creation are unqualified.",
+    "The remaining allocated metadata bytes retain original constructor writes or poison.",
+    "Task7 is modeled for the diagnostic-query function only. Heap services, assertions and other unknown reads stop this probe."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_converter_front.py": "ded22ec1b40459df7ae83c353543cc2b05bf963a98650fdd825dafb20cf7cbba",
+    "e120_lab/evidence/capture-handles.json": "e2e8b8454213300406fcf0af4d854cd61484ff1eea6983d78d4d9b7f8578389a",
+    "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
+    "e120_lab/oem_mode_recipe_probe.py": "91e2eab17119cd184f7c3be3529243bb422aeed0bdaeb19b60d4b76c1f72380e",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/oem_cache_force.s": "71531d5f79161bbbec052747f02c63a6c874c8f3ebe9f1f3ff668537cd5673fc",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

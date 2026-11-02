@@ -1,5 +1,26 @@
 # Startprüfung für die E120-Rezepte
 
+**Korrigierter Testaufbau.** Der native Parameter-Accessor liefert Job +36.
+Der bisherige Konverter-Ausschnitttest hatte hier die Jobbasis eingesetzt.
+Die Nullsetzung bei `0x604f2d2d` trifft tatsächlich Job +5740, während der
+WB-Quellshift bei Job +5704 erhalten bleibt. Die neu ausgeführten Speicherweg-
+und Cacheproben prüfen beide Stellen getrennt, die temporären Rezept-Shifts,
+deren Wiederherstellung und den neutralen Kontrollfall. Beide bestehen.
+Der Firmwarekandidat bleibt bytegleich; geändert wurden Test und Nachweise.
+
+**Vollständiger Konverter: Grenze jetzt reproduziert.** Die originale Header-
+Vorbereitung und der Job-Konstruktor kehren unter den deklarierten Eingängen
+zurück. Der Konverter stoppt bei einem nicht unterstützten Prozessorbefehl
+`0x6013424a`, vor Prepare. Unvorbereitete Metadaten behalten teilweise `0xa5`.
+Das ist ein offener Nachweis mit unvollständigen Eingängen, kein beobachteter
+Kamerafehler. Eine zusätzliche Kontrolle mit dem originalen Reset-Fragment für
+Metadaten +18598 umgeht diesen Befehl und erzeugt native WB-Basiswerte und Matrix.
+Sie stoppt anschließend beim Scratch-Schreibzugriff auf `0x61892ed8`, ebenfalls
+vor Prepare. [Details und Reproduktion](OEM-CONVERTER-FRONT.md).
+Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-corrected-v3/README.md)
+trennt vier bestandene Reports von diesen zwei Grenzberichten. Der Generator prüft
+ihre Quellbindungen und baut den Kandidaten unabhängig erneut.
+
 **Aktueller Prüfstand.** Der nachgelagerte Kennungsentwurf konnte die erste Aufnahme noch mit dem ursprünglichen Look verarbeiten. Die direkte Neuberechnung beseitigt diese Abhängigkeit im geprüften Ablauf. Der aktuelle Link umfasst 1926 Codebytes. Die Rezeptdaten liegen unveränderlich bei `0x60662a00` und `0x60663a58`. Der originale Kaltstart erreicht mit seinen elf Konstruktoren den Bereitschaftszustand. [Prüfbericht](evidence/oem-cache.json)
 
 Die unterstützten Kind-0-/Kind-3-Anfragen der nativen Grainy-Film-Schlüssel I/II erhalten eine vollständige Konfigurations-Neuberechnung. Damit werden auch A/B-Wechsel ohne vorherige Kennungsinitialisierung wirksam. Die getestete Rückkehr von A zur originalen Grainy-Film-Konfiguration im selben Companion stimmt mit einer frisch berechneten Originalkonfiguration überein. Die ursprünglichen Grainy-Film-Modi werden ebenfalls neu konfiguriert. Geschwindigkeit, vollständige reale Aufnahme und weitere Eingangsvarianten bleiben zu prüfen.
