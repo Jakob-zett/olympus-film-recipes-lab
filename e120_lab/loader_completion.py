@@ -22,15 +22,16 @@ HISTORY, COUNTER, INDICATOR = 0xA1BE7900, 0xA1BE80D0, 0x6166C144
 GUARD = b'\xd7'*16
 
 
-def run_case(image,*,expanded,mode,omit_tail=False):
+def run_case(image, *, expanded, mode, omit_tail=False, maximum_end=bundle.END, return_state=False):
     require(mode in (0,7),'Only declared startup-mode scenarios')
-    end=bundle.END if expanded else bundle.EXTENSION
+    require(maximum_end in (bundle.END, 0x60665000), 'Unreviewed loader endpoint')
+    end=maximum_end if expanded else bundle.EXTENSION
     expected=image[bundle.START-BASE:end-BASE]
     state=E120State(image,ENTRY,0,0)
     state.ram('selected_section',SELECTED_SECTION,struct.pack('<I',3))
-    state.ram('destination_and_unused_tail',bundle.START,b'\xa5'*(bundle.END-bundle.START),executable=True)
+    state.ram('destination_and_unused_tail',bundle.START,b'\xa5'*(maximum_end-bundle.START),executable=True)
     # Adjacent bytes are guarded as part of the main mapping where available.
-    state.write(bundle.START-16,GUARD);state.write(bundle.END,GUARD)
+    state.write(bundle.START-16,GUARD);state.write(maximum_end,GUARD)
     state.ram('explicit_startup_mode',0x8FF00078,struct.pack('<I',mode),aliases=False)
     state.ram('diagnostic_verbose_disabled',0x61151198,bytes(4))
     state.ram('diagnostic_read_history',HISTORY,b'\xa5'*2000)
@@ -55,7 +56,7 @@ def run_case(image,*,expanded,mode,omit_tail=False):
             require(len(reads)<3,'Unexpected extra NAND read chunk')
             wanted=((SMALL_READ,0x11000,0x806CF000,0xA03F0000),
                     (BULK_READ,0x260000,0x806E0000,0xA0401000),
-                    (SMALL_READ,0x2000 if expanded else 0x1000,0x80940000,0xA0661000))[len(reads)]
+                    (SMALL_READ,end - 0x60661000,0x80940000,0xA0661000))[len(reads)]
             require((pc,size,source,destination)==wanted,'Native chunk plan differs')
             skipped=omit_tail and len(reads)==2
             if not skipped:state.write(destination,image[offset:offset+size])
@@ -100,7 +101,7 @@ def run_case(image,*,expanded,mode,omit_tail=False):
             'Native indication/history writes differ')
     history=struct.unpack('<5I',state.read(HISTORY,20))
     require(history[1:]==(0x806CF000,0xA03F0000,end-bundle.START,0),'Native read-history fields differ')
-    require(state.read(bundle.START-16,16)==GUARD and state.read(bundle.END,16)==GUARD,
+    require(state.read(bundle.START-16,16)==GUARD and state.read(maximum_end,16)==GUARD,
             'Read transfer crossed guarded section bounds')
     actual=state.read(bundle.START,end-bundle.START)
     if omit_tail:
@@ -108,14 +109,15 @@ def run_case(image,*,expanded,mode,omit_tail=False):
                 'Missing-tail counterexample did not retain poison bytes')
     else:require(actual==expected,'Returned loader bytes differ from supplied logical image')
     if not expanded:
-        require(state.read(bundle.EXTENSION,bundle.END-bundle.EXTENSION)==b'\xa5'*(bundle.END-bundle.EXTENSION),
+        require(state.read(bundle.EXTENSION,maximum_end-bundle.EXTENSION)==b'\xa5'*(maximum_end-bundle.EXTENSION),
                 'Stock load unexpectedly touched the proposed extension page')
-    return dict(expanded=expanded,startup_mode_fixture=mode,omitted_tail_counterexample=omit_tail,
+    report = dict(expanded=expanded,startup_mode_fixture=mode,omitted_tail_counterexample=omit_tail,
                 callback_return=state.regs['d0'],callback_returned=True,stack_and_saved_registers_restored=True,
                 reads=reads,locks=locks,indications=indications,completion_events=signals,
                 trace_messages=traces,history_words=list(map(hex,history)),bytes_match=actual==expected,
                 loaded_sha256=sha(actual),guards_preserved=True,native_instructions=state.steps,
                 physical_nand_executed=False,actual_waiter_or_event_object_executed=False)
+    return (report, state) if return_state else report
 
 
 def run(stock,directory):

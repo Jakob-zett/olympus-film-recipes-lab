@@ -1,0 +1,429 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "decoded_main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "input_literal_count": 55,
+  "outstanding_input_count": 23,
+  "reviewed_count": 23,
+  "rows": [
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x175b9e",
+      "value": "0x60664354",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "2f3a96aa93b4ea0a6436c6d3233100c05443666009bb810b7ab58fc2d9c27ac93d3aa81b",
+      "disassembly_window": "60196bbe:\t54                                  \tasl2\td0\n60196bbf:\t43 66                               \tmov\ta0,(102,sp)\n60196bc1:\t60                                  \tmov\td0,(a0)\n60196bc2:\t09 bb 81                            \tmov\td2,(0x81bb)\n60196bc5:\t0b 7a b5                            \tmovhu\td2,(0xb57a)\n60196bc8:\t8f c2                               \tmov\t-62,d3\n60196bca:\td9                                  \tlne\t\n60196bcb:\tc2 7a                               \tbge\t0x60196c45\n60196bcd:\tc9 3d                               \tbne\t0x60196c0a\n60196bcf:\t3a a8 1b                            \tmovhu\t(0x1ba8),d2\n60196bd2:\tb5 b4                               \tcmp\t180,a1\n60196bd4:\t5b d5                               \tmov\t(213,sp),d3",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x100",
+      "address_form": "runtime",
+      "offset": "0x4bb02c",
+      "value": "0x606647dc",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "31666060cddce9000c276c17f16f73fcdc47666060cdd7e9000cf80304fcdc5b666060cd",
+      "disassembly_window": "\n~/Documents/Codex/2026-10-25/referenced-chatgpt-conversation-this-is-an/outputs/olympus-e120-lab/generated/decoded/e120-main.bin:     file format binary\n\n\nDisassembly of section .data:\n\n604dc04c <.data+0x4bb02c>:\n604dc04c:\tdc 47 66 60 60                      \tjmp\t0xc0ae2693\n604dc051:\tcd d7 e9 00 0c                      \tcall\t0x604daa28,[],12\n604dc056:\tf8 03 04                            \tmov\t(4,a3),d0\n604dc059:\tfc dc 5b 66 60 60                   \tmov\t1616930395,a0\n604dc05f:\tcd c9 e9 00 0c                      \tcall\t0x604daa28,[],12",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x106",
+      "address_form": "runtime",
+      "offset": "0x6237a7",
+      "value": "0x606641a6",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "resource_path": [
+        0,
+        15
+      ],
+      "asset_start": "0x6127e0",
+      "asset_bytes": 128000,
+      "asset_sha256": "bd77922e61917a32c7c8cfdc364fb8fb9e9def694e0aa10484091f1443ead665",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "asset_boundary": "bounded",
+      "fully_decoded": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "offset_in_jpeg": 69511,
+      "entropy_span": {
+        "start": 623,
+        "end": 127761
+      }
+    },
+    {
+      "component": "0x106",
+      "address_form": "uncached",
+      "offset": "0xb28cce",
+      "value": "0xa0662375",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "uncached",
+      "offset": "0xbe1f8f",
+      "value": "0xa06630d6",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0x23961",
+      "value": "0x40941480",
+      "prior_local_classification": "bounded_embedded_program_payload",
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "9201006b011612470c0d10793080006b801494400619886b88149401006b0116d4470c0d",
+      "disassembly_window": "60044983:\t94                                  \tmov\ta1,a0\n60044984:\t40                                  \tinc\td0\n60044985:\t06 19 88                            \tmovbu\td1,(0x8819)\n60044988:\t6b                                  \tmov\td2,(a3)\n60044989:\t88                                  \tmov\td2,d0\n6004498a:\t14                                  \textbu\td0\n6004498b:\t94                                  \tmov\ta1,a0\n6004498c:\t01 00 6b                            \tmov\td0,(0x6b00)\n6004498f:\t01 16 d4                            \tmov\td0,(0xd416)\n60044992:\t47 0c                               \tmov\ta1,(12,sp)\n60044994:\t0d 10 79                            \tmov\td3,(0x7910)\n60044997:\t30 80                             \tmov\t(0x80),d0",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0xf1d05e",
+      "value": "0x4094300c",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "0488249e2183184cae595000167441830c309440150235ac70c60c2fc814811934f4a082",
+      "disassembly_window": "60f3e07f:\t30 94 40                            \tmov\t(0x4094),d0\n60f3e082:\t15                                  \textbu\td1\n60f3e083:\t02 35 ac                            \tmovbu\td0,(0xac35)\n60f3e086:\t70                                  \tmov\t(a0),d0\n60f3e087:\tc6 0c                               \tbcc\t0x60f3e093\n60f3e089:\t2f c8 14                            \tmov\t5320,d3\n60f3e08c:\t81                                  \tmov\td0,d1\n60f3e08d:\t19                                  \texth\td1\n60f3e08e:\t34 f4 a0                            \tmovbu\t(0xa0f4),d0\n60f3e091:\t82                                  \tmov\td0,d2\n60f3e092:\t01 df e1                            \tmov\td0,(0xe1df)\n60f3e095:\td0                                  \tllt\t",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash",
+      "offset": "0xf2d068",
+      "value": "0x409421f2",
+      "prior_local_classification": "opaque_main_payload",
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "f32b5d58a8b6c76b045714dc4467fb97f2219440933064fffd21ba62cf495befaa4f8fc4",
+      "disassembly_window": "60f4e08a:\t94                                  \tmov\ta1,a0\n60f4e08b:\t40                                  \tinc\td0\n60f4e08c:\t93                                  \tmov\ta0,a3\n60f4e08d:\t30 64 ff                            \tmov\t(0xff64),d0\n60f4e090:\tfd 21 ba 62 cf 49                   \tudf02\t1238327994,d1\n60f4e096:\t5b ef                               \tmov\t(239,sp),d3\n60f4e098:\taa 4f                               \tcmp\t79,d2\n60f4e09a:\t8f c4                               \tmov\t-60,d3\n60f4e09c:\t86                                  \tmov\td1,d2\n60f4e09d:\tbb                                  \tcmp\ta2,a3\n60f4e09e:\t56                                  \tasl2\td2\n60f4e09f:\tc3                                \tble\t0x60f4e0e4",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x101",
+      "address_form": "flash",
+      "offset": "0xea850b",
+      "value": "0x40942200",
+      "prior_local_classification": "unclassified_component_payload",
+      "previously_locally_explained": false,
+      "classification": "unresolved_component_payload",
+      "resolved": false,
+      "reason": "component is outside the bounded main/resource proof"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x2c3aee",
+      "value": "0x409432bb",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "resource_path": [
+        0,
+        1
+      ],
+      "asset_start": "0x2407e0",
+      "asset_bytes": 541184,
+      "asset_sha256": "5019e05b5224bb5b3daeb7fa8dcb4e24ee4dc819981f77b01b2ff5c363d534be",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "asset_boundary": "bounded",
+      "fully_decoded": true,
+      "dimensions": [
+        4608,
+        3072
+      ],
+      "offset_in_jpeg": 537294,
+      "entropy_span": {
+        "start": 623,
+        "end": 540849
+      }
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x55e657",
+      "value": "0x409437b1",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "resource_path": [
+        0,
+        9
+      ],
+      "asset_start": "0x5315e0",
+      "asset_bytes": 525312,
+      "asset_sha256": "59c261c95c75d13712915518fa41846365bb44191040e0df11dd554e8ed42b93",
+      "classification": "jpeg_entropy",
+      "resolved": true,
+      "asset_boundary": "bounded",
+      "fully_decoded": true,
+      "dimensions": [
+        4608,
+        2592
+      ],
+      "offset_in_jpeg": 184375,
+      "entropy_span": {
+        "start": 623,
+        "end": 525063
+      }
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0x98710b",
+      "value": "0x40943c00",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "unresolved",
+      "reason": "asset-boundary-check:AssertionError"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0xa60ab0",
+      "value": "0x409429e6",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        0
+      ],
+      "asset_start": "0xa007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "27a709ceb293c750418e679b3036cd569d4017024de21abbe0ba4ee4cb700574",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash",
+      "offset": "0xb6b71a",
+      "value": "0x40943636",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x1d31f",
+      "value": "0x80943061",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "6150928061c892806140938061b893806130948061a89480612095806198958061109680",
+      "disassembly_window": "6003e346:\t80 61                               \tmov\t97,d0\n6003e348:\t20 95                               \tadd\t-107,a0\n6003e34a:\t80 61                               \tmov\t97,d0\n6003e34c:\t98                                  \tmov\ta2,a0\n6003e34d:\t95 80                               \tmov\t128,a1\n6003e34f:\t61                                  \tmov\td0,(a1)\n6003e350:\t10                                  \textb\td0\n6003e351:\t96                                  \tmov\ta1,a2\n6003e352:\t80 61                               \tmov\t97,d0\n6003e354:\t88                                  \tmov\td2,d0\n6003e355:\t96                                  \tmov\ta1,a2\n6003e356:\t80                                \tmov\t97,d0",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x194097",
+      "value": "0x80941102",
+      "prior_local_classification": "cmio_payload_unresolved",
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "94b0ec9f5ca5b4c08f557117f979dad002119480abc3e986b69afc6915ffd94d3f02c1e7",
+      "disassembly_window": "601b50be:\t86                                  \tmov\td1,d2\n601b50bf:\tb6                                  \tcmp\ta1,a2\n601b50c0:\t9a fc                               \tmov\t252,a2\n601b50c2:\t69                                  \tmov\td2,(a1)\n601b50c3:\t15                                  \textbu\td1\n601b50c4:\tff                                  \tbreak\t\n601b50c5:\td9                                  \tlne\t\n601b50c6:\t4d                                  \tinc\ta3\n601b50c7:\t3f                                  \tmov\tsp,a3\n601b50c8:\t02 c1 e7                            \tmovbu\td0,(0xe7c1)\n601b50cb:\t37 01 87                            \tmovbu\t(0x8701),d3\n601b50ce:\t7c                                  \tmov\t(a0),d3",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x100",
+      "address_form": "flash_alias",
+      "offset": "0x10a12e4",
+      "value": "0x80943900",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "unresolved_main_literal",
+      "resolved": false,
+      "surrounding_bytes": "0085988000dd96800051948000b19b80003994800005988000199880002d988000c59b80",
+      "disassembly_window": "610c2308:\t00                                  \tclr\td0\n610c2309:\t05 98 80                            \tmov\td1,(0x8098)\n610c230c:\t00                                  \tclr\td0\n610c230d:\t19                                  \texth\td1\n610c230e:\t98                                  \tmov\ta2,a0\n610c230f:\t80 00                               \tmov\t0,d0\n610c2311:\t2d 98 80                            \tmov\t-32616,d1\n610c2314:\t00                                  \tclr\td0\n610c2315:\tc5 9b                               \tbhi\t0x610c22b0\n610c2317:\t80 00                               \tmov\t0,d0\n610c2319:\td1                                  \tlgt\t\n610c231a:\t9a 80                               \tmov\t128,a2",
+      "reason": "bounded disassembly does not establish pointer ownership"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0x989cc3",
+      "value": "0x80943c00",
+      "prior_local_classification": null,
+      "previously_locally_explained": false,
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "unresolved",
+      "reason": "asset-boundary-check:AssertionError"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xb49a2f",
+      "value": "0x809418d5",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xb82f48",
+      "value": "0x80942eeb",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe22b",
+      "value": "0x809417d4",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe22f",
+      "value": "0x809419d4",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    },
+    {
+      "component": "0x106",
+      "address_form": "flash_alias",
+      "offset": "0xbbe243",
+      "value": "0x809417d5",
+      "prior_local_classification": "opaque_resource_payload",
+      "previously_locally_explained": false,
+      "resource_path": [
+        4,
+        1
+      ],
+      "asset_start": "0xb007e0",
+      "asset_bytes": 1048576,
+      "asset_sha256": "3d9965f9a11a59575a5f84792b19e344e1fc7d36606615291c888ff357280f2c",
+      "classification": "opaque_resource_payload",
+      "resolved": false,
+      "asset_boundary": "bounded",
+      "reason": "no-reviewed-JPEG-prefix"
+    }
+  ],
+  "classification_counts": {
+    "unresolved_main_literal": 8,
+    "jpeg_entropy": 3,
+    "opaque_resource_payload": 11,
+    "unresolved_component_payload": 1
+  },
+  "resolved_count": 3,
+  "placement_approved": false,
+  "physical_space_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "JPEG decoding proves only that a literal lies inside a decoded entropy span.",
+    "Main and opaque resource matches remain unresolved; no free-space or ownership claim is made.",
+    "No native whole-image run, loader write, firmware export or camera operation was performed."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_space_review.py": "8dee974831cb896714e787d21873f7158835c1d40651215a57ea1b2330e0881c",
+    "e120_lab/evidence/oem-mode-layout.json": "b792a4cf38419875e17a4bb5c55c2cc364d335b9bf907895e412fb127ff20bf1",
+    "tools/penf_code_space_reference_audit.py": "ec3d2d716de2f5d073cf82932b2fb66d4a5337c5b11f36f02d95497a40440944",
+    "tools/oly_container.py": "ab842e186049074848a24dda432e8a5b85d52390fd22af9d059bf630def9cb6b",
+    "generated/decoded/e120-main.bin": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+    "toolchains/mn103-disasm-build/binutils/objdump": "83c3738c02c8cae5b556586cf71bd01c5a00406b53a8a3df5cc39b0103f43629"
+  }
+}
