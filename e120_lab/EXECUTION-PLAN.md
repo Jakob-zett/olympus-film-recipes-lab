@@ -41,6 +41,15 @@ Der Python-Name `ASSERT` war für den Logger zu eng: ein belegter Ausgabe-
 Schalter erlaubt einen frühen nativen Return. Nächste begrenzte Arbeit sind
 dieser Schalter/Return-Vertrag und höchstens eine Fortsetzung unter Beobachtung
 der Diagnosecodes. Der berechnete Kennungsfehler darf nicht ersetzt werden.
+Diese Probe ist inzwischen durchgeführt: drei native Rückkehrfälle und die
+Formatter-Gegenprobe bestehen. Der erste Konverterlauf hielt wegen eines
+überschriebenen Beobachters noch am alten Punkt; nach Driverkorrektur kehrt
+der bekannte Logger nativ zurück und erhält die ursprünglichen Register mit
+Status4. Der nächste Stopp ist ein 16-Bit-Lesezugriff auf `0xa1c18188` bei
+`0x604f7ad2`, weiterhin vor Prepare. Der unterdrückte Diagnosezustand ist eine
+deklarierte Laufzeitvariante, kein Kamera-Startdefault. Nächste begrenzte Arbeit:
+Herkunft, Initialisierung und Bedeutung dieses Wertes belegen, danach höchstens
+eine entsprechende Fortsetzung. Keine geratenen Kalibrier-/Bereitschaftswerte.
 Weitere allgemeine RTOS-Rekonstruktion entfällt.
 Die korrigierten Ausschnittnachweise und der unabhängige Review-Neuaufbau bleiben
 gültig; ein vollständiger Aufnahmeerfolg wird daraus nicht abgeleitet.
@@ -57,6 +66,13 @@ ist jetzt für sechs Fälle nativ geprüft: Paketbyte36/37, 40-Byte-Heap mit Rä
 Queue-Zustellung, vollständiger Handler und Getter bleiben unqualifiziert.
 Nächste Probe: dieses originale Paket an den vorhandenen Belichtungszustand
 anschließen, ohne Queue-/Core-Erfolg zu erfinden.
+Dieser lokale Anschluss besteht jetzt für zwei originale Senderpakete: der
+Prefix ändert zuvor markierte Felder, der Getter `0x605b49af` kehrt mit originalem
+ABI auf initialisierten Labor-Records zurück. Eine Live-Belichtungssperre26
+wurde in dieser Probe nicht betreten; der vorhandene `RecMemLock` ist keine
+solche Sperre. Queue-Zustellung und kompletter Myset-Core bleiben offen. Der
+nächste Integrationsschritt muss im pausierten echten Core-/Exposurelauf erfolgen
+und dessen vorhandene Sperre und Aufrufregister erhalten.
 
 ## Historische Zwischenstände
 

@@ -41,6 +41,28 @@ initialisierten Belichtungszustand anschließen und an dessen nächster echten
 Grenze stoppen. Eine Queue-Zustellung oder ein vollständiger Core-Rücklauf darf
 dabei nicht durch einen Host-Wert ersetzt werden.
 
+## Lokaler Anschluss und Getter
+
+[Integrationswerkzeug](myset_message_integration.py),
+[Bericht](evidence/myset-message-integration.json). Die Quellfälle 2/2/0 und
+1/0/0x2100 laufen jetzt im ursprünglichen Belichtungs-Initialisierungszustand
+auf Firmware-Defaults. Vor dem Handler stehen beide Zielbytes auf `0xa5`;
+danach enthalten sie nachweislich die Senderwerte. Der originale Getter
+`0x605b49af` wird mit der aus `ret [],4` abgeleiteten Maske0/Frame4 aufgerufen.
+Beide Aufrufe kehren mit erhaltenem SP und gesicherten Registern zurück.
+
+Das ist ein lokaler Daten-/Gettervertrag. Der `RecMemLock` des Settings-Labors
+wird nicht als Belichtungs-Semaphore26 ausgegeben; eine solche Live-Sperre wurde
+nicht betreten. Ebenso fehlen vollständiger Handler, Queue-Zustellung und
+Myset-Core-Rücklauf. Eine spätere Fortsetzung im echten pausierten Core muss
+dessen Sperr- und Registerzustand erhalten.
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.myset_message_integration \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-myset-message-integration
+```
+
 ```sh
 PYTHONPATH=. python3 -m e120_lab.myset_message_contract \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \

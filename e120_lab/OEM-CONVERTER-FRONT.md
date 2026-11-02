@@ -135,6 +135,38 @@ Fortsetzung mit beobachteten Diagnosecodes. Der bei der Kennungsprüfung
 berechnete Fehlerwert darf dabei nicht ersetzt werden. Der reale Capture-
 Erzeuger, weitere Metadaten und tatsächliche Task-/Ressourcenlebensdauer bleiben offen.
 
+## Bekannter Logger kehrt nativ zurück
+
+[Werkzeug](oem_logger_probe.py), [Kontrollfälle](evidence/oem-logger.json),
+[Fortsetzungsgrenze](evidence/oem-converter-logger.json).
+Das Resetfragment `0x6002419e..0x600241bd` erzeugt die sechs Kontrollbytes0;
+das Laufzeitfragment `0x60211377..0x6021137f` setzt den Unterdrückungsschalter.
+Es ist eine ausdrücklich deklarierte Diagnosevariante. Die umschließenden
+Start-/Fehlerbehandlungsabläufe und ein Kamera-Default werden nicht behauptet.
+
+Drei native Logger-Aufrufe kehren mit erhaltenem ABI in sieben Instruktionen
+zurück. Die Gegenprobe mit freigegebener Ausgabe erreicht den echten Formatter
+`0x600230c9` und stoppt dort. In der Konverterprobe darf ausschließlich der
+bekannte Code `0x08010004` aus `0x6050af83` durch Originalcode zurückkehren.
+Die ursprünglichen gesicherten Register und Status4 bleiben gleich. Andere
+Diagnosen und unbekannte Dienste bleiben Stopppunkte.
+
+Der erste Fortsetzungslauf benutzte wegen einer verschachtelten Driver-
+Überschreibung noch den alten Logger-Haltepunkt. Der korrigierte Lauf verlangt
+ausdrücklich den neuen Beobachter. Er kommt nach insgesamt 9.529 Instruktionen
+zu `0x604f7ad2`: 16-Bit-Lesezugriff auf den noch nicht bereitgestellten Wert
+`0xa1c18188`. Prepare bleibt unerreicht. Die nächste begrenzte Voraussetzung
+ist die belegte Herkunft/Initialisierung dieses Wertes; ein Host-Nullwert darf
+sie nicht ersetzen.
+
+```sh
+PYTHONPATH=. python3 -m e120_lab.oem_logger_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \
+  --out generated/fresh-oem-logger --continue-converter \
+  --engine generated/mulqu-engine/penf-mn103-corrected \
+  --manifest generated/mulqu-engine/manifest.json
+```
+
 ```sh
 PYTHONPATH=. python3 -m e120_lab.oem_converter_front \
   --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \

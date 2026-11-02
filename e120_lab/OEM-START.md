@@ -24,14 +24,20 @@ Die inzwischen nativ ausgeführten Task-Abfragen bestehen auf deklarierten
 CPU0-/Task-Eingängen und zeigen zwei korrekte Kontext-Ablehnungen. Kandidat und
 bytegenaue Originalfirmware erreichen anschließend dieselbe Diagnosegrenze
 `0x08010004` vor Prepare. Das ist keine vollständige Aufnahmeäquivalenz.
-Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-native-task-controls/README.md)
-trennt sieben bestandene Reports von fünf Grenzberichten. Der Generator prüft
+Der bekannte Diagnoseaufruf kehrt inzwischen mit Originalcode unter expliziter
+Ausgabeunterdrückung zurück; der ursprüngliche Status4 bleibt erhalten. Der
+Konverter stoppt anschließend am noch fehlenden Laufzeitwert `0xa1c18188`.
+Prepare und der vollständige Rücklauf bleiben unerreicht.
+Der aktuelle [Review](../generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/README.md)
+trennt neun bestandene Reports von sechs Grenzberichten. Der Generator prüft
 ihre Quellbindungen und baut den Kandidaten unabhängig erneut.
 
 Der [Myset-Nachrichtenvertrag](MYSET-MESSAGE-CONTRACT.md) besteht für sechs
 deklarierte Quellfälle: originale Paketbytes, Heap-Ränder, Queue-Envelope und
-Handlerprefix. Queue-Zustellung, vollständiger Handler und Getter sowie der
-Myset-Core-Rücklauf bleiben ausdrücklich unvollständig.
+Handlerprefix. Zwei Pakete erreichen inzwischen auch den initialisierten
+Belichtungszustand; der anschließende originale Getter kehrt zurück. Die Probe
+betritt keine Live-Belichtungssperre. Queue-Zustellung, vollständiger Handler
+und der Myset-Core-Rücklauf bleiben ausdrücklich unvollständig.
 
 Der Platzierungsreview erklärt jetzt einen weiteren Rohworttreffer als
 Überlappung eines MOV-Opcodes. Der tatsächliche Operand `0x60606647` zeigt auf

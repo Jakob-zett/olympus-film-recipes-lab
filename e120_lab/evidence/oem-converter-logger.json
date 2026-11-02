@@ -1,0 +1,220 @@
+{
+  "probe_completed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "context_type": "0x1003",
+  "extra_resource_flag": false,
+  "full_fixture": true,
+  "parameter_accessor": {
+    "entry": "0x604860dd",
+    "status": "breakpoint",
+    "pc": "0x18000007",
+    "fault": null,
+    "steps": 4,
+    "returned": true,
+    "return_d0": 486539264,
+    "task_models": [],
+    "native_task_queries": [],
+    "native_diagnostics": [],
+    "boundary_registers": {
+      "d0": "0x1d000000",
+      "d1": "0x0",
+      "a0": "0x1d000024",
+      "a1": "0x0",
+      "sp": "0x18018000",
+      "mdr": "0x18000007"
+    },
+    "returned_pointer": "0x1d000024"
+  },
+  "header_entry": {
+    "entry": "0x604f26a1",
+    "status": "breakpoint",
+    "pc": "0x18000007",
+    "fault": null,
+    "steps": 682,
+    "returned": true,
+    "return_d0": 0,
+    "task_models": [],
+    "native_task_queries": [
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      }
+    ],
+    "native_diagnostics": [],
+    "boundary_registers": {
+      "d0": "0x0",
+      "d1": "0x0",
+      "a0": "0x1ba02000",
+      "a1": "0xbdb753c0",
+      "sp": "0x18018000",
+      "mdr": "0x604f2753"
+    }
+  },
+  "header_bytes": "0f3e4f600020a01b010168000000000000100001000000000000000000000000",
+  "converter_entry": {
+    "entry": "0x604f2866",
+    "status": "memory_fault",
+    "pc": "0x604f7ad2",
+    "fault": {
+      "kind": 1,
+      "pc": 1615821522,
+      "map": 0,
+      "address": 2713813384,
+      "size": 2,
+      "access": "read"
+    },
+    "steps": 9529,
+    "returned": false,
+    "return_d0": 0,
+    "task_models": [],
+    "native_task_queries": [
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x604f0526",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      },
+      {
+        "entry": "0x60031be2",
+        "return_pc": "0x60509b6c",
+        "instructions": 28,
+        "result": 0,
+        "identifier": 7
+      }
+    ],
+    "native_diagnostics": [
+      {
+        "code": "0x8010004",
+        "return_pc": "0x6050af83",
+        "instructions": 6,
+        "saved_registers_preserved": true,
+        "original_status_d2": 4
+      }
+    ],
+    "boundary_registers": {
+      "d0": "0x0",
+      "d1": "0xffffffc8",
+      "a0": "0xa1c18188",
+      "a1": "0x1d0015ca",
+      "sp": "0x18017f94",
+      "mdr": "0x604f7acb"
+    }
+  },
+  "job_fields_at_boundary": {
+    "main_wb": "0002800100010001",
+    "thumbnail_wb": "0002800100010001",
+    "matrix": "000100000000000000010000000000000001",
+    "source_wb_shift": "0000"
+  },
+  "key_and_worker_list_preserved": true,
+  "reached_prepare": false,
+  "full_converter_returned": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Context type 0x1003, size-selector byte1, scene3, fixed-point scale256 and declared calibration vectors are lab inputs.",
+    "Optional metadata feature flags are declared off, except flag19163 when extra_resource_flag is true; feature-on resource paths remain unqualified.",
+    "Ready texture identity is a borrowed fixture; the opaque texture contents and cold texture creation are unqualified.",
+    "The remaining allocated metadata bytes retain original constructor writes or poison.",
+    "Task7 is modeled for the diagnostic-query function only. Heap services, assertions and other unknown reads stop this probe.",
+    "Only the original clear/store fragment is executed for metadata+18598; the enclosing producer and active nonzero source values remain unqualified.",
+    "Only selected row0 for native selector2 is mapped with guards; the physical global table and concurrent use remain unqualified.",
+    "All task-ID queries from the two inspected callers execute natively on declared CPU0/task-ID7 inputs. Scheduler startup and the actual camera task are unproven.",
+    "Only diagnostic0x08010004 from0x6050af83 is allowed to return through original muted logger code. Its original saved/error registers remain unchanged. Any other diagnostic stops."
+  ],
+  "source_sha256": {
+    "e120_lab/oem_converter_front.py": "ded22ec1b40459df7ae83c353543cc2b05bf963a98650fdd825dafb20cf7cbba",
+    "e120_lab/evidence/capture-handles.json": "e2e8b8454213300406fcf0af4d854cd61484ff1eea6983d78d4d9b7f8578389a",
+    "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
+    "e120_lab/oem_mode_recipe_probe.py": "91e2eab17119cd184f7c3be3529243bb422aeed0bdaeb19b60d4b76c1f72380e",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/oem_cache_force.s": "71531d5f79161bbbec052747f02c63a6c874c8f3ebe9f1f3ff668537cd5673fc",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "e120_lab/oem_converter_reset.py": "c563c296c50e66a8f6eb1ea67b0f9a0e7e315d573116c42fe2c29cf5322965e3",
+    "e120_lab/oem_scratch_probe.py": "4ac3505c12459336c97e1b5bca0488099061f1aed381209b836183ba3cfb3038",
+    "e120_lab/oem_task_probe.py": "adf68d3e646790827e505512ca39c5ede85f5104a151426faf37d90826733242",
+    "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+    "e120_lab/oem_logger_probe.py": "5978c32fb297679dd076991540fc48990a80e701605046cd5863e8864fed8f9f"
+  },
+  "native_metadata_reset_fragment": {
+    "entry": "0x60236357",
+    "stop": "0x6023635c",
+    "metadata": "0xbdb753c0",
+    "offset": 18598,
+    "before": "a5a5",
+    "after": "0000"
+  },
+  "scratch_row_fixture": {
+    "address": "0x61892ed8",
+    "bytes": 102,
+    "context_value": 0,
+    "selector": 2,
+    "channel": 0,
+    "guards_unchanged": true,
+    "final_bytes": "0002000200020002000200020002000200040008000c001000140018001c0040321e0002000200020002000200020002000200040008000c001000140018001c1440321e00000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "declared_native_task": {
+    "cpu": 0,
+    "configuration": "0x60041410",
+    "native_binding": "0x60032a3f..0x60032a53",
+    "task_pointer_table": "0x6003df74",
+    "declared_task_slot": 6,
+    "task": "0x61802590",
+    "declared_identifier": 7,
+    "declared_context_flags": [
+      0,
+      0
+    ],
+    "scheduler_startup_proven": false
+  },
+  "diagnostic_control": {
+    "reset_fragment": [
+      "0x6002419e",
+      "0x600241bd"
+    ],
+    "suppression_fragment": [
+      "0x60211377",
+      "0x6021137f"
+    ],
+    "control": "010000000000",
+    "scope": "Only original stores execute. Suppression is a declared runtime scenario, not the normal startup default or the enclosing error-handling workflow."
+  },
+  "prepare_entries_observed": []
+}

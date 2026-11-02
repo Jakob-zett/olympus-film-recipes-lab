@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "initialization": {
+    "reset_fragment": [
+      "0x6002419e",
+      "0x600241bd"
+    ],
+    "suppression_fragment": [
+      "0x60211377",
+      "0x6021137f"
+    ],
+    "control": "010000000000",
+    "scope": "Only original stores execute. Suppression is a declared runtime scenario, not the normal startup default or the enclosing error-handling workflow."
+  },
+  "muted_cases": [
+    {
+      "code": "0x8010004",
+      "result": 1,
+      "native_instructions": 7,
+      "abi_returned": true,
+      "control_unchanged": true
+    },
+    {
+      "code": "0x0",
+      "result": 1,
+      "native_instructions": 7,
+      "abi_returned": true,
+      "control_unchanged": true
+    },
+    {
+      "code": "0xffffffff",
+      "result": 1,
+      "native_instructions": 7,
+      "abi_returned": true,
+      "control_unchanged": true
+    }
+  ],
+  "unmuted_control": {
+    "pc": "0x600230c9",
+    "formatter_executed": false,
+    "returned": false
+  },
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "source_sha256": {
+    "e120_lab/oem_logger_probe.py": "5978c32fb297679dd076991540fc48990a80e701605046cd5863e8864fed8f9f",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be"
+  }
+}

@@ -18,6 +18,8 @@ REPORTS = {
     'scratch_layout': ROOT/'e120_lab/evidence/oem-scratch-layout.json',
     'task_query': ROOT/'e120_lab/evidence/oem-task-query.json',
     'message_contract': ROOT/'e120_lab/evidence/myset-message-contract.json',
+    'logger': ROOT/'e120_lab/evidence/oem-logger.json',
+    'message_integration': ROOT/'e120_lab/evidence/myset-message-integration.json',
 }
 CONTEXT = ROOT/'e120_lab/evidence/camera-test-context.json'
 FRONT = ROOT/'e120_lab/evidence/oem-converter-front.json'
@@ -25,6 +27,7 @@ RESET = ROOT/'e120_lab/evidence/oem-converter-reset.json'
 SCRATCH = ROOT/'e120_lab/evidence/oem-converter-scratch.json'
 NATIVE_TASK = ROOT/'e120_lab/evidence/oem-converter-native-task.json'
 STOCK_CONTROL = ROOT/'e120_lab/evidence/oem-stock-converter.json'
+LOGGER_CONTROL = ROOT/'e120_lab/evidence/oem-converter-logger.json'
 
 
 def read_boundary(path):
@@ -51,6 +54,18 @@ def build(output, stock):
     reset = read_boundary(RESET)
     scratch = read_boundary(SCRATCH)
     native_task, stock_control = read_boundary(NATIVE_TASK), read_boundary(STOCK_CONTROL)
+    logger_control = read_boundary(LOGGER_CONTROL)
+    logger_result = logger_control['converter_entry']
+    require(logger_control['candidate_main_sha256'] == runtime['candidate_main_sha256']
+            and logger_result['status'] == 'memory_fault' and logger_result['pc'] == '0x604f7ad2'
+            and logger_result['fault']['address'] == 0xA1C18188
+            and logger_result['fault']['access'] == 'read' and logger_result['fault']['size'] == 2
+            and logger_control['reached_prepare'] is False
+            and logger_control['full_converter_returned'] is False
+            and len(logger_result['native_diagnostics']) == 1
+            and logger_result['native_diagnostics'][0]['saved_registers_preserved']
+            and logger_result['native_diagnostics'][0]['original_status_d2'] == 4,
+            'Native logger continuation changed; review needs updating')
     require(front['candidate_main_sha256'] == runtime['candidate_main_sha256']
             and front['stock_sha256'] == runtime['stock_sha256']
             and front['parameter_accessor']['returned_pointer'] == '0x1d000024'
@@ -133,6 +148,16 @@ def build(output, stock):
                     and row['only_packet_bytes_36_37_changed'] and row['queue_envelope_checked']
                     and row['handler_prefix']['prefix_reached'] for row in message['cases']),
             'Local message contract scope or checks differ')
+    require(len(reports['logger']['muted_cases']) == 3
+            and reports['logger']['unmuted_control']['pc'] == '0x600230c9',
+            'Native diagnostic controls differ')
+    integration = reports['message_integration']
+    require(len(integration['cases']) == 2 and integration['getter_executed']
+            and not integration['queue_delivered'] and not integration['full_myset_returned']
+            and all(row['getter']['returned'] and row['getter']['abi_preserved']
+                    and row['live_exposure_lock_not_entered']
+                    and row['handler_prefix_pc'] == '0x605aeec6' for row in integration['cases']),
+            'Local exposure/getter contract scope differs')
     require(not output.exists(), 'Choose a fresh review directory')
     require(sha(stock) == runtime['stock_sha256'], 'Review input has changed')
     _, blocks = select_e120(stock)
@@ -152,6 +177,7 @@ def build(output, stock):
     evidence_files['converter-scratch-boundary.json'] = SCRATCH.read_bytes()
     evidence_files['converter-native-task-boundary.json'] = NATIVE_TASK.read_bytes()
     evidence_files['stock-converter-boundary.json'] = STOCK_CONTROL.read_bytes()
+    evidence_files['converter-logger-boundary.json'] = LOGGER_CONTROL.read_bytes()
     source_hashes = {str(Path(__file__).relative_to(ROOT)): sha(Path(__file__).read_bytes())}
     source_hashes[str(CONTEXT.relative_to(ROOT))] = sha(CONTEXT.read_bytes())
     for report in reports.values():
@@ -161,10 +187,11 @@ def build(output, stock):
     source_hashes.update(scratch['source_sha256'])
     source_hashes.update(native_task['source_sha256'])
     source_hashes.update(stock_control['source_sha256'])
+    source_hashes.update(logger_control['source_sha256'])
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 4',
+        'format': 'E120 OEM recipe review 5',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -208,6 +235,12 @@ def build(output, stock):
             'stock_original_job_bytes':stock_control['original_job_bytes'],
             'scope':'The same nonfatal diagnostic boundary on shared declared metadata; neither converter reaches Prepare. This is not complete stock/candidate equivalence.',
         },
+        'converter_logger_diagnostic': {
+            'qualification_passed':False,
+            'boundary':logger_result,
+            'diagnostic_control':logger_control['diagnostic_control'],
+            'scope':'Original muted logger returns; original status4 remains preserved. The converter stops at missing runtime halfword0xa1c18188 before Prepare.',
+        },
         'verified_scope': [
             'Original loader callback with exact modeled NAND bytes and original constructor list',
             'Recipe active at the first tested job, with fixed immutable definitions',
@@ -219,11 +252,13 @@ def build(output, stock):
             'Six native scratch selector/address/102-byte-clear cases with unchanged guards',
             'Native task-ID query on one declared CPU0 context plus two rejected-context controls',
             'Six sender-envelope/packet/handler-prefix message contracts; queue delivery remains unexecuted',
+            'Native muted logger ABI and unmuted formatter-boundary controls',
+            'Two original sender packets through exposure initialization, handler prefix and native getter return; no live exposure lock or Myset core',
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
-            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. The new message-0x400 contract proves sender bytes and handler prefix only, without queue delivery or complete handler/getter.'},
-            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. Native task queries now execute; stock and candidate reach diagnostic 0x08010004 from 0x6050af83 for query0. No complete converter or Prepare entry is proven. The logger is nonfatal; its output gate needs a bounded continuation.'},
+            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. Two sender packets reach the initialized local exposure records and the native getter returns. Queue delivery, complete handler, live exposure lock and Myset core remain unexecuted.'},
+            {'id':'parameter_converter','requirement':'Qualify the converter before 0x604f2d2a and its effect on the early job choice. With a declared muted logger it preserves original status4 and stops at runtime-halfword read0xa1c18188 from0x604f7ad2. No complete converter or Prepare entry is proven.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
             {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
              'unresolved_local_literals':space['reviewed_count']-space['resolved_count']},
@@ -240,7 +275,7 @@ def build(output, stock):
         '# E120 Rezept-Review\n\n'
         'Der Teststand verbindet zwei feste Rezeptdefinitionen mit original gespeicherten Bildmodus-Werten. '
         'Farbe, Tonkurve, Weißabgleich und Körnung erreichen ihre nativen Konfigurationsverbraucher. '
-        'Sieben bestandene Prüfreports und fünf gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
+        'Neun bestandene Prüfreports und sechs gesonderte Grenzberichte enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
         'Der korrigierte Ausschnitttest verwendet den nativen Parameterzeiger Job +36. '
         'Die Nullsetzung betrifft Job +5740; das WB-Quellfeld bei Job +5704 bleibt erhalten. '
         'Die frühere Aussage einer WB-Nullsetzung entstand durch die falsche Basis im Test. '
@@ -270,6 +305,14 @@ def build(output, stock):
         'Originalsender, 40-Byte-Paket mit Randmarkierungen, 16-Byte-Envelope für Queue101/Typ0x400 '
         'und originaler Empfängerprefix. Queue-Zustellung, vollständiger Handler und Myset-Rückkehr '
         'wurden dabei nicht ausgeführt.\n\n'
+        'Drei native Logger-Rückkehrproben und die unmuted Gegenprobe sind geprüft. '
+        'Die Konverter-Fortsetzung führt den bekannten Diagnoseaufruf nativ aus und erhält '
+        'dessen ursprünglichen Status4. Sie stoppt anschließend beim noch fehlenden '
+        'Laufzeit-Halfword0xa1c18188 vor Prepare. Die Diagnoseunterdrückung ist ein expliziter '
+        'Laborzustand und kein behaupteter Kamera-Startdefault.\n\n'
+        'Zwei Senderpakete sind außerdem an den initialisierten Belichtungszustand angeschlossen. '
+        'Der ursprüngliche Getter kehrt jeweils mit erhaltenem ABI zurück. Eine laufende '
+        'Belichtungssperre und der vollständige Myset-Core wurden dabei nicht betreten.\n\n'
         'Die aktuelle Variante verwendet feste Definitionen und berechnet die unterstützten Grainy-Film-'
         'Konfigurationen für jede Anfrage vollständig neu. Das erste getestete Rezeptbild ist damit bereits '
         'aktiv. Die Auswirkung dieser Neuberechnung auf Geschwindigkeit und die vollständige reale Aufnahme '
