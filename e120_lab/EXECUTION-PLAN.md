@@ -1,11 +1,32 @@
 # E120 Plan bis zum ersten aussagekräftigen Kameratest
 
-Stand: 2. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
+Stand: 3. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
 Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
+
+**Aktueller Parallelabschluss.** Der [Readiness-Abgleich](READINESS.md) bindet
+die vier Arbeitsstränge an ihre tatsächlichen Grenzen. Der originale
+Processing-Tabellenerzeuger berechnet 368 Bytes aus 69 Records; Q8-Oracle,
+Quellkonstanz, vier Selektoren und Randmarken bestehen. Kandidat und bytegenaue
+Stock-Firmware erreichen jetzt Prepare, stoppen danach jedoch beide im
+gleichen Callback über den fehlenden Zeiger `OUTER+4`. Die bisherige Diagnose-
+und Tabellenlücke ist damit eingegrenzt, der vorgelagerte Context-Builder fehlt.
+
+Der verbundene UI-Core-Lauf übernimmt das originale Senderpaket, erhält
+Stack/Register und hält die tatsächliche Exposure-Semaphore26 am nächsten
+fehlenden Snapshot-Lesezugriff `0x618a9e4a`. Current enthält raw2, ACTIVE raw0;
+der Core ist nicht zurückgekehrt. Der vorhandene Startup-Snapshot-Vertrag
+ist der nächste gezielte Anschluss, kein Anlass für neue RTOS-Erfolgsmodelle.
+
+Die erneute Platzierungsprüfung konnte keine der sieben übrigen Main-Deutungen
+beweisen. Alle bleiben offen; die Gesamtzahl bleibt19. Der [Kamera-Testplan](E120-CAMERA-TEST-PLAN.md)
+ist überprüft, garantiert jedoch weder einen lokalen E120-Kandidatentransport
+noch physische Recovery. Hersteller-Stockupdate und modifizierte Dateizustellung
+sind getrennte, noch zu belegende Verträge. Je nächster Hypothese höchstens
+zwei gezielte Probes; keine geratenen Context-Pointer oder Kalibrierwerte.
 
 
 **Aktuelle Arbeitsentscheidung nach der Timing-Prüfung.** Die [direkte Konfigurations-Neuberechnung](OEM-START.md) besteht die erste Rezeptanwendung, Wiederholung und Rückkehr zum ursprünglichen Grainy-Film-Zustand im selben Cache. Die vorherige Bereitschaft erst nach einer nativen Kennungsvergabe konnte für die erste Aufnahme zu spät kommen. Der aktuelle Kandidat benötigt diese Vergabe nicht. Der vollständige Refresh der unterstützten Grainy-Film-Anfragen betrifft auch die nativen Modi I/II. Deren Leistung und weitere Quellparameter bleiben Teil der Qualifikation.

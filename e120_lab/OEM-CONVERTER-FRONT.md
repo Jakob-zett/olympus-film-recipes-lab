@@ -1,5 +1,33 @@
 # Grenze der vollständigen Metadaten-Konverterprobe
 
+**Aktuelle Fortsetzung vom 3. November.** [Tabellen-Werkzeug](oem_processing_tables_probe.py),
+[Kandidat](evidence/oem-processing-tables.json), [Stock-Kontrolle](evidence/oem-processing-stock.json).
+Der originale Erzeuger `0x60219e67` erstellt drei56-Halfword-Tabellen plus16
+weitere Halfwords, zusammen368 Bytes. 69 Original-Recordquellen liefern die
+Eingänge. Eine unabhängige Q8-Rechnung stimmt mit dem nativen Ergebnis überein;
+die Quellen und Randmarkierungen bleiben unverändert. Vier native Selektoren
+liefern die erwarteten Tabellenadressen. [Abgegrenzte Qualifikation](evidence/oem-processing-tables-qualified.json)
+
+Damit erreichen beide Jobrouten die echte Prepare-Stelle `0x604f2db5`.
+Der Quell-WB-Shift ist dort +6/−6. Im Kandidaten wird er innerhalb des
+WB-Adapters vorübergehend −2/+3; die spätere Wiederherstellung ist in diesem
+noch nicht zurückgekehrten Lauf nicht belegt. Beide Routen stoppen im originalen
+Callback `0x604f3e0f` bei `0x604f3e2a` durch Null-Read: der Kontext bei `a1`
+enthält bei +4 keinen Zeiger. Das leere opaque-Argument a0 des Dispatchers
+ist davon verschieden. Kein Pixel-/Heapmangel und keine Grain-spezifische
+Inkompatibilität werden aus diesem gemeinsamen Stopp abgeleitet.
+
+Die sieben direkten Header-/Converter-Callerpaare sind bei
+`604fdcfa/604fdd19`, `604fdeda/604fdf01`, `604fdf98/604fdfb6`,
+`604ff3ec/604ff40b`, `604ed8e8/604ed905`, `604f32d1/604f32ee` und
+`604f8eda/604f8ef7` lokalisiert. Die betrachteten Caller `0x604f32a2` und
+`0x604ed8b0` erhalten den Kontext bereits fertig und schreiben selbst nur den
+neuen Job nach +192. Nächster Vertrag ist der ursprüngliche vorgelagerte
+Context-Builder. Rollen von +12/+16 werden nicht aus einem anderen
+192-Byte-Cache-Layout übertragen.
+
+Die nachfolgenden Grenzen bleiben als historische, getrennte Diagnosen erhalten.
+
 Stand: 2. November 2026. [Werkzeug](oem_converter_front.py),
 [gebundener Bericht](evidence/oem-converter-front.json).
 Der Diagnoseversuch ist abgeschlossen; der vollständige Konverter ist **nicht bestanden**.

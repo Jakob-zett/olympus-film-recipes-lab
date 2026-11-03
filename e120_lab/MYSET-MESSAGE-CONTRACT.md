@@ -1,5 +1,18 @@
 # Begrenzter Myset-/Belichtungs-Nachrichtenvertrag
 
+**Verbundene Fortsetzung vom 3. November:** [Werkzeug](myset_live_message_probe.py),
+[Grenzbericht](evidence/myset-live-message.json). Der originale UI-Core
+`0x602991f1` wird mit Kennung53 bis zur Exposure-Eintrittsgrenze ausgeführt.
+Das originale Senderpaket wird dort durch den ursprünglichen Handlerprefix
+auf einem getrennten Stackfenster in denselben Zustand übernommen. Der aktive
+Stack, alle Register und die Sperrzustände bleiben dabei erhalten.
+
+Danach läuft die originale Exposure-Fortsetzung unter dem bereits qualifizierten
+CPU0-Kernelkontext weiter. Sie stoppt beim Read `0x618a9e4a` im Kopierhelfer
+`0x47001cbc`. Exposure-Semaphore26 bleibt mit Aufrufer `0x605b32ba` gehalten.
+Current enthält Rohmodus2, ACTIVE Rohmodus0. Der Core ist nicht zurückgekehrt;
+weder vollständiger UI-/Bankabschluss noch Queue-Zustellung sind dadurch belegt.
+
 Stand: 2. November 2026. [Werkzeug](myset_message_contract.py),
 [Bericht](evidence/myset-message-contract.json).
 Sechs deklarierte Eingangsvarianten bestehen. Kein vollständiger Myset-Abruf.

@@ -1,0 +1,129 @@
+{
+  "as_of": "2026-11-03",
+  "camera_model": "Olympus OM-D E-M10 Mark II / E120",
+  "user_reported_current_firmware": "1.2",
+  "development_firmware": "official E120 1.4",
+  "stock_main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_full_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "candidate_full_container_sha256": "96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d",
+  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json",
+  "candidate_extension": {
+    "start": "0x60662000",
+    "end_exclusive": "0x60665000",
+    "physical_placement_proven": false
+  },
+  "official_facts": {
+    "e120_1_4_release": "2019-03-07",
+    "normal_update_application": "OM Workspace",
+    "official_update_cautions": [
+      "fully charged battery",
+      "do not disconnect during update"
+    ],
+    "official_page_title": "OM Workspace Software Download",
+    "official_page_checked": "2026-11-03",
+    "official_workspace_requirement_listed": "macOS 13-15, 26; Intel Core or later, or Apple M1 or later",
+    "official_page_publication_date_displayed": false,
+    "local_reported_updater": "macOS 27.0.1; OM Workspace 2.5.0.2",
+    "local_updater_compatibility_status": "unverified; macOS 27 is not listed"
+  },
+  "recovery_scope": {
+    "e120_physical_recovery_proven": false,
+    "ok_button_boot_path_proven": false,
+    "failed_boot_recovery_proven": false,
+    "nand_restore_proven": false,
+    "pen_f_recovery_material_generalizable_to_e120": false,
+    "source": "e120_lab/evidence/recovery-scope.json",
+    "pen_f_startup_doc_is_e120_evidence": false
+  },
+  "layout_scope": {
+    "current_oem_literal_matches_open": 19,
+    "source": "e120_lab/evidence/oem-space-review.json",
+    "placement_approved": false,
+    "cache_mpu_dma_reload_boot_qualified": false
+  },
+  "preflight_blockers": [
+    "camera is reported at 1.2 while the reviewed candidate is tied to exact E120 1.4",
+    "physical placement and full loader/reload safety remain unqualified",
+    "19 current OEM layout literal matches remain open",
+    "no E120-specific physical recovery procedure is proven",
+    "local macOS 27 updater compatibility is not confirmed by the official list"
+  ],
+  "test_recipe_scope": {
+    "profiles": [
+      "Stock",
+      "A",
+      "B"
+    ],
+    "a_hsl": [
+      [
+        2,
+        "s",
+        17
+      ],
+      [
+        4,
+        "l",
+        -17
+      ]
+    ],
+    "a_wb": [
+      -2,
+      3
+    ],
+    "a_grain_witness": 256,
+    "b_hsl": [
+      [
+        2,
+        "s",
+        -17
+      ],
+      [
+        4,
+        "l",
+        17
+      ]
+    ],
+    "b_wb": [
+      1,
+      -1
+    ],
+    "b_grain_witness": 768,
+    "fuji_calibration_completed": false
+  },
+  "camera_accessed": false,
+  "firmware_written": false,
+  "sd_written": false,
+  "usb_session_started": false,
+  "sources": [
+    {
+      "title": "OM firmware table",
+      "url": "https://support.jp.omsystem.com/en/support/imsg/digicamera/download/software/firm/e1/",
+      "checked": "2026-11-03"
+    },
+    {
+      "title": "OM firmware FAQ",
+      "url": "https://explore.omsystem.com/us/en/faq/updating-your-firmware",
+      "checked": "2026-11-03"
+    },
+    {
+      "title": "OM Workspace Software Download",
+      "url": "https://download.omsystem.com/pages/owdownload/en/",
+      "checked": "2026-11-03",
+      "evidence": "Page lists macOS 13-15, 26 and Intel Core or later / Apple M1 or later; no publication date displayed."
+    },
+    {
+      "title": "E-M10 Mark II manual",
+      "url": "https://download.omsystem.com/pages/inst/em10m2/manual_em10m2_ENU.pdf",
+      "checked": "2026-11-03"
+    }
+  ],
+  "candidate_delivery_path_proven": false,
+  "source_sha256": {
+    "e120_lab/E120-CAMERA-TEST-PLAN.md": "acd62e7cdb202f4d91ea6246a711f9518582b82788b738360dedbf515a3096f4",
+    "e120_lab/evidence/camera-test-context.json": "1b2a52fdc80ff495eafb2c9f32d1f6d84d83fbb3812f91a044332e902af60e90",
+    "e120_lab/evidence/oem-space-review.json": "78054db0863130d32dc1d60766ba7d4ed7f3171050f2b68330b08d23c9040884",
+    "e120_lab/evidence/recovery-scope.json": "6f1857d1dca306049a196fa9391c3c4dae51e1035ee03777f8e427fc156c0a92"
+  },
+  "research_snapshot_sha256": "4938789d7e8262ee2737208090f8f9f61d4984fbdd6c0edcfa0be0464b719d95"
+}
