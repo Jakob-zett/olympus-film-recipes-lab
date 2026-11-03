@@ -1,5 +1,18 @@
 # Startprüfung für die E120-Rezepte
 
+**Aktuell: beide A/B-Konverter kehren zurück.** [Konverter-/WB-Qualifikation](evidence/oem-converter-qualified.json).
+Der originale Command22-Empfängertail setzt den fehlenden Kontrollzeiger aus
+dem tatsächlich allozierten Handle. Die falsche Request-Puffer-Deutung ist
+korrigiert. Native Gain-Berechnung und Wiederherstellung des Quell-WB bestehen.
+Der folgende verbundene Konfigurationslauf ist noch nicht bestanden: beide
+Jobs stoppen bei einem nicht qualifizierten numerischen Opcode `0x60134383`.
+
+Der [aktuelle Review](../generated/E120-OEM-Review-fb6b2320ee2e-converter-wb-final/README.md)
+enthält die vollständigen Konverter-/WB-Nachweise und die ausdrücklich
+unvollständigen Konfigurations-/UI-Fortsetzungen. Die UI stoppt inzwischen am
+Read `0x618a8028`; ihre Exposure-Sperre bleibt gehalten. Kein Kameratest erfolgt.
+Die nachfolgenden Absätze bleiben als frühere Zwischenstände erhalten.
+
 **Aktueller Stand vom 3. November:** [Anforderungsabgleich](READINESS.md).
 Der originale Tabellen-Erzeuger schließt die letzte Parameterlücke vor Prepare
 im geprüften Eingang. Sowohl Stock als auch Kandidat erreichen die reale

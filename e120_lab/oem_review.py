@@ -21,6 +21,7 @@ REPORTS = {
     'logger': ROOT/'e120_lab/evidence/oem-logger.json',
     'message_integration': ROOT/'e120_lab/evidence/myset-message-integration.json',
     'processing_tables': ROOT/'e120_lab/evidence/oem-processing-tables-qualified.json',
+    'converter': ROOT/'e120_lab/evidence/oem-converter-qualified.json',
 }
 CONTEXT = ROOT/'e120_lab/evidence/camera-test-context.json'
 FRONT = ROOT/'e120_lab/evidence/oem-converter-front.json'
@@ -35,6 +36,13 @@ LIVE_MESSAGE = ROOT/'e120_lab/evidence/myset-live-message.json'
 PLACEMENT_FOLLOWUP = ROOT/'e120_lab/evidence/oem-placement-followup.json'
 TEST_PLAN = ROOT/'e120_lab/E120-CAMERA-TEST-PLAN.md'
 TEST_CONTEXT = ROOT/'e120_lab/evidence/camera-test-plan-context.json'
+COMPLETION = ROOT/'e120_lab/evidence/oem-completion-context.json'
+CONNECTED = ROOT/'e120_lab/evidence/oem-connected-recipes.json'
+SNAPSHOT_JOIN = ROOT/'e120_lab/evidence/myset-snapshot-continuation.json'
+DEFAULTS_JOIN = ROOT/'e120_lab/evidence/myset-object-defaults.json'
+ISA_NOTE = ROOT/'e120_lab/evidence/isa-conversion-research.json'
+DELIVERY_NOTE = ROOT/'e120_lab/evidence/e120-delivery-evidence.json'
+COMPLETION_STOCK = ROOT/'e120_lab/evidence/oem-completion-stock.json'
 
 
 def read_boundary(path):
@@ -64,6 +72,41 @@ def build(output, stock):
     logger_control = read_boundary(LOGGER_CONTROL)
     processing, processing_stock = read_boundary(PROCESSING), read_boundary(PROCESSING_STOCK)
     live_message, placement_followup = read_boundary(LIVE_MESSAGE), read_boundary(PLACEMENT_FOLLOWUP)
+    completion,connected = read_boundary(COMPLETION),read_boundary(CONNECTED)
+    completion_stock=read_boundary(COMPLETION_STOCK)
+    require(completion_stock['byte_exact_stock_control'] and completion_stock['full_converter_returned']
+            and completion_stock['candidate_main_sha256']==runtime['main_sha256']
+            and completion_stock['stock_wb_control']['main_gains']==[640,376,256,256]
+            and completion_stock['stock_wb_control']['source_unchanged'],
+            'Complete stock/WB control differs')
+    snapshot_join,defaults_join = read_boundary(SNAPSHOT_JOIN),read_boundary(DEFAULTS_JOIN)
+    require(completion['full_converter_returned'] and completion['converter_entry']['return_d0']==0
+            and completion['native_completion_context']['command']==22
+            and completion['native_completion_context']['only_expected_fields_changed'],
+            'Original completion/control-row producer qualification differs')
+    require(len(connected['cases'])==2 and connected['passed'] is False
+            and all(row['full_converter']['full_converter_returned'] and row['source_wb_restored']
+                    and row['stage_boundary']['pc']=='0x60134383' and not row['stages']
+                    for row in connected['cases']), 'Connected A/B configuration boundary changed')
+    require(not snapshot_join['core_returned'] and snapshot_join['stop_pc']=='0x6058c958'
+            and snapshot_join['fault']['address']==0x6182D710
+            and snapshot_join['exposure_semaphore_held']==0x605B32BA,
+            'Snapshot continuation boundary changed')
+    require(not defaults_join['core_returned'] and defaults_join['stop_pc']=='0x605a2079'
+            and defaults_join['fault']['address']==0x618A8028
+            and defaults_join['registration_status']['mapped']
+            and defaults_join['registration_status']['before']=='00000000'
+            and defaults_join['registration_status']['after']=='00000000'
+            and defaults_join['exposure_semaphore_held']==0x605B32BA,
+            'Unregistered-default continuation boundary changed')
+    research={}
+    for name,path in (('isa',ISA_NOTE),('delivery',DELIVERY_NOTE)):
+        note=json.loads(path.read_text())
+        for relative,digest in note['source_sha256'].items():
+            source=(ROOT/relative).resolve()
+            require(source.is_relative_to(ROOT) and sha(source.read_bytes())==digest,
+                    f'Research source changed: {relative}')
+        research[name]=note
     test_context=json.loads(TEST_CONTEXT.read_text())
     for relative,digest in test_context['source_sha256'].items():
         source=(ROOT/relative).resolve()
@@ -199,6 +242,10 @@ def build(output, stock):
     require(tables['bytes']==368 and tables['record_count']==69 and tables['oracle_matches']
             and tables['guards_unchanged'] and tables['source_records_unchanged']
             and len(tables['native_selectors'])==4, 'Native processing-table qualification differs')
+    require(len(reports['converter']['cases'])==2
+            and [row['raw_mode'] for row in reports['converter']['cases']]==[2,4]
+            and all(row['source_wb_restored'] for row in reports['converter']['cases']),
+            'Complete converter/WB qualification differs')
     require(not output.exists(), 'Choose a fresh review directory')
     require(sha(stock) == runtime['stock_sha256'], 'Review input has changed')
     _, blocks = select_e120(stock)
@@ -225,6 +272,11 @@ def build(output, stock):
     evidence_files['placement-followup.json'] = PLACEMENT_FOLLOWUP.read_bytes()
     evidence_files['camera-test-context.json'] = TEST_CONTEXT.read_bytes()
     evidence_files['CAMERA-TEST-PLAN.md'] = TEST_PLAN.read_bytes()
+    for name,path in (('completion-converter.json',COMPLETION),('connected-config-boundary.json',CONNECTED),
+                      ('snapshot-ui-boundary.json',SNAPSHOT_JOIN),('defaults-ui-boundary.json',DEFAULTS_JOIN),
+                      ('isa-research.json',ISA_NOTE),('delivery-research.json',DELIVERY_NOTE),
+                      ('completion-stock-control.json',COMPLETION_STOCK)):
+        evidence_files[name]=path.read_bytes()
     source_hashes = {str(Path(__file__).relative_to(ROOT)): sha(Path(__file__).read_bytes())}
     source_hashes[str(CONTEXT.relative_to(ROOT))] = sha(CONTEXT.read_bytes())
     for report in reports.values():
@@ -239,10 +291,12 @@ def build(output, stock):
         source_hashes.update(diagnostic['source_sha256'])
     source_hashes.update(test_context['source_sha256'])
     source_hashes[str(TEST_CONTEXT.relative_to(ROOT))]=sha(TEST_CONTEXT.read_bytes())
+    for diagnostic in (completion,completion_stock,connected,snapshot_join,defaults_join,*research.values()):
+        source_hashes.update(diagnostic['source_sha256'])
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 6',
+        'format': 'E120 OEM recipe review 7',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -301,6 +355,15 @@ def build(output, stock):
         'live_myset_diagnostic':live_message,
         'test_plan':{'source':str(TEST_PLAN.relative_to(ROOT)),'sha256':sha(TEST_PLAN.read_bytes()),
                      'candidate_delivery_path_proven':False,'physical_recovery_proven':False},
+        'completion_context_qualification':completion['native_completion_context'],
+        'complete_stock_wb_control':completion_stock['stock_wb_control'],
+        'connected_configuration_scope':{'full_converter_and_wb_cases':reports['converter']['cases'],
+            'configuration_complete':False,'boundary':'0x60134383',
+            'scope':'Both command22 A/B converters return with verified WB and restored source shifts. The subsequent same-job native color configuration stops at an unsupported opcode; no JPEG or full connected pipeline is proved.'},
+        'myset_latest_boundary':{'pc':defaults_join['stop_pc'],'fault':defaults_join['fault'],
+            'current_raw':defaults_join['current_raw'],'active_raw':defaults_join['active_raw'],
+            'held26':defaults_join['exposure_semaphore_held'],'core_returned':False,
+            'registration_preserved':defaults_join['registration_status']},
         'verified_scope': [
             'Original loader callback with exact modeled NAND bytes and original constructor list',
             'Recipe active at the first tested job, with fixed immutable definitions',
@@ -315,11 +378,13 @@ def build(output, stock):
             'Native muted logger ABI and unmuted formatter-boundary controls',
             'Two original sender packets through exposure initialization, handler prefix and native getter return; no live exposure lock or Myset core',
             'Original368-byte processing-table producer, record-derived Q8 oracle and four native selectors',
+            'Original command22 per-handle control-row producer and complete A/B converter/Prepare returns with verified WB shifts',
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
-            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. UI core602991f1 now carries the generated message into Exposure with semaphore26 held, but stops at snapshot read618a9e4a; Current raw2, ACTIVE raw0, no core return.'},
-            {'id':'parameter_converter','requirement':'Provide the original upstream processing-context producer, especially OUTER+4. Original and candidate now reach Prepare after native table generation; both stop at callback604f3e2a reading null. This is not a grain-specific failure proof or a complete converter return.'},
+            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. Qualified snapshot startup-clear effect and original unregistered defaults advance to605a2079/read618a8028. Current raw2, ACTIVE raw0, semaphore26 held; no core return.'},
+            {'id':'parameter_converter','requirement':'Extend complete command22 A/B converter qualification to actual capture command types and full upstream payload/queue construction. OUTER+4 is now proved as a native per-handle control/status-row pointer, not a request buffer.'},
+            {'id':'processing_backend','requirement':'Qualify the numeric opcode/ABI needed by same-job kind0 configuration at60134383. Base MN10300 and AM33-2 decoders disagree; exact E120 semantics/FPU-or-UDF handling remain unproved. No guessed numeric result may replace it.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
             {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
              'unresolved_local_literals':space['reviewed_count']-space['resolved_count']},
@@ -337,7 +402,7 @@ def build(output, stock):
         '# E120 Rezept-Review\n\n'
         'Der Teststand verbindet zwei feste Rezeptdefinitionen mit original gespeicherten Bildmodus-Werten. '
         'Farbe, Tonkurve, Weißabgleich und Körnung erreichen ihre nativen Konfigurationsverbraucher. '
-        'Zehn bestandene Prüfreports, zehn Grenzberichte und ein gesonderter Kamera-Testplan '
+        'Die bestandenen Teilnachweise, getrennten Grenzberichte und der Kamera-Testplan '
         'enthalten die geprüften Grenzen und Eingangsannahmen.\n\n'
         'Der korrigierte Ausschnitttest verwendet den nativen Parameterzeiger Job +36. '
         'Die Nullsetzung betrifft Job +5740; das WB-Quellfeld bei Job +5704 bleibt erhalten. '
@@ -387,6 +452,19 @@ def build(output, stock):
         'Der Kamera-Testplan trennt Vorabbedingungen, spätere Hardwarebeobachtungen und '
         'fotografische Abstimmung. Ein E120-Ladeweg für das modifizierte lokale Paket ist '
         'weiterhin nicht belegt; normale Herstellerupdates allein ersetzen diesen Nachweis nicht.\n\n'
+        'Der originale Command22-Empfängertail erzeugt jetzt OUTER+4 aus einem tatsächlich '
+        'allozierten Aufnahme-Handle. Das Feld zeigt auf einen 8-Byte-Kontroll-/Statusdatensatz; '
+        'die frühere Request-Puffer-Deutung war nicht belegt. Beide A/B-Konverter und Prepare '
+        'kehren mit0 zurück. Rezept-WB-Gains und Wiederherstellung der Quell-Shifts bestehen.\n\n'
+        'Die anschließende gemeinsame Konfiguration auf denselben Jobs stoppt für A und B '
+        'bei60134383. Eine alternative AM33-2-Disassembly nennt FADD; tatsächliche E120-'
+        'Semantik und numerisches ABI sind damit nicht bewiesen. Es wird weder ein '
+        'Konvertierungsergebnis noch ein NOP eingesetzt. Die vollständige gekoppelte '
+        'Verarbeitung und Pixelwirkung bleiben offen.\n\n'
+        'Die UI-Fortsetzung nutzt zusätzlich die zuvor qualifizierte Snapshot-Clear-Wirkung '
+        'und den originalen Default-Erzeuger für den bereits unregistrierten Softwarefall. '
+        'Die Registrierung bleibt0. Der nächste echte Read liegt bei618a8028, Semaphore26 '
+        'bleibt gehalten und der Core kehrt nicht zurück.\n\n'
         'Die aktuelle Variante verwendet feste Definitionen und berechnet die unterstützten Grainy-Film-'
         'Konfigurationen für jede Anfrage vollständig neu. Das erste getestete Rezeptbild ist damit bereits '
         'aktiv. Die Auswirkung dieser Neuberechnung auf Geschwindigkeit und die vollständige reale Aufnahme '

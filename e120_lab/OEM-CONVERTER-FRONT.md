@@ -1,5 +1,45 @@
 # Grenze der vollständigen Metadaten-Konverterprobe
 
+**Neu: vollständiger Command22-Return für A und B.**
+[Originaler Producer](oem_completion_context_probe.py),
+[verbundene A/B-Probe](oem_connected_recipes_probe.py),
+[Konverter-/WB-Qualifikation](evidence/oem-converter-qualified.json),
+[unvollständiger Gesamtpfad](evidence/oem-connected-recipes.json).
+
+Der Queue-Empfänger `0x604ececd` wählt für Command22 aus dem nativen Handle
+bei Kontext+32 den Metadatenzeiger und den Datensatz
+`0x618929c8 + (handle−1)*8`. Das genaue Fragment `0x604ed4e2..0x604ed528`
+führt den originalen Handle-Getter aus, schreibt Metadaten nach +188,
+Datensatz+4 nach Kontext+0, den Datensatz selbst nach Kontext+4 und aktiviert
+Kontextbyte227. Die beiden Datensatzwörter werden nativ0/1. Die Probe prüft
+sämtliche 288 Kontextbytes gegen die erlaubten Änderungen und erhält die
+Nachbar-Randmarken. Command22 und der echte Handle sind deklarierte Eingänge;
+Queue-Receipt und der gesamte Payload-Aufbau werden nicht ausgeführt.
+
+`OUTER+4` ist damit als per-Handle-Kontroll-/Statuszeiger belegt. Die frühere
+Request-/Parameterpuffer-Deutung war zu weitgehend. Der Callback liest diesen
+Datensatz zunächst für seine Diagnoseinformation; weitere Aktionen hängen von
+Callback-Code und Kontextbyte227 ab. Rollen von +12/+16 bleiben davon getrennt.
+
+Beide Native-Konverter einschließlich Prepare kehren mit0 und erhaltenem ABI
+zurück. Marker A/B, native WB-Gains und Wiederherstellung von +6/−6 bestehen.
+Im anschließenden kind0-Konfigurationslauf derselben Jobs stoppen beide am
+Opcode `f9 e0 40` bei `0x60134383`. `-m am33-2` nennt FADD, die Standard-
+Disassembly UDF14. Das identifiziert noch keine E120-Hardwaresemantik oder
+numerische ABI. [ISA-Befund](ISA-CONVERSION-NOTES.md)
+
+Die fehlgeschlagene Konfigurationsstufe wird nicht als bestanden ausgegeben;
+die alten isolierten HSL-/Ton-/Korn-Verbraucherprüfungen bleiben gesondert.
+Kein Pixeljob oder JPEG wird behauptet. Die folgenden Absätze dokumentieren
+die historischen Grenzen vor diesem Producer-Anschluss.
+
+Die [vollständige Stock-Gegenprobe](evidence/oem-completion-stock.json) verwendet
+den gleichen nativen Command22-Kontrollzeiger-Erzeuger, aber bytegenaues
+Original-Main, Original-Heapgröße und Key2. Sie kehrt ebenfalls mit0 zurück.
+Für den erhaltenen Quellshift +6/−6 ergeben sich Hauptbild-/Thumbnail-Gains
+`[640,376,256,256]`. A ergibt dagegen `[460,374,256,256]`, B
+`[532,382,256,256]`, jeweils gegen den nativen Gain-Vertrag geprüft.
+
 **Aktuelle Fortsetzung vom 3. November.** [Tabellen-Werkzeug](oem_processing_tables_probe.py),
 [Kandidat](evidence/oem-processing-tables.json), [Stock-Kontrolle](evidence/oem-processing-stock.json).
 Der originale Erzeuger `0x60219e67` erstellt drei56-Halfword-Tabellen plus16

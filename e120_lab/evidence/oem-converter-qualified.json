@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "cases": [
+    {
+      "public_mode": 1,
+      "raw_mode": 2,
+      "marker": "0xe120fe01",
+      "wb": [
+        -2,
+        3
+      ],
+      "main_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "thumbnail_gains": [
+        460,
+        374,
+        256,
+        256
+      ],
+      "source_wb_restored": true
+    },
+    {
+      "public_mode": 5,
+      "raw_mode": 4,
+      "marker": "0xe120fd02",
+      "wb": [
+        1,
+        -1
+      ],
+      "main_gains": [
+        532,
+        382,
+        256,
+        256
+      ],
+      "thumbnail_gains": [
+        532,
+        382,
+        256,
+        256
+      ],
+      "source_wb_restored": true
+    }
+  ],
+  "scope": "Command22 native receiver tail, header, constructor and full converter/Prepare return with correct recipe WB. Subsequent combined configuration remains unqualified.",
+  "source_sha256": {
+    "e120_lab/oem_connected_recipes_probe.py": "ad98c03d81bce6a73cfeff1b4e9f999187a2efc59126b9fdd4b59d99d0ca78d1",
+    "e120_lab/oem_converter_front.py": "ded22ec1b40459df7ae83c353543cc2b05bf963a98650fdd825dafb20cf7cbba",
+    "e120_lab/evidence/capture-handles.json": "e2e8b8454213300406fcf0af4d854cd61484ff1eea6983d78d4d9b7f8578389a",
+    "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
+    "e120_lab/oem_mode_recipe_probe.py": "91e2eab17119cd184f7c3be3529243bb422aeed0bdaeb19b60d4b76c1f72380e",
+    "e120_lab/asm/oem_mode_recipe.s": "2a7d9dc32a00dd0402a4ac43a6d1953be2affe9aedce77195f5673153ba22c1c",
+    "e120_lab/asm/native_marker_consumers.s": "62afc664875c9c7e739e7cd4dbddb5e07a56bce858c55580c0c471123af2c63e",
+    "e120_lab/asm/job_owned_grain.s": "3032588b3a67dcc8fd11fe21f60f97c337dfd058594ff8464edefbe7ade88db3",
+    "e120_lab/asm/job_snapshot_allocation.s": "2e0d3f6992eecbc70ae50fb39163cc9c2add4b7c21484599e94b77e4dbdc7eb7",
+    "e120_lab/asm/oem_cache_force.s": "71531d5f79161bbbec052747f02c63a6c874c8f3ebe9f1f3ff668537cd5673fc",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "e120_lab/oem_converter_reset.py": "c563c296c50e66a8f6eb1ea67b0f9a0e7e315d573116c42fe2c29cf5322965e3",
+    "e120_lab/oem_scratch_probe.py": "4ac3505c12459336c97e1b5bca0488099061f1aed381209b836183ba3cfb3038",
+    "e120_lab/oem_task_probe.py": "adf68d3e646790827e505512ca39c5ede85f5104a151426faf37d90826733242",
+    "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+    "e120_lab/oem_logger_probe.py": "5978c32fb297679dd076991540fc48990a80e701605046cd5863e8864fed8f9f",
+    "e120_lab/oem_processing_tables_probe.py": "91f0df1bac546ece0a927bea9c38faf2c3930fc69a881e559dfec8ef1223a1c9",
+    "e120_lab/oem_completion_context_probe.py": "c5c8674b30f76ccf1da3cf41b393294e844c75dc9ce7a5912219805a71d5dec5",
+    "e120_lab/evidence/oem-connected-recipes.json": "1f066aef98cc95b94f7773957d28e7ea871c907353be0834cb0e875c4f1016dc"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-11-03",
+  "model": "E120 / Olympus OM-D E-M10 Mark II",
+  "custom_image_delivery_proven": false,
+  "e120_sd_ok_power_path_proven": false,
+  "e120_local_usb_file_path_proven": false,
+  "e120_physical_recovery_proven": false,
+  "stock_main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_full_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "candidate_full_sha256": "96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d",
+  "candidate_hash_note": "candidate_main_sha256 is the reviewed E120 OEM candidate identity; see manifest for exact source record",
+  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json",
+  "user_reported_body_firmware": "1.2",
+  "development_firmware": "1.4",
+  "official_update_completed": false,
+  "camera_accessed": false,
+  "usb_accessed": false,
+  "sd_accessed": false,
+  "firmware_written": false,
+  "primary_source_findings": [
+    {
+      "source": "https://github.com/fishcu/oly_fw_analysis",
+      "model_scope": "PEN-F packages; E-M10 appears as a research/comparison family",
+      "delivery_finding": "No E120 custom-image delivery proof in the reviewed upstream README",
+      "evidence_limit": "Similar code does not establish interchangeable E120 delivery"
+    },
+    {
+      "source": "https://github.com/fishcu/oly_fw_analysis/blob/main/docs/boot/pen-f/RECOVERY.md",
+      "model_scope": "PEN-F 3101",
+      "delivery_finding": "PEN-F SD/OK+power path is not connected end to end even for PEN-F",
+      "evidence_limit": "Cannot be generalized to E120"
+    },
+    {
+      "source": "https://support.jp.omsystem.com/en/support/imsg/digicamera/download/software/firm/e1/",
+      "model_scope": "OM/Olympus interchangeable-lens cameras, including E-M10 Mark II 1.4",
+      "delivery_finding": "Official normal firmware index only; no custom-image route documented",
+      "evidence_limit": "Normal vendor update listing is not modified-image acceptance proof"
+    },
+    {
+      "source": "https://download.omsystem.com/pages/owdownload/en/",
+      "model_scope": "OM Workspace software",
+      "delivery_finding": "Normal software/camera update application documented",
+      "evidence_limit": "No E120 custom container or recovery guarantee documented"
+    }
+  ],
+  "hard_unknowns": [
+    "exact E120 custom-image transport entry",
+    "physical E120 SD boot or OK/power selector",
+    "physical E120 USB file/update acceptance for modified content",
+    "E120-specific failed-boot recovery or stock restoration path"
+  ],
+  "local_evidence": [
+    "e120_lab/evidence/recovery-scope.json",
+    "docs/boot/pen-f/RECOVERY.md",
+    "docs/boot/pen-f/STARTUP.md",
+    "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json"
+  ],
+  "research_scope": "Only the named reviewed upstream/vendor sources; no global absence or impossibility claim.",
+  "source_sha256": {
+    "e120_lab/E120-DELIVERY-EVIDENCE.md": "1ae8de58b33140216d6d2c7def569ec9089580575401d5ceceea76ccaabe3d6e"
+  }
+}

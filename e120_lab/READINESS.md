@@ -2,14 +2,15 @@
 
 Stand: 3. November 2026. **Noch nicht ladebereit.**
 Der aktuelle Code und die vollständige Paketidentität bleiben unverändert.
-Der [Review](../generated/E120-OEM-Review-fb6b2320ee2e-prepare-boundary/README.md)
+Der [Review](../generated/E120-OEM-Review-fb6b2320ee2e-converter-wb-final/README.md)
 baut den Kandidaten unabhängig neu und bindet die folgenden Nachweise.
 
 | Anforderung | Derzeitige Evidenz | Noch offen |
 |---|---|---|
 | Zwei bildgebundene Testdefinitionen mit HSL, Ton, WB und Korn | Native A/B-Verbraucher, Wiederholung, Cache-Rückkehr, Owner-Freigabe und unveränderliche Definitionen bestehen. [Cache](evidence/oem-cache.json) | Vollständige Aufnahme mit gültigem Quellkontext und tatsächliche Pixelwirkung |
-| Originaler Konverter bis zur Rezept-Übergabe | Originaler 368-Byte-Tabellen-Erzeuger aus 69 Records besteht unabhängige Q8-Prüfung. Stock und Kandidat erreichen die originale Prepare-Stelle. [Kandidat](evidence/oem-processing-tables.json), [Stock](evidence/oem-processing-stock.json) | Beide stoppen im Callback bei `0x604f3e2a`, weil `OUTER+4` keinen Quellzeiger enthält. Originalen vorgelagerten Context-Builder qualifizieren; kein erfundener Request |
-| Myset-Auswahl und kompletter Abruf | Native Bankspeicherung und zusammengesetzter Recall bestehen. Der UI-Core `0x602991f1` erreicht die Belichtung mit erzeugtem Senderpaket und gehaltener Semaphore26. [Live-Grenze](evidence/myset-live-message.json) | Core kehrt nicht zurück: fehlender Snapshot-Read `0x618a9e4a`, Current raw2, ACTIVE raw0. Kein vollständiger Bank-/UI-Abschluss, keine Queue-Zustellung |
+| Vollständiger Konverter/Prepare und Rezept-WB | Der Originalempfänger erzeugt den per-Handle-Kontrolldatensatz. Beide A/B-Konverter kehren mit0 zurück; WB-Gains und Wiederherstellung der Quellverschiebung bestehen. [Qualifikation](evidence/oem-converter-qualified.json) | Auf Command22/Labor-Records begrenzt. Vollständiger Payload-/Queue-Aufbau und andere tatsächliche Aufnahmebefehle bleiben offen |
+| Konverter und alle Konfigurationsverbraucher auf demselben Job | Beide A/B-Jobs laufen vom Header bis zum Converter-Return. [Verbundene Probe](evidence/oem-connected-recipes.json) | Der anschließende kind0-Konfigurationslauf stoppt für beide bei Opcode `0x60134383`. Seine E120-Numerik/ABI ist nicht qualifiziert; die einzelnen früheren Verbrauchertests ersetzen diesen Gesamtpfad nicht |
+| Myset-Auswahl und kompletter Abruf | Native Bankspeicherung und zusammengesetzter Recall bestehen. Snapshot-Clear-Szenario und Originaldefaults für den bereits unregistrierten Softwarefall wurden angeschlossen; Registrierung bleibt0. [Neueste UI-Grenze](evidence/myset-object-defaults.json) | Core stoppt bei Read `0x618a8028`, Current raw2, ACTIVE raw0, Semaphore26 gehalten. Kein vollständiger Bank-/UI-Abschluss und keine Queue-Zustellung |
 | Softwarestart und Verpackung | Elf Original-Konstruktoren, Loader-Callback mit exakten Dateibytes, vollständiger Container-Neuaufbau und originale Prüfannahme im Validierungsmodus bestehen. | Physischer Start, Cache-Sichtbarkeit, Lebensdauer und Eigentum des erweiterten Bereichs |
 | Speicherplatzierung | 19 Rohworttreffer bleiben offen. Die sieben Main-Kontexte wurden erneut betrachtet, aber keine weiteren Grenzen oder Strukturen bewiesen. [Follow-up](evidence/oem-placement-followup.json) | Keine physische Freiraumfreigabe; numerische Lücke zum nächsten Abschnitt ist kein Ownership-Beweis |
 | Kamerabasis | Body laut Nutzer 1.2, Entwicklung exakt E120 1.4. | Verifizierte 1.4-Basis oder gesonderter 1.2-Port; noch kein Update ausgeführt |
@@ -40,12 +41,12 @@ zu unterscheiden; die ursprüngliche Anforderung wird nicht als erfüllt markier
 
 ## Nächste begrenzte Arbeit
 
-1. Den ursprünglichen Produzenten von `OUTER+4` vor den Header-/Create-/
-   Converter-Callern identifizieren. Die Rollen benachbarter Felder werden
-   nicht aus einem anderen Cache-Layout übernommen.
-2. Den bereits dokumentierten Original-Startup-Vertrag des fehlenden
-   Exposure-Snapshots an den pausierten UI-Core anschließen, dessen Stack,
-   Register und Sperren erhalten und am nächsten echten Ergebnis stoppen.
+1. Die genaue numerische E120-Instruktionssemantik/ABI bei `0x60134383`
+   belegen. Alternative AM33-2-Disassembly allein rechtfertigt weder einen
+   Architekturschalter noch erfundene FPU-/Konvertierungswerte.
+2. Den Produzenten des nächsten fehlenden UI-Parameters bei `0x618a8028`
+   feststellen. Der vorherige Fallback bleibt ein unregistrierter Softwarefall;
+   reale registrierte Objekte dürfen nicht durch Defaults ersetzt werden.
 3. Für Speicherbesitz und Kandidatentransport konkrete E120-Evidenz beschaffen.
    Weitere zufällige Disassembly-Rohwortdeutungen ersetzen diese Verträge nicht.
 

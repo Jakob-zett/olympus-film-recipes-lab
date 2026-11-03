@@ -7,6 +7,27 @@ Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
 
+**Neuester Abschluss: vollständiger Command22-Konverter.** Die vermisste
+`OUTER+4`-Belegung wurde bei `0x604ed4e2..0x604ed528` gefunden und nativ geprüft.
+Sie zeigt auf einen 8-Byte-Kontroll-/Statusdatensatz für einen echten Aufnahme-
+Handle, nicht auf einen Request-Puffer. Beide A/B-Konverter und Prepare kehren
+nun mit0 zurück. Rezept-WB-Gains und Quellshift-Wiederherstellung bestehen.
+Der frühere Planpunkt zum Kontextzeiger ist damit für diesen Eingang erreicht.
+
+Die anschließende Konfiguration auf denselben Jobs stoppt für A und B bei
+`0x60134383`. AM33-2-Disassembly nennt FADD, die tatsächliche E120-Semantik und
+das numerische ABI sind jedoch nicht bewiesen. Nächster begrenzter Vertrag ist
+dieses Backend; keine geratenen IEEE-Werte, kein NOP und kein bloßer Wechsel
+des Architekturnamens. Bisherige Einzel-Verbraucherprüfungen bleiben Teilnachweise.
+
+Die UI-Fortsetzung hat den bekannten Snapshot-Clear-Effekt und die originalen
+Defaults für den bereits unregistrierten Objektfall angeschlossen. Registrierung
+bleibt unverändert0. Die nächste reale Grenze liegt bei `0x605a2079`, Read
+`0x618a8028`; Current raw2, ACTIVE raw0, Semaphore26 gehalten. Kein Core-Return.
+Die begrenzte Delivery-Recherche fand in den benannten Primärquellen weiterhin
+keinen E120-Custom-Transportnachweis. Der [Readiness-Abgleich](READINESS.md) enthält
+die aktuellen Grenzen; die Absätze darunter dokumentieren ältere Zwischenstände.
+
 **Aktueller Parallelabschluss.** Der [Readiness-Abgleich](READINESS.md) bindet
 die vier Arbeitsstränge an ihre tatsächlichen Grenzen. Der originale
 Processing-Tabellenerzeuger berechnet 368 Bytes aus 69 Records; Q8-Oracle,

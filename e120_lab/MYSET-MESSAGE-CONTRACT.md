@@ -1,5 +1,19 @@
 # Begrenzter Myset-/Belichtungs-Nachrichtenvertrag
 
+**Neueste Fortsetzung:** [Snapshot](myset_snapshot_continuation.py),
+[Objektdefaults](myset_object_defaults_continuation.py),
+[Grenzbericht](evidence/myset-object-defaults.json).
+Der qualifizierte Startup-Clear-Effekt für die exakten Snapshotbereiche
+schließt den früheren Read `0x618a9e4a`. Danach wählt der originale Getter
+den bereits unregistrierten Software-Fallback bei `0x6182d70c`. Dessen
+Original-ROM-Kopie und Ableitung erzeugen die drei512-Halfwords; der
+Registrierungsstatus `0xa1bffdb4` bleibt nachweislich0. Ein registriertes
+Live-Objekt wird nicht durch diese Defaults ersetzt.
+
+Der UI-Core stoppt anschließend bei `0x605a2079` am Read `0x618a8028`.
+Current raw2, ACTIVE raw0 und die gehaltene Exposure-Semaphore26 bleiben
+belegt. Kein vollständiger Myset-/UI-Return und keine Queue-Zustellung.
+
 **Verbundene Fortsetzung vom 3. November:** [Werkzeug](myset_live_message_probe.py),
 [Grenzbericht](evidence/myset-live-message.json). Der originale UI-Core
 `0x602991f1` wird mit Kennung53 bis zur Exposure-Eintrittsgrenze ausgeführt.
