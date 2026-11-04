@@ -1,0 +1,68 @@
+{
+  "research_completed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "windows": {
+    "initial_controller_read": {
+      "address": "0x60080b75",
+      "bytes": "fca400007099",
+      "sha256": "f11b52b8a4eeb8bdef86f2b9d28f108743027f3aeae39694ab98f8c82b351795"
+    },
+    "pair_selector8_writes": {
+      "address": "0x60080c3d",
+      "bytes": "f8040cfc8558007099f80408fc855c007099",
+      "sha256": "35adf8181ded88cafe354fb059db46c112ce95b1a83ed48a2e388175deb9672e"
+    },
+    "diagnostic_label_load": {
+      "address": "0x60080eaa",
+      "bytes": "fcdcc4441160",
+      "sha256": "237ccb0c2331c7cb5d850f70e9405cbd4eb959ec94dda355a987a0dce02c674d"
+    },
+    "normal_control_restore": {
+      "address": "0x60080f17",
+      "bytes": "fca500007099f8e503fc8500007099",
+      "sha256": "2abb66234eeaaf3ba7e19f304380f3d078d926355ba5630958e59fb979247723"
+    },
+    "reset_fixed_address": {
+      "address": "0x60081056",
+      "bytes": "fcdc00007099",
+      "sha256": "434dc9547711f34c67ebcd77a0df50d95ffe1cf9474dceb6036223da878f9a46"
+    }
+  },
+  "sdk_label": {
+    "address": "0x601144c4",
+    "text": "[DbgSup-function::per_dbg_sup_setting]",
+    "reference": "0x60080eaa"
+  },
+  "first_required_controller_state": "0x99700000",
+  "loader_pair": {
+    "selector": 8,
+    "bank": 0,
+    "first_register": "0x99700058",
+    "first_word_source_offset": 12,
+    "first_word": "0x60673000",
+    "second_register": "0x9970005c",
+    "second_word_source_offset": 8,
+    "second_word": "0x61104000"
+  },
+  "observed_bitmap_expression": "pair_selector << bank_selector",
+  "loader_bitmap_mask": "0x8",
+  "observed_mode1_effect": "clear low five bits, then set bit0 in the inspected control words",
+  "encoding_interpretation": "Firmware names this routine debug-support setting; raw register flow is identified.",
+  "complete_controller_execution_proven": false,
+  "cache_maintenance_proven": false,
+  "executable_permission_proven": false,
+  "physical_hardware_semantics_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "A firmware SDK label is not an external silicon specification.",
+    "Debug-support naming does not prove MPU, DMA, cache coherence or physical region ownership.",
+    "No controller value or readiness state is supplied; strict native entry remains blocked at its first read."
+  ],
+  "source_sha256": {
+    "e120_lab/range_controller_source.py": "af83f60e47dc9dd54c233601659e18a9b718a9cba17b99ce4a36a9826113c2f8",
+    "e120_lab/RANGE-REGISTER-CONTRACT.md": "201038aa82b728ba343948d3f1b6eb37474411d7285b3863285e80dffe3315b6",
+    "e120_lab/LOADER-CACHE-CONTRACT.md": "1329b51922824446990d24bb94bdcc748a4d62b7f6ff5631e35f9fd5584aaeb0",
+    "e120_lab/evidence/loader-register-writer.json": "823fc69c1c707ee1df56396e0b93d413092a72db7ec9a031e3dbd1665c1d0fa9"
+  }
+}

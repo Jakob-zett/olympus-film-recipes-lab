@@ -29,10 +29,16 @@ At `0x6004206f..0x6004212a`, the original continuation:
 6. Sets the loaded-mask byte at `0xa1c18044`, clears the selector, and returns
    at `0x6004212a`.
 
-The inspected `0x60081056` body clears bits in `0x99700070` and writes zero to
+The inspected `0x60081056` body clears the low two bits in `0x99700000` and writes zero to
 `0x99700004`. One-level callee `0x60080b75` consumes descriptor words and
 writes `0x99700040..0x9970007c` register pairs plus global control bits. The
 hardware role remains unidentified; do not label it cache/MPU without proof.
+The earlier `0x99700070` address was a little-endian decoding error: literal
+bytes `00 00 70 99` are `0x99700000`.
+The diagnostic branch now identifies the SDK routine as
+`per_dbg_sup_setting` ([source audit](evidence/range-controller-source.json)).
+The source's debug-support name further rules out treating this path as a
+proven cache-maintenance mechanism. Silicon-level permissions remain unknown.
 
 The [native packet probe](loader_region_packet_probe.py) executes
 `0x600420b7..0x600420f7` on both byte-exact Stock and the current full candidate.
@@ -43,6 +49,13 @@ END3 `0x60665000` is before that numeric interval, so this packet cannot be
 described as a new explicit mapping of the extension. Neither does the raw
 interval establish that the extension is unmapped: grant/deny/cache meanings
 remain unknown. [Native comparison](evidence/loader-region-packet.json).
+
+The [register-writer probe](loader_register_writer_probe.py) verifies that
+packet+12 (`0x60673000`) goes to `0x99700058` and packet+8 (`0x61104000`)
+to `0x9970005c`. Two fills, write-only outputs and read-only neighbors pass.
+This is a post-admission excerpt, not a complete controller call. The strict
+entry stops immediately at read32 `0x99700000`; no register-zero or readiness
+value is supplied. Hardware meaning and complete controller return remain open.
 
 The endpoint-dependent read itself remains coherent: the candidate changes
 `0x60042041` from `0x60662000` to `0x60665000`; the loader wrapper then reads

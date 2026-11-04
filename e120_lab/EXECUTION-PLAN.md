@@ -1,6 +1,6 @@
 # E120: aktueller Weg zum separat freizugebenden Kameratest
 
-Stand: 4. November 2026. **Nicht ladebereit.** Die vollständige Zielsetzung
+Stand: 4. November 2026. **Offline blockiert; nicht ladebereit.** Die vollständige Zielsetzung
 bleibt erhalten: Myset-Auswahl mit Farbe/HSL, Tonkurve, Weißabgleich und
 Körnung; qualifizierter Start-/Speicher-/Ladeweg und reproduzierbarer Review.
 Keine Kamera, USB-/SD-Geräteoperation oder Firmwareinstallation. Original-
@@ -43,6 +43,11 @@ Aktuelle Einzelresultate, Einschränkungen und Review: [READINESS.md](READINESS.
 
 ## Nächste begrenzte Entscheidungen
 
+Aktuelle Entscheidungsproben sind abgeschlossen. Der
+[Blockeraudit](OFFLINE-BLOCKER-AUDIT.md) belegt die wiederkehrende fehlende
+Plattform-/Peer-/Recovery-Voraussetzung. Ohne neue Primär- oder unabhängig
+reproduzierbare Hardwareevidenz werden diese Pfade nicht weiter aufgefüllt.
+
 1. **Fremde CPU-Schnittstelle – zwei Probes abgeschlossen:** Native Binder und
    bedingte Inbox-Schreiber sind in vier Füllwert-/CPU-Fällen geprüft. Nur der
    CPU1-Zeiger wurde angeschlossen; der Wait stoppt jetzt vor Read32
@@ -59,6 +64,10 @@ Aktuelle Einzelresultate, Einschränkungen und Review: [READINESS.md](READINESS.
    tatsächlichen Start des SD-Clients verfolgen. Nur belegte Quell-/Ziel-/
    Längen- und Kontrollverträge weiterprüfen. Keine geratenen Flush-Aufrufe
    oder zusätzliche Rawword-Klassifikation ohne Bezug zu Ownership.
+   Ergebnis der aktuellen zwei Pfade: `per_dbg_sup_setting` und sein
+   Register-Writer sind identifiziert, kein Cache-/MPU-Beweis. Strikter
+   Controllerzugriff benötigt unbekannten Zustand von `0x99700000`; zwei
+   Task95-Callerpfade liefern keinen tatsächlichen Boot-/Recoverytrigger.
 
 Je Hypothese höchstens zwei gezielte Entscheidungsproben. Native Initialwerte
 müssen aus Originalcode/ROM stammen; Ausgabebereiche bleiben bis zum echten

@@ -60,6 +60,10 @@ FOREIGN_CPU_STARTUP = ROOT/'e120_lab/evidence/foreign-cpu-startup.json'
 MYSET_FOREIGN_BINDING = ROOT/'e120_lab/evidence/myset-foreign-binding.json'
 LOADER_REGION_PACKET = ROOT/'e120_lab/evidence/loader-region-packet.json'
 SD_ENTRY_CONTRACT = ROOT/'e120_lab/evidence/sd-entry-contract.json'
+LOADER_REGISTER_WRITER = ROOT/'e120_lab/evidence/loader-register-writer.json'
+RANGE_CONTROLLER_SOURCE = ROOT/'e120_lab/evidence/range-controller-source.json'
+SD_TASK_START_CONTRACT = ROOT/'e120_lab/evidence/sd-task-start-contract.json'
+PLATFORM_PRIMARY_EVIDENCE = ROOT/'e120_lab/evidence/platform-primary-evidence.json'
 
 
 def read_boundary(path):
@@ -123,8 +127,9 @@ def read_positive_evidence(path, stock_sha256):
 def read_research_evidence(path, main_sha256):
     """Admit a source-bound static research report without treating it as runtime proof."""
     report = json.loads(path.read_text())
+    report_main_sha = report.get('main_sha256') or report.get('image', {}).get('sha256')
     require(report.get('research_completed') is True
-            and report.get('main_sha256') == main_sha256
+            and (main_sha256 is None or report_main_sha == main_sha256)
             and report.get('camera_accessed') is False
             and report.get('firmware_exported') is False,
             'Research evidence identity or scope changed')
@@ -167,6 +172,10 @@ def build(output, stock):
     myset_foreign = read_boundary(MYSET_FOREIGN_BINDING)
     loader_packet = read_positive_evidence(LOADER_REGION_PACKET, runtime['main_sha256'])
     sd_entry = read_research_evidence(SD_ENTRY_CONTRACT, runtime['main_sha256'])
+    loader_writer = read_positive_evidence(LOADER_REGISTER_WRITER, runtime['main_sha256'])
+    range_source = read_research_evidence(RANGE_CONTROLLER_SOURCE, runtime['main_sha256'])
+    sd_task_start = read_research_evidence(SD_TASK_START_CONTRACT, runtime['main_sha256'])
+    platform_primary = read_research_evidence(PLATFORM_PRIMARY_EVIDENCE, None)
     require(stock_configuration['stock_sha256'] == runtime['stock_sha256']
             and stock_configuration['main_sha256'] == runtime['main_sha256']
             and stock_configuration['candidate_main_sha256'] == runtime['main_sha256']
@@ -406,6 +415,42 @@ def build(output, stock):
             and not sd_entry['startup_reachability_proven']
             and not sd_entry['task_execution_proven'],
             'SD entry contract changed')
+    require(loader_writer['strict_entry']['pc'] == '0x60080b75'
+            and loader_writer['strict_entry']['fault']['address'] == 0x99700000
+            and not loader_writer['strict_entry']['controller_value_supplied']
+            and len(loader_writer['writer_cases']) == 2
+            and all(case['output_words'] == ['0x60673000','0x61104000']
+                    and case['guards_preserved']
+                    and not case['prior_register_data_read']
+                    and not case['controller_admission_executed']
+                    for case in loader_writer['writer_cases'])
+            and not loader_writer['complete_controller_returned']
+            and not loader_writer['physical_cache_mpu_semantics_proven'],
+            'Loader register writer boundary changed')
+    require(range_source['first_required_controller_state'] == '0x99700000'
+            and range_source['loader_pair']['selector'] == 8
+            and range_source['loader_pair']['first_register'] == '0x99700058'
+            and range_source['loader_pair']['second_register'] == '0x9970005c'
+            and range_source['loader_bitmap_mask'] == '0x8'
+            and range_source['sdk_label']['text'] == '[DbgSup-function::per_dbg_sup_setting]'
+            and range_source['windows']['reset_fixed_address']['address'] == '0x60081056'
+            and not range_source['complete_controller_execution_proven']
+            and not range_source['cache_maintenance_proven']
+            and not range_source['physical_hardware_semantics_proven'],
+            'Range controller source changed')
+    require(sd_task_start['record95']['address'] == '0x6003a128'
+            and sd_task_start['record95']['task_id'] == '0x5f'
+            and sd_task_start['record95']['entry'] == '0x60eb8522'
+            and sd_task_start['record95']['entry_field_offset'] == 12
+            and sd_task_start['findings']['public_entry_use'].find('no encoded direct CALL') >= 0
+            and not sd_task_start['actual_task_start_proven']
+            and not sd_task_start['physical_trigger_proven']
+            and not sd_task_start['stage3_independence_proven'],
+            'SD task-start contract changed')
+    require(not platform_primary['direct_evidence_found']
+            and not platform_primary['exact_soc_variant_proven']
+            and not platform_primary['directly_applicable_mapping_found'],
+            'Platform primary evidence scope changed')
     require(completion_stock['byte_exact_stock_control'] and completion_stock['full_converter_returned']
             and completion_stock['candidate_main_sha256']==runtime['main_sha256']
             and completion_stock['stock_wb_control']['main_gains']==[640,376,256,256]
@@ -619,6 +664,10 @@ def build(output, stock):
     evidence_files['myset-foreign-binding.json'] = MYSET_FOREIGN_BINDING.read_bytes()
     evidence_files['loader-region-packet.json'] = LOADER_REGION_PACKET.read_bytes()
     evidence_files['sd-entry-contract.json'] = SD_ENTRY_CONTRACT.read_bytes()
+    evidence_files['loader-register-writer.json'] = LOADER_REGISTER_WRITER.read_bytes()
+    evidence_files['range-controller-source.json'] = RANGE_CONTROLLER_SOURCE.read_bytes()
+    evidence_files['sd-task-start-contract.json'] = SD_TASK_START_CONTRACT.read_bytes()
+    evidence_files['platform-primary-evidence.json'] = PLATFORM_PRIMARY_EVIDENCE.read_bytes()
     evidence_files['camera-test-context.json'] = TEST_CONTEXT.read_bytes()
     evidence_files['CAMERA-TEST-PLAN.md'] = TEST_PLAN.read_bytes()
     for name,path in (('completion-converter.json',COMPLETION),('connected-config-boundary.json',CONNECTED),
@@ -655,6 +704,10 @@ def build(output, stock):
     source_hashes.update(myset_foreign['source_sha256'])
     source_hashes.update(loader_packet['source_sha256'])
     source_hashes.update(sd_entry['source_sha256'])
+    source_hashes.update(loader_writer['source_sha256'])
+    source_hashes.update(range_source['source_sha256'])
+    source_hashes.update(sd_task_start['source_sha256'])
+    source_hashes.update(platform_primary['source_sha256'])
     source_hashes.update(test_context['source_sha256'])
     source_hashes[str(TEST_CONTEXT.relative_to(ROOT))]=sha(TEST_CONTEXT.read_bytes())
     for diagnostic in (completion,completion_stock,connected,snapshot_join,defaults_join,*research.values()):
@@ -662,7 +715,7 @@ def build(output, stock):
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 10',
+        'format': 'E120 OEM recipe review 11',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -845,6 +898,37 @@ def build(output, stock):
             'startup_reachability_proven': False,
             'scope': 'Static CPU0 task-record and activation-gate contract; general service-ID60 interpretation is rejected.',
         },
+        'latest_loader_register_writer': {
+            'strict_entry': '0x60080b75',
+            'first_controller_read': '0x99700000',
+            'writer_outputs': {'0x99700058':'0x60673000','0x9970005c':'0x61104000'},
+            'physical_cache_mpu_semantics_proven': False,
+            'scope': 'Strict original callee remains blocked at first controller read; separate guarded writer excerpt proves register flow only.',
+        },
+        'latest_range_controller_source': {
+            'sdk_label': '[DbgSup-function::per_dbg_sup_setting]',
+            'selector': 8,
+            'bitmap_mask': '0x8',
+            'reset_fixed_address': '0x60081056',
+            'cache_maintenance_proven': False,
+            'physical_hardware_semantics_proven': False,
+            'scope': 'Raw byte/register contract and debug-support label; no cache/MMU/MPU semantics are inferred.',
+        },
+        'latest_sd_task_start_contract': {
+            'record_address': '0x6003a128',
+            'task_id': '0x5f',
+            'entry': '0x60eb8522',
+            'entry_field_offset': 12,
+            'actual_task_start_proven': False,
+            'physical_trigger_proven': False,
+            'scope': 'Negative static task-record/activation paths; runtime gating and stage3 independence remain open.',
+        },
+        'latest_platform_primary_evidence': {
+            'direct_evidence_found': False,
+            'exact_soc_variant_proven': False,
+            'directly_applicable_mapping_found': False,
+            'scope': 'Bounded primary-source search found no applicable 0x9970/UDF64 or SoC mapping.',
+        },
         'evidence_sha256': {name:sha(data) for name,data in evidence_files.items()},
         'source_sha256':source_hashes,
         'converter_diagnostic': {
@@ -934,14 +1018,14 @@ def build(output, stock):
             {'id':'parameter_converter','requirement':'Extend complete command22 A/B converter qualification to actual capture command types and full upstream payload/queue construction. OUTER+4 is now proved as a native per-handle control/status-row pointer, not a request buffer.'},
             {'id':'processing_backend','requirement':'Qualify the numeric opcode/ABI needed by same-job kind0 configuration at60134383. Base MN10300 and AM33-2 decoders disagree; exact E120 semantics/FPU-or-UDF handling remain unproved. No guessed numeric result may replace it.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
-            {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
+            {'id':'placement','requirement':'Establish the actual platform cache/MPU mechanism, physical lifetime, visibility and ownership of the extended section. The DbgSup label and register flow do not establish cache/MMU semantics.',
              'unresolved_local_literals':18,
              'remaining_breakdown':{'main':6,'resource':11,'component':1},
              'static_pointer_anchor_resolved':1,
              'ownership_proven':False},
             {'id':'camera_version','requirement':'Body is confirmed at 1.2. Establish a verified stock 1.4 baseline or qualify a separate 1.2 port.'},
             {'id':'mode_choice','requirement':'Choose donor modes and check their use in Myset4. Donor effects apply outside Myset too.'},
-            {'id':'recovery','requirement':'Establish the reachable update/recovery path and document the remaining failed-boot risk.'},
+            {'id':'recovery','requirement':'Establish the actual updater trigger, independent recovery path and remaining failed-boot risk; static task95 registration does not prove runtime activation.'},
             {'id':'candidate_delivery','requirement':'Establish an E120-specific procedure for delivering this modified local package. The original SD-pattern DATA producer and E120/G/H/W array binding are closed as static/native source evidence, but physical storage activation, custom-file transport, same-version reinstall, SD trigger and recovery remain unproved.',
              'original_sd_array_binding_proven':True,'physical_activation_proven':False,'physical_recovery_proven':False},
             {'id':'image_test','requirement':'Observe the complete on-camera processing and tune the photographic look against controlled images.'},
@@ -978,6 +1062,12 @@ def build(output, stock):
         'seine Unabhängigkeit von der Bildpipeline sind offen. Das originale Post-Read-Paket '
         'ist bei Stock und Kandidat bytegleich; seine Adresswörter 0x61104000/0x60673000 '
         'beweisen keine Cache-/MPU-Bedeutung oder physische Freiraumzuweisung.\n\n'
+        'Der strikte Loader-Callee-Einstieg stoppt am ersten Read 0x99700000; ein separater '
+        'Writer-Ausschnitt schreibt nur die Registerwörter. Der Debug-Support-Name und die '
+        'Selector-/Bank-Bytes liefern keine Cache-, MMU- oder MPU-Semantik. Eine primäre '
+        'Plattformsuche fand keine anwendbare SoC-/0x9970-Zuordnung. Der aktuelle kritische '
+        'Nachweis bleibt daher der reale Cache/MPU-Mechanismus sowie ein unabhängiger Updater-'
+        'Trigger und Recovery-Pfad.\n\n'
         '18 Platzierungsreferenzen bleiben offen: 6 Main, 11 Ressourcen und 1 Component-101. '
         'Keine physische Eigentums- oder Freiraumbehauptung folgt aus den statischen Ankern. Der '
         'Kamerastand ist mit Firmware1.2 bestätigt, die Laborbasis ist E120 1.4. Physische '
@@ -987,7 +1077,7 @@ def build(output, stock):
         '```sh\n'
         'PYTHONPATH=. python3 -m e120_lab.oem_review \\\n'
         '  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \\\n'
-        '  --out generated/fresh-oem-review10\n'
+        '  --out generated/fresh-oem-review11\n'
         '```\n\n'
         'Die unabhängige native Laufzeitprüfung ist in den gebundenen Evidence-Reports und '
         'ihren Source-Hashes dokumentiert; sie wird nicht durch diesen Review erneut ausgeführt. '

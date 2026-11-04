@@ -60,6 +60,15 @@ is byte-equal for Stock and the exact candidate. Its address words are
 ends before that numeric interval. Hardware cache/MPU/DMA meaning and physical
 ownership remain unqualified; no flush or permission patch was invented.
 
+The next native contract now maps packet+12 to `0x99700058` and packet+8 to
+`0x9970005c` with no prior-register input. Strict entry instead stops at its
+first read `0x99700000`. The original diagnostic label calls the routine
+`per_dbg_sup_setting` ([source binding](evidence/range-controller-source.json));
+this debug-support name is not cache/MPU qualification. The actual cache
+visibility and region-ownership mechanism therefore remain open elsewhere.
+Two bounded caller searches also did not establish how Task95 is activated
+or reached independently of the changed image-processing section.
+
 The old author URL
 `https://lightsnowdev.com/Olympus/OMD/OMD-E-M10II-firmware-flash.html`
 is another model-specific lead. A previously retrieved 2025 archive capture

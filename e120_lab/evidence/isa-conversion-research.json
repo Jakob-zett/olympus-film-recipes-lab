@@ -41,7 +41,9 @@
     "toolchains/mn103-gnu-src/opcodes/m10300-opc.c": "cca76c8ad3355df51086996dd4b2ee315a2dd7400090e268711159b29c7ab35c",
     "toolchains/mn103-gnu-src/sim/mn10300/am33-2.igen": "f89a0cc59b381f218b0a2e48a09cd9941d07e291234501c1f1897ad206103829",
     "e120_lab/evidence/numeric-abi-dataflow.json": "2f54cc01795daabff9567ae585e6b0b973d2e4048c378ee450ab3c5fe5b498d3",
-    "e120_lab/NUMERIC-ABI-DATAFLOW.md": "c28812398693d96d192f4a5b07786bff7fe08aedef1b1f612f7c7150cfda4efb"
+    "e120_lab/NUMERIC-ABI-DATAFLOW.md": "c28812398693d96d192f4a5b07786bff7fe08aedef1b1f612f7c7150cfda4efb",
+    "e120_lab/PLATFORM-PRIMARY-EVIDENCE.md": "7c18521ac909e4b9ba581108e0e93202c95b0ed6e1926de7ee34873b4e1c45f2",
+    "e120_lab/evidence/platform-primary-evidence.json": "66c9ec654f4248c645163bdffa26d815c9c099dc8cd02b7cbd387f0c6845ac05"
   },
   "camera_accessed": false,
   "emulator_modified": false,
@@ -55,5 +57,10 @@
     "callsite": "0x604be685",
     "register_flow_qualified": true,
     "operation_semantics_qualified": false
+  },
+  "bounded_platform_search": {
+    "report": "e120_lab/evidence/platform-primary-evidence.json",
+    "directly_applicable_mapping_found": false,
+    "semantics_qualified": false
   }
 }

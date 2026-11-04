@@ -10,7 +10,7 @@
   "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
   "candidate_full_sha256": "96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d",
   "candidate_hash_note": "candidate_main_sha256 is the reviewed E120 OEM candidate identity; see manifest for exact source record",
-  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-foreign-boundary/manifest.json",
+  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-debug-register-review/manifest.json",
   "user_reported_body_firmware": "1.2",
   "development_firmware": "1.4",
   "official_update_completed": false,
@@ -66,11 +66,20 @@
     "e120_lab/sd_entry_contract.py",
     "e120_lab/evidence/sd-entry-contract.json",
     "e120_lab/LOADER-CACHE-CONTRACT.md",
-    "e120_lab/evidence/loader-region-packet.json"
+    "e120_lab/evidence/loader-region-packet.json",
+    "e120_lab/RANGE-REGISTER-CONTRACT.md",
+    "e120_lab/range_controller_source.py",
+    "e120_lab/evidence/range-controller-source.json",
+    "e120_lab/loader_register_writer_probe.py",
+    "e120_lab/evidence/loader-register-writer.json",
+    "e120_lab/SD-TASK-START-CONTRACT.md",
+    "e120_lab/evidence/sd-task-start-contract.json",
+    "e120_lab/PLATFORM-PRIMARY-EVIDENCE.md",
+    "e120_lab/evidence/platform-primary-evidence.json"
   ],
   "research_scope": "Only the named reviewed upstream/vendor sources; no global absence or impossibility claim.",
   "source_sha256": {
-    "e120_lab/E120-DELIVERY-EVIDENCE.md": "2049b961ef17ca70eae8b859efb619374ad7ba306507fdd0068a7bf1b665e8e8",
+    "e120_lab/E120-DELIVERY-EVIDENCE.md": "73ed9c816890099644cd6021c267a2f65a83cf4ee409032bacc175065d203d29",
     "provenance/historical-patches.json": "76289444ff73027a83450be24b4fae4a41061aa9ac81bfaa60aec0c5c0c7345b",
     "e120_lab/E120-SD-CLIENT-EVIDENCE.md": "89b48165d94f776b0e0c3d35b1c74cd38ff7af231412cc965715fb0b7c20ba21",
     "e120_lab/sd_model_inventory.py": "f644c993fbed3858d8bd073c7e0beddb5b7f5b8e268e0359f5b166662bcbfceb",
@@ -81,8 +90,17 @@
     "e120_lab/E120-SD-ENTRY-CONTRACT.md": "9d4c384b627361d1777e71afe80b48164e6365075755c7db1414a72783429bdd",
     "e120_lab/sd_entry_contract.py": "2b68a06b8ff62cb30bab5c47fc70fe6f686b56d605e719b1833392cc39bedb0a",
     "e120_lab/evidence/sd-entry-contract.json": "f28a879731f3cf164c932bf4779c29a4c9ea5c9c29fe82afeb650b595d0b7d38",
-    "e120_lab/LOADER-CACHE-CONTRACT.md": "9a8bebfe00e528487be9e6c013bb41c78da84c36af497df9023fcce7aac461cd",
-    "e120_lab/evidence/loader-region-packet.json": "5098795aa7f8b3d1e48227ad052808b1d4878f953d1235379247cb70470ffb05"
+    "e120_lab/LOADER-CACHE-CONTRACT.md": "1329b51922824446990d24bb94bdcc748a4d62b7f6ff5631e35f9fd5584aaeb0",
+    "e120_lab/evidence/loader-region-packet.json": "5098795aa7f8b3d1e48227ad052808b1d4878f953d1235379247cb70470ffb05",
+    "e120_lab/RANGE-REGISTER-CONTRACT.md": "201038aa82b728ba343948d3f1b6eb37474411d7285b3863285e80dffe3315b6",
+    "e120_lab/range_controller_source.py": "af83f60e47dc9dd54c233601659e18a9b718a9cba17b99ce4a36a9826113c2f8",
+    "e120_lab/evidence/range-controller-source.json": "3fb85057418953a5c22be0850681cbec3bacf10b21dca3ea38b621acde887476",
+    "e120_lab/loader_register_writer_probe.py": "0c2ff9c66b2b5070072e61429e213422a0188633f2249e008af2e884fda0d209",
+    "e120_lab/evidence/loader-register-writer.json": "823fc69c1c707ee1df56396e0b93d413092a72db7ec9a031e3dbd1665c1d0fa9",
+    "e120_lab/SD-TASK-START-CONTRACT.md": "b37ef003b269479d266702da27bc4584f25415fd543c299032c82c06addc1418",
+    "e120_lab/evidence/sd-task-start-contract.json": "cc7f6f44676c7b71c8ee8cc070f1af490b8f1d40115be583b713c1bd5d6e18a1",
+    "e120_lab/PLATFORM-PRIMARY-EVIDENCE.md": "7c18521ac909e4b9ba581108e0e93202c95b0ed6e1926de7ee34873b4e1c45f2",
+    "e120_lab/evidence/platform-primary-evidence.json": "66c9ec654f4248c645163bdffa26d815c9c099dc8cd02b7cbd387f0c6845ac05"
   },
   "historical_e120_package_inventory": {
     "source_url": "http://xdel.ru/downloads/olympus-firmware/patched/e_m10ii_v14.rar",
@@ -159,5 +177,16 @@
     "physical_trigger_proven": false,
     "stage3_independence_proven": false,
     "evidence": "e120_lab/evidence/sd-entry-contract.json"
+  },
+  "native_debug_support_contract": {
+    "firmware_sdk_name": "per_dbg_sup_setting",
+    "strict_first_read": "0x99700000",
+    "native_pair_outputs": {
+      "0x99700058": "0x60673000",
+      "0x9970005c": "0x61104000"
+    },
+    "full_controller_returned": false,
+    "cache_mpu_semantics_proven": false,
+    "evidence": "e120_lab/evidence/loader-register-writer.json"
   }
 }

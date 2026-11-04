@@ -1,0 +1,40 @@
+{
+  "report": "platform-primary-evidence-v1",
+  "checked_at": "2026-11-04",
+  "target": "E120 user-extension/cache-controller register evidence",
+  "sources": [
+    {
+      "url": "https://www.olympus-global.com/technology/design/product/omd_em10_mk2.html",
+      "kind": "manufacturer product page",
+      "accessed": "2026-11-04",
+      "result": "identifies E-M10 Mark II; no processor/SoC, register map, or user-extension documentation"
+    },
+    {
+      "url": "https://github.com/fishcu/oly_fw_analysis",
+      "kind": "original open-source analysis source",
+      "accessed": "2026-11-04",
+      "result": "states E-M10 comparisons are model/build-specific and image-processing hardware is not emulated; no requested E120 register mapping"
+    }
+  ],
+  "direct_evidence_found": false,
+  "requested_registers": [
+    "0x99700040..0x9970007c",
+    "0x99700070",
+    "0x99700004"
+  ],
+  "exact_soc_variant_proven": false,
+  "negative_scope": [
+    "no firmware download",
+    "no hardware access",
+    "no blogs or forums",
+    "no repeat of generic Panasonic MN1030/MN103S manual query"
+  ],
+  "conclusion": "No new directly applicable primary/original-source evidence; keep existing E120 UDF14 register observation and AM33-2FADD analogy semantically unproven.",
+  "research_completed": true,
+  "directly_applicable_mapping_found": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/PLATFORM-PRIMARY-EVIDENCE.md": "7c18521ac909e4b9ba581108e0e93202c95b0ed6e1926de7ee34873b4e1c45f2"
+  }
+}

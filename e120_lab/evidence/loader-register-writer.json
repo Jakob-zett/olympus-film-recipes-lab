@@ -1,0 +1,80 @@
+{
+  "probe_completed": true,
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "strict_entry": {
+    "pc": "0x60080b75",
+    "status": "memory_fault",
+    "fault": {
+      "kind": 1,
+      "pc": 1611139957,
+      "map": 0,
+      "address": 2574254080,
+      "size": 4,
+      "access": "read"
+    },
+    "controller_value_supplied": false,
+    "native_instructions": 1
+  },
+  "writer_cases": [
+    {
+      "fill": "0xa5",
+      "entry": "0x60080b87",
+      "stop_pc": "0x60080c53",
+      "native_instructions": 23,
+      "output_register_addresses": [
+        "0x99700058",
+        "0x9970005c"
+      ],
+      "output_words": [
+        "0x60673000",
+        "0x61104000"
+      ],
+      "guards_preserved": true,
+      "prior_register_data_read": false,
+      "controller_admission_executed": false,
+      "excerpt_composition": true
+    },
+    {
+      "fill": "0x5a",
+      "entry": "0x60080b87",
+      "stop_pc": "0x60080c53",
+      "native_instructions": 23,
+      "output_register_addresses": [
+        "0x99700058",
+        "0x9970005c"
+      ],
+      "output_words": [
+        "0x60673000",
+        "0x61104000"
+      ],
+      "guards_preserved": true,
+      "prior_register_data_read": false,
+      "controller_admission_executed": false,
+      "excerpt_composition": true
+    }
+  ],
+  "complete_controller_returned": false,
+  "physical_cache_mpu_semantics_proven": false,
+  "real_mmio_access": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/loader_region_packet_probe.py": "9187f3f7f03c6b328207f550ac443b25a283beb2e1e4084bec479a2085b259f0",
+    "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "generated/mulqu-engine/manifest.json": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b",
+    "e120_lab/loader_register_writer_probe.py": "0c2ff9c66b2b5070072e61429e213422a0188633f2249e008af2e884fda0d209",
+    "e120_lab/evidence/loader-region-packet.json": "5098795aa7f8b3d1e48227ad052808b1d4878f953d1235379247cb70470ffb05"
+  },
+  "limits": [
+    "A strict original entry faults at its first controller-state read; no zero, ready bit or controller state is supplied.",
+    "The separately composed post-admission range writer executes only until its two write-only outputs complete.",
+    "Register-address/value flow is proved. Grant/deny/cache meaning and physical hardware effect are not."
+  ]
+}

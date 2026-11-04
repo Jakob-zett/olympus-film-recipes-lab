@@ -1,0 +1,226 @@
+{
+  "schema": "sd-task-start-v1",
+  "probe_completed": true,
+  "scope": "bounded offline static lookup; no camera, flash, SD, USB, network or device operation",
+  "image": {
+    "path": "generated/decoded/e120-main.bin",
+    "base": "0x60021020",
+    "length": 21364672,
+    "sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39"
+  },
+  "record95": {
+    "address": "0x6003a128",
+    "stride": 28,
+    "words": [
+      "0x5f",
+      "0x0",
+      "0x0",
+      "0x60eb8522",
+      "0x2d",
+      "0x800",
+      "0x0"
+    ],
+    "task_id": "0x5f",
+    "entry": "0x60eb8522",
+    "entry_field_offset": 12,
+    "pointer_cell": "0x6003e0ec",
+    "task_object": "0x61804ed0",
+    "entry_destination": "0x61804f1c",
+    "record_to_object_copy": {
+      "source_offset": 4,
+      "destination_offset": 68,
+      "bytes": 24
+    }
+  },
+  "findings": {
+    "public_entry_direct_call_sites": [],
+    "public_entry_use": "entry appears as record word3 and is copied by the generic record-to-object copy; no encoded direct CALL to 0x60eb8522 exists in the scanned image. Runtime dispatch therefore depends on task-object/scheduler state not established here.",
+    "activation_path": {
+      "caller": "0x60032b23",
+      "callee": "0x60032bd8",
+      "loop": "0x60032bfc..0x60032c23",
+      "object_source": "CPU0 state offset 204 array; each object is tested for object+16 bitmask 0xfff and object+68 bit2 before calling 0x60032654",
+      "task95_link": "ROM pointer-table membership is proven. Runtime initialization, gating and actual task95 activation remain unproven.",
+      "rom_attrs": "0x0; allocator OR80 still leaves bit2 clear in inspected constructor path"
+    },
+    "task_start_wrapper_callers": {
+      "callee": "0x60032654",
+      "direct_call_sites": [
+        "0x600307c8",
+        "0x600308c7",
+        "0x60031d2d",
+        "0x60032c18",
+        "0x60036c18",
+        "0x6003781b"
+      ],
+      "common_effect": "initializes/reset fields in the object at A0; conditionally calls 0x60034b87 when CPU index matches",
+      "task95_binding": "none of these call sites loads record95, ID 0x5f, entry 0x60eb8522, or pointer cell 0x6003e0ec in the bounded windows"
+    },
+    "api_firmup_paths": {
+      "check_wrapper": "0x602ca7c9",
+      "execute_wrapper": "0x602ca7e5",
+      "direct_call_sites": {
+        "0x602ca7c9": [
+          "0x6084df3e"
+        ],
+        "0x602ca7e5": [
+          "0x6084ddb9"
+        ]
+      },
+      "callees": {
+        "0x602ca7c9": [
+          "0x602be184",
+          "0x60e533d0"
+        ],
+        "0x602ca7e5": [
+          "0x602be184",
+          "0x602be1c3"
+        ]
+      },
+      "task95_binding": "Neither wrapper nor its two direct callers references task ID 0x5f, record95, pointer cell, task object, or entry in bounded windows."
+    },
+    "entry_body": "0x60eb8522 performs its own startup calls (0x60022f09, 0x60eb8774, 0x6002306c, 0x60eb9b55, 0x601c73f6, 0x60eb87b8); this is task body evidence, not a caller/start trigger."
+  },
+  "order_and_independence": {
+    "confirmed_order": [
+      "record95 registration/pointer table",
+      "generic object copy (entry to object+76)",
+      "runtime activation loop state gates",
+      "object initializer 0x60032654",
+      "indirect task dispatch remains unresolved"
+    ],
+    "section3_independence": "Stock-only analysis is not evidence that the updater executes independently of modified or failed stage3.",
+    "negative_result": "No explicit offline caller/start/queue trigger connecting ID 0x5f to task entry was proven."
+  },
+  "windows": {
+    "task_record95": {
+      "start": "0x6003a128",
+      "end_exclusive": "0x6003a144",
+      "length": 28,
+      "sha256": "ed32d799b7c6236106d3b22664b4566c01729eea908082a2bc7b534e53b7f52f",
+      "bytes": "5f00000000000000000000002285eb602d0000000008000000000000"
+    },
+    "task_pointer_cell": {
+      "start": "0x6003e0ec",
+      "end_exclusive": "0x6003e0f0",
+      "length": 4,
+      "sha256": "e719c268b3e01c0d1d6faf821ad66a4e89ad7f477c1965a81640b017ae7b5232",
+      "bytes": "d04e8061"
+    },
+    "activation_caller": {
+      "start": "0x60032b1e",
+      "end_exclusive": "0x60032b28",
+      "length": 10,
+      "sha256": "699efd4d1907700626869b74df693c9c527d58d440a1b2886af72b6626f951d5",
+      "bytes": "cd0a010000cdb500b010"
+    },
+    "activation_loop": {
+      "start": "0x60032bd8",
+      "end_exclusive": "0x60032c25",
+      "length": 77,
+      "sha256": "3c31dee97365489956ebf90b955cedfcc8616d94064433d8049aa4ee24b780f0",
+      "bytes": "305080fcdd0400f08f54f381f8043c30508054f381fa28cc00089f02f167f06318a8c32bf002f8601018faecff0fc817f84044f8ec02c80f76f006f1e4f80148cd3cfae010f063485218a2c0d9"
+    },
+    "task_object_initialization": {
+      "start": "0x60032654",
+      "end_exclusive": "0x600326bd",
+      "length": 105,
+      "sha256": "c151da620bc5bd4f4b6ebf28bfaad2d7fc8924ded2243572ab752f95866021bb",
+      "bytes": "f86c109a44f172f8660cf8740af874088502f8740c04f85415f85416f81424f85432f854338501f8743004f81438f80a14f80610e68514f106f1e9f81818f8110cf80608f81504fcccdd290360f81110315080fae30070f8cb0ca7c909cdd6242004ca07f010f83004"
+    },
+    "api_firmup_check_wrapper": {
+      "start": "0x602ca7c9",
+      "end_exclusive": "0x602ca7e5",
+      "length": 28,
+      "sha256": "9bc7d24328a6103c3a3b2e4f3c47c461cba10fe6b9a3fac2aea6b4f8ffcda7eb",
+      "bytes": "928001fcdc449b3a60ddb239ffffa00c98ddf68bb80000041cdf2008"
+    },
+    "api_firmup_execute_wrapper": {
+      "start": "0x602ca7e5",
+      "end_exclusive": "0x602ca803",
+      "length": 30,
+      "sha256": "e5cb5b1c8597b48c059d16a0e5dacb0b9d2cb42de801f6909dae4dbc5b4a73fc",
+      "bytes": "938001fcdc649b3a60dd9639ffffa00cf0678002fcdc869b3a60ddc439ff"
+    },
+    "task_entry": {
+      "start": "0x60eb8522",
+      "end_exclusive": "0x60eb858e",
+      "length": 108,
+      "sha256": "b32cfb97800e205f1b0865db43cbd68bfb74f1a000c350695f140681be790f96",
+      "bytes": "cff0fafe30fffccc008c3ea34208004210ddd6a916ff00044220cd38020000a000c813fcdc74e8f660dd21ab16ff201885ffca0900cdfe15000404a500c80c800381dd92ee30fff04000cd4c028078811da500c819fcdc8ceaf6601cdd68ad16ffa0285824dd2bee30ff0004"
+    },
+    "caller_0x600307c8": {
+      "start": "0x600307b4",
+      "end_exclusive": "0x600307e0",
+      "length": 44,
+      "sha256": "fb1a76f59d430f422ab80af179eddea0ff36e8e99e2f2e61760a076a4dc18935",
+      "bytes": "8adfca1c5c049544f171f041f8ec02c80ff80104cd8c1ee010cdff5db010dd2c8b0000000088dfb014821a30"
+    },
+    "caller_0x600308c7": {
+      "start": "0x600308b3",
+      "end_exclusive": "0x600308df",
+      "length": 44,
+      "sha256": "d750a28ec0835e83f404da3bb53856f61452479b6d0478da7bc058e7a11e7712",
+      "bytes": "8a0000000080d6ca51f8620ca010c92af8024898cd8d1de010f86210fae00070f8c80c315080a4c909cdf05c"
+    },
+    "caller_0x60031d2d": {
+      "start": "0x60031d19",
+      "end_exclusive": "0x60031d45",
+      "length": 44,
+      "sha256": "1e84d368f653737dbc3f25919743a793298f45b294cad4653f8a4aff02e7727b",
+      "bytes": "cde575000080d6ca46f8620ca010c923f8024898cd2709e010f86210fae00070f8c80c315080a4c82098cdee"
+    },
+    "caller_0x60032c18": {
+      "start": "0x60032c04",
+      "end_exclusive": "0x60032c30",
+      "length": 44,
+      "sha256": "97c5651bf06d2e33285f9badc705ff6d6c94372d70004f0255fb0b6ec4f12fe0",
+      "bytes": "ff0fc817f84044f8ec02c80f76f006f1e4f80148cd3cfae010f063485218a2c0d9dfb010305080fcdd0400f0"
+    },
+    "caller_0x60036c18": {
+      "start": "0x60036c04",
+      "end_exclusive": "0x60036c30",
+      "length": 44,
+      "sha256": "a34c4742192a5083bfe3902d2a62f63f28e09b1d54a066faa37a6e2e94a0cb9c",
+      "bytes": "28fc8ad6ba00c831f8620c8ad7a010c928985804cd3cbae010f86210fae00070f8c80c315080a4c909cd9ff9"
+    },
+    "caller_0x6003781b": {
+      "start": "0x60037807",
+      "end_exclusive": "0x60037833",
+      "length": 44,
+      "sha256": "cbe80b788d2fa7ba4043b9634f5a274ae698b100facc1b2233648292a7ac84b9",
+      "bytes": "f0149514f17df041a001c00f28fff051f803489ccd39aee010cdacedb010cdd91a000000dff0144314460c18"
+    },
+    "api_caller_0x6084ddb9": {
+      "start": "0x6084dd99",
+      "end_exclusive": "0x6084ddd5",
+      "length": 60,
+      "sha256": "21e40c55a8a5c05ebeed59a656dacebc659ac51cc2e5eee573575ad790e66f10",
+      "bytes": "5e618a01f80418a500c933fccc6ae6b660420400dd1854e2ffa00cfad2240498dd2ccaa7ff301082fccc87e6b6604204891d460800ddf753e2ffa00c"
+    },
+    "api_caller_0x6084df3e": {
+      "start": "0x6084df1e",
+      "end_exclusive": "0x6084df5a",
+      "length": 60,
+      "sha256": "62898e3d231fbd2c222ab80c299be1af3d34e847ed840e819717d4ddd971b14f",
+      "bytes": "6100f8932cf80018a000c926fcccd7e6b660420488dd9252e2ffa00c5c182024dd8bc8a7ff200882fcccf2e6b660ca54fccc0be7b660420488dd6e52"
+    }
+  },
+  "limitations": [
+    "No whole-callgraph inference.",
+    "No guessed physical OK key, SD mount, service ID 60, queue contents, scheduler result or runtime array contents.",
+    "No camera, flash, USB, network or device access."
+  ],
+  "research_completed": true,
+  "actual_task_start_proven": false,
+  "physical_trigger_proven": false,
+  "stage3_independence_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/SD-TASK-START-CONTRACT.md": "b37ef003b269479d266702da27bc4584f25415fd543c299032c82c06addc1418",
+    "generated/decoded/e120-main.bin": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+    "e120_lab/sd_entry_contract.py": "2b68a06b8ff62cb30bab5c47fc70fe6f686b56d605e719b1833392cc39bedb0a",
+    "e120_lab/evidence/sd-entry-contract.json": "f28a879731f3cf164c932bf4779c29a4c9ea5c9c29fe82afeb650b595d0b7d38"
+  }
+}
