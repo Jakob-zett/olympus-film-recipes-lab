@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "source": "0x601d0000",
+  "destination": "0x615dc540",
+  "length": "0x1f4cc",
+  "destination_end_exclusive": "0x615fba0c",
+  "record": "0x60f6ea70",
+  "source_array": "0x601ecf5c",
+  "pointers": [
+    "0x60f6e898",
+    "0x60f6e8a4",
+    "0x60f6e8b0",
+    "0x60f6e8bc"
+  ],
+  "patterns": [
+    "E120????BIN",
+    "G120????BIN",
+    "H120????BIN",
+    "W120????BIN"
+  ],
+  "probe_completed": true,
+  "startup_data": {
+    "passed": true,
+    "native_end_initializer": "0x6002119b..0x600211bf",
+    "native_read_request": "0x600211eb\u21920x600224fb",
+    "source_flash": "0x404af000",
+    "destination_alias": "0xa15dc540",
+    "runtime_start": "0x615dc540",
+    "source_flat_start": "0x601d0000",
+    "source_flat_end": "0x601ef4cc",
+    "bytes": 128204,
+    "runtime_sha256": "f27167a7c1a582f67a7b56c5d40578a970a2b792946fba0ab0e12924f19fec0e",
+    "pointer_table_runtime": "0x615dff78",
+    "mapped_code_bytes": [
+      36,
+      37
+    ],
+    "pointer_table_flat_source": "0x601d3a38",
+    "pointers": [
+      "0x605ed1fe",
+      "0x605ed202",
+      "0x605ed206",
+      "0x605ed20a",
+      "0x605ed20e",
+      "0x605ed212",
+      "0x605ed216",
+      "0x605ed21a",
+      "0x605ed21e",
+      "0x605ed222",
+      "0x605ed226"
+    ],
+    "coefficient_pairs": [
+      [
+        141,
+        141
+      ],
+      [
+        169,
+        169
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        226,
+        226
+      ],
+      [
+        253,
+        253
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        310,
+        310
+      ],
+      [
+        338,
+        338
+      ],
+      [
+        366,
+        366
+      ],
+      [
+        394,
+        394
+      ],
+      [
+        422,
+        422
+      ]
+    ],
+    "storage_service_executed": false,
+    "scope": "Native request proves source/destination/extent; flash read represented by exact verified source bytes."
+  },
+  "runtime_sha256": "f27167a7c1a582f67a7b56c5d40578a970a2b792946fba0ab0e12924f19fec0e",
+  "copied_array_matches_flat_source": true,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "native_tuple_proof": true,
+  "storage_service_executed": false,
+  "physical_activation_proven": false,
+  "physical_recovery_proven": false,
+  "source_sha256": {
+    "e120_lab/sd_pattern_owner.py": "cc7020af195332c859f9f0110f5dfacfc5026878bcb80d85281acf0aeda5b378",
+    "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
+    "e120_lab/pipeline_probe.py": "3ebb27868e3e106a982831d0b87588646b4468cc46e1251f6a7368ec61b1f616",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a"
+  }
+}

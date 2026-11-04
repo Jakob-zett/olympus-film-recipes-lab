@@ -1,5 +1,38 @@
 # Myset wartet auf eine synchrone Display-Anfrage
 
+Stand 4. November 2026: Der [aktuelle Frame](evidence/myset-rpc-frame.json)
+bestätigt API, Queue92, Command1b und Payload2 auf dem neuen Live-Core-Pfad.
+Der [originale Journalschreiber](evidence/journal-wait-front.json) schreibt
+vor dem Wait selbst den Wert02. Zwei unterschiedliche Füllwerte in einem
+nur schreibbaren Ausgabebyte liefern dasselbe Ergebnis; Nachbargrenzen bleiben
+geschützt. Eine anfängliche Nullbelegung wird nicht benötigt oder behauptet.
+
+Der [verbundene Lauf](evidence/myset-journal-writer.json) erreicht damit
+`0x60069606`, ID54, Timeoutffffffff, Rücksprung `0x602ca79a`. Danach läuft der
+Wait einmal auf einem [bytegenauen Klon](evidence/myset-journal-lookup.json)
+aller 200 Regionen/Register, ohne zusätzliche Objekt-/Zählwerte oder RAM.
+50 Originalinstruktionen stoppen bei `0x60031c1d`, Read16 `0x618022d0`:
+Taskkopf +16. Der Originalzustand bleibt unverändert; lediglich der Klon-Stack
+ändert sich. Der Wait kehrt nicht zurück, Queue und Myset sind nicht fertig.
+
+Der native Task-ID-Schreiber ist im Startloop `0x60032dce..0x60032e27`
+jetzt [begrenzt qualifiziert](evidence/task-header-id.json): originaler
+CPU0-Binder/Inputprefix, originales ADD28 und der per-Record-Store erzeugen
+`0100` aus ROM-Record `0x600396e0`. Der erste Task-Konstruktor wird in dieser
+deklarierten Komposition nicht ausgeführt; kein kompletter Taskstart wird
+behauptet. Zwei Füllwerte und die nur schreibbare Zwei-Byte-Ausgabe bestehen.
+
+Der [anschließende Klonlauf](evidence/myset-task-id-lookup.json) führt weitere
+268 Wait-Instruktionen aus und stoppt bei `0x60031f6b`, Read32 `0x8ff00008`:
+Konfigurationsslot der nächsten CPU im Kernel-Gate-/Inboxlauf. Originalzustand
+unverändert; Klon-Stack/Gatebytes und Task-ID-Ausgabe ändern sich. Kein Wait-
+oder Myset-Return und keine Annahme einer leeren fremden Inbox.
+
+`0x60069598` ist dagegen nur `clr d0; retf` und erzeugt keinen Semaphorzähler;
+das vor einem solchen Aufruf geladene d1=1 belegt keinen Initialzähler54.
+
+Die Absätze darunter dokumentieren die früheren Empfänger-/Vorstufenproben.
+
 Der [aktuelle native Vorstufenlauf](evidence/myset-saved-current-rpc.json) hat die
 Belichtungsberechnung fünfmal durchlaufen und ihre Semaphore 26 jeweils wieder
 freigegeben. Die Kopien berechneter Ausgabedaten werden weiterhin bytegenau

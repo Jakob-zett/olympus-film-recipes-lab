@@ -1,6 +1,6 @@
 # E120 native SD-updater client: bounded static evidence
 
-Status: **statically mapped updater fragments; complete model-pattern binding open**. This note does not establish that a
+Status: **native startup request and model-pattern binding qualified; physical update path open**. This note does not establish that a
 camera will accept, power, or safely apply an update.
 
 ## Pinned input and mapping
@@ -34,7 +34,7 @@ The bounded native consumer is the existing `e120-sd-client` window
 1. At `0x60eb85e3`, it loads the native table pointer `0x60f6e958`. The
    original bytes decode this as eleven 28-byte records. Their stable fields
    are the record option at +4, an external/runtime pattern-array pointer at
-   +16, a one-element count at +20, and a record ID at +24:
+   +16, a pattern count at +20, and a record ID at +24:
 
    ```text
    record address  option   pattern-array word  count  id
@@ -51,15 +51,16 @@ The bounded native consumer is the existing `e120-sd-client` window
    0x60f6ea70      0x5000000 0x615f949c          4      1
    ```
 
-   The +16 words lie outside the flat main extent. The exact stock container
-   has an unchanged kind-`0x101` component (`payload_size=27,262,912`,
-   `header_address=0x41760000`), and its bytes at an *assumed* runtime base
-   `0x61500000 + 0xf9498` are non-zero bytes; however, the existing main
-   startup/section descriptors only provide source/destination/length tuples
-   for the main image and do not provide a verified tuple mapping component
-   `0x101` to `0x61500000`. Therefore this bounded lookup cannot prove that
-   `0x615f9498` is the loaded array containing the E120 pattern. The final
-   array-to-string link remains explicitly open.
+   The +16 words lie outside the flat Main extent but inside its initialized
+   DATA destination. The original startup request copies Main source
+   `0x601d0000..0x601ef4cc` to `0x615dc540..0x615fba0c` through flash request
+   `0x404af000 -> 0xa15dc540`, length `0x1f4cc`. The final record's four-pointer
+   array at `0x615f949c` therefore comes from `0x601ecf5c`: its first entry
+   points to `E120????BIN`, followed by G120/H120/W120. The earlier
+   component101 assumption was unnecessary; the array belongs to copied Main
+   DATA. [Native request and array proof](evidence/sd-pattern-owner.json).
+   Storage transfer uses exact pinned bytes in this proof; no physical flash
+   read or boot is claimed.
 2. It reads each 28-byte record, advances the record pointer at
    `0x60eb8723`, and stops after 11 records at `0x60eb872a`.
 3. Each candidate is passed to `0x60eb87e8` at `0x60eb861c`; its returned
@@ -83,9 +84,11 @@ client/service cluster, not an image-processing table.
 
 ## What this proves, and what it does not
 
-This maps an updater client/record table and the E120 model-pattern pool
-from original bytes. The final post-loader pointer-array-to-`E120????BIN` link remains
-unproven because those array targets are outside the flat main payload.
+This maps the updater client/record table and closes its initialized-DATA
+pointer-array link to `E120????BIN`. The original code at `0x60eb85f8` loads
+the array field; `0x60eb8617` reads the selected pattern pointer and
+`0x60eb8618` stores it in the candidate descriptor before calling
+`0x60eb87e8`. [Owner/provenance detail](SD-PATTERN-OWNER.md).
 
 It does **not** prove SD-card activation, task reachability on a camera, USB
 transport, battery/power behavior, flash erase/program success, recovery, or
@@ -95,8 +98,11 @@ third-party download, flashing, or heavy emulator was used here.
 The [offline inventory tool](sd_model_inventory.py) independently checks the
 exact Main hash, three literals, the E120 string pointer word, all eleven
 descriptor records and their out-of-image pattern-array targets. Its
-[machine-readable result](evidence/e120-sd-model-inventory.json) retains the
-missing runtime mapping as false; it does not label the full route qualified.
+[machine-readable inventory](evidence/e120-sd-model-inventory.json) is the
+older static-only scope. The subsequent [owner verifier](sd_pattern_owner.py)
+reruns the original startup-request instructions and decodes the array from
+their exact DATA bytes; [its report](evidence/sd-pattern-owner.json) closes
+that additional software contract. Neither labels the physical route safe.
 
 ```sh
 PYTHONPATH=. python -m e120_lab.sd_model_inventory \
@@ -106,7 +112,6 @@ PYTHONPATH=. python -m e120_lab.sd_model_inventory \
 
 ## Next bounded action
 
-The next useful software contract is the initializer/loader tuple that owns
-the pattern arrays at `0x615f9498` and peers. Another stock-build comparison
-would not close that missing association by itself. Physical entry selection,
-stock restoration and separately approved testing remain later requirements.
+The pattern-array initializer contract is now closed within the native
+request/represented-storage scope. Physical entry selection, startup
+reachability, stock restoration and separately approved testing remain open.

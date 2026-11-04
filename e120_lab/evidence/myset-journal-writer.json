@@ -1,0 +1,183 @@
+{
+  "probe_completed": true,
+  "passed": false,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "core_entry": "0x602991f1",
+  "rpc_frame_analysis": {
+    "passed": true,
+    "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+    "native_api_label": "api_disp_Set_Disp_Color_Mode",
+    "queue_id": "0x92",
+    "command": "0x1b",
+    "payload_pointer": "0x18017f80",
+    "payload_word": 2,
+    "pending_journal_lock": {
+      "index": 2,
+      "semaphore": 54,
+      "state_address": "0x618717fa"
+    },
+    "original_send": "0x60069429",
+    "original_reply_receive": "0x6006932d",
+    "reply_queue_delete": "0x600692c3",
+    "rpc_entry": "0x6006d2da",
+    "caller": "0x602c4ebc",
+    "source_label": "api_disp.c",
+    "exposure_lock_released": true,
+    "completed_exposure_lock_pairs": 5,
+    "full_myset_completed": false,
+    "reply_delivered": false,
+    "camera_accessed": false,
+    "verified_call_windows": {
+      "0x602c4f15": "cd1757f01c",
+      "0x602ca636": "cd2c01a00c",
+      "0x602ca686": "dd542cdafff048",
+      "0x6006d33f": "cdeac0f01c",
+      "0x6006d355": "cdd8bff018",
+      "0x6006d366": "cd5dbff014"
+    },
+    "limits": [
+      "The target and payload are recovered from the actual stopped native frame, not guessed from a UI property.",
+      "The original RPC creates a reply queue, sends and waits; delivery/receiver execution are not modeled as success.",
+      "Color-mode word 2 is an internal protocol value, not a Fuji recipe or a decoded user-visible color-space name."
+    ]
+  },
+  "marker_output": "02",
+  "output_permissions": "w",
+  "native_writer_instructions": 11,
+  "native_wait_call_frame_verified": true,
+  "stop_pc": "0x60069606",
+  "native_boundary_registers": {
+    "d0": "0x36",
+    "d1": "0xffffffff",
+    "d2": "0x2",
+    "d3": "0x92",
+    "a0": "0x18017f80",
+    "a1": "0x6039d530",
+    "a2": "0x618717fa",
+    "a3": "0x18017f80",
+    "sp": "0x18017f3c",
+    "pc": "0x60069606",
+    "mdr": "0x602ca79a",
+    "psw": "0x80000801",
+    "lir": "0xa009f41e",
+    "lar": "0x604af372",
+    "mdrq": "0xffffffff",
+    "extra15": "0x0",
+    "extra16": "0x0",
+    "extra17": "0x0",
+    "extra18": "0x0",
+    "extra19": "0x0",
+    "extra20": "0x0",
+    "extra21": "0x0",
+    "extra22": "0x0",
+    "extra23": "0x0",
+    "extra24": "0x0",
+    "extra25": "0x0",
+    "extra26": "0x0",
+    "extra27": "0x0",
+    "extra28": "0x0",
+    "extra29": "0x0",
+    "extra30": "0x0",
+    "extra31": "0x0"
+  },
+  "native_wait_stack": {
+    "address": "0x18017f3c",
+    "hex": "01a24f6000000000fa17876192000000020000009aa72c60907f0118807f01183ba62c601b00000030d5396000000000907f011809000000807f01181a4f2c606f1a000002000000f4ae336000000000651d2a600100000029d4296070428661030000005f00000007eb29600300050002cdb36102000000050000000000000000000000d5ec2960010000000000000080000000000000000100000001050000007cc4a1e0ac6824df9b5713000000000000000020922960050100009988776655443322070000180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "exposure_semaphore_events": [
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    },
+    {
+      "operation": "release",
+      "return_pc": "0x605b32ce",
+      "semaphore": 26
+    },
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    },
+    {
+      "operation": "release",
+      "return_pc": "0x605b32ce",
+      "semaphore": 26
+    },
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    },
+    {
+      "operation": "release",
+      "return_pc": "0x605b32ce",
+      "semaphore": 26
+    },
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    },
+    {
+      "operation": "release",
+      "return_pc": "0x605b32ce",
+      "semaphore": 26
+    },
+    {
+      "operation": "wait",
+      "return_pc": "0x605b32ba",
+      "semaphore": 26
+    },
+    {
+      "operation": "release",
+      "return_pc": "0x605b32ce",
+      "semaphore": 26
+    }
+  ],
+  "exposure_semaphore_held": null,
+  "record_lock_held": null,
+  "semaphore_wait_executed": false,
+  "semaphore_result_supplied": false,
+  "queue_delivered": false,
+  "reply_delivered": false,
+  "core_returned": false,
+  "full_myset_returned": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/myset_native_slot_join.py": "deb68b621f19c785d8f259fd0dc120a7ce9795aab2155a6e34f6b61f433dbffd",
+    "e120_lab/myset_live_message_probe.py": "db37ae1162e28e39332901d8eea1bbc621bea8f09285cdc49be27a994539cc2e",
+    "e120_lab/myset_message_contract.py": "a3175161ffc0d729857e433150c26d17b3f73a1b2d95fba98ff1f5fe85ad6e06",
+    "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+    "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+    "e120_lab/exposure_snapshot.py": "381f5897270a78d48921cd5b6a038b79e98287507a0d119912843e58f803ec6a",
+    "e120_lab/object_parameter_defaults.py": "96acce15d9f13dc486926e51c500a6bdffb81fa6b9747e11199efcf941f73fbc",
+    "e120_lab/exposure_slot_state.py": "2b4f989c439b56b3a1866c435458c466acae4d2b1a3cd7826b5a4d7d5c2c6051",
+    "e120_lab/exposure_outputs.py": "c1b1d2942a32acc3efb0fac62323059871a67092204d7bbe270b298fc74bab11",
+    "e120_lab/pool_startup.py": "4465c26677784263de9a6e0f1fe071634c7dea9feac3e7885df66252e09be367",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "generated/mulqu-engine/manifest.json": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b",
+    "e120_lab/myset_diagnostic_join.py": "091f745e86692c6061575fd93ef45486a6a522563414e8024b9d2cdb9ab7b0af",
+    "e120_lab/exposure_diagnostics.py": "a1510bbe8f3abcf2809901d57f880d35d6773644f39ad6260a1c224f50bfd27b",
+    "e120_lab/myset_repeated_exposure_probe.py": "de0c8ec097d50e82e79747f7e2d8b09ba0a0ffe83221e7a5bfc09ef8192d65c9",
+    "e120_lab/myset_rpc_frame_probe.py": "53d94ae75ff3a2f8a8e8a8a78636690e309675da11fa4193d8ede094b4ebfd3e",
+    "e120_lab/myset_display_rpc.py": "28547d653ab127222fb63a5b6726c9caa7edb45d3bd43c784978ca28dce67df4",
+    "e120_lab/journal_wait_front_probe.py": "b295c61b75e97a695122440504628b552f11ee7764a51946cc7ef4f444d5594f",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "e120_lab/myset_journal_writer_join.py": "b5468e700753b20ac56b426f7906f635f84b102e0886b431ad6ec694d6d927e6",
+    "e120_lab/evidence/myset-rpc-frame.json": "3eb4b18cb5f23afa07e2e4ead830fe6fee0c671e75188a4c505f8712fe519429",
+    "e120_lab/evidence/journal-wait-front.json": "7531356be65ee63558e17418b2d8631ccf171c4c78b47d0e0d7bb00c77ef226b"
+  },
+  "limits": [
+    "Actual live Core frame matches the independently captured frame before admitting one write-only output.",
+    "Only the original marker write and ROM-ID selection execute; the native semaphore wait is not entered.",
+    "No journal zero initialization, semaphore count, acknowledgement, reply or queue success is supplied."
+  ]
+}

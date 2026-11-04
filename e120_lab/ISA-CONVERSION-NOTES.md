@@ -1,6 +1,6 @@
 # E120 instruction/"conversion" research (bounded, read-only)
 
-Date: 2026-11-03. Input: `generated/decoded/e120-main.bin`, loaded at `0x60021020`.
+Date: 2026-11-04. Input: `generated/decoded/e120-main.bin`, loaded at `0x60021020`.
 
 ## Finding
 
@@ -37,6 +37,16 @@ This proves a simulator limitation, but does not prove how the actual firmware
 handles these opcodes. An architecture switch alone would be insufficient.
 The integer caller state and its ABI must be reconciled with whichever numeric
 instruction interpretation is proposed.
+
+The [current caller-dataflow audit](NUMERIC-ABI-DATAFLOW.md) closes one part
+of that ABI question. At `0x604be671`, the code loads pointer P from `(4,sp)`,
+reads its two halfwords, and calls `0x60134383` with the raw register operation
+`D0 = uint16(P+2) - D2`. The separately shifted first halfword is in D3,
+not D2. The returned D0 is passed with D1=`0x43800000` to `0x601342c8`.
+The paired helper at `0x6013438c` likewise has a data-register boundary.
+This establishes the operand/register flow, not the word's numeric type or
+operation64's semantics. A source-hashed byte window is retained in the
+audit; the generic primary manual supplies no E120-specific operation map.
 
 The Panasonic MN1030/MN103S instruction manual provides a stronger base-mode
 interpretation: UDF00–15 pass operands to a user extension-function unit and

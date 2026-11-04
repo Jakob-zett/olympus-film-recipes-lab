@@ -40,9 +40,12 @@ or recovery after failed startup.
 
 The exact official decoded Main also contains `DCOLYMP` at file offset
 `0xf4d848` and model pattern `E120????BIN` at `0xf4d878`. These are E120 bytes,
-not a PEN-F extrapolation. The native consumer, containing overlay/runtime
-mapping, entry selection and physical reachability must be qualified before
-these strings establish an update path. A string match is not sufficient.
+not a PEN-F extrapolation. The [native startup request and SD-array binding](SD-PATTERN-OWNER.md)
+are now checked: the four-pointer array at `0x615f949c` comes from copied
+Main DATA at `0x601ecf5c`, with E120 as its first pattern. The candidate
+consumer reads that array before its file-selection call. Physical entry
+selection, startup reachability and this candidate's delivery still need
+qualification; this software contract is not an update or recovery test.
 
 The old author URL
 `https://lightsnowdev.com/Olympus/OMD/OMD-E-M10II-firmware-flash.html`

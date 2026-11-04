@@ -1,0 +1,64 @@
+{
+  "report": "numeric-abi-dataflow-v1",
+  "scope": "bounded static producer/consumer contract; no emulator, firmware, camera, or hardware changes",
+  "input": {
+    "path": "generated/decoded/e120-main.bin",
+    "base": "0x60021020",
+    "sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39"
+  },
+  "primary_callsite": {
+    "caller": "0x604be685",
+    "target": "0x60134383",
+    "target_bytes": "f9e040de0000",
+    "producer": [
+      "a0 = pointer loaded from (4,sp)",
+      "d0 = uint16_t([a0]); a0 += 2; d3 = arithmetic_shift_right(d0, 3)",
+      "d0 = uint16_t([a0])",
+      "accepted branch computes the raw 32-bit register operation D0 = zero_extended uint16_t([P+2]) - D2; D3 remains the separately shifted first word"
+    ],
+    "producer_window": {
+      "start": "0x604be671",
+      "end_exclusive": "0x604be6b8",
+      "sha256": "39a9de26c58fe50c075621a02fa17ff36306a4f0404304a128c7ca867a8ef5fa",
+      "bytes": "5c04f0602002f8c80383f060a2c305cc8d00f108ddfe5cc7ff0000fccd00008043dd365cc7ff000081fccc00000040dd4526c7fff0245c0482f060dde05cc7ff000089dd265cc7"
+    },
+    "consumer": {
+      "next_instruction": "d1 = 0x43800000",
+      "next_call": "0x601342c8",
+      "next_call_encoding": "udf05 d1,d0"
+    },
+    "abi_fact": "0x60134383 receives and returns a raw 32-bit D0 word consumed by the next data-register extension operation; numeric type is unknown and no floating-register state is visible at this boundary"
+  },
+  "paired_callsite": {
+    "caller": "0x604be6ac",
+    "target": "0x6013438c",
+    "target_bytes": "1cf9e040de0000",
+    "post_call": "0x601342da (udf04 d1,d0) consumes the raw D0 word"
+  },
+  "decode_comparison": {
+    "mn10300": "udf14 64,d0",
+    "am33_2": "fadd fd4,fd0",
+    "qualification": "AM33-2 disassembly is an alternative opcode-table decoding, not proof of E120 semantics; observed caller dataflow supports an integer-register UDF/custom-extension ABI"
+  },
+  "primary_source_search": {
+    "date": "2026-11-04",
+    "url": "https://www.bitsavers.org/components/panasonic/panaXseries/13250-040E_MN1030_MN103S_Series_Instruction_Manual.pdf",
+    "document": "Panasonic MN1030/MN103S Series Instruction Set",
+    "result": "Manual defines UDF00-15 as user-defined operations returning a result to Dn; UDF20-35 are transfer-only. UDF04/UDF05/UDF14 immediate forms are generic imm8(sign_ext) Op Dn -> Dn. It gives no universal mapping for immediate 0x40 or named operations UDF04/UDF05.",
+    "implication": "Primary documentation supports the integer UDF ABI but leaves E120 operation selection model-specific; no compatibility shim is justified."
+  },
+  "limits": [
+    "Immediate 64 operation semantics remain unknown",
+    "No IEEE conversion, FPU enablement, exception, or trap behavior established",
+    "Runner architecture and integer-register-only output were not changed"
+  ],
+  "research_completed": true,
+  "camera_accessed": false,
+  "emulator_modified": false,
+  "semantics_qualified": false,
+  "source_sha256": {
+    "e120_lab/NUMERIC-ABI-DATAFLOW.md": "c28812398693d96d192f4a5b07786bff7fe08aedef1b1f612f7c7150cfda4efb",
+    "generated/decoded/e120-main.bin": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+    "tools/mn103_runner.c": "b718fec171d0fad6d58a5818399e44593cef549a888ab67d3041e455d2d61e9c"
+  }
+}

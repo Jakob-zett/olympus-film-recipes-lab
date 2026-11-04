@@ -7,19 +7,27 @@ Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
 
 ## Aktueller Parallelstand am 4. November
 
-Die Original-Slotinitialisierung, der native Diagnose-Reset und die originalen
-Ausgabekopien sind nun am Live-Message-/Myset-Core angeschlossen. Nach dem ersten
-Belichtungsaufruf wurden vier weitere native Eintritte mit gleichem ABI
-ausgeführt; nur ein Senderpaket wurde injiziert, kein Rückgabewert ersetzt.
-15 originale Ausgabekopien kehren zurück und beide Sperren sind gelöst.
-Der [neueste abgeschlossene Lauf](evidence/myset-repeated-exposure.json) stoppt
-bei `0x602ca76e`, Write `0x618717fa` im Display-RPC-Journal. Core-Return und
-ACTIVE-Übernahme fehlen weiterhin.
+Die Original-Slotinitialisierung, Diagnose-Reset und fünf Belichtungsaufrufe
+bleiben verbunden. Der originale Journalschreiber hat den früheren Schreib-
+Stopp geschlossen: Wert02 entsteht in einem nur schreibbaren Byte; die
+native Semaphore54 wird erreicht, kein Erfolg geliefert.
+
+Ein bytegenauer Klon dieses Zustands läuft zunächst bis zum Task-ID-Lesezugriff.
+Der [qualifizierte per-Record-Schreiber](evidence/task-header-id.json) erzeugt
+die ID aus dem ROM-Record, mit originalem Binder/Inputprefix und originaler
+ADD28-/Writer-Komposition. Das ist kein vollständiger Taskstart. Nach seinem
+[Anschluss](evidence/myset-task-id-lookup.json) führt der Original-Wait 268
+weitere Instruktionen aus und stoppt bei `0x60031f6b`, Read32 `0x8ff00008`.
+Das ist der nächste fremde CPU-Konfigurationsslot im Kernel-Gate-/Inboxpfad.
+Der Originalzustand bleibt unverändert; im Klon ändern sich Stack/Gatebytes
+und der neue native Task-ID-Ausgabebereich. Kein Wait-/Core-/Myset-Return.
 
 Nächster enger UI-Vertrag ist Queue `0x92`, Command `0x1b`, Payload2,
-Semaphore54 für `api_disp_Set_Disp_Color_Mode`. Ein vorhandener modellierter
-Peer ersetzt keinen Original-Queue-/Empfänger-/Antwortnachweis. Kein bloßes
-Mapping des Journalbytes und kein erneuter synthetischer Prestage-Lauf.
+Semaphore54 für `api_disp_Set_Disp_Color_Mode`. Nächste eng begrenzte Prüfung:
+Herkunft/Bindung der fremden CPU-Konfiguration und ihres Inboxzustands. Keine
+angenommene leere Inbox, kein Semaphorzähler und kein modellierter Peer darf
+einen Original-Queue-/Empfänger-/Antwortnachweis ersetzen. Bei fehlendem
+Startup-/Peervertrag stoppen; kein allgemeiner RTOS-Nachbau.
 
 Eine neue bytegenaue Stock-Gegenprobe erreicht denselben numerischen Befehl
 `0x60134383` wie A/B. Der zusätzliche A/B-Versuch mit nativ erfassten
@@ -32,14 +40,17 @@ als Lösung dieser konkreten Grenze ab; andere Aufnahmefelder bleiben offen.
 Der Original-Getter erklärt einen weiteren Platzierungstreffer: 18 bleiben
 offen, physischer Speicherbesitz bleibt unbewiesen. Die bestehende Provenienz
 enthält historische `e1209999.bin`-Modifikationen für exakt unsere Stock1.4.
-Ein originaler Updater-Client und E120-Dateimuster sind lokalisiert; die
-Laufzeit-Patternarray-Zuordnung und physische Recovery sind noch nicht belegt.
+Die originale Main-DATA-Startanforderung verbindet jetzt das Laufzeitarray
+`0x615f949c` mit E120/G120/H120/W120. Die frühere Komponenten101-Hypothese ist
+für diese Zuordnung verworfen. Repräsentierte Stock-Bytes ersetzen dabei den
+Speicherdienst; physischer Einstieg und Recovery bleiben unbewiesen.
 
 Die nachfolgenden Absätze dokumentieren zeitlich ältere Zwischenstände.
 Maßgeblich sind die neueren Reports und [READINESS.md](READINESS.md).
-Der [Format8-Review](../generated/E120-OEM-Review-fb6b2320ee2e-parallel-final/README.md)
-ist unabhängig neu gebaut und zurückgelesen: 38 Dateihashes und 97 Quellbindungen
-stimmen, acht Review-Regressionstests bestehen. Elf Freigabeanforderungen bleiben
+Der [Format9-Review](../generated/E120-OEM-Review-fb6b2320ee2e-native-task-final/README.md)
+bindet diese neuen Verträge und die historischen Grenzen. Alle 45 Dateien
+und 114 Quellbindungen sind unabhängig zurückgelesen;
+acht Review-Regressionstests bestehen. Elf Freigabeanforderungen bleiben
 offen; kein Kamerapaket ist freigegeben. Diese Zielrunde ist Fortschritt durch
 native Gegenproben und neue UI-Grenzen, kein Warte- oder Abschlussstatus.
 
