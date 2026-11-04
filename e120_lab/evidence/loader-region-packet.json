@@ -1,0 +1,64 @@
+{
+  "probe_completed": true,
+  "passed": true,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+  "cases": [
+    {
+      "label": "stock",
+      "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+      "native_instructions": 54,
+      "entry": "0x600420b7",
+      "stop_pc": "0x600420f7",
+      "packet": "0000080101a5a5a5004010610030676001a5a5a5",
+      "selector": 8,
+      "table_record": "0x60026cf4",
+      "table_address_field": "0x60026cfc",
+      "packet_word8": "0x61104000",
+      "packet_word12": "0x60673000",
+      "patched_section_end_within_numeric_interval": false,
+      "extension_ends_before_packet_boundary": true,
+      "mmio_service_entered": false,
+      "storage_callback_executed": false,
+      "scope": "Conditional post-read packet fragment before 0x60081056; not the entire loader callback."
+    },
+    {
+      "label": "current_exact_candidate",
+      "main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
+      "native_instructions": 54,
+      "entry": "0x600420b7",
+      "stop_pc": "0x600420f7",
+      "packet": "0000080101a5a5a5004010610030676001a5a5a5",
+      "selector": 8,
+      "table_record": "0x60026cf4",
+      "table_address_field": "0x60026cfc",
+      "packet_word8": "0x61104000",
+      "packet_word12": "0x60673000",
+      "patched_section_end_within_numeric_interval": false,
+      "extension_ends_before_packet_boundary": true,
+      "mmio_service_entered": false,
+      "storage_callback_executed": false,
+      "scope": "Conditional post-read packet fragment before 0x60081056; not the entire loader callback."
+    }
+  ],
+  "candidate_packet_byte_equal": true,
+  "physical_cache_mpu_semantics_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Selector8 and the following section boundary are native packet arguments, not the patched section3 endpoint.",
+    "The extension is outside the numeric interval of these packet words. No permission or cache/DMA meaning is inferred from this.",
+    "No MMIO service, readiness bit, physical storage read or whole post-read callback is executed."
+  ],
+  "source_sha256": {
+    "e120_lab/loader_region_packet_probe.py": "9187f3f7f03c6b328207f550ac443b25a283beb2e1e4084bec479a2085b259f0",
+    "e120_lab/oem_linked.py": "ef6f3e1b77832b21f026804e90bc5a54f2db4340d7f76724819520e242a5eac8",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "generated/mulqu-engine/manifest.json": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b"
+  }
+}

@@ -1,5 +1,15 @@
 # Myset wartet auf eine synchrone Display-Anfrage
 
+Neuester Stand: Die [nativen CPU1/CPU2-Binder](evidence/foreign-cpu-startup.json)
+und ihre bedingten Inbox-Schreiber bestehen vier Fälle. Der [Wait-Anschluss](evidence/myset-foreign-binding.json)
+übernimmt ausschließlich vier nativ erzeugte CPU1-Konfigurationsbytes, keine
+Inbox-FF-Daten. Er endet bei `0x60031f71`, Read32 `0xa1c64b70`, nach270
+Original-Wait-Instruktionen. Der laufende Peer-/Inboxzustand bleibt unbekannt;
+ohne dessen Lifecycle-/Gatevertrag wird hier nicht weiter modelliert. Kein
+Wait-/Core-/Queue-Erfolg wird geliefert, Originalsnapshot unverändert.
+
+Die folgenden Absätze sind die nachvollziehbaren früheren Grenzen.
+
 Stand 4. November 2026: Der [aktuelle Frame](evidence/myset-rpc-frame.json)
 bestätigt API, Queue92, Command1b und Payload2 auf dem neuen Live-Core-Pfad.
 Der [originale Journalschreiber](evidence/journal-wait-front.json) schreibt

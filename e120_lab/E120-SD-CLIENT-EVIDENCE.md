@@ -82,6 +82,11 @@ same firmware-update service cluster (`0x602ca8f0`, `0x602ca9e8`,
 (`0x60e533d0` / `0x602be184` family). This corroborates an update
 client/service cluster, not an image-processing table.
 
+The entry registration is now identified as [CPU0 task95](E120-SD-ENTRY-CONTRACT.md),
+task ID `0x5f`, record `0x6003a128`; its code pointer is field+12. The former
+service-ID60 interpretation was a misaligned descriptor read: `0x6003a144`
+starts the next task record. Registration is not a boot-trigger proof.
+
 ## What this proves, and what it does not
 
 This maps the updater client/record table and closes its initialized-DATA

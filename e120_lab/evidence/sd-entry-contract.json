@@ -1,0 +1,55 @@
+{
+  "research_completed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cpu0_task_record_base": "0x600396c4",
+  "task_record_stride": 28,
+  "task_record_count": 139,
+  "terminator": "0x6003a5f8",
+  "record_address": "0x6003a128",
+  "record_words": [
+    "0x5f",
+    "0x0",
+    "0x0",
+    "0x60eb8522",
+    "0x2d",
+    "0x800",
+    "0x0"
+  ],
+  "task_id": "0x5f",
+  "entry": "0x60eb8522",
+  "entry_field_offset": 12,
+  "pointer_cell": "0x6003e0ec",
+  "task_object": "0x61804ed0",
+  "original_record_to_task_copy": {
+    "source_offset": 4,
+    "destination_offset": 68,
+    "bytes": 24,
+    "entry_destination": "0x61804f1c"
+  },
+  "activation_gate": {
+    "start": "0x60032c08",
+    "end_exclusive": "0x60032c1d",
+    "bytes": "f84044f8ec02c80f76f006f1e4f80148cd3cfae010",
+    "sha256": "36755fbfd2146c219a45f006967538be274d5155fc5f8dd38b0de15479de7052",
+    "mask": "0x2",
+    "rom_attributes": "0x0",
+    "inspected_allocator_or_mask": "0x80",
+    "skipped_with_rom_or_allocator_flags": true,
+    "later_attribute_mutations_qualified": false
+  },
+  "corrected_rejected_interpretation": "0x6003a134 is entry+12; 0x6003a144 is the next task header, not serviceID60",
+  "physical_entry_trigger_proven": false,
+  "startup_reachability_proven": false,
+  "task_execution_proven": false,
+  "stage3_independence_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "limits": [
+    "Task registration and one activation gate are identified; no general-service-ID60 claim.",
+    "The inspected activation loop skips the ROM/allocator flag forms; later callers, callbacks and flag changes remain unknown.",
+    "This does not prove a physical OK key, SD mount/update, recovery, or independent boot."
+  ],
+  "source_sha256": {
+    "e120_lab/sd_entry_contract.py": "2b68a06b8ff62cb30bab5c47fc70fe6f686b56d605e719b1833392cc39bedb0a"
+  }
+}

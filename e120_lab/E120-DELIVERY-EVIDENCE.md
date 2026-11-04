@@ -47,6 +47,19 @@ consumer reads that array before its file-selection call. Physical entry
 selection, startup reachability and this candidate's delivery still need
 qualification; this software contract is not an update or recovery test.
 
+The entry is a [CPU0 task record](E120-SD-ENTRY-CONTRACT.md), ID `0x5f`,
+at `0x6003a128` with entry pointer `0x60eb8522` at +12. It is not a generic
+service-ID60 descriptor. The inspected activation gate skips ROM attributes
+zero (also after the constructor's possible OR80); later activation callers
+and the physical trigger remain unknown. The [byte-guarded audit](evidence/sd-entry-contract.json)
+therefore narrows registration, without proving recovery or stage3 independence.
+
+The [native post-read packet comparison](evidence/loader-region-packet.json)
+is byte-equal for Stock and the exact candidate. Its address words are
+`0x61104000` and the following section boundary `0x60673000`. The added code
+ends before that numeric interval. Hardware cache/MPU/DMA meaning and physical
+ownership remain unqualified; no flush or permission patch was invented.
+
 The old author URL
 `https://lightsnowdev.com/Olympus/OMD/OMD-E-M10II-firmware-flash.html`
 is another model-specific lead. A previously retrieved 2025 archive capture

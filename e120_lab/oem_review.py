@@ -56,6 +56,10 @@ SD_PATTERN_OWNER = ROOT/'e120_lab/evidence/sd-pattern-owner.json'
 MYSET_JOURNAL_LOOKUP = ROOT/'e120_lab/evidence/myset-journal-lookup.json'
 TASK_HEADER_ID = ROOT/'e120_lab/evidence/task-header-id.json'
 MYSET_TASK_ID_LOOKUP = ROOT/'e120_lab/evidence/myset-task-id-lookup.json'
+FOREIGN_CPU_STARTUP = ROOT/'e120_lab/evidence/foreign-cpu-startup.json'
+MYSET_FOREIGN_BINDING = ROOT/'e120_lab/evidence/myset-foreign-binding.json'
+LOADER_REGION_PACKET = ROOT/'e120_lab/evidence/loader-region-packet.json'
+SD_ENTRY_CONTRACT = ROOT/'e120_lab/evidence/sd-entry-contract.json'
 
 
 def read_boundary(path):
@@ -116,6 +120,22 @@ def read_positive_evidence(path, stock_sha256):
     return report
 
 
+def read_research_evidence(path, main_sha256):
+    """Admit a source-bound static research report without treating it as runtime proof."""
+    report = json.loads(path.read_text())
+    require(report.get('research_completed') is True
+            and report.get('main_sha256') == main_sha256
+            and report.get('camera_accessed') is False
+            and report.get('firmware_exported') is False,
+            'Research evidence identity or scope changed')
+    require(bool(report.get('source_sha256')), 'Research evidence has no source identity')
+    for relative, expected in report['source_sha256'].items():
+        source = (ROOT/relative).resolve()
+        require(source.is_relative_to(ROOT), 'Research source escapes repository')
+        require(sha(source.read_bytes()) == expected, f'Research source changed: {relative}')
+    return report
+
+
 def build(output, stock):
     reports = {name: read_evidence(path) for name, path in REPORTS.items()}
     context = json.loads(CONTEXT.read_text())
@@ -143,6 +163,10 @@ def build(output, stock):
     myset_lookup = read_boundary(MYSET_JOURNAL_LOOKUP)
     task_header_id = read_positive_evidence(TASK_HEADER_ID, runtime['main_sha256'])
     myset_task_id = read_boundary(MYSET_TASK_ID_LOOKUP)
+    foreign_cpu = read_positive_evidence(FOREIGN_CPU_STARTUP, runtime['main_sha256'])
+    myset_foreign = read_boundary(MYSET_FOREIGN_BINDING)
+    loader_packet = read_positive_evidence(LOADER_REGION_PACKET, runtime['main_sha256'])
+    sd_entry = read_research_evidence(SD_ENTRY_CONTRACT, runtime['main_sha256'])
     require(stock_configuration['stock_sha256'] == runtime['stock_sha256']
             and stock_configuration['main_sha256'] == runtime['main_sha256']
             and stock_configuration['candidate_main_sha256'] == runtime['main_sha256']
@@ -330,6 +354,58 @@ def build(output, stock):
             and not myset_task_id['full_task_startup_proven']
             and len(myset_task_id['source_sha256']) == 30,
             'Task-ID lookup boundary changed')
+    require(len(foreign_cpu['cases']) == 4
+            and {case['cpu'] for case in foreign_cpu['cases']} == {1, 2}
+            and all(case['initial_fill'] in ('0xa5','0x5a')
+                    and case['slot_guards_preserved']
+                    and case['native_conditional_inbox_writer']
+                    and not case['gate_admission_executed']
+                    and not case['common_initializer_executed']
+                    and not case['physical_peer_started']
+                    and not case['live_inbox_contents_proven']
+                    for case in foreign_cpu['cases'])
+            and not foreign_cpu['full_foreign_cpu_startup_proven']
+            and not foreign_cpu['live_peer_lifecycle_proven']
+            and not foreign_cpu['physical_inbox_contents_proven'],
+            'Foreign CPU startup excerpt changed')
+    require(myset_foreign['stock_sha256'] == runtime['stock_sha256']
+            and myset_foreign['main_sha256'] == runtime['main_sha256']
+            and myset_foreign['native_foreign_binding']['cpu'] == 1
+            and myset_foreign['native_foreign_binding']['slot'] == '0x8ff00008'
+            and myset_foreign['native_foreign_binding']['binding_transferred_bytes'] == 4
+            and myset_foreign['native_foreign_binding']['inbox_transferred_bytes'] == 0
+            and myset_foreign['wait_result']['fault']['pc'] == 0x60031F71
+            and myset_foreign['wait_result']['fault']['address'] == 0xA1C64B70
+            and myset_foreign['wait_result']['fault']['size'] == 4
+            and myset_foreign['wait_result']['fault']['access'] == 'read'
+            and myset_foreign['native_wait_only_instructions'] == 270
+            and not myset_foreign['live_inbox_contents_supplied']
+            and not myset_foreign['live_peer_lifecycle_proven']
+            and len(myset_foreign['source_sha256']) == 33,
+            'Myset foreign binding boundary changed')
+    require(loader_packet['stock_sha256'] == runtime['stock_sha256']
+            and loader_packet['candidate_main_sha256'] == runtime['candidate_main_sha256']
+            and loader_packet['candidate_packet_byte_equal']
+            and loader_packet['physical_cache_mpu_semantics_proven'] is False
+            and len(loader_packet['cases']) == 2
+            and all(case['packet_word8'] == '0x61104000'
+                    and case['packet_word12'] == '0x60673000'
+                    and case['extension_ends_before_packet_boundary']
+                    and not case['mmio_service_entered']
+                    for case in loader_packet['cases']),
+            'Loader region packet boundary changed')
+    require(sd_entry['cpu0_task_record_base'] == '0x600396c4'
+            and sd_entry['task_record_stride'] == 28
+            and sd_entry['record_address'] == '0x6003a128'
+            and sd_entry['task_id'] == '0x5f'
+            and sd_entry['entry'] == '0x60eb8522'
+            and sd_entry['entry_field_offset'] == 12
+            and sd_entry['task_object'] == '0x61804ed0'
+            and sd_entry['activation_gate']['mask'] == '0x2'
+            and not sd_entry['physical_entry_trigger_proven']
+            and not sd_entry['startup_reachability_proven']
+            and not sd_entry['task_execution_proven'],
+            'SD entry contract changed')
     require(completion_stock['byte_exact_stock_control'] and completion_stock['full_converter_returned']
             and completion_stock['candidate_main_sha256']==runtime['main_sha256']
             and completion_stock['stock_wb_control']['main_gains']==[640,376,256,256]
@@ -539,6 +615,10 @@ def build(output, stock):
     evidence_files['myset-journal-lookup.json'] = MYSET_JOURNAL_LOOKUP.read_bytes()
     evidence_files['task-header-id.json'] = TASK_HEADER_ID.read_bytes()
     evidence_files['myset-task-id-lookup.json'] = MYSET_TASK_ID_LOOKUP.read_bytes()
+    evidence_files['foreign-cpu-startup.json'] = FOREIGN_CPU_STARTUP.read_bytes()
+    evidence_files['myset-foreign-binding.json'] = MYSET_FOREIGN_BINDING.read_bytes()
+    evidence_files['loader-region-packet.json'] = LOADER_REGION_PACKET.read_bytes()
+    evidence_files['sd-entry-contract.json'] = SD_ENTRY_CONTRACT.read_bytes()
     evidence_files['camera-test-context.json'] = TEST_CONTEXT.read_bytes()
     evidence_files['CAMERA-TEST-PLAN.md'] = TEST_PLAN.read_bytes()
     for name,path in (('completion-converter.json',COMPLETION),('connected-config-boundary.json',CONNECTED),
@@ -571,6 +651,10 @@ def build(output, stock):
     source_hashes.update(myset_lookup['source_sha256'])
     source_hashes.update(task_header_id['source_sha256'])
     source_hashes.update(myset_task_id['source_sha256'])
+    source_hashes.update(foreign_cpu['source_sha256'])
+    source_hashes.update(myset_foreign['source_sha256'])
+    source_hashes.update(loader_packet['source_sha256'])
+    source_hashes.update(sd_entry['source_sha256'])
     source_hashes.update(test_context['source_sha256'])
     source_hashes[str(TEST_CONTEXT.relative_to(ROOT))]=sha(TEST_CONTEXT.read_bytes())
     for diagnostic in (completion,completion_stock,connected,snapshot_join,defaults_join,*research.values()):
@@ -578,7 +662,7 @@ def build(output, stock):
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 9',
+        'format': 'E120 OEM recipe review 10',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -720,6 +804,47 @@ def build(output, stock):
             'object_count_supplied': False,
             'scope': 'Task-header ID writer is followed by original wait until foreign CPU configuration-slot fault; no semaphore/object/count/RPC success.',
         },
+        'latest_foreign_cpu_startup': {
+            'cases': 4,
+            'cpus': [1, 2],
+            'conditional_inbox_writers': True,
+            'full_startup_proven': False,
+            'live_peer_lifecycle_proven': False,
+            'physical_inbox_contents_proven': False,
+            'scope': 'Guarded foreign-CPU binder and conditional post-gate writer excerpts; no common init, gate, scheduler or physical peer execution.',
+        },
+        'latest_myset_foreign_binding': {
+            'cpu': 1,
+            'binding_bytes': 4,
+            'inbox_bytes': 0,
+            'native_wait_instructions': 270,
+            'boundary_pc': '0x60031f71',
+            'fault_address': '0xa1c64b70',
+            'fault_access': 'read',
+            'live_inbox_contents_supplied': False,
+            'live_peer_lifecycle_proven': False,
+            'scope': 'Exact CPU1 binding followed by original wait; foreign inbox/peer lifecycle remains unqualified.',
+        },
+        'latest_loader_region_packet': {
+            'candidate_packet_byte_equal': True,
+            'selector': 8,
+            'packet_word8': '0x61104000',
+            'packet_word12': '0x60673000',
+            'extension_ends_before_packet_boundary': True,
+            'physical_cache_mpu_semantics_proven': False,
+            'scope': 'Stock/current native packet fragment only; no MMIO or physical cache/MPU meaning is inferred.',
+        },
+        'latest_sd_entry_contract': {
+            'task_id': '0x5f',
+            'record_address': '0x6003a128',
+            'entry': '0x60eb8522',
+            'entry_field_offset': 12,
+            'task_object': '0x61804ed0',
+            'activation_mask': '0x2',
+            'physical_entry_trigger_proven': False,
+            'startup_reachability_proven': False,
+            'scope': 'Static CPU0 task-record and activation-gate contract; general service-ID60 interpretation is rejected.',
+        },
         'evidence_sha256': {name:sha(data) for name,data in evidence_files.items()},
         'source_sha256':source_hashes,
         'converter_diagnostic': {
@@ -801,11 +926,11 @@ def build(output, stock):
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
-            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. The composed CPU0 task-header producer is qualified for the two-byte output 0100 at 0x618022d0, but full task startup is false. The cloned native wait then advances 268 instructions and faults at 0x60031f6b reading foreign CPU configuration slot 1 at 0x8ff00008 (not the semaphore/object arena). First qualify that foreign-CPU configuration contract; then qualify semaphore object/count, object lookup and RPC.',
-             'numeric_boundary':{'stop_pc':'0x60031f6b','fault_address':'0x8ff00008','fault_access':'read','fault_size':4,'foreign_cpu_config_slot':1,'task_header_output':'0100','pending_journal_semaphore':54,'native_wait_instructions':268},
+            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. The guarded foreign-CPU startup excerpts cover CPU1/2 but do not execute common initialization, gate, scheduler or peer lifecycle. The exact CPU1 binding then reaches the live peer inbox read at 0x60031f71/read 0xa1c64b70 after 270 native wait instructions; first qualify the foreign inbox/peer lifecycle contract, then semaphore object/count, object lookup and RPC.',
+             'numeric_boundary':{'stop_pc':'0x60031f71','fault_address':'0xa1c64b70','fault_access':'read','fault_size':4,'foreign_cpu':1,'binding_bytes':4,'inbox_bytes':0,'pending_journal_semaphore':54,'native_wait_instructions':270},
              'diagnostic_reset_qualified':True,'queue_delivered':False,'full_myset_returned':False,
              'repeated_native_exposure_bounded':True,'rpc_contract_pending':True,'object_count_lookup_pending':True,
-             'task_header_id_producer_pending':False,'foreign_cpu_config_pending':True},
+             'task_header_id_producer_pending':False,'foreign_cpu_config_pending':False,'foreign_inbox_peer_lifecycle_pending':True},
             {'id':'parameter_converter','requirement':'Extend complete command22 A/B converter qualification to actual capture command types and full upstream payload/queue construction. OUTER+4 is now proved as a native per-handle control/status-row pointer, not a request buffer.'},
             {'id':'processing_backend','requirement':'Qualify the numeric opcode/ABI needed by same-job kind0 configuration at60134383. Base MN10300 and AM33-2 decoders disagree; exact E120 semantics/FPU-or-UDF handling remain unproved. No guessed numeric result may replace it.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
@@ -841,13 +966,18 @@ def build(output, stock):
         '15 Ausgabekopien den originalen Journalschreiber und Semaphore54. Ein exakt geklonter '
         'Wait-Zustand wird um den originalen per-Record-Task-ID-Schreiber ergänzt. Binder, '
         'ROM-Inputprefix, ADD28 und Writer sind eine deklarierte Ausschnittkomposition, kein '
-        'vollständiger Taskstart. Der Wait läuft danach 268 Instruktionen bis zum Read-Fault '
-        '0x60031f6b/0x8ff00008 im fremden CPU-Konfigurations-/Inboxpfad. Der Originalzustand '
+        'vollständiger Taskstart. Guarded Foreign-CPU-Ausschnitte decken CPU1/2 ab, beweisen aber '
+        'keine Peer-Laufzeit. Nach der exakten CPU1-Bindung läuft der Original-Wait 270 Instruktionen bis zum '
+        'Read-Fault 0x60031f71/0xa1c64b70 im Live-Inboxpfad. Der Originalzustand '
         'bleibt unverändert; im Klon ändern sich Stack/Gatebytes und die Task-ID-Ausgabe. '
         'Wait-Return, Semaphoreobjekt/-zähler, Queue/RPC und Myset-Abschluss bleiben offen.\n\n'
         'Die originale Main-DATA-Startanforderung verbindet das SD-Client-Array jetzt mit '
         'E120/G120/H120/W120. Die Speicherkopie verwendet dabei exakt gepinnte Stock-Bytes; '
         'der Speicherdienst und ein physischer SD-Einstieg wurden nicht ausgeführt.\n\n'
+        'Der SD-Eintrag ist Task95 (ID0x5f), kein Service60. Sein tatsächlicher Start und '
+        'seine Unabhängigkeit von der Bildpipeline sind offen. Das originale Post-Read-Paket '
+        'ist bei Stock und Kandidat bytegleich; seine Adresswörter 0x61104000/0x60673000 '
+        'beweisen keine Cache-/MPU-Bedeutung oder physische Freiraumzuweisung.\n\n'
         '18 Platzierungsreferenzen bleiben offen: 6 Main, 11 Ressourcen und 1 Component-101. '
         'Keine physische Eigentums- oder Freiraumbehauptung folgt aus den statischen Ankern. Der '
         'Kamerastand ist mit Firmware1.2 bestätigt, die Laborbasis ist E120 1.4. Physische '
@@ -857,7 +987,7 @@ def build(output, stock):
         '```sh\n'
         'PYTHONPATH=. python3 -m e120_lab.oem_review \\\n'
         '  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \\\n'
-        '  --out generated/fresh-oem-review9\n'
+        '  --out generated/fresh-oem-review10\n'
         '```\n\n'
         'Die unabhängige native Laufzeitprüfung ist in den gebundenen Evidence-Reports und '
         'ihren Source-Hashes dokumentiert; sie wird nicht durch diesen Review erneut ausgeführt. '

@@ -10,7 +10,7 @@
   "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
   "candidate_full_sha256": "96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d",
   "candidate_hash_note": "candidate_main_sha256 is the reviewed E120 OEM candidate identity; see manifest for exact source record",
-  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-native-wait/manifest.json",
+  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-foreign-boundary/manifest.json",
   "user_reported_body_firmware": "1.2",
   "development_firmware": "1.4",
   "official_update_completed": false,
@@ -61,18 +61,28 @@
     "e120_lab/evidence/e120-sd-model-inventory.json",
     "e120_lab/SD-PATTERN-OWNER.md",
     "e120_lab/sd_pattern_owner.py",
-    "e120_lab/evidence/sd-pattern-owner.json"
+    "e120_lab/evidence/sd-pattern-owner.json",
+    "e120_lab/E120-SD-ENTRY-CONTRACT.md",
+    "e120_lab/sd_entry_contract.py",
+    "e120_lab/evidence/sd-entry-contract.json",
+    "e120_lab/LOADER-CACHE-CONTRACT.md",
+    "e120_lab/evidence/loader-region-packet.json"
   ],
   "research_scope": "Only the named reviewed upstream/vendor sources; no global absence or impossibility claim.",
   "source_sha256": {
-    "e120_lab/E120-DELIVERY-EVIDENCE.md": "b2cea3b38ade8ce24b43b2d36b181aebeb7bed603c65df17e91f85535f65a8e8",
+    "e120_lab/E120-DELIVERY-EVIDENCE.md": "2049b961ef17ca70eae8b859efb619374ad7ba306507fdd0068a7bf1b665e8e8",
     "provenance/historical-patches.json": "76289444ff73027a83450be24b4fae4a41061aa9ac81bfaa60aec0c5c0c7345b",
-    "e120_lab/E120-SD-CLIENT-EVIDENCE.md": "cf5e26758211d9635b5a29edcabcbe21d53c07efdf7315788d353be1cffc7405",
+    "e120_lab/E120-SD-CLIENT-EVIDENCE.md": "89b48165d94f776b0e0c3d35b1c74cd38ff7af231412cc965715fb0b7c20ba21",
     "e120_lab/sd_model_inventory.py": "f644c993fbed3858d8bd073c7e0beddb5b7f5b8e268e0359f5b166662bcbfceb",
     "e120_lab/evidence/e120-sd-model-inventory.json": "5a072a50da9e566af4e1a65418cbe6f027211ae6b93f0f06ceac1613479eccb4",
     "e120_lab/SD-PATTERN-OWNER.md": "7c3aa83354b2fd5df99bf850ba51203167138f031eebc87f3768d313e2651043",
     "e120_lab/sd_pattern_owner.py": "cc7020af195332c859f9f0110f5dfacfc5026878bcb80d85281acf0aeda5b378",
-    "e120_lab/evidence/sd-pattern-owner.json": "349fb4e7e2786811295412a06de96cc457f2e98d0fbce76c2b5ef35fdc96f5f0"
+    "e120_lab/evidence/sd-pattern-owner.json": "349fb4e7e2786811295412a06de96cc457f2e98d0fbce76c2b5ef35fdc96f5f0",
+    "e120_lab/E120-SD-ENTRY-CONTRACT.md": "9d4c384b627361d1777e71afe80b48164e6365075755c7db1414a72783429bdd",
+    "e120_lab/sd_entry_contract.py": "2b68a06b8ff62cb30bab5c47fc70fe6f686b56d605e719b1833392cc39bedb0a",
+    "e120_lab/evidence/sd-entry-contract.json": "f28a879731f3cf164c932bf4779c29a4c9ea5c9c29fe82afeb650b595d0b7d38",
+    "e120_lab/LOADER-CACHE-CONTRACT.md": "9a8bebfe00e528487be9e6c013bb41c78da84c36af497df9023fcce7aac461cd",
+    "e120_lab/evidence/loader-region-packet.json": "5098795aa7f8b3d1e48227ad052808b1d4878f953d1235379247cb70470ffb05"
   },
   "historical_e120_package_inventory": {
     "source_url": "http://xdel.ru/downloads/olympus-firmware/patched/e_m10ii_v14.rar",
@@ -139,5 +149,15 @@
     "physical_activation_proven": false,
     "physical_delivery_proven": false,
     "evidence": "e120_lab/evidence/sd-pattern-owner.json"
+  },
+  "native_sd_task_registration": {
+    "task_id": "0x5f",
+    "record": "0x6003a128",
+    "entry": "0x60eb8522",
+    "task_object": "0x61804ed0",
+    "activation_gate_mask": "0x2",
+    "physical_trigger_proven": false,
+    "stage3_independence_proven": false,
+    "evidence": "e120_lab/evidence/sd-entry-contract.json"
   }
 }
