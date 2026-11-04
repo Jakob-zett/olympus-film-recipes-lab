@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-03",
+  "as_of": "2026-11-04",
   "model": "E120 / Olympus OM-D E-M10 Mark II",
   "custom_image_delivery_proven": false,
   "e120_sd_ok_power_path_proven": false,
@@ -10,7 +10,7 @@
   "candidate_main_sha256": "fb6b2320ee2efe2c85ae71d5b6d6a410a5247602b7e737abdbca3475dceebede",
   "candidate_full_sha256": "96ecf0fd58daa4f67cce9188542401c07f9ac33a60bf360be31eaa4b9a7cec0d",
   "candidate_hash_note": "candidate_main_sha256 is the reviewed E120 OEM candidate identity; see manifest for exact source record",
-  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json",
+  "candidate_manifest": "generated/E120-OEM-Review-fb6b2320ee2e-converter-wb-final/manifest.json",
   "user_reported_body_firmware": "1.2",
   "development_firmware": "1.4",
   "official_update_completed": false,
@@ -21,7 +21,7 @@
   "primary_source_findings": [
     {
       "source": "https://github.com/fishcu/oly_fw_analysis",
-      "model_scope": "PEN-F packages; E-M10 appears as a research/comparison family",
+      "model_scope": "Current HSL releases PEN-F; existing historical patch inventory also records E1201.4 e1209999.bin",
       "delivery_finding": "No E120 custom-image delivery proof in the reviewed upstream README",
       "evidence_limit": "Similar code does not establish interchangeable E120 delivery"
     },
@@ -54,10 +54,66 @@
     "e120_lab/evidence/recovery-scope.json",
     "docs/boot/pen-f/RECOVERY.md",
     "docs/boot/pen-f/STARTUP.md",
-    "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json"
+    "generated/E120-OEM-Review-fb6b2320ee2e-logger-getter/manifest.json",
+    "provenance/historical-patches.json",
+    "e120_lab/E120-SD-CLIENT-EVIDENCE.md",
+    "e120_lab/sd_model_inventory.py",
+    "e120_lab/evidence/e120-sd-model-inventory.json"
   ],
   "research_scope": "Only the named reviewed upstream/vendor sources; no global absence or impossibility claim.",
   "source_sha256": {
-    "e120_lab/E120-DELIVERY-EVIDENCE.md": "1ae8de58b33140216d6d2c7def569ec9089580575401d5ceceea76ccaabe3d6e"
+    "e120_lab/E120-DELIVERY-EVIDENCE.md": "1fe8e4af39287c766a1751f402491a0525dad887434a17277b2b8e49e4390370",
+    "provenance/historical-patches.json": "76289444ff73027a83450be24b4fae4a41061aa9ac81bfaa60aec0c5c0c7345b",
+    "e120_lab/E120-SD-CLIENT-EVIDENCE.md": "ccb3c35c655baefb73b709903b031c9e3c6ed432f99b79f2ab12c496805a4236",
+    "e120_lab/sd_model_inventory.py": "f644c993fbed3858d8bd073c7e0beddb5b7f5b8e268e0359f5b166662bcbfceb",
+    "e120_lab/evidence/e120-sd-model-inventory.json": "5a072a50da9e566af4e1a65418cbe6f027211ae6b93f0f06ceac1613479eccb4"
+  },
+  "historical_e120_package_inventory": {
+    "source_url": "http://xdel.ru/downloads/olympus-firmware/patched/e_m10ii_v14.rar",
+    "member": "e1209999.bin",
+    "bytes": 69599232,
+    "sha256": "cef7a8c1b47a894c7e4538d76f47ccd8d76ad8e637404f7022a2f601c1e2f577",
+    "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+    "checksums_valid": true,
+    "exact_roundtrip": true,
+    "stock_filename": "OLY_E_120_1400_0000_0000.BIN",
+    "encoded_changed_bytes": 16,
+    "components": [
+      {
+        "kind": "0x100",
+        "headers_identical": true,
+        "trailer_metadata_identical": true,
+        "decoded_changed_bytes": 12,
+        "decoded_spans": [
+          {
+            "offset": "0x50d52b",
+            "bytes": 12
+          }
+        ]
+      },
+      {
+        "kind": "0x101",
+        "headers_identical": true,
+        "trailer_metadata_identical": true,
+        "decoded_changed_bytes": 0,
+        "decoded_spans": []
+      },
+      {
+        "kind": "0x106",
+        "headers_identical": true,
+        "trailer_metadata_identical": true,
+        "decoded_changed_bytes": 0,
+        "decoded_spans": []
+      }
+    ],
+    "qualification": "Recorded provenance comparison, not a new download, repeated binary comparison, physical installation or recovery test"
+  },
+  "official_main_model_literals": {
+    "directory_offset": "0xf4d848",
+    "directory": "DCOLYMP    ",
+    "filename_pattern_offset": "0xf4d878",
+    "filename_pattern": "E120????BIN",
+    "complete_native_consumer_link_proven": false,
+    "physical_activation_proven": false
   }
 }

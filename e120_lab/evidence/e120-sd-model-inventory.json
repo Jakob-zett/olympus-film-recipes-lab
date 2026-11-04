@@ -1,0 +1,203 @@
+{
+  "probe_completed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "literals": [
+    {
+      "offset": "0x388cb1",
+      "flat_address": "0x603a9cd1",
+      "value": "DCOLYMP    "
+    },
+    {
+      "offset": "0xf4d848",
+      "flat_address": "0x60f6e868",
+      "value": "DCOLYMP    "
+    },
+    {
+      "offset": "0xf4d878",
+      "flat_address": "0x60f6e898",
+      "value": "E120????BIN"
+    }
+  ],
+  "e120_string_pointer_word": {
+    "address": "0x601ecf5c",
+    "value": "0x60f6e898"
+  },
+  "descriptors": [
+    {
+      "flat_address": "0x60f6e958",
+      "words": [
+        "0x0",
+        "0x60000",
+        "0x0",
+        "0x0",
+        "0x615f9498",
+        "0x1",
+        "0x2"
+      ],
+      "pattern_array": "0x615f9498",
+      "count": 1,
+      "identifier": 2
+    },
+    {
+      "flat_address": "0x60f6e974",
+      "words": [
+        "0x0",
+        "0x100000",
+        "0x0",
+        "0x0",
+        "0x615f94ac",
+        "0x1",
+        "0x0"
+      ],
+      "pattern_array": "0x615f94ac",
+      "count": 1,
+      "identifier": 0
+    },
+    {
+      "flat_address": "0x60f6e990",
+      "words": [
+        "0x0",
+        "0x20000",
+        "0x0",
+        "0x0",
+        "0x615f94b0",
+        "0x1",
+        "0x5"
+      ],
+      "pattern_array": "0x615f94b0",
+      "count": 1,
+      "identifier": 5
+    },
+    {
+      "flat_address": "0x60f6e9ac",
+      "words": [
+        "0x0",
+        "0x620000",
+        "0x0",
+        "0x0",
+        "0x615f94b4",
+        "0x1",
+        "0xa"
+      ],
+      "pattern_array": "0x615f94b4",
+      "count": 1,
+      "identifier": 10
+    },
+    {
+      "flat_address": "0x60f6e9c8",
+      "words": [
+        "0x0",
+        "0x1300000",
+        "0x0",
+        "0x0",
+        "0x615f94bc",
+        "0x1",
+        "0xf"
+      ],
+      "pattern_array": "0x615f94bc",
+      "count": 1,
+      "identifier": 15
+    },
+    {
+      "flat_address": "0x60f6e9e4",
+      "words": [
+        "0x0",
+        "0x4000000",
+        "0x0",
+        "0x0",
+        "0x615f94c8",
+        "0x1",
+        "0xb"
+      ],
+      "pattern_array": "0x615f94c8",
+      "count": 1,
+      "identifier": 11
+    },
+    {
+      "flat_address": "0x60f6ea00",
+      "words": [
+        "0x0",
+        "0x4000000",
+        "0x0",
+        "0x0",
+        "0x615f94c0",
+        "0x1",
+        "0x12"
+      ],
+      "pattern_array": "0x615f94c0",
+      "count": 1,
+      "identifier": 18
+    },
+    {
+      "flat_address": "0x60f6ea1c",
+      "words": [
+        "0x0",
+        "0x4000000",
+        "0x0",
+        "0x0",
+        "0x615f94d4",
+        "0x1",
+        "0x9"
+      ],
+      "pattern_array": "0x615f94d4",
+      "count": 1,
+      "identifier": 9
+    },
+    {
+      "flat_address": "0x60f6ea38",
+      "words": [
+        "0x0",
+        "0x4000000",
+        "0x0",
+        "0x0",
+        "0x615f94c4",
+        "0x1",
+        "0x11"
+      ],
+      "pattern_array": "0x615f94c4",
+      "count": 1,
+      "identifier": 17
+    },
+    {
+      "flat_address": "0x60f6ea54",
+      "words": [
+        "0x0",
+        "0x2c40",
+        "0x0",
+        "0x0",
+        "0x615f94d8",
+        "0x1",
+        "0x7"
+      ],
+      "pattern_array": "0x615f94d8",
+      "count": 1,
+      "identifier": 7
+    },
+    {
+      "flat_address": "0x60f6ea70",
+      "words": [
+        "0x0",
+        "0x5000000",
+        "0x0",
+        "0x0",
+        "0x615f949c",
+        "0x4",
+        "0x1"
+      ],
+      "pattern_array": "0x615f949c",
+      "count": 4,
+      "identifier": 1
+    }
+  ],
+  "descriptor_stride": 28,
+  "interpretation": "Original literal/descriptor inventory only",
+  "runtime_pattern_array_mapping_proven": false,
+  "complete_model_pattern_consumer_link_proven": false,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "physical_delivery_proven": false,
+  "physical_recovery_proven": false,
+  "source_sha256": {
+    "e120_lab/sd_model_inventory.py": "f644c993fbed3858d8bd073c7e0beddb5b7f5b8e268e0359f5b166662bcbfceb"
+  }
+}

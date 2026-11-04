@@ -34,6 +34,7 @@ PROCESSING = ROOT/'e120_lab/evidence/oem-processing-tables.json'
 PROCESSING_STOCK = ROOT/'e120_lab/evidence/oem-processing-stock.json'
 LIVE_MESSAGE = ROOT/'e120_lab/evidence/myset-live-message.json'
 PLACEMENT_FOLLOWUP = ROOT/'e120_lab/evidence/oem-placement-followup.json'
+ROM_POINTER_ANCHOR = ROOT/'e120_lab/evidence/rom-pointer-anchor.json'
 TEST_PLAN = ROOT/'e120_lab/E120-CAMERA-TEST-PLAN.md'
 TEST_CONTEXT = ROOT/'e120_lab/evidence/camera-test-plan-context.json'
 COMPLETION = ROOT/'e120_lab/evidence/oem-completion-context.json'
@@ -43,6 +44,11 @@ DEFAULTS_JOIN = ROOT/'e120_lab/evidence/myset-object-defaults.json'
 ISA_NOTE = ROOT/'e120_lab/evidence/isa-conversion-research.json'
 DELIVERY_NOTE = ROOT/'e120_lab/evidence/e120-delivery-evidence.json'
 COMPLETION_STOCK = ROOT/'e120_lab/evidence/oem-completion-stock.json'
+STOCK_CONFIGURATION_LATEST = ROOT/'e120_lab/evidence/oem-stock-configuration.json'
+MYSET_NATIVE_SLOTS = ROOT/'e120_lab/evidence/myset-native-slots.json'
+RECIPE_METADATA_LATEST = ROOT/'e120_lab/evidence/oem-recipe-metadata.json'
+MYSET_DIAGNOSTIC_LATEST = ROOT/'e120_lab/evidence/myset-diagnostic-join.json'
+MYSET_REPEATED_EXPOSURE = ROOT/'e120_lab/evidence/myset-repeated-exposure.json'
 
 
 def read_boundary(path):
@@ -60,6 +66,32 @@ def read_boundary(path):
     return report
 
 
+def read_static_pointer_anchor(path, stock_sha256):
+    """Admit the original getter contract without promoting physical ownership."""
+    report = json.loads(path.read_text())
+    require(report.get('probe_completed') is True and report.get('passed') is True,
+            'Expected a completed static pointer qualification')
+    require(report.get('main_sha256') == stock_sha256,
+            'Static pointer evidence targets a different main image')
+    require(report.get('physical_space_proven') is False
+            and report.get('camera_accessed') is False,
+            'Static pointer evidence includes an ownership or device claim')
+    require(report.get('classification') == 'cross_boundary_window_of_original_pointer_cells'
+            and report.get('low_id') == 243
+            and report.get('zero_based_index') == 242
+            and report.get('cell') == '0x6003e33c'
+            and report.get('cell_value') == '0x618093b8'
+            and report.get('next_cell_value') == '0x61809430'
+            and report.get('formula') == 'table + 4 * (id & 0xfff) - 4',
+            'Static pointer contract changed')
+    require(bool(report.get('source_sha256')), 'Static pointer evidence has no source identity')
+    for relative, expected in report['source_sha256'].items():
+        source = (ROOT/relative).resolve()
+        require(source.is_relative_to(ROOT), 'Static pointer source escapes repository')
+        require(sha(source.read_bytes()) == expected, f'Static pointer source changed: {relative}')
+    return report
+
+
 def build(output, stock):
     reports = {name: read_evidence(path) for name, path in REPORTS.items()}
     context = json.loads(CONTEXT.read_text())
@@ -74,6 +106,93 @@ def build(output, stock):
     live_message, placement_followup = read_boundary(LIVE_MESSAGE), read_boundary(PLACEMENT_FOLLOWUP)
     completion,connected = read_boundary(COMPLETION),read_boundary(CONNECTED)
     completion_stock=read_boundary(COMPLETION_STOCK)
+    pointer_anchor = read_static_pointer_anchor(ROM_POINTER_ANCHOR, runtime['main_sha256'])
+    stock_configuration = read_boundary(STOCK_CONFIGURATION_LATEST)
+    myset_native_slots = read_boundary(MYSET_NATIVE_SLOTS)
+    recipe_metadata = read_boundary(RECIPE_METADATA_LATEST)
+    myset_diagnostic = read_boundary(MYSET_DIAGNOSTIC_LATEST)
+    myset_repeated = read_boundary(MYSET_REPEATED_EXPOSURE)
+    require(stock_configuration['stock_sha256'] == runtime['stock_sha256']
+            and stock_configuration['main_sha256'] == runtime['main_sha256']
+            and stock_configuration['candidate_main_sha256'] == runtime['main_sha256']
+            and stock_configuration['reached_prepare']
+            and stock_configuration['full_converter_returned']
+            and stock_configuration['byte_exact_stock_control']
+            and stock_configuration['stock_configuration']['returned'] is False
+            and stock_configuration['stock_configuration']['boundary']['pc'] == '0x60134383'
+            and 'instruction_fault' in stock_configuration['stock_configuration']['boundary']['error']
+            and stock_configuration['stock_configuration']['stock_main_bytes_preserved']
+            and stock_configuration['engine_identity']['sha256'] ==
+                '815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be'
+            and stock_configuration['key_and_worker_list_preserved'],
+            'Latest stock configuration boundary changed')
+    require(myset_native_slots['stock_sha256'] == runtime['stock_sha256']
+            and myset_native_slots['main_sha256'] == runtime['main_sha256']
+            and myset_native_slots['injected']
+            and not myset_native_slots['queue_delivered']
+            and not myset_native_slots['full_myset_returned']
+            and not myset_native_slots['core_returned']
+            and myset_native_slots['stop_pc'] == '0x6059cfaf'
+            and myset_native_slots['fault']['address'] == 0x618A407C
+            and myset_native_slots['experiments'] == 2
+            and myset_native_slots['max_experiments'] == 2
+            and len(myset_native_slots['exposure_output_copies']) == 3
+            and len(myset_native_slots['source_sha256']) == 16,
+            'Latest Myset native-slot boundary changed')
+    require(recipe_metadata['stock_sha256'] == runtime['stock_sha256']
+            and recipe_metadata['main_sha256'] == runtime['main_sha256']
+            and recipe_metadata['candidate_main_sha256'] == runtime['candidate_main_sha256']
+            and recipe_metadata['passed'] is False
+            and len(recipe_metadata['cases']) == 2
+            and len(recipe_metadata['native_control_captures']) == 2
+            and all(all(value == 0 for value in capture['current_u32'].values())
+                    and capture['only_expected_metadata_fields_written']
+                    for capture in recipe_metadata['native_control_captures'])
+            and all(case['full_converter']['full_converter_returned']
+                    and case['stage_boundary']['kind'] == 0
+                    and case['stage_boundary']['pc'] == '0x60134383'
+                    and not case['stages']
+                    for case in recipe_metadata['cases'])
+            and recipe_metadata['engine_identity']['sha256'] ==
+                '815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be'
+            and len(recipe_metadata['source_sha256']) == 22,
+            'Latest recipe metadata boundary changed')
+    require(myset_diagnostic['stock_sha256'] == runtime['stock_sha256']
+            and myset_diagnostic['main_sha256'] == runtime['main_sha256']
+            and myset_diagnostic['passed'] is False
+            and myset_diagnostic['injected']
+            and myset_diagnostic['diagnostic_reset_proven']
+            and myset_diagnostic['diagnostic_flags_expected'] == '0000'
+            and myset_diagnostic['diagnostic_branch_enabled'] is False
+            and len(myset_diagnostic['exposure_output_copies']) == 3
+            and myset_diagnostic['stop_pc'] == '0x605b3285'
+            and myset_diagnostic['fault'] is None
+            and myset_diagnostic['exposure_semaphore_held'] is None
+            and myset_diagnostic['record_lock_held'] is None
+            and not myset_diagnostic['queue_delivered']
+            and not myset_diagnostic['core_returned']
+            and not myset_diagnostic['full_myset_returned']
+            and myset_diagnostic['experiments'] == 1
+            and len(myset_diagnostic['source_sha256']) == 18,
+            'Latest Myset diagnostic boundary changed')
+    require(myset_repeated['stock_sha256'] == runtime['stock_sha256']
+            and myset_repeated['main_sha256'] == runtime['main_sha256']
+            and myset_repeated['passed'] is False
+            and myset_repeated['injected']
+            and myset_repeated['stop_pc'] == '0x602ca76e'
+            and myset_repeated['fault']['access'] == 'write'
+            and myset_repeated['fault']['address'] == 0x618717FA
+            and myset_repeated['exposure_semaphore_held'] is None
+            and myset_repeated['record_lock_held'] is None
+            and not myset_repeated['queue_delivered']
+            and not myset_repeated['core_returned']
+            and not myset_repeated['full_myset_returned']
+            and len(myset_repeated['repeated_exposure']['visits']) == 5
+            and myset_repeated['repeated_exposure']['subsequent_visits_admitted'] == 4
+            and myset_repeated['repeated_exposure']['packet_injections'] == 1
+            and len(myset_repeated['exposure_output_copies']) == 15
+            and len(myset_repeated['source_sha256']) == 19,
+            'Repeated Myset exposure boundary changed')
     require(completion_stock['byte_exact_stock_control'] and completion_stock['full_converter_returned']
             and completion_stock['candidate_main_sha256']==runtime['main_sha256']
             and completion_stock['stock_wb_control']['main_gains']==[640,376,256,256]
@@ -270,6 +389,12 @@ def build(output, stock):
     evidence_files['stock-processing-boundary.json'] = PROCESSING_STOCK.read_bytes()
     evidence_files['live-myset-boundary.json'] = LIVE_MESSAGE.read_bytes()
     evidence_files['placement-followup.json'] = PLACEMENT_FOLLOWUP.read_bytes()
+    evidence_files['rom-pointer-anchor.json'] = ROM_POINTER_ANCHOR.read_bytes()
+    evidence_files['stock-configuration-latest.json'] = STOCK_CONFIGURATION_LATEST.read_bytes()
+    evidence_files['myset-native-slots-latest.json'] = MYSET_NATIVE_SLOTS.read_bytes()
+    evidence_files['recipe-metadata-latest.json'] = RECIPE_METADATA_LATEST.read_bytes()
+    evidence_files['myset-diagnostic-latest.json'] = MYSET_DIAGNOSTIC_LATEST.read_bytes()
+    evidence_files['myset-repeated-exposure.json'] = MYSET_REPEATED_EXPOSURE.read_bytes()
     evidence_files['camera-test-context.json'] = TEST_CONTEXT.read_bytes()
     evidence_files['CAMERA-TEST-PLAN.md'] = TEST_PLAN.read_bytes()
     for name,path in (('completion-converter.json',COMPLETION),('connected-config-boundary.json',CONNECTED),
@@ -289,6 +414,12 @@ def build(output, stock):
     source_hashes.update(logger_control['source_sha256'])
     for diagnostic in (processing,processing_stock,live_message,placement_followup):
         source_hashes.update(diagnostic['source_sha256'])
+    source_hashes.update(pointer_anchor['source_sha256'])
+    source_hashes.update(stock_configuration['source_sha256'])
+    source_hashes.update(myset_native_slots['source_sha256'])
+    source_hashes.update(recipe_metadata['source_sha256'])
+    source_hashes.update(myset_diagnostic['source_sha256'])
+    source_hashes.update(myset_repeated['source_sha256'])
     source_hashes.update(test_context['source_sha256'])
     source_hashes[str(TEST_CONTEXT.relative_to(ROOT))]=sha(TEST_CONTEXT.read_bytes())
     for diagnostic in (completion,completion_stock,connected,snapshot_join,defaults_join,*research.values()):
@@ -296,7 +427,7 @@ def build(output, stock):
     for tool in (build_tools.AS,build_tools.LD,build_tools.OBJCOPY,build_tools.NM):
         source_hashes[str(tool.relative_to(ROOT))] = sha(tool.read_bytes())
     manifest = {
-        'format': 'E120 OEM recipe review 7',
+        'format': 'E120 OEM recipe review 8',
         'camera_test_context':context,
         'independent_rebuild_verified':True,
         'candidate_main_sha256': runtime['candidate_main_sha256'],
@@ -306,6 +437,65 @@ def build(output, stock):
         'linked_code': {'bytes':runtime['linked_code_bytes'],'sha256':runtime['linked_code_sha256']},
         'payload_bases':runtime['payload_bases'],
         'payload_sha256':runtime['payload_sha256'],
+        'static_pointer_anchor': {
+            'target': pointer_anchor['target'],
+            'low_id': pointer_anchor['low_id'],
+            'zero_based_index': pointer_anchor['zero_based_index'],
+            'cell': pointer_anchor['cell'],
+            'cell_value': pointer_anchor['cell_value'],
+            'next_cell_value': pointer_anchor['next_cell_value'],
+            'formula': pointer_anchor['formula'],
+            'ownership_proven': False,
+            'physical_space_proven': False,
+        },
+        'latest_stock_configuration': {
+            'full_converter_returned': True,
+            'reached_prepare': True,
+            'kind0_configuration_returned': False,
+            'boundary_pc': '0x60134383',
+            'stock_main_unchanged': stock_configuration['key_and_worker_list_preserved'],
+            'engine_sha256': stock_configuration['engine_identity']['sha256'],
+            'scope': 'Exact stock converter/WB control reaches Prepare; same-job kind0 configuration stops at the unsupported native boundary.',
+        },
+        'latest_myset_native_slots': {
+            'experiments': 2,
+            'output_copies': 3,
+            'queue_delivered': False,
+            'core_returned': False,
+            'boundary_pc': '0x6059cfaf',
+            'fault_address': '0x618a407c',
+            'scope': 'Native slot join and injected exposure-prefix path only; no Myset success or queue acknowledgement.',
+        },
+        'latest_recipe_metadata': {
+            'controls': 8,
+            'current_values': 'all zero in two default-record captures',
+            'converter_returns': 2,
+            'kind0_boundary_pc': '0x60134383',
+            'scope': 'Native metadata producer controls and A/B converter returns; kind0 configuration remains bounded at the same native fault.',
+        },
+        'latest_myset_diagnostic': {
+            'diagnostic_reset': True,
+            'diagnostic_flags': '0000',
+            'output_copies': 3,
+            'boundary_pc': '0x605b3285',
+            'queue_delivered': False,
+            'locks_released': True,
+            'repeated_exposure_continuation_pending': True,
+            'scope': 'One bounded native exposure continuation after diagnostic reset; no fault, queue acknowledgement, Core return, or full Myset success.',
+        },
+        'latest_myset_repeated_exposure': {
+            'visits': 5,
+            'subsequent_visits': 4,
+            'packet_injections': 1,
+            'output_copies': 15,
+            'driver_boundary_pc': '0x602ca76e',
+            'fault_access': 'write',
+            'fault_address': '0x618717fa',
+            'locks_released': True,
+            'queue_delivered': False,
+            'core_returned': False,
+            'scope': 'Repeated native exposure entry and single-step admission only; native driver memory fault remains the terminal boundary.',
+        },
         'evidence_sha256': {name:sha(data) for name,data in evidence_files.items()},
         'source_sha256':source_hashes,
         'converter_diagnostic': {
@@ -379,15 +569,26 @@ def build(output, stock):
             'Two original sender packets through exposure initialization, handler prefix and native getter return; no live exposure lock or Myset core',
             'Original368-byte processing-table producer, record-derived Q8 oracle and four native selectors',
             'Original command22 per-handle control-row producer and complete A/B converter/Prepare returns with verified WB shifts',
+            'Static original getter/configuration contract for pointer ID243 and cell 0x6003e33c; ownership and physical space remain unproved',
+            'Canonical stock configuration control reaches Prepare and preserves stock Main/worker state before the kind0 boundary at 0x60134383',
+            'Two-experiment native Myset slot join reaches the actual forward boundary 0x6059cfaf/read 0x618a407c with three returned output copies; queue and core return remain absent',
+            'Two native recipe metadata captures use eight Current controls at zero on default records; both A/B converters return before the kind0 boundary at 0x60134383',
+            'One diagnostic-reset Myset continuation returns three native output copies with both locks released and stops at driver boundary 0x605b3285; five-visit repeated exposure then reaches driver fault 0x602ca76e/write 0x618717fa',
         ],
         'open_requirements': [
             {'id':'capture_entry','requirement':'Qualify the complete acquisition workflow reaching the tested mode and format cases.'},
-            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. Qualified snapshot startup-clear effect and original unregistered defaults advance to605a2079/read618a8028. Current raw2, ACTIVE raw0, semaphore26 held; no core return.'},
+            {'id':'myset_ui','requirement':'Complete the original Myset/button or dial recall through exposure and callbacks. After the qualified diagnostic reset and five-visit repeated exposure admission, the native driver faults at 0x602ca76e while writing 0x618717fa. Queue delivery, Core/full return, and hardware RPC remain unqualified.',
+             'numeric_boundary':{'stop_pc':'0x602ca76e','fault_address':'0x618717fa','fault_access':'write','visits':5,'subsequent_visits':4,'packet_injections':1,'output_copies':15},
+             'diagnostic_reset_qualified':True,'queue_delivered':False,'full_myset_returned':False,
+             'repeated_native_exposure_bounded':True,'rpc_contract_pending':True},
             {'id':'parameter_converter','requirement':'Extend complete command22 A/B converter qualification to actual capture command types and full upstream payload/queue construction. OUTER+4 is now proved as a native per-handle control/status-row pointer, not a request buffer.'},
             {'id':'processing_backend','requirement':'Qualify the numeric opcode/ABI needed by same-job kind0 configuration at60134383. Base MN10300 and AM33-2 decoders disagree; exact E120 semantics/FPU-or-UDF handling remain unproved. No guessed numeric result may replace it.'},
             {'id':'input_coverage','requirement':'Qualify the fixed definition tables against the real capture formats, color spaces and calibration inputs.'},
             {'id':'placement','requirement':'Establish physical lifetime, cache visibility and ownership of the extended section.',
-             'unresolved_local_literals':space['reviewed_count']-space['resolved_count']},
+             'unresolved_local_literals':18,
+             'remaining_breakdown':{'main':6,'resource':11,'component':1},
+             'static_pointer_anchor_resolved':1,
+             'ownership_proven':False},
             {'id':'camera_version','requirement':'Body is confirmed at 1.2. Establish a verified stock 1.4 baseline or qualify a separate 1.2 port.'},
             {'id':'mode_choice','requirement':'Choose donor modes and check their use in Myset4. Donor effects apply outside Myset too.'},
             {'id':'recovery','requirement':'Establish the reachable update/recovery path and document the remaining failed-boot risk.'},
@@ -444,6 +645,27 @@ def build(output, stock):
         'Der nächste verbundene Lauf betritt den ursprünglichen UI-Core und die Belichtung '
         'mit dem erzeugten Paket. Semaphore26 bleibt am nächsten fehlenden Snapshot-Lesezugriff '
         '618a9e4a gehalten. Current enthält Rohmodus2, ACTIVE Rohmodus0; der Core kehrt nicht zurück.\n\n'
+        'Die kanonische Stock-Kontrolle erreicht inzwischen Prepare und den vollständigen '
+        'Konverter, hält Main-/Worker-Bytes unverändert und stoppt erst bei der anschließenden '
+        'kind0-Konfiguration bei60134383. Das ist eine Stock-Kontrolle, kein vollständiger '
+        'Konfigurations- oder Aufnahmeerfolg.\n\n'
+        'Der neueste native Myset-Slot-Anschluss ist auf zwei Experimente begrenzt. Drei '
+        'native Ausgabekopien kehren zurück; die injizierte Expositionsfortsetzung stoppt '
+        'am tatsächlichen Vorwärtsrand 6059cfaf beim Lesen 618a407c. Queue-Zustellung, '
+        'Core-Rückkehr und Myset-Erfolg bleiben ausdrücklich unbewiesen.\n\n'
+        'Die anschließende Diagnosekontrolle setzt den nativen Flag-Zustand auf 0000 zurück '
+        'und initialisiert den Take-Marker. Eine begrenzte native Fortsetzung liefert erneut '
+        'drei Ausgabekopien, gibt beide Sperren frei und erreicht den Driver-Rand 605b3285 '
+        'ohne Fault. Queue-Zustellung, Core-Rückkehr und vollständiger Myset-Erfolg bleiben '
+        'offen. Die wiederholte native Expositionsprobe lässt fünf Besuche desselben '
+        'Treibereinstiegs zu (vier nachfolgende Einzelschritte, eine Paket-Injektion) und '
+        'liefert 15 originale Ausgabekopien. Beide Sperren bleiben frei; der nächste echte '
+        'Rand ist ein nativer Schreibfehler bei 602ca76e auf 618717fa. Eine erfolgreiche '
+        'RPC-/Queue-Fortsetzung und die vollständige Myset-Rückkehr sind nicht qualifiziert.\n\n'
+        'Zwei native Metadatenaufnahmen schreiben die acht geprüften Current-Steuerwerte '
+        'bei Default-Records sämtlich als0. Beide A/B-Konverter kehren vollständig zurück, '
+        'bevor die anschließende kind0-Konfiguration bei60134383 stoppt. Das qualifiziert '
+        'die Producer- und Konvertergrenze, nicht den vollständigen Aufnahmeweg.\n\n'
         'Der originale Verarbeitungstabellen-Erzeuger berechnet368 Bytes aus69 Records. '
         'Ergebnis und Randmarkierungen bestehen eine unabhängige Q8-Prüfung. Damit erreichen '
         'Originalfirmware und Kandidat erstmals die echte Prepare-Aufrufstelle. Beide stoppen '
@@ -473,7 +695,9 @@ def build(output, stock):
         'Eine identische Spender-Wahl in Myset4 würde dessen Bildwirkung mit ändern.\n\n'
         'manifest.json bindet den vollständigen Kandidaten an Dateihashes, alle geänderten Main-Spannen '
         'und die verwendeten Quellstände. Die offenen Voraussetzungen für einen Kameratest stehen unter '
-        'open_requirements. Der Teststand verwendet technische Testwerte. Die fotografische Abstimmung folgt '
+        'open_requirements. Der statische Original-Getter ist für Kennung243 und die Zelle 0x6003e33c '
+        'gebunden; daraus folgt weder Eigentum noch physischer Freiraum. Es bleiben 18 lokale '
+        'Platzierungsreferenzen offen (6 Main, 11 Ressourcen, 1 Component-101). Der Teststand verwendet technische Testwerte. Die fotografische Abstimmung folgt '
         'nach einem freigegebenen Aufnahmeversuch.\n\n'
         'Reproduktion aus dem Projektverzeichnis:\n\n'
         '```sh\n'
@@ -483,6 +707,37 @@ def build(output, stock):
         '  --engine generated/mulqu-engine/penf-mn103-corrected \\\n'
         '  --manifest generated/mulqu-engine/manifest.json\n'
         '```\n'
+    ).encode()
+    # Keep the delivered README current and compact; detailed chronology remains in the evidence files.
+    readme = (
+        '# E120 Rezept-Review\n\n'
+        'Dieser Review ist ein unveröffentlichtes Laborartefakt. Es gab keinen Kamera- oder '
+        'USB/SD-Zugriff, keinen Flash- und keinen Hardwaretest. Der Kandidat bleibt an die '
+        'unveränderte Identität der geprüften Main-/Containerdaten gebunden. Er enthält zwei '
+        'feste technische Rezeptdefinitionen, keine abgestimmten Fuji-Looks.\n\n'
+        'Die A/B-Konverter erreichen mit WB-Quellshift-Wiederherstellung vollständig Prepare. '
+        'Vier isolierte native Gruppen für Farbe, Ton, Weißabgleich und Körnung sind geprüft. '
+        'Die gekoppelte kind0-Konfiguration stoppt bei 0x60134383. Die kanonische Stock-Kontrolle '
+        'und die nativen Metadaten-Controls bestätigen Konverter-/Producer-Grenzen, aber keinen '
+        'vollständigen Aufnahmeweg oder Pixeloutput.\n\n'
+        'Der neueste Myset-Pfad besucht den Treibereinstieg fünfmal, mit vier nachfolgenden '
+        'Einzelschritten, einer Paket-Injektion und 15 nativen Ausgabekopien. Beide Sperren sind '
+        'frei. Die native Grenze ist ein Schreibfehler bei 0x602ca76e auf 0x618717fa; Queue, '
+        'Core-Rückkehr und vollständiger Myset-Erfolg sind nicht belegt.\n\n'
+        '18 Platzierungsreferenzen bleiben offen: 6 Main, 11 Ressourcen und 1 Component-101. '
+        'Keine physische Eigentums- oder Freiraumbehauptung folgt aus den statischen Ankern. Der '
+        'Körper ist auf Firmware 1.2 bestätigt, die Laborbasis ist E120 1.4. Delivery, Recovery '
+        'und ein sicherer Rückweg bleiben offen; historische E120-Modifikationspräzedenz und '
+        'SD-Muster ersetzen keinen E120-spezifischen Nachweis.\n\n'
+        'Das Manifest bewahrt die historischen Boundary-Reports und ihre Source-Hashes. Review-'
+        'Reproduktion:\n\n'
+        '```sh\n'
+        'PYTHONPATH=. python3 -m e120_lab.oem_review \\\n'
+        '  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN \\\n'
+        '  --out generated/E120-OEM-Review-fb6b2320ee2e-parallel-final\n'
+        '```\n\n'
+        'Die unabhängige native Laufzeitprüfung ist in den gebundenen Evidence-Reports und '
+        'ihren Source-Hashes dokumentiert; sie wird nicht durch diesen Review erneut ausgeführt.\n'
     ).encode()
     output.mkdir(parents=True)
     for name, data in {**evidence_files, 'README.md':readme}.items():

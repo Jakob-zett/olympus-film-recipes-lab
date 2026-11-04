@@ -1,9 +1,47 @@
 # E120 Plan bis zum ersten aussagekräftigen Kameratest
 
-Stand: 3. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
+Stand: 4. November 2026. Priorität: die Zeit bis zu einem überprüfbaren
 Gesamtablauf verkürzen. Vier parallele, lesende Subagentenprüfungen haben
 Integration, Bildparameter, Testpaket und den kritischen Pfad untersucht.
 Dieser Plan ist eine Arbeitsentscheidung, keine Freigabe eines Firmwarepakets.
+
+## Aktueller Parallelstand am 4. November
+
+Die Original-Slotinitialisierung, der native Diagnose-Reset und die originalen
+Ausgabekopien sind nun am Live-Message-/Myset-Core angeschlossen. Nach dem ersten
+Belichtungsaufruf wurden vier weitere native Eintritte mit gleichem ABI
+ausgeführt; nur ein Senderpaket wurde injiziert, kein Rückgabewert ersetzt.
+15 originale Ausgabekopien kehren zurück und beide Sperren sind gelöst.
+Der [neueste abgeschlossene Lauf](evidence/myset-repeated-exposure.json) stoppt
+bei `0x602ca76e`, Write `0x618717fa` im Display-RPC-Journal. Core-Return und
+ACTIVE-Übernahme fehlen weiterhin.
+
+Nächster enger UI-Vertrag ist Queue `0x92`, Command `0x1b`, Payload2,
+Semaphore54 für `api_disp_Set_Disp_Color_Mode`. Ein vorhandener modellierter
+Peer ersetzt keinen Original-Queue-/Empfänger-/Antwortnachweis. Kein bloßes
+Mapping des Journalbytes und kein erneuter synthetischer Prestage-Lauf.
+
+Eine neue bytegenaue Stock-Gegenprobe erreicht denselben numerischen Befehl
+`0x60134383` wie A/B. Der zusätzliche A/B-Versuch mit nativ erfassten
+Rezeptgruppen-Metadaten hat [ebenfalls keinen Konfigurationsabschluss](evidence/oem-recipe-metadata.json) erreicht.
+Die unbekannte Instruktion darf deshalb weiterhin nicht durch einen
+erfundenen numerischen Wert ersetzt werden. Diese zwei gezielten Kontrollen
+schließen den Ansatz, nur die acht Rezeptgruppenfelder zu vervollständigen,
+als Lösung dieser konkreten Grenze ab; andere Aufnahmefelder bleiben offen.
+
+Der Original-Getter erklärt einen weiteren Platzierungstreffer: 18 bleiben
+offen, physischer Speicherbesitz bleibt unbewiesen. Die bestehende Provenienz
+enthält historische `e1209999.bin`-Modifikationen für exakt unsere Stock1.4.
+Ein originaler Updater-Client und E120-Dateimuster sind lokalisiert; die
+Laufzeit-Patternarray-Zuordnung und physische Recovery sind noch nicht belegt.
+
+Die nachfolgenden Absätze dokumentieren zeitlich ältere Zwischenstände.
+Maßgeblich sind die neueren Reports und [READINESS.md](READINESS.md).
+Der [Format8-Review](../generated/E120-OEM-Review-fb6b2320ee2e-parallel-final/README.md)
+ist unabhängig neu gebaut und zurückgelesen: 38 Dateihashes und 97 Quellbindungen
+stimmen, acht Review-Regressionstests bestehen. Elf Freigabeanforderungen bleiben
+offen; kein Kamerapaket ist freigegeben. Diese Zielrunde ist Fortschritt durch
+native Gegenproben und neue UI-Grenzen, kein Warte- oder Abschlussstatus.
 
 ## Verbindlicher nächster Schritt nach dem Upstream-Vergleich
 

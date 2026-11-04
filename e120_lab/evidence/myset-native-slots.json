@@ -1,0 +1,614 @@
+{
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "packet": {
+    "mode": 2,
+    "submode": 2,
+    "flags": "0x0",
+    "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50200a5a5",
+    "byte36": 2,
+    "byte37": 0,
+    "queue_regs": {
+      "d0": "0x65",
+      "d1": "0x10",
+      "a0": "0x18017fd4",
+      "a1": "0xffffffff",
+      "d2": "0x22334455",
+      "d3": "0x66778899"
+    },
+    "envelope_words": [
+      "0x6d",
+      "0xb",
+      "0x400",
+      "0x1f500000"
+    ],
+    "malloc_requested_bytes": 40,
+    "allocation_guards_unchanged": true,
+    "only_packet_bytes_36_37_changed": true,
+    "queue_envelope_checked": true,
+    "packet_pointer": "0x1f500000",
+    "malloc_entry": "0x600233df",
+    "queue_entry": "0x601c85c3",
+    "native_instructions": 36,
+    "queue_delivered": false
+  },
+  "events": [
+    {
+      "entry": "0x605b3285",
+      "return_pc": "0x6021ee2a",
+      "exposure_lock_held": false,
+      "stored_byte36": "02",
+      "stored_byte37": "00",
+      "prefix_reached": true
+    }
+  ],
+  "injected": true,
+  "probe_completed": true,
+  "full_myset_returned": false,
+  "camera_accessed": false,
+  "queue_delivered": false,
+  "firmware_exported": false,
+  "core_entry": "0x602991f1",
+  "core_returned": false,
+  "current_raw": 2,
+  "active_raw": 0,
+  "stop_pc": "0x6059cfaf",
+  "fault": {
+    "kind": 1,
+    "pc": 1616498607,
+    "map": 0,
+    "address": 1636450428,
+    "size": 1,
+    "access": "read"
+  },
+  "native_instructions": 11364049,
+  "exposure_semaphore_held": 1616589498,
+  "record_lock_held": null,
+  "limits": [
+    "Original sender packet and handler prefix are injected only at the actual exposure boundary.",
+    "No queue delivery, RTOS acknowledgement, or success return is supplied.",
+    "The separate handler stack/frame is restored before original exposure continuation.",
+    "Startup-clear and exposure initialization are declared laboratory fixtures, not camera state."
+  ],
+  "source_sha256": {
+    "e120_lab/myset_native_slot_join.py": "deb68b621f19c785d8f259fd0dc120a7ce9795aab2155a6e34f6b61f433dbffd",
+    "e120_lab/myset_live_message_probe.py": "db37ae1162e28e39332901d8eea1bbc621bea8f09285cdc49be27a994539cc2e",
+    "e120_lab/myset_message_contract.py": "a3175161ffc0d729857e433150c26d17b3f73a1b2d95fba98ff1f5fe85ad6e06",
+    "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+    "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+    "e120_lab/exposure_snapshot.py": "381f5897270a78d48921cd5b6a038b79e98287507a0d119912843e58f803ec6a",
+    "e120_lab/object_parameter_defaults.py": "96acce15d9f13dc486926e51c500a6bdffb81fa6b9747e11199efcf941f73fbc",
+    "e120_lab/exposure_slot_state.py": "2b4f989c439b56b3a1866c435458c466acae4d2b1a3cd7826b5a4d7d5c2c6051",
+    "e120_lab/exposure_outputs.py": "c1b1d2942a32acc3efb0fac62323059871a67092204d7bbe270b298fc74bab11",
+    "e120_lab/pool_startup.py": "4465c26677784263de9a6e0f1fe071634c7dea9feac3e7885df66252e09be367",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "generated/mulqu-engine/penf-mn103-corrected": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "generated/mulqu-engine/manifest.json": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b"
+  },
+  "continuation": "myset-native-slot-join-v1",
+  "native_slot_initialization_proven": true,
+  "snapshot_attached": true,
+  "object_defaults_attached": true,
+  "exposure_slots_attached": true,
+  "registration_status": {
+    "address": "0xa1bffdb4",
+    "mapped": true,
+    "before": "00000000",
+    "after": "00000000",
+    "unchanged": true
+  },
+  "attachments": {
+    "snapshot": {
+      "clear_request": {
+        "startup_callsite": "0x60027086",
+        "clear_function": "0x60027851",
+        "requested_start": "0x61829000",
+        "requested_end_exclusive": "0x61b83a40",
+        "bulk_bytes": 3514368,
+        "remainder_bytes": 2624,
+        "processing_pool_start": "0x6187dda8",
+        "processing_pool_bytes": 16816,
+        "pool_within_bulk_clear": true,
+        "clock_initial": "0x0",
+        "fifo_words": [
+          "0x510",
+          "0x0",
+          "0xc148000",
+          "0x203ff9ac",
+          "0xff",
+          "0x0"
+        ],
+        "native_instructions": 67,
+        "completion_status_not_modeled": true,
+        "expected_status_read_fault": {
+          "kind": 1,
+          "pc": 1610774769,
+          "map": 0,
+          "address": 2618294276,
+          "size": 4,
+          "access": "read"
+        },
+        "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+      },
+      "modeled_start": "0x618a9e44",
+      "modeled_bytes": 10,
+      "input": "0x618a9e4a",
+      "input_bytes": 4,
+      "result_bytes": 6,
+      "processing_spec": "0x618a1d18",
+      "processing_spec_bytes": 36,
+      "scope": "Only declared successful startup-clear effect for these exact 10-byte and 36-byte areas. No writer invocation or live exposure state is inferred."
+    },
+    "object_parameter_defaults": {
+      "copy_excerpt": [
+        "0x6014d8c7",
+        "0x6014d90b"
+      ],
+      "rom": "0x6019ac88",
+      "destination": "0xa1bffdcc",
+      "copied_bytes": 640,
+      "defaults_sha256": "84c51bdf886ab59880712b2a68678dfe02697ffa95095bd53fd7e75af45692ec",
+      "derive": "0x60147284",
+      "parameters": "0x6182d70c",
+      "halfwords": [
+        512,
+        512,
+        512
+      ],
+      "fill": 165,
+      "native_instructions": 1037,
+      "scope": "Original default-copy prefix and derived fields only; later live-object initialization, registration and physical parameters are not supplied."
+    },
+    "exposure_slots": {
+      "entry": "0x605a1ed7",
+      "native_instructions": 163,
+      "fill": 165,
+      "module_pointer": "0x618a7ea0",
+      "written_bytes": 140,
+      "unknown_holes_unmapped": true
+    },
+    "exposure_outputs_attached": true
+  },
+  "exposure_output_copies": [
+    {
+      "destination": "0x618a1d40",
+      "bytes": 64,
+      "sha256": "b997ad7425ac1de3e50c5115eed695c84cae9f8d3cbd5774d1e2050904e2add1",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    },
+    {
+      "destination": "0x618a1d80",
+      "bytes": 58,
+      "sha256": "55814a8e10c21499623cf3cb7f8b30747bd591e8ceaafef8ba9099ceec33e1a9",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    },
+    {
+      "destination": "0x618a1dba",
+      "bytes": 16,
+      "sha256": "6090e2ad1a64148c311cc00499c1080ad8ef07b5cbfa2aca368c675866eb1415",
+      "native_copy_returned": true,
+      "readable_only_after_write": true
+    }
+  ],
+  "usb_accessed": false,
+  "sd_accessed": false,
+  "passed": false,
+  "experiments": 2,
+  "max_experiments": 2,
+  "second_experiment_triggered": true,
+  "engine_identity": {
+    "path": "generated/mulqu-engine/penf-mn103-corrected",
+    "sha256": "815c43ccf5a68cbccb3445eb439a3267e57ec7cd8e9eb5f97efe0f26edcd47be",
+    "manifest": "generated/mulqu-engine/manifest.json",
+    "manifest_sha256": "21cc251fe7fb470f1ffb1c310d1e59d2eddd64a2f0a4ba32580e86c48fa91b2b",
+    "default_engine_path": "toolchains/mn103-gnu-build/penf-mn103",
+    "default_engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+    "default_engine_unchanged": true
+  },
+  "actual_core_entry": "0x602991f1",
+  "lock_state": null,
+  "native_initialization_proof": {
+    "slot_initializer": "0x605a1ed7",
+    "slot_state": {
+      "entry": "0x605a1ed7",
+      "native_instructions": 163,
+      "fill": 165,
+      "module_pointer": "0x618a7ea0",
+      "written_bytes": 140,
+      "unknown_holes_unmapped": true
+    },
+    "registration_unchanged": true,
+    "output_copies": [
+      {
+        "destination": "0x618a1d40",
+        "bytes": 64,
+        "sha256": "b997ad7425ac1de3e50c5115eed695c84cae9f8d3cbd5774d1e2050904e2add1",
+        "native_copy_returned": true,
+        "readable_only_after_write": true
+      },
+      {
+        "destination": "0x618a1d80",
+        "bytes": 58,
+        "sha256": "55814a8e10c21499623cf3cb7f8b30747bd591e8ceaafef8ba9099ceec33e1a9",
+        "native_copy_returned": true,
+        "readable_only_after_write": true
+      },
+      {
+        "destination": "0x618a1dba",
+        "bytes": 16,
+        "sha256": "6090e2ad1a64148c311cc00499c1080ad8ef07b5cbfa2aca368c675866eb1415",
+        "native_copy_returned": true,
+        "readable_only_after_write": true
+      }
+    ]
+  },
+  "scope": "Native slot join only; no display/quiet peer, notifications, modeled RPC, filename or hardware response.",
+  "experiments_detail": [
+    {
+      "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+      "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+      "packet": {
+        "mode": 2,
+        "submode": 2,
+        "flags": "0x0",
+        "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50200a5a5",
+        "byte36": 2,
+        "byte37": 0,
+        "queue_regs": {
+          "d0": "0x65",
+          "d1": "0x10",
+          "a0": "0x18017fd4",
+          "a1": "0xffffffff",
+          "d2": "0x22334455",
+          "d3": "0x66778899"
+        },
+        "envelope_words": [
+          "0x6d",
+          "0xb",
+          "0x400",
+          "0x1f500000"
+        ],
+        "malloc_requested_bytes": 40,
+        "allocation_guards_unchanged": true,
+        "only_packet_bytes_36_37_changed": true,
+        "queue_envelope_checked": true,
+        "packet_pointer": "0x1f500000",
+        "malloc_entry": "0x600233df",
+        "queue_entry": "0x601c85c3",
+        "native_instructions": 36,
+        "queue_delivered": false
+      },
+      "events": [
+        {
+          "entry": "0x605b3285",
+          "return_pc": "0x6021ee2a",
+          "exposure_lock_held": false,
+          "stored_byte36": "02",
+          "stored_byte37": "00",
+          "prefix_reached": true
+        }
+      ],
+      "injected": true,
+      "probe_completed": true,
+      "full_myset_returned": false,
+      "camera_accessed": false,
+      "queue_delivered": false,
+      "firmware_exported": false,
+      "core_entry": "0x602991f1",
+      "core_returned": false,
+      "current_raw": 2,
+      "active_raw": 0,
+      "stop_pc": "0x47001cab",
+      "fault": {
+        "kind": 1,
+        "pc": 1191189675,
+        "map": 1,
+        "address": 1636441408,
+        "size": 4,
+        "access": "write"
+      },
+      "native_instructions": 11363682,
+      "exposure_semaphore_held": 1616589498,
+      "record_lock_held": null,
+      "limits": [
+        "Original sender packet and handler prefix are injected only at the actual exposure boundary.",
+        "No queue delivery, RTOS acknowledgement, or success return is supplied.",
+        "The separate handler stack/frame is restored before original exposure continuation.",
+        "Startup-clear and exposure initialization are declared laboratory fixtures, not camera state."
+      ],
+      "source_sha256": {
+        "e120_lab/myset_live_message_probe.py": "db37ae1162e28e39332901d8eea1bbc621bea8f09285cdc49be27a994539cc2e",
+        "e120_lab/myset_message_contract.py": "a3175161ffc0d729857e433150c26d17b3f73a1b2d95fba98ff1f5fe85ad6e06",
+        "e120_lab/myset_ui_route.py": "dce8ce4ad5a1b3e47fa1566df3bb412360e611d8939d208a947f30f0801720b5",
+        "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+        "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+        "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+        "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+        "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+      },
+      "continuation": "myset-native-slot-join-v1",
+      "native_slot_initialization_proven": true,
+      "snapshot_attached": true,
+      "object_defaults_attached": true,
+      "exposure_slots_attached": true,
+      "registration_status": {
+        "address": "0xa1bffdb4",
+        "mapped": true,
+        "before": "00000000",
+        "after": "00000000",
+        "unchanged": true
+      },
+      "attachments": {
+        "snapshot": {
+          "clear_request": {
+            "startup_callsite": "0x60027086",
+            "clear_function": "0x60027851",
+            "requested_start": "0x61829000",
+            "requested_end_exclusive": "0x61b83a40",
+            "bulk_bytes": 3514368,
+            "remainder_bytes": 2624,
+            "processing_pool_start": "0x6187dda8",
+            "processing_pool_bytes": 16816,
+            "pool_within_bulk_clear": true,
+            "clock_initial": "0x0",
+            "fifo_words": [
+              "0x510",
+              "0x0",
+              "0xc148000",
+              "0x203ff9ac",
+              "0xff",
+              "0x0"
+            ],
+            "native_instructions": 67,
+            "completion_status_not_modeled": true,
+            "expected_status_read_fault": {
+              "kind": 1,
+              "pc": 1610774769,
+              "map": 0,
+              "address": 2618294276,
+              "size": 4,
+              "access": "read"
+            },
+            "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+          },
+          "modeled_start": "0x618a9e44",
+          "modeled_bytes": 10,
+          "input": "0x618a9e4a",
+          "input_bytes": 4,
+          "result_bytes": 6,
+          "processing_spec": "0x618a1d18",
+          "processing_spec_bytes": 36,
+          "scope": "Only declared successful startup-clear effect for these exact 10-byte and 36-byte areas. No writer invocation or live exposure state is inferred."
+        },
+        "object_parameter_defaults": {
+          "copy_excerpt": [
+            "0x6014d8c7",
+            "0x6014d90b"
+          ],
+          "rom": "0x6019ac88",
+          "destination": "0xa1bffdcc",
+          "copied_bytes": 640,
+          "defaults_sha256": "84c51bdf886ab59880712b2a68678dfe02697ffa95095bd53fd7e75af45692ec",
+          "derive": "0x60147284",
+          "parameters": "0x6182d70c",
+          "halfwords": [
+            512,
+            512,
+            512
+          ],
+          "fill": 165,
+          "native_instructions": 1037,
+          "scope": "Original default-copy prefix and derived fields only; later live-object initialization, registration and physical parameters are not supplied."
+        },
+        "exposure_slots": {
+          "entry": "0x605a1ed7",
+          "native_instructions": 163,
+          "fill": 165,
+          "module_pointer": "0x618a7ea0",
+          "written_bytes": 140,
+          "unknown_holes_unmapped": true
+        }
+      },
+      "exposure_output_copies": [],
+      "usb_accessed": false,
+      "sd_accessed": false
+    },
+    {
+      "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+      "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+      "packet": {
+        "mode": 2,
+        "submode": 2,
+        "flags": "0x0",
+        "packet_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50200a5a5",
+        "byte36": 2,
+        "byte37": 0,
+        "queue_regs": {
+          "d0": "0x65",
+          "d1": "0x10",
+          "a0": "0x18017fd4",
+          "a1": "0xffffffff",
+          "d2": "0x22334455",
+          "d3": "0x66778899"
+        },
+        "envelope_words": [
+          "0x6d",
+          "0xb",
+          "0x400",
+          "0x1f500000"
+        ],
+        "malloc_requested_bytes": 40,
+        "allocation_guards_unchanged": true,
+        "only_packet_bytes_36_37_changed": true,
+        "queue_envelope_checked": true,
+        "packet_pointer": "0x1f500000",
+        "malloc_entry": "0x600233df",
+        "queue_entry": "0x601c85c3",
+        "native_instructions": 36,
+        "queue_delivered": false
+      },
+      "events": [
+        {
+          "entry": "0x605b3285",
+          "return_pc": "0x6021ee2a",
+          "exposure_lock_held": false,
+          "stored_byte36": "02",
+          "stored_byte37": "00",
+          "prefix_reached": true
+        }
+      ],
+      "injected": true,
+      "probe_completed": true,
+      "full_myset_returned": false,
+      "camera_accessed": false,
+      "queue_delivered": false,
+      "firmware_exported": false,
+      "core_entry": "0x602991f1",
+      "core_returned": false,
+      "current_raw": 2,
+      "active_raw": 0,
+      "stop_pc": "0x6059cfaf",
+      "fault": {
+        "kind": 1,
+        "pc": 1616498607,
+        "map": 0,
+        "address": 1636450428,
+        "size": 1,
+        "access": "read"
+      },
+      "native_instructions": 11364049,
+      "exposure_semaphore_held": 1616589498,
+      "record_lock_held": null,
+      "limits": [
+        "Original sender packet and handler prefix are injected only at the actual exposure boundary.",
+        "No queue delivery, RTOS acknowledgement, or success return is supplied.",
+        "The separate handler stack/frame is restored before original exposure continuation.",
+        "Startup-clear and exposure initialization are declared laboratory fixtures, not camera state."
+      ],
+      "source_sha256": {
+        "e120_lab/myset_live_message_probe.py": "db37ae1162e28e39332901d8eea1bbc621bea8f09285cdc49be27a994539cc2e",
+        "e120_lab/myset_message_contract.py": "a3175161ffc0d729857e433150c26d17b3f73a1b2d95fba98ff1f5fe85ad6e06",
+        "e120_lab/myset_ui_route.py": "dce8ce4ad5a1b3e47fa1566df3bb412360e611d8939d208a947f30f0801720b5",
+        "e120_lab/exposure_state.py": "6fddf1173179e764d475ad8b0ca9d0111e0e7097e2f0369555f67c327bcc1e11",
+        "e120_lab/myset_recall.py": "dda7b1faa958a11460baadb1d1aecaa996f15dd9816cf1e6668153e62d2eac9b",
+        "e120_lab/kernel_exclusion.py": "f42427cf0e2a5dc3b1cff0ca5e7a567d55cfb959b194bd500b3429f855a20765",
+        "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57",
+        "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+      },
+      "continuation": "myset-native-slot-join-v1",
+      "native_slot_initialization_proven": true,
+      "snapshot_attached": true,
+      "object_defaults_attached": true,
+      "exposure_slots_attached": true,
+      "registration_status": {
+        "address": "0xa1bffdb4",
+        "mapped": true,
+        "before": "00000000",
+        "after": "00000000",
+        "unchanged": true
+      },
+      "attachments": {
+        "snapshot": {
+          "clear_request": {
+            "startup_callsite": "0x60027086",
+            "clear_function": "0x60027851",
+            "requested_start": "0x61829000",
+            "requested_end_exclusive": "0x61b83a40",
+            "bulk_bytes": 3514368,
+            "remainder_bytes": 2624,
+            "processing_pool_start": "0x6187dda8",
+            "processing_pool_bytes": 16816,
+            "pool_within_bulk_clear": true,
+            "clock_initial": "0x0",
+            "fifo_words": [
+              "0x510",
+              "0x0",
+              "0xc148000",
+              "0x203ff9ac",
+              "0xff",
+              "0x0"
+            ],
+            "native_instructions": 67,
+            "completion_status_not_modeled": true,
+            "expected_status_read_fault": {
+              "kind": 1,
+              "pc": 1610774769,
+              "map": 0,
+              "address": 2618294276,
+              "size": 4,
+              "access": "read"
+            },
+            "scope": "Native startup intent and command construction; successful hardware clearing and later memory lifetime remain assumptions."
+          },
+          "modeled_start": "0x618a9e44",
+          "modeled_bytes": 10,
+          "input": "0x618a9e4a",
+          "input_bytes": 4,
+          "result_bytes": 6,
+          "processing_spec": "0x618a1d18",
+          "processing_spec_bytes": 36,
+          "scope": "Only declared successful startup-clear effect for these exact 10-byte and 36-byte areas. No writer invocation or live exposure state is inferred."
+        },
+        "object_parameter_defaults": {
+          "copy_excerpt": [
+            "0x6014d8c7",
+            "0x6014d90b"
+          ],
+          "rom": "0x6019ac88",
+          "destination": "0xa1bffdcc",
+          "copied_bytes": 640,
+          "defaults_sha256": "84c51bdf886ab59880712b2a68678dfe02697ffa95095bd53fd7e75af45692ec",
+          "derive": "0x60147284",
+          "parameters": "0x6182d70c",
+          "halfwords": [
+            512,
+            512,
+            512
+          ],
+          "fill": 165,
+          "native_instructions": 1037,
+          "scope": "Original default-copy prefix and derived fields only; later live-object initialization, registration and physical parameters are not supplied."
+        },
+        "exposure_slots": {
+          "entry": "0x605a1ed7",
+          "native_instructions": 163,
+          "fill": 165,
+          "module_pointer": "0x618a7ea0",
+          "written_bytes": 140,
+          "unknown_holes_unmapped": true
+        },
+        "exposure_outputs_attached": true
+      },
+      "exposure_output_copies": [
+        {
+          "destination": "0x618a1d40",
+          "bytes": 64,
+          "sha256": "b997ad7425ac1de3e50c5115eed695c84cae9f8d3cbd5774d1e2050904e2add1",
+          "native_copy_returned": true,
+          "readable_only_after_write": true
+        },
+        {
+          "destination": "0x618a1d80",
+          "bytes": 58,
+          "sha256": "55814a8e10c21499623cf3cb7f8b30747bd591e8ceaafef8ba9099ceec33e1a9",
+          "native_copy_returned": true,
+          "readable_only_after_write": true
+        },
+        {
+          "destination": "0x618a1dba",
+          "bytes": 16,
+          "sha256": "6090e2ad1a64148c311cc00499c1080ad8ef07b5cbfa2aca368c675866eb1415",
+          "native_copy_returned": true,
+          "readable_only_after_write": true
+        }
+      ],
+      "usb_accessed": false,
+      "sd_accessed": false
+    }
+  ]
+}

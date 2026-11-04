@@ -1,13 +1,14 @@
 # E120 custom-image delivery evidence
 
-Stand: 3 November 2026. This is a bounded source review, not a delivery or
+Stand: 4 November 2026. This is a bounded source review, not a delivery or
 recovery procedure. No camera, USB, SD card or firmware writer was used.
 
 The local E120 work does not currently contain a model-specific proof that a
 modified E120 image can be delivered through an SD/OK-button path, a local USB
-file path, or another camera-side custom-image mechanism. The only complete
-custom-package delivery material in the upstream project is explicitly for
-PEN-F.
+file path, or another camera-side custom-image mechanism. Current installable
+HSL releases are for PEN-F. The repository also records historical E120
+modified packages; that precedent must not be omitted or treated as a proof
+of this candidate's physical delivery.
 
 The primary upstream repository says that PEN-F has the deepest coverage and
 that the other camera families, including E-M10, are comparison/research
@@ -22,6 +23,33 @@ That recovery reference documents a PEN-F SD client searching `DCOLYMP` and
 connected end to end. Its update/recovery observations therefore cannot be
 promoted to E120 evidence. The local E120 startup analysis likewise does not
 show a physical SD-client trigger or a complete physical boot.
+
+## Model-specific local leads
+
+The existing [historical-patch inventory](../provenance/historical-patches.json)
+contains E-M10 II 1.4 archive member `e1209999.bin`, 69,599,232 bytes, SHA-256
+`cef7a8c1b47a894c7e4538d76f47ccd8d76ad8e637404f7022a2f601c1e2f577`.
+Its recorded stock hash is the exact official 1.4 file used in this lab.
+The recorded comparison has valid checksums, exact round-trip, 16 encoded
+changed bytes, and a single 12-byte decoded Main span at offset `0x50d52b`;
+components101/106 are unchanged. This is existing provenance data, not a new
+third-party firmware download or an independently repeated physical test.
+It establishes historical E120 modification/packaging precedent. Filename
+alone does not prove the camera entry sequence, this candidate's acceptance,
+or recovery after failed startup.
+
+The exact official decoded Main also contains `DCOLYMP` at file offset
+`0xf4d848` and model pattern `E120????BIN` at `0xf4d878`. These are E120 bytes,
+not a PEN-F extrapolation. The native consumer, containing overlay/runtime
+mapping, entry selection and physical reachability must be qualified before
+these strings establish an update path. A string match is not sufficient.
+
+The old author URL
+`https://lightsnowdev.com/Olympus/OMD/OMD-E-M10II-firmware-flash.html`
+is another model-specific lead. A previously retrieved 2025 archive capture
+contains domain-parking content, not the original instructions. No procedure
+is inferred from that capture's HTTP200 status. Archive/source research is
+recorded separately in [the bounded check](LIGHTSNOW-E120-EVIDENCE.md).
 
 The official OM Digital Solutions E-M10 page provides the normal firmware
 index and lists E-M10 Mark II 1.4. It does not document a custom-image
@@ -52,4 +80,7 @@ by the PEN-F material.
 - [OM Digital Solutions E-M10 firmware index](https://support.jp.omsystem.com/en/support/imsg/digicamera/download/software/firm/e1/), checked 3 November 2026: official E-M10 Mark II 1.4 listing.
 - [OM Workspace Software Download](https://download.omsystem.com/pages/owdownload/en/), checked 3 November 2026: normal OM Workspace update application; no E120 custom-image route documented.
 
-No forum, reseller, secondary tutorial or unverified recovery claim was used.
+No forum, reseller, secondary tutorial or unverified recovery claim is used
+to authorize a device operation. The historical inventory and official-image
+strings are leads of different strength, retained separately from physical
+delivery and recovery claims.

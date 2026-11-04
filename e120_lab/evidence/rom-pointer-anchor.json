@@ -1,0 +1,37 @@
+{
+  "probe_completed": true,
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "target": "0x6003e33f",
+  "target_bytes": "61309480",
+  "table": "0x6003df74",
+  "config": "0x60041410",
+  "limits": "0x60041344",
+  "count": 255,
+  "low_id": 243,
+  "zero_based_index": 242,
+  "cell": "0x6003e33c",
+  "cell_value": "0x618093b8",
+  "next_cell_value": "0x61809430",
+  "formula": "table + 4 * (id & 0xfff) - 4",
+  "classification": "cross_boundary_window_of_original_pointer_cells",
+  "original_instruction_bytes": {
+    "0x60031b35": "2dff0ff209a501c00f",
+    "0x60031b3f": "f382f8203cf8600218a1c307",
+    "0x60031b95": "fae2ff0ffa24cc0056f169f825fc"
+  },
+  "rejected_draft": {
+    "index": 370,
+    "cell_value": "0x61809430",
+    "reason": "Wrong index/cell and omitted -4 displacement"
+  },
+  "physical_space_proven": false,
+  "camera_accessed": false,
+  "limits_of_evidence": [
+    "Static original getter/configuration contract; no scheduler or physical mapping execution.",
+    "Resolves this raw-word interpretation only; it does not establish ownership of the proposed extension."
+  ],
+  "source_sha256": {
+    "e120_lab/rom_pointer_anchor.py": "2593089330d0a5bdcadda244b8392935249d243416b65b9aafb836d1daf907d6"
+  }
+}
