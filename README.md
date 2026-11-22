@@ -16,6 +16,7 @@ bootability, physical update delivery or recovery.
 - [Current execution plan](e120_lab/EXECUTION-PLAN.md)
 - [Offline blockers and prerequisites](e120_lab/OFFLINE-BLOCKER-AUDIT.md)
 - [Profile-control requirements](e120_lab/PROFILE-REQUIREMENTS.md)
+- [Tone-only test in the E120 emulator](e120_lab/TONE-ONLY-PROBE.md)
 - [Lab tools, synthetic demo and reproduction](e120_lab/README.md)
 - [Read-only USB baseline, 22 November 2026](e120_lab/USB-BASELINE.md)
 - [Upstream research overview](UPSTREAM-README.md)
