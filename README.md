@@ -4,7 +4,8 @@ Experimental firmware research for the **Olympus OM-D E-M10 Mark II (E120)**.
 The aim is selectable, configurable in-camera looks using colour/HSL, tone,
 white balance and grain, building on [fishcu/oly_fw_analysis](https://github.com/fishcu/oly_fw_analysis).
 
-**Research prototype: not ready to install. No camera has been accessed or flashed.**
+**Research prototype: not ready to install. No experimental firmware has been
+flashed and no on-camera preset test has run.**
 The firmware work targets exact stock **1.4**; the owner's camera was last
 reported as **1.2**. Passing CPU-emulator tests does not establish image quality,
 bootability, physical update delivery or recovery.
@@ -16,6 +17,7 @@ bootability, physical update delivery or recovery.
 - [Offline blockers and prerequisites](e120_lab/OFFLINE-BLOCKER-AUDIT.md)
 - [Profile-control requirements](e120_lab/PROFILE-REQUIREMENTS.md)
 - [Lab tools, synthetic demo and reproduction](e120_lab/README.md)
+- [Read-only USB baseline, 22 November 2026](e120_lab/USB-BASELINE.md)
 - [Upstream research overview](UPSTREAM-README.md)
 
 The lab contains bounded native CPU probes, assembly sources, parameter mappings,

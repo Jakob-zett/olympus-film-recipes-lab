@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-22T18:47:47.437753+00:00",
+  "scope": "User-authorized read-only identity query; no experimental firmware or image-processing test",
+  "source_sha256": "6848342de8af06b0c175e5df232f9537f9caebc551313ef5d3a69c43c2a098aa",
+  "binary_sha256": "a2ce2cb232d9360b215594621268b494906c7562afc8942784ac1cfeb50fbb4d",
+  "exit_code": 0,
+  "result": {
+    "application_ptp_commands_requested": [
+      "0x1001"
+    ],
+    "device_info": {
+      "deviceVersion": "1.00",
+      "firmware_identity_verified": false,
+      "manufacturer": "OLYMPUS",
+      "model": "E-M10MarkII",
+      "operationCodes": [
+        "0x1001",
+        "0x1002",
+        "0x1003",
+        "0x1004",
+        "0x1005",
+        "0x1006",
+        "0x1007",
+        "0x1008",
+        "0x1009",
+        "0x100a",
+        "0x100b",
+        "0x100f",
+        "0x1014",
+        "0x1015",
+        "0x1016",
+        "0x101b",
+        "0x9801",
+        "0x9802",
+        "0x9803",
+        "0x9805"
+      ],
+      "serial_number_recorded": false,
+      "standardVersion": 100
+    },
+    "identity": {
+      "name": "E-M10MarkII",
+      "productKind": "Camera",
+      "ptp_passthrough_advertised": true,
+      "session_open_requested": false,
+      "transportType": "ICTransportTypeUSB",
+      "usbProductID": 303,
+      "usbVendorID": 1972
+    },
+    "session_open_requested": false
+  },
+  "raw_transport_payload_saved": false,
+  "camera_settings_write_requested": false,
+  "firmware_update_requested": false
+}
