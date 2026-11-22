@@ -68,6 +68,10 @@ research only and left visible extra grain in colour images on the roadmap.
 Those claims do not qualify an E120 port or its recovery path. No Caduceus port
 has been integrated into this lab.
 
+The [22 November source update](e120_lab/CADUCEUS-UPDATE-2026-11-22.md) records
+new E-P7 CPU grain and E-M10 Mark I references. The former grain-roadmap status
+is historical; these references still require a separate E120 port.
+
 ## Credits and licences
 
 This project preserves the upstream research history and attribution. New code
