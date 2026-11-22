@@ -10,6 +10,12 @@ bearbeitet. Körnung bleibt Bestandteil des ersten Testrezepts. Die unten
 aufgeführten Etappen sind historische Einzelbelege und keine kumulative
 Kameratest-Freigabe.
 
+**Desktop-Look-Test (22.11.):** Der [Look-Test](e120_lab/LOOK-TEST.md) vergleicht
+die Olympus-Entwicklung mit Fujis offiziellen LUTs auf derselben RAW. Classic
+Chrome ist überwiegend schon mit vorhandenen Reglern erreichbar; HSL verfeinert.
+Classic Negative braucht vor allem tonwertabhängige Tönung, nicht HSL.
+Idealisierte Modelle an einem Foto, keine Kamerawerte.
+
 **Späte Auswahl und private Rückkehr:** Der [späte Adapter](e120_lab/MYSET-LATE-ADAPTER.md)
 führt den Original-Shortcut-Pfad mit übersprungenem Core aus und aktiviert
 erst nach passendem Handoff und Bank-Readback. Der
