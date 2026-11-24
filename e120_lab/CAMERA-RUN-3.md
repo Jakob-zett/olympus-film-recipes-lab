@@ -47,7 +47,7 @@ Behoben in fenykl `6e0b1c7`.
 
 ## Nächster Lauf: welches Wort ist die Kornstärke?
 
-fenykl `6e0b1c7` (FENYKL.BIN `b5c335a2…`). „Grain“ hat zusätzlich Test-Stufen, die je ein
+fenykl `8f8578f` (FENYKL.BIN `930a79ca…`, enthält auch „Next look“, siehe unten). „Grain“ hat zusätzlich Test-Stufen, die je ein
 Mischerwort gegenüber Stock ändern (Emulator: 81 Fälle, nur das jeweilige Wort ändert sich):
 
 | Stufe | +108 | +112 | +152 | Erwartung, falls dieses Wort die Stärke ist |
@@ -64,3 +64,16 @@ Ablauf: gleiches Motiv vom Tisch, ART Grainy Film I, pro Stufe ein Foto. Der Mis
 bei jedem Foto neu (Lauf 3: 1 Aufruf pro Foto), ein ART-Wechsel zwischen den Stufen ist nicht nötig.
 Ein Bild, das schwarz, weiß oder bunt verrauscht ist, ist auch ein Ergebnis. Es ändert nur Daten
 eines Fotos, nichts wird gespeichert. Sollte die Kamera hängen bleiben: Akku raus.
+
+## Im selben Lauf: Look per Fn-Taste
+
+fenykl `8f8578f`: Der fenykl-Eintrag in der Tastenbelegung heißt jetzt **„Next look“**
+(Option „Fn button“ im Reiter Look, Standard NextLook; Screenshot nach dem nächsten Einschalten).
+
+1. MENU › Zahnrad › Custom Menu B › Button Function › z. B. **Fn2** → „Next look“ (letzter Eintrag).
+2. P-Modus, Bildmodus **Muted**, Live-Bild. Fn2 mehrmals drücken: In der Bildmitte steht 2 s lang
+   der Name (Stock, ClassicChrom…, ClassicNeg, Provia, …, EternaBB, wieder Stock). Der Name hat
+   höchstens 12 Zeichen, „ClassicChrome“ erscheint deshalb gekürzt.
+3. Bis „Auto update“ fertig ist: nach dem Wechsel einmal Bildmodus Natural → Muted, dann ein Foto.
+
+Im Log: `lookfn : look -> Provia: 0` pro Druck.
