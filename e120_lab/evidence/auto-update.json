@@ -1,0 +1,205 @@
+{
+  "probe": "auto-update",
+  "static_code_facts": [
+    {
+      "address": "0x6047b7de",
+      "bytes": "2c0103dd1a0b0400c00cfca64416c2a148fc894416c2a1c909",
+      "fact": "HSL generation 0x6047b7de: counter 0xa1c21644 += 1 (skips 0)"
+    },
+    {
+      "address": "0x60480034",
+      "bytes": "cdaab78008f81214",
+      "fact": "producer 0x6047fd3d stores the new HSL generation at parameter block +20"
+    },
+    {
+      "address": "0x604b974d",
+      "bytes": "92f82e0425c003f17d71a000c82d",
+      "fact": "HSL selector: parameter block = request +960; 0 -> branch without generations"
+    },
+    {
+      "address": "0x604b97ac",
+      "bytes": "f80238fcec2e206400c836",
+      "fact": "that branch rebuilds H/S/L only for flags & 0x64202e"
+    },
+    {
+      "address": "0x604b97b7",
+      "bytes": "9ccd62f7b00c",
+      "fact": "... and reads the table pointer from the descriptor (0x604b8f1a) at that moment"
+    },
+    {
+      "address": "0x60486f8e",
+      "bytes": "fa201034",
+      "fact": "packer: request +924 = job +13328 (companion)"
+    },
+    {
+      "address": "0x60486f99",
+      "bytes": "fa201434",
+      "fact": "packer: request +960 = job +13332 (parameter block)"
+    },
+    {
+      "address": "0x6049a20a",
+      "bytes": "266c14f17e72a000c80ddd8d8ffeff0004fa331434",
+      "fact": "job +13332 is only set from a source owner at job +5228"
+    },
+    {
+      "address": "0x604f2a8b",
+      "bytes": "fa402b48a007c910",
+      "fact": "converter: a source owner exists only when metadata +18475 == 7"
+    },
+    {
+      "address": "0x60485e42",
+      "bytes": "dd750effff2008b000f1edf011",
+      "fact": "job constructor 0x60485cf0 allocates a new companion (0x60476cb7) into job +13328"
+    },
+    {
+      "address": "0x60476cdd",
+      "bytes": "9225a615f1712cff00f051f85101fccc",
+      "fact": "new companion: cached key +5542 = 0xff 0xff 0xffff (never equal to a real key)"
+    },
+    {
+      "address": "0x60476e14",
+      "bytes": "96f1d325a615f16df0459008",
+      "fact": "comparison 0x60476e14 reads companion +5542 against request +8"
+    }
+  ],
+  "cases": [
+    {
+      "case": "fresh job, stock table",
+      "job": 1,
+      "flags": "0xe3ffffff",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        455,
+        128,
+        32
+      ],
+      "note": "new companion: every flag set"
+    },
+    {
+      "case": "same job, unchanged",
+      "job": 1,
+      "flags": "0xc0000000",
+      "hsl_rebuilt": false,
+      "hsl_row0": [
+        455,
+        128,
+        32
+      ],
+      "note": "cache hit: no H/S/L rebuild"
+    },
+    {
+      "case": "same job, recipe A stored",
+      "job": 1,
+      "flags": "0xc0000000",
+      "hsl_rebuilt": false,
+      "hsl_row0": [
+        455,
+        128,
+        32
+      ],
+      "note": "descriptor repointed, but the retained companion keeps the stock H/S/L"
+    },
+    {
+      "case": "same job, HSL/RGB/tone generation counters bumped",
+      "job": 1,
+      "flags": "0xc0000000",
+      "hsl_rebuilt": false,
+      "hsl_row0": [
+        455,
+        128,
+        32
+      ],
+      "note": "counters are read only by the parameter-block producers; a stock job has none"
+    },
+    {
+      "case": "same job, picture mode Natural",
+      "job": 1,
+      "flags": "0xc0000002",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        1365,
+        140,
+        32
+      ],
+      "note": "key differs: bit 0x2"
+    },
+    {
+      "case": "same job, picture mode back to Muted",
+      "job": 1,
+      "flags": "0xc0000002",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        11,
+        222,
+        -33
+      ],
+      "note": "key differs again: rebuild from the current descriptor = recipe A (the manual workaround)"
+    },
+    {
+      "case": "same job, recipe B stored",
+      "job": 1,
+      "flags": "0xc0000000",
+      "hsl_rebuilt": false,
+      "hsl_row0": [
+        11,
+        222,
+        -33
+      ],
+      "note": "stale again"
+    },
+    {
+      "case": "same job, companion key invalidated",
+      "job": 1,
+      "flags": "0xc0000002",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        -5,
+        99,
+        7
+      ],
+      "note": "data-only equivalent of the mode change: the constructor's own invalid key"
+    },
+    {
+      "case": "new job, recipe C stored before it",
+      "job": 2,
+      "flags": "0xe3ffffff",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        40,
+        -150,
+        12
+      ],
+      "note": "a still capture constructs a new job: recipe C without any trigger"
+    },
+    {
+      "case": "new job, stock word back",
+      "job": 3,
+      "flags": "0xe3ffffff",
+      "hsl_rebuilt": true,
+      "hsl_row0": [
+        455,
+        128,
+        32
+      ],
+      "note": "Stock restores the stock H/S/L"
+    }
+  ],
+  "conclusion": [
+    "A still capture constructs a new job (constructor before each of the seven converter calls, PRESET-CYCLE) and with it a new companion whose cached key never matches: its first configuration rebuilds H/S/L from the descriptor word as it is at that moment.",
+    "Only a retained job/companion keeps old H/S/L; a picture-mode change rebuilds it because the request key differs from the cached key (flag 0x2), not because of a generation.",
+    "The HSL generation counter 0xa1c21644 only matters with a parameter block (request +960, source owner at job +5228, metadata +18475 == 7); bumping it changes nothing for these jobs."
+  ],
+  "limits": [
+    "Composed native boundaries: constructor, Prepare, packer, binder, configuration, cache save. No capture sequence, ISP, interrupts, RTOS or pixel output.",
+    "Job parameters, destination descriptor, pool, context IDs and task ID are explicit fixtures.",
+    "That every still really gets a new job is a static inventory (7 constructor/converter pairs), not an executed capture; live view (CPU2) is not covered."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/auto_update.py": "49d4c19f73951db36e1e5f5cd111c2335df6b1b9ddf5cc8d58982a4f03cc0f79",
+    "e120_lab/job_lifecycle.py": "e7390a5fd3cebe1aee084b1ca63b150756a1c2a9c1106e241b0a1773366da637",
+    "e120_lab/preset_cache.py": "cfa38469fc09f87893c11ea5658f0a1b26e0a5919a98350d038020a287051051",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
