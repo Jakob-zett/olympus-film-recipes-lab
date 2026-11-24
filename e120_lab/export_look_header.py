@@ -19,6 +19,8 @@ import oly_container as oc  # noqa: E402
 
 PENF_SHA = None  # full-file hash is checked by the catalog; the table hash below is authoritative
 PENF_TABLE = 0x60622D74
+MUTED_TONE = 0x605DF74E   # E-M10 II 1.4 Y tone curve of Muted at contrast 0 (256 x u16, 0..1023)
+E120_FW = Path('firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN')
 PENF_TABLE_SHA = 'a33d64bdb78ac41b'
 BASE = 0x60021020
 ORDER = ['classic-chrome', 'classic-neg', 'provia', 'astia', 'velvia', 'pro-neg-std', 'eterna',
@@ -45,6 +47,17 @@ def main():
     for i in range(0, 3028, 16):
         lines.append('\t' + ' '.join(f'0x{b:02x},' for b in table[i:i + 16]))
     lines += ['};', '']
+    e120 = oc.parse(E120_FW.read_bytes())[0].payload
+    tone_stock = struct.unpack_from('<256H', e120, MUTED_TONE - BASE)
+    require(tone_stock[0] == 0 and tone_stock[-1] == 1023 and
+            all(a <= b for a, b in zip(tone_stock, tone_stock[1:])), 'Unexpected Muted tone table')
+    fnv = 0x811C9DC5
+    for b in struct.pack('<256H', *tone_stock):
+        fnv = ((fnv ^ b) * 0x01000193) & 0xFFFFFFFF
+    lines += [f'#define LOOK_TONE_ADDR 0x{MUTED_TONE:08X}u', '#ifndef LOOK_TONE_FNV', f'#define LOOK_TONE_FNV 0x{fnv:08X}u', '#endif', '']
+    provia = json.loads((a.recipes / 'provia.json').read_text())['tone_wb']
+    import numpy as np
+    from e120_lab.look_test import tone as tone_fn
     names = []
     for look in ORDER:
         rec = json.loads((a.recipes / f'{look}.json').read_text())
@@ -55,10 +68,20 @@ def main():
         lines.append(f'static const int16_t {sym}[12][3] = {{')
         lines += ['\t{ %d, %d, %d },' % tuple(c) for c in coeffs]
         lines += ['};', '']
-        names.append((LABELS[look], sym))
+        t = rec['tone_wb']
+        gr = min(1.33, max(0.75, t['wb_red_gain'] / provia['wb_red_gain']))
+        gb = min(1.33, max(0.75, t['wb_blue_gain'] / provia['wb_blue_gain']))
+        c, sh, hl = rec['tone_params'][2:5]
+        curve = np.clip(np.round(1023 * tone_fn(np.array(tone_stock) / 1023.0, c, sh, hl)), 0, 1023)
+        curve = np.maximum.accumulate(curve).astype(int)   # keep it monotone
+        lines.append(f'static const uint16_t {sym}_tone[256] = {{')
+        for i in range(0, 256, 16):
+            lines.append('\t' + ' '.join(f'{v},' for v in curve[i:i + 16]))
+        lines += ['};', '']
+        names.append((LABELS[look], sym, round(gr * 4096), round(gb * 4096)))
     lines.append('#define LOOK_FUJI_RECIPES \\')
-    lines += [f'\t{{ "{label}", {sym} }}, \\' for label, sym in names]
-    lines += ['', '#define LOOK_FUJI_NAMES ' + ', '.join(f'"{label}"' for label, _ in names), '', '#endif', '']
+    lines += [f'\t{{ "{label}", {sym}, {r}, {b}, {sym}_tone }}, \\' for label, sym, r, b in names]
+    lines += ['', '#define LOOK_FUJI_NAMES ' + ', '.join(f'"{n[0]}"' for n in names), '', '#endif', '']
     a.out.write_text('\n'.join(lines))
     print(f'wrote {a.out}: template + {len(names)} recipes')
 
