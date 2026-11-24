@@ -41,9 +41,13 @@ dann 12×H/S/L auf PEN-F-Geometrie mit vorberechneten Olympus-Antworten. Regular
 
 - Desktopmodell: Natural-Basisrender statt Muted, Eichung an einem Record, zwei Motive.
   Das Kamera-JPEG kann abweichen; erst ein Kameralauf bestätigt die Wirkung.
-- Tonkurve und Weißabgleich sind im Plugin noch nicht enthalten, nur als geschätzte
-  Kamera-Startwerte. Classic Neg.s tonwertabhängige Tönung ist mit einer Farbtabelle nur
-  angenähert.
+- Weißabgleich (Q12-Faktoren relativ zu Provia, über die fenykl-Farbmatrix-Basen) und Tonkurve
+  (Muted-Y-Kurve `0x605DF74E`, im Speicher überschrieben) sind seit fenykl `137992c` im Plugin;
+  auf der Kamera noch nicht geprüft. Die Tonkurve gilt für Muted bei Kontrast 0. Classic Neg.s
+  tonwertabhängige Tönung ist nur angenähert.
 - Die Kamera baut die Farbkonfiguration nur bei neuer HSL-Generation neu
-  ([CAMERA-RUN-1](CAMERA-RUN-1.md)); bis zu einem Hook: nach Rezeptwechsel Bildmodus wechseln.
+  ([CAMERA-RUN-1](CAMERA-RUN-1.md)); nach Rezeptwechsel Bildmodus wechseln. Spur für ein
+  automatisches Update: Neuaufbau `0x60483005` (freien Block `0x604831b5`, vorbereiten `0x6048327a`,
+  erzeugen `0x6047fd3d`, veröffentlichen `0x60483209`), erreicht aus den Dienstfunktionen
+  `0x6053639a`/`0x604f801c` ohne direkten Zeigerverweis. Noch kein sicherer Auslöser gefunden.
 - Körnung ist noch nicht im Plugin.
