@@ -27,7 +27,7 @@ from e120_lab.control_surface import ICM_BUILDER, ICM_OFFSET, ICM_SELECTOR, art_
 from e120_lab.grain_constant import SCENARIOS
 
 STUB = 0x1B000000            # emulator-only code address for the plugin stub
-DATA = 0x1B100000            # emulator-only plugin data: gain, two count bases, two count arrays
+DATA = 0x1B100000            # emulator-only plugin data: gain, two count bases, mode1, coef, counts
 CPUID = 0x8000               # per-core register page; 0x8050 = core id (0 = CPU0)
 KEYS = (0x01010068, 0x01020068)
 CHROMA_WORDS = (0x60602554, 0x6060255C)
@@ -41,7 +41,11 @@ TONES = (0x605E1F4E, 0x605E2F4E)
 NEUTRAL = 0x605D8144          # the curve the earlier Grainy stages get (linear 0..1023)
 MUTED_TONE = 0x605DF74E       # Muted Y tone curve at contrast 0: what the plugin copies (stock here)
 TONE_FNV = {0x605E1F4E: 0x7817E221, 0x605E2F4E: 0xE7C7F123}   # main_grain.c GRAIN_FNV_I/II
-GAINS = (256, 512, 1024)
+STOCK_LEVEL = (0x002A0000, 1024, 1024)     # mixer words +108, +112, +152 as the stock builder writes them
+# main_grain.c grain_levels: Weak, Strong and the one-word camera test levels T1..T6
+LEVELS = ((0x002A0000, 256, 1024), (0x002A0000, 512, 1024), (0x002A0000, 0, 1024),
+          (0x002A0000, 2048, 1024), (0x002A0000, 1024, 512), (0x002A0000, 1024, 0),
+          (0x002A0000, 1024, 2048), (0, 256, 1024), STOCK_LEVEL)
 
 
 def assemble(stub, directory):
@@ -50,7 +54,8 @@ def assemble(stub, directory):
     directory.mkdir(parents=True)
     (directory / 'abs.s').write_text('\t.global _main_grain_fw_mixer_init\n'
                                      f'\t.set _main_grain_fw_mixer_init, {MIXER_HELPER:#x}\n')
-    defs = dict(_main_grain_gain=DATA, _main_grain_chroma_base=DATA + 4, _main_grain_mixer_base=DATA + 8)
+    defs = dict(_main_grain_gain=DATA, _main_grain_chroma_base=DATA + 4, _main_grain_mixer_base=DATA + 8,
+                _main_grain_mode1=DATA + 12, _main_grain_coef=DATA + 16)
     for command in ([str(AS), '-o', 'stub.o', str(stub)], [str(AS), '-o', 'abs.o', 'abs.s'],
                     [str(LD), f'-Ttext={STUB:#x}', '-e', '_main_grain_mixer_stub',
                      *[f'--defsym={k}={v:#x}' for k, v in defs.items()], '-o', 'stub.elf', 'stub.o', 'abs.o'],
@@ -64,14 +69,15 @@ def assemble(stub, directory):
     return code, symbols
 
 
-def data_region(gain):
+def data_region(level):
+    mode1, gain, coef = level
     data = bytearray(0x80)
-    struct.pack_into('<3I', data, 0, gain, DATA + 0x40, DATA + 0x60)
+    struct.pack_into('<5I', data, 0, gain, DATA + 0x40, DATA + 0x60, mode1, coef)
     return Region('plugin_data', DATA, bytes(data), 'rw', True)
 
 
-def extra_regions(code, gain):
-    return [Region('plugin_stub', STUB, code, 'rx'), data_region(gain),
+def extra_regions(code, level):
+    return [Region('plugin_stub', STUB, code, 'rx'), data_region(level),
             Region('per_core_registers', CPUID, bytes(0x100), 'r')]
 
 
@@ -165,24 +171,26 @@ def static_checks(image, changed):
     return dict(tone_table_references=tones, key_rows=rows)
 
 
-def mixer(image, code, gain, key, stage, kind):
+def mixer(image, code, level, key, stage, kind):
     request = bytearray(art_request(key, stage, kind))
     context = bytearray(192)
     struct.pack_into('<3I', context, 4, REQUEST, OUTPUT, OUTPUT + 0x20C)
     struct.pack_into('<I', context, 48, key)
     struct.pack_into('<I', context, 56, 0xFFFFFFFF)
     regions = [Region('request', REQUEST, bytes(request)), Region('context', CONTEXT, bytes(context), 'rw', True),
-               Region('configuration', OUTPUT, bytes(8192), 'rw', True), *extra_regions(code, gain)]
+               Region('configuration', OUTPUT, bytes(8192), 'rw', True), *extra_regions(code, level)]
     selected = call(image, ICM_SELECTOR, 0x20, 8, {'a0': CONTEXT}, regions)['registers']['d0']
     result = call(image, ICM_BUILDER, 0xF0, 20, {'a0': CONTEXT}, regions)
     mem = {r['name']: bytes.fromhex(r['hex']) for r in result['memory']}
     return selected, mem['configuration'], mem['context'], result['registers'], mem.get('plugin_data')
 
 
-def expected_mixer(stock, gain):
+def expected_mixer(stock, level):
+    mode1, gain, coef = level
     out = bytearray(stock)
     struct.pack_into('<II', out, ICM_OFFSET + 68, 0x04000400, 1024)
-    struct.pack_into('<I', out, ICM_OFFSET + 112, gain)
+    struct.pack_into('<II', out, ICM_OFFSET + 108, mode1, gain)
+    struct.pack_into('<I', out, ICM_OFFSET + 152, coef)
     return bytes(out)
 
 
@@ -222,25 +230,25 @@ def run(stock, stub, build):
     lab_code_patch, lab_hook = gc.candidate(image)
     lab_rows = with_key_rows(lab_code_patch)
 
-    # 1. Mixer builder alone: every reviewed scenario and three gains.
+    # 1. Mixer builder alone: every reviewed scenario and every level.
     direct = []
-    for (name, key, stage, kind, expected), gain in product(SCENARIOS, GAINS):
-        s_sel, s_cfg, s_ctx, s_regs, _ = mixer(image, code, gain, key, stage, kind)
-        c_sel, c_cfg, c_ctx, c_regs, data = mixer(changed, code, gain, key, stage, kind)
+    for (name, key, stage, kind, expected), level in product(SCENARIOS, LEVELS):
+        s_sel, s_cfg, s_ctx, s_regs, _ = mixer(image, code, level, key, stage, kind)
+        c_sel, c_cfg, c_ctx, c_regs, data = mixer(changed, code, level, key, stage, kind)
         require(s_sel == c_sel == expected, 'Selector result differs')
         require(c_ctx == s_ctx, 'Context changed')
-        want = expected_mixer(s_cfg, gain) if expected == 1 else s_cfg
-        require(c_cfg == want, 'Mixer footprint escaped source-0 Cb/Cr and source-1 Y')
+        want = expected_mixer(s_cfg, level) if expected == 1 else s_cfg
+        require(c_cfg == want, 'Mixer footprint escaped source-0 Cb/Cr and words +108/+112/+152')
         regs = {k: [hex(s_regs[k]), hex(c_regs[k])] for k in s_regs if s_regs[k] != c_regs[k]}
         require(set(regs) <= ({'mdr'} if expected == 1 else set()), 'Return registers differ beyond MDR')
         chroma_n, mixer_n = counts(data)
         require(mixer_n == ([1, 0, 0, 0] if expected == 1 else [0, 0, 0, 0]) and chroma_n == [0] * 4,
                 'Stub call counts differ')
-        if expected == 1 and gain == 1024:
+        if expected == 1 and level == STOCK_LEVEL:
             # Same bytes as the lab's verified code-patch prototype (GRAIN-COLOR.md).
             _, _, l_cfg, _, _ = gc.direct_mixer(lab_code_patch, key, stage, kind, hook=lab_hook)
             require(l_cfg == c_cfg, 'Differs from the lab code-patch prototype')
-        direct.append(dict(scenario=name, gain=gain, selector=expected,
+        direct.append(dict(scenario=name, level=[hex(level[0]), level[1], level[2]], selector=expected,
                            changed_offsets=differences(s_cfg, c_cfg), register_differences=regs,
                            mixer_calls=mixer_n))
 
@@ -253,7 +261,7 @@ def run(stock, stub, build):
     for key, (kind, fmt, stage), space in product(KEYS, specs, (0, 1)):
         q, j = gc.inputs(image, helpers, key, kind, fmt, stage, space)
         a = sequence(image, runtime, q, j, key, 0xA5)
-        b = sequence(changed, runtime, q, j, key, 0xA5, extra_regions(code, 1024))
+        b = sequence(changed, runtime, q, j, key, 0xA5, extra_regions(code, STOCK_LEVEL))
         # the lab's code-patch prototype with the same two key rows: the same bytes; without them
         # only the colour block differs (Grainy Film now reads the Muted descriptor)
         c = gc.sequence(lab_rows, runtime, q, j, key, 0xA5, lab_hook)
@@ -273,7 +281,7 @@ def run(stock, stub, build):
                                   (2, 3, 0x302, 0), (5, 3, 0x302, 0xF001), (2, 3, 0x3A4, 0xF002)):
         q, j = gc.inputs(image, helpers, key, kind, fmt, stage, 0)
         a = sequence(image, runtime, q, j, key, 0xA5)
-        b = sequence(changed, runtime, q, j, key, 0xA5, extra_regions(code, 1024))
+        b = sequence(changed, runtime, q, j, key, 0xA5, extra_regions(code, STOCK_LEVEL))
         require(a[:3] == b[:3], 'Non-grain configuration changed')
         require(counts(b[4]) == ([0] * 4, [0] * 4), 'A stub ran for a non-grain mode')
         controls.append(dict(key=hex(key), kind=kind, format=hex(fmt), stage=hex(stage), unchanged=True))
