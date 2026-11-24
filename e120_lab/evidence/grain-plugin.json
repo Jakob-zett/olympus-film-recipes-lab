@@ -1,0 +1,3227 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stub_source": "fenykl sdk/projects/main/main_grain_stub.S",
+  "stub_source_sha256": "edbd9d8160c3d8cc1587e0db2d7f9c3b9bd5186b31fc7c537ff218c1fd059565",
+  "stub_bytes": 112,
+  "stub_sha256": "ba7b71cce29cdf5ba789a0992ffb1793cfe07785442541b927803db2e8bb759e",
+  "stub_symbols": {
+    "_main_grain_chroma_stub": "0x1b000000",
+    "_main_grain_mixer_stub": "0x1b00001b",
+    "_main_grain_gain": "0x1b100000",
+    "_main_grain_chroma_base": "0x1b100004",
+    "_main_grain_mixer_base": "0x1b100008",
+    "_main_grain_fw_mixer_init": "0x604ac945"
+  },
+  "changed_main_offsets": 698,
+  "changed_regions": {
+    "chroma_words": [
+      "0x60602554",
+      "0x6060255c"
+    ],
+    "mixer_word": "0x605f9d28",
+    "key_rows": [
+      "0x60602014",
+      "0x6060204c"
+    ],
+    "tone_tables": [
+      "0x605e1f4e",
+      "0x605e2f4e"
+    ]
+  },
+  "static": {
+    "tone_table_references": {
+      "0x605e1f4e": [
+        "0x604b9d7b"
+      ],
+      "0x605e2f4e": [
+        "0x604b9d8f"
+      ]
+    },
+    "key_rows": {
+      "0x60602014": {
+        "key": "0x1010068",
+        "home": "0x60602004",
+        "crosses": [
+          "0x60602004",
+          "0x6060200c"
+        ]
+      },
+      "0x6060204c": {
+        "key": "0x1020068",
+        "home": "0x60602004",
+        "crosses": [
+          "0x60602004",
+          "0x6060200c",
+          "0x60602014",
+          "0x6060201c",
+          "0x60602024",
+          "0x6060202c",
+          "0x60602034",
+          "0x6060203c",
+          "0x60602044"
+        ]
+      }
+    }
+  },
+  "direct_mixer_cases": [
+    {
+      "scenario": "grain_I",
+      "gain": 256,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_I",
+      "gain": 512,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_I",
+      "gain": 1024,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II",
+      "gain": 256,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II",
+      "gain": 512,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II",
+      "gain": 1024,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_I_kind3",
+      "gain": 256,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_I_kind3",
+      "gain": 512,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_I_kind3",
+      "gain": 1024,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II_kind3",
+      "gain": 256,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II_kind3",
+      "gain": 512,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129,
+        6169
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "grain_II_kind3",
+      "gain": 1024,
+      "selector": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "register_differences": {
+        "mdr": [
+          "0x604acca3",
+          "0x1b00003e"
+        ]
+      },
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "default_no_combiner",
+      "gain": 256,
+      "selector": 0,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "default_no_combiner",
+      "gain": 512,
+      "selector": 0,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "default_no_combiner",
+      "gain": 1024,
+      "selector": 0,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_119",
+      "gain": 256,
+      "selector": 4,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_119",
+      "gain": 512,
+      "selector": 4,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_119",
+      "gain": 1024,
+      "selector": 4,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage600",
+      "gain": 256,
+      "selector": 5,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage600",
+      "gain": 512,
+      "selector": 5,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage600",
+      "gain": 1024,
+      "selector": 5,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage602",
+      "gain": 256,
+      "selector": 6,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage602",
+      "gain": 512,
+      "selector": 6,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_key_120_stage602",
+      "gain": 1024,
+      "selector": 6,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_stage_f00f",
+      "gain": 256,
+      "selector": 18,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_stage_f00f",
+      "gain": 512,
+      "selector": 18,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "other_stage_f00f",
+      "gain": 1024,
+      "selector": 18,
+      "changed_offsets": [],
+      "register_differences": {},
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "combined_cases": [
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e1f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1218,
+        1219,
+        1220,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1326,
+        1327,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1340,
+        1341,
+        1342,
+        1434,
+        1435,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1446,
+        1450,
+        1452,
+        1453,
+        1454,
+        1456,
+        1458,
+        1459,
+        1460,
+        1461,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5704,
+        5705,
+        5708,
+        5709,
+        5712,
+        5713,
+        5716,
+        5717,
+        5720,
+        5721,
+        5724,
+        5725,
+        5728,
+        5729,
+        5732,
+        5733
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734,
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1206,
+        1207,
+        1208,
+        1210,
+        1211,
+        1212,
+        1214,
+        1215,
+        1216,
+        1220,
+        1488,
+        5696,
+        5697,
+        5700,
+        5701,
+        5702,
+        5704,
+        5705,
+        5708,
+        5709,
+        5710,
+        5712,
+        5713,
+        5714,
+        5716,
+        5717,
+        5718,
+        5720,
+        5721,
+        5722,
+        5724,
+        5725,
+        5726,
+        5728,
+        5729,
+        5730,
+        5732,
+        5733,
+        5734
+      ],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 0,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x100",
+      "space": 1,
+      "changed_offsets": [
+        6127,
+        6129
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x304",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 0,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "space": 1,
+      "changed_offsets": [],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605d8144",
+      "chroma_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 0,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "kind": 3,
+      "format": "0x400",
+      "stage": "0x101",
+      "space": 1,
+      "changed_offsets": [
+        600,
+        601,
+        602
+      ],
+      "equals_lab_prototype_with_key_rows": true,
+      "colour_offsets_from_muted_descriptor": [],
+      "tone_pointer": "0x605e2f4e",
+      "chroma_calls": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixer_calls": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "unchanged_controls": [
+    {
+      "key": "0x2",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 0,
+      "format": "0x100",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 0,
+      "format": "0x200",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0x0",
+      "unchanged": true
+    },
+    {
+      "key": "0x5",
+      "kind": 3,
+      "format": "0x302",
+      "stage": "0xf001",
+      "unchanged": true
+    },
+    {
+      "key": "0x2",
+      "kind": 3,
+      "format": "0x3a4",
+      "stage": "0xf002",
+      "unchanged": true
+    }
+  ],
+  "descriptor_cases": [
+    {
+      "key": "0x1",
+      "space": 0,
+      "stock": "0x60600c90",
+      "candidate": "0x60600c90",
+      "probe_end": null
+    },
+    {
+      "key": "0x1",
+      "space": 1,
+      "stock": "0x60600cc4",
+      "candidate": "0x60600cc4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x3",
+      "space": 0,
+      "stock": "0x60600cf8",
+      "candidate": "0x60600cf8",
+      "probe_end": null
+    },
+    {
+      "key": "0x3",
+      "space": 1,
+      "stock": "0x60600d2c",
+      "candidate": "0x60600d2c",
+      "probe_end": null
+    },
+    {
+      "key": "0x4",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x4",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x5",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x5",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x8",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x8",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x101006d",
+      "space": 0,
+      "stock": "0x606012dc",
+      "candidate": "0x606012dc",
+      "probe_end": null
+    },
+    {
+      "key": "0x101006d",
+      "space": 1,
+      "stock": "0x606012dc",
+      "candidate": "0x606012dc",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010074",
+      "space": 0,
+      "stock": "0x60601310",
+      "candidate": "0x60601310",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010074",
+      "space": 1,
+      "stock": "0x60601310",
+      "candidate": "0x60601310",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010077",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010077",
+      "space": 1,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010078",
+      "space": 0,
+      "stock": "0x60601378",
+      "candidate": "0x60601378",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010078",
+      "space": 1,
+      "stock": "0x60601378",
+      "candidate": "0x60601378",
+      "probe_end": null
+    },
+    {
+      "key": "0x101007a",
+      "space": 0,
+      "stock": "0x606013e0",
+      "candidate": "0x606013e0",
+      "probe_end": null
+    },
+    {
+      "key": "0x101007a",
+      "space": 1,
+      "stock": "0x606013e0",
+      "candidate": "0x606013e0",
+      "probe_end": null
+    },
+    {
+      "key": "0x102006b",
+      "space": 0,
+      "stock": "0x60601344",
+      "candidate": "0x60601344",
+      "probe_end": null
+    },
+    {
+      "key": "0x102006b",
+      "space": 1,
+      "stock": "0x60601344",
+      "candidate": "0x60601344",
+      "probe_end": null
+    },
+    {
+      "key": "0x102006d",
+      "space": 0,
+      "stock": "0x606012dc",
+      "candidate": "0x606012dc",
+      "probe_end": null
+    },
+    {
+      "key": "0x102006d",
+      "space": 1,
+      "stock": "0x606012dc",
+      "candidate": "0x606012dc",
+      "probe_end": null
+    },
+    {
+      "key": "0x1020077",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x1020077",
+      "space": 1,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x1020078",
+      "space": 0,
+      "stock": "0x606013ac",
+      "candidate": "0x606013ac",
+      "probe_end": null
+    },
+    {
+      "key": "0x1020078",
+      "space": 1,
+      "stock": "0x606013ac",
+      "candidate": "0x606013ac",
+      "probe_end": null
+    },
+    {
+      "key": "0x102007a",
+      "space": 0,
+      "stock": "0x60601414",
+      "candidate": "0x60601414",
+      "probe_end": null
+    },
+    {
+      "key": "0x102007a",
+      "space": 1,
+      "stock": "0x60601414",
+      "candidate": "0x60601414",
+      "probe_end": null
+    },
+    {
+      "key": "0x103007a",
+      "space": 0,
+      "stock": "0x60601448",
+      "candidate": "0x60601448",
+      "probe_end": null
+    },
+    {
+      "key": "0x103007a",
+      "space": 1,
+      "stock": "0x60601448",
+      "candidate": "0x60601448",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000009",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000009",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x200000d",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x200000d",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000013",
+      "space": 0,
+      "stock": "0x60600f68",
+      "candidate": "0x60600f68",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000013",
+      "space": 1,
+      "stock": "0x60600f9c",
+      "candidate": "0x60600f9c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000015",
+      "space": 0,
+      "stock": "0x60600dc8",
+      "candidate": "0x60600dc8",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000015",
+      "space": 1,
+      "stock": "0x60600dfc",
+      "candidate": "0x60600dfc",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000019",
+      "space": 0,
+      "stock": "0x60600e30",
+      "candidate": "0x60600e30",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000019",
+      "space": 1,
+      "stock": "0x60600e64",
+      "candidate": "0x60600e64",
+      "probe_end": null
+    },
+    {
+      "key": "0x200001d",
+      "space": 0,
+      "stock": "0x60600e98",
+      "candidate": "0x60600e98",
+      "probe_end": null
+    },
+    {
+      "key": "0x200001d",
+      "space": 1,
+      "stock": "0x60600ecc",
+      "candidate": "0x60600ecc",
+      "probe_end": null
+    },
+    {
+      "key": "0x200001f",
+      "space": 0,
+      "stock": "0x60600e30",
+      "candidate": "0x60600e30",
+      "probe_end": null
+    },
+    {
+      "key": "0x200001f",
+      "space": 1,
+      "stock": "0x60600e64",
+      "candidate": "0x60600e64",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000020",
+      "space": 0,
+      "stock": "0x60600f00",
+      "candidate": "0x60600f00",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000020",
+      "space": 1,
+      "stock": "0x60600f34",
+      "candidate": "0x60600f34",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000024",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000024",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000025",
+      "space": 0,
+      "stock": "0x60600fd0",
+      "candidate": "0x60600fd0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000025",
+      "space": 1,
+      "stock": "0x60601004",
+      "candidate": "0x60601004",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002b",
+      "space": 0,
+      "stock": "0x60600e98",
+      "candidate": "0x60600e98",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002b",
+      "space": 1,
+      "stock": "0x60600ecc",
+      "candidate": "0x60600ecc",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002c",
+      "space": 0,
+      "stock": "0x60600e98",
+      "candidate": "0x60600e98",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002c",
+      "space": 1,
+      "stock": "0x60600ecc",
+      "candidate": "0x60600ecc",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002d",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x200002d",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000032",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000032",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000037",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000037",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000038",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000038",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000039",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000039",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x200003f",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x200003f",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000043",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000043",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x200007f",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x200007f",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000081",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000081",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000085",
+      "space": 0,
+      "stock": "0x60600d60",
+      "candidate": "0x60600d60",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000085",
+      "space": 1,
+      "stock": "0x60600d94",
+      "candidate": "0x60600d94",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000086",
+      "space": 0,
+      "stock": "0x60600f68",
+      "candidate": "0x60600f68",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000086",
+      "space": 1,
+      "stock": "0x60600f9c",
+      "candidate": "0x60600f9c",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000088",
+      "space": 0,
+      "stock": "0x60600dc8",
+      "candidate": "0x60600dc8",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000088",
+      "space": 1,
+      "stock": "0x60600dfc",
+      "candidate": "0x60600dfc",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000089",
+      "space": 0,
+      "stock": "0x60600e30",
+      "candidate": "0x60600e30",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000089",
+      "space": 1,
+      "stock": "0x60600e64",
+      "candidate": "0x60600e64",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008b",
+      "space": 0,
+      "stock": "0x60600e98",
+      "candidate": "0x60600e98",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008b",
+      "space": 1,
+      "stock": "0x60600ecc",
+      "candidate": "0x60600ecc",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008d",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008d",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008e",
+      "space": 0,
+      "stock": "0x60600fd0",
+      "candidate": "0x60600fd0",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008e",
+      "space": 1,
+      "stock": "0x60601004",
+      "candidate": "0x60601004",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008f",
+      "space": 0,
+      "stock": "0x606010a0",
+      "candidate": "0x606010a0",
+      "probe_end": null
+    },
+    {
+      "key": "0x200008f",
+      "space": 1,
+      "stock": "0x606010d4",
+      "candidate": "0x606010d4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000093",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000093",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000094",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000094",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000095",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000095",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000096",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x2000096",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x200009b",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x200009b",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000a2",
+      "space": 0,
+      "stock": "0x60601038",
+      "candidate": "0x60601038",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000a2",
+      "space": 1,
+      "stock": "0x6060106c",
+      "candidate": "0x6060106c",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000c8",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000c8",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000c9",
+      "space": 0,
+      "stock": "0x60600c90",
+      "candidate": "0x60600c90",
+      "probe_end": null
+    },
+    {
+      "key": "0x20000c9",
+      "space": 1,
+      "stock": "0x60600cc4",
+      "candidate": "0x60600cc4",
+      "probe_end": null
+    },
+    {
+      "key": "0x20003e8",
+      "space": 0,
+      "stock": "0x60601108",
+      "candidate": "0x60601108",
+      "probe_end": null
+    },
+    {
+      "key": "0x20003e8",
+      "space": 1,
+      "stock": "0x6060113c",
+      "candidate": "0x6060113c",
+      "probe_end": null
+    },
+    {
+      "key": "0x20003e9",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x20003e9",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x1010068",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600cf8",
+      "probe_end": [
+        "0x60602014",
+        "0x604b915a"
+      ]
+    },
+    {
+      "key": "0x1010068",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600d2c",
+      "probe_end": [
+        "0x60602014",
+        "0x604b915a"
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600cf8",
+      "probe_end": [
+        "0x60602014",
+        "0x604b915a"
+      ]
+    },
+    {
+      "key": "0x1020068",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600d2c",
+      "probe_end": [
+        "0x60602014",
+        "0x604b915a"
+      ]
+    },
+    {
+      "key": "0x1030068",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x1030068",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x101006e",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": [
+        "0x6060204c",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x101006e",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": [
+        "0x6060204c",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x1010028",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x1010028",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x2000068",
+      "space": 0,
+      "stock": "0x60600c90",
+      "candidate": "0x60600c90",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x2000068",
+      "space": 1,
+      "stock": "0x60600cc4",
+      "candidate": "0x60600cc4",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x1ff0068",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x1ff0068",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": [
+        "0x60602014",
+        "0x6060205c"
+      ]
+    },
+    {
+      "key": "0x7",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x7",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    },
+    {
+      "key": "0x200",
+      "space": 0,
+      "stock": "0x60600bc0",
+      "candidate": "0x60600bc0",
+      "probe_end": null
+    },
+    {
+      "key": "0x200",
+      "space": 1,
+      "stock": "0x60600bf4",
+      "candidate": "0x60600bf4",
+      "probe_end": null
+    }
+  ],
+  "tone_tables": {
+    "0x605e1f4e": {
+      "holds_muted_curve": true,
+      "stock_sha256": "82287d41096679c01014b4122cd04546995fa75a5c28976f93012b2394002b20"
+    },
+    "0x605e2f4e": {
+      "holds_muted_curve": true,
+      "stock_sha256": "88653c87b38e8d41035c3a5693992a1acbf65bf20e299fddb4dcdebe6b9b1cd5"
+    }
+  },
+  "limits": [
+    "Stub and data live at emulator-only addresses; on the camera the plugin links the same source.",
+    "Synthetic request/job fixtures and separate ABI calls; no whole capture, no texture pixels, no JPEG.",
+    "The tone overwrite is checked as data only; its photographic effect needs the camera.",
+    "Core id is modeled as 0 (CPU0), as the camera log showed for still captures."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_plugin.py": "0474e9221eab5eae2126227bec9505153fcc178d524dfe72552c34d39d3d6fb8",
+    "e120_lab/grain_color.py": "7fff4a04a2b4afec33028e191b7ec3ca9684034f99766a8a98c0a51378666e6d",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
