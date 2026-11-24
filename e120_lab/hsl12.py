@@ -88,5 +88,7 @@ def apply(basis, rgb, coeffs, theta, k, active=0x0FFF, design=None):
     D = basis.design(h, s, y, active) if design is None else design
     d = np.einsum('nrao,ra->no', D, np.asarray(coeffs, dtype=np.float32))
     # S is clipped to the native domain for the lookup only; keep true chroma for the output.
-    scale = np.where(s > 0, (s + d[:, 1]) / np.maximum(s, 1e-6), 1.0)
+    # The native caller (CYC16Bit::YCC16) clamps S + dS at 0 (bic w9, w9, w9, asr #31 after the
+    # two ColorCorrect calls), so an over-driven negative S gives grey, never the opposite hue.
+    scale = np.where(s > 0, np.maximum(s + d[:, 1], 0) / np.maximum(s, 1e-6), 1.0)
     return np.clip(from_hsy(h + d[:, 0], c * scale, y + d[:, 2], theta, k), 0, 1)

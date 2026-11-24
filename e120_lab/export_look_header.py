@@ -24,10 +24,11 @@ E120_FW = Path('firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN')
 PENF_TABLE_SHA = 'a33d64bdb78ac41b'
 BASE = 0x60021020
 ORDER = ['classic-chrome', 'classic-neg', 'provia', 'astia', 'velvia', 'pro-neg-std', 'eterna',
-         'reala-ace', 'eterna-bb']
+         'reala-ace', 'eterna-bb', 'acros', 'acros-ye', 'acros-r', 'acros-g', 'monochrome']
 LABELS = {'classic-chrome': 'ClassicChrome', 'classic-neg': 'ClassicNeg', 'provia': 'Provia',
           'astia': 'Astia', 'velvia': 'Velvia', 'pro-neg-std': 'ProNegStd', 'eterna': 'Eterna',
-          'reala-ace': 'RealaAce', 'eterna-bb': 'EternaBB'}
+          'reala-ace': 'RealaAce', 'eterna-bb': 'EternaBB', 'acros': 'Acros', 'acros-ye': 'AcrosYe',
+          'acros-r': 'AcrosR', 'acros-g': 'AcrosG', 'monochrome': 'Monochrome'}
 
 
 def main():
@@ -64,13 +65,19 @@ def main():
         coeffs = rec['coefficients']
         require(len(coeffs) == 12 and all(len(c) == 3 for c in coeffs), 'Bad coefficients')
         sym = 'look_c_' + look.replace('-', '_')
-        lines.append(f'/* {look}: median dE2000 to the Fuji target {rec["delta_e2000"]["full_recipe"]["median"]} (desktop model) */')
+        if rec.get('mono'):   # grey recipe: S at the minimum, L as colour filter (MONO-VIGNETTE.md)
+            lines.append(f'/* {look}: median dL* to the Fuji target {rec["delta_lstar"]["full_recipe"]["median"]} (desktop model) */')
+        else:
+            lines.append(f'/* {look}: median dE2000 to the Fuji target {rec["delta_e2000"]["full_recipe"]["median"]} (desktop model) */')
         lines.append(f'static const int16_t {sym}[12][3] = {{')
         lines += ['\t{ %d, %d, %d },' % tuple(c) for c in coeffs]
         lines += ['};', '']
         t = rec['tone_wb']
-        gr = min(1.33, max(0.75, t['wb_red_gain'] / provia['wb_red_gain']))
-        gb = min(1.33, max(0.75, t['wb_blue_gain'] / provia['wb_blue_gain']))
+        if rec.get('mono'):   # the camera's white balance stays; the filter is in the L column
+            gr = gb = 1.0
+        else:
+            gr = min(1.33, max(0.75, t['wb_red_gain'] / provia['wb_red_gain']))
+            gb = min(1.33, max(0.75, t['wb_blue_gain'] / provia['wb_blue_gain']))
         c, sh, hl = rec['tone_params'][2:5]
         curve = np.clip(np.round(1023 * tone_fn(np.array(tone_stock) / 1023.0, c, sh, hl)), 0, 1023)
         curve = np.maximum.accumulate(curve).astype(int)   # keep it monotone
