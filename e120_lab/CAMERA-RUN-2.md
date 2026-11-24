@@ -36,3 +36,11 @@ Die zählenden Stubs hinter den Sprungtabellen-Einträgen liefen fehlerfrei:
   dagegen nachweislich.
 - Der Mischer-Selektor-1-Eintrag wurde bei diesen Fotos **nicht** aufgerufen. Der im Emulator
   untersuchte Mischerweg ist damit nicht der Weg dieser Aufnahmen; er muss neu gesucht werden.
+
+## Korrektur (24.11.2026, später)
+
+Das Log enthält nach den hier zusammengefassten Zeilen die beiden Grainy-Film-Standbilder
+(Rec-View bei 294,5 s und 300,5 s, EXIF 19:46:49/55): pro Foto 5 Fixed-Chroma-Aufrufe und
+**1 Mischer-Selektor-1-Aufruf auf CPU0**. Die CPU2-Aufrufe davor kamen vom Live-Bild. Der im
+Emulator untersuchte Mischerweg ist also der Weg echter Standbilder, und er läuft auf CPU0.
+Details und die daraus gebaute Option: [GRAIN-PLUGIN](GRAIN-PLUGIN.md).
