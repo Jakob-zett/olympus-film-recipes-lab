@@ -1,5 +1,10 @@
 # E120: Stand bis zum separat freizugebenden Kameratest
 
+Die [Tonwertprobe vom 22. November](TONE-ONLY-PROBE.md) verfolgt eine
+einzelne Tabellenänderung durch den Emulator und dokumentiert die
+Voraussetzungen für den späteren JPEG-Vergleich. Die
+[USB-Basisprüfung](USB-BASELINE.md) bestätigt die Geräteverbindung.
+
 Stand: 4. November 2026. **Offline an externen Nachweisen blockiert; nicht ladebereit.**
 Der aktuelle Code und die vollständige Paketidentität bleiben unverändert.
 Der [Review](../generated/E120-OEM-Review-fb6b2320ee2e-debug-register-review/README.md)
@@ -27,8 +32,8 @@ offenen Anforderungen. Der Kandidaten-Code wurde in dieser Runde nicht geändert
 Ein späterer freigegebener Test soll Boot, tatsächlichen Myset-/Moduswechsel,
 JPEG/RAW-Erzeugung, A/B-Unterschiede, Rückkehr zum Originalzustand und Verhalten
 nach Neustart prüfen. Diese Beobachtungen werden nicht als bereits erledigte
-Vorabnachweise ausgegeben. Das Projekt hat keine Kamera angesprochen oder
-beschrieben.
+Vorabnachweise ausgegeben. Die bisherige Geräteabfrage über MTP hat
+ausschließlich Geräteinformationen gelesen.
 
 ## Fotografisches Ziel und Bedienung aller Regler
 

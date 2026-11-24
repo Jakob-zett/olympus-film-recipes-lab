@@ -1,0 +1,503 @@
+{
+  "passed": true,
+  "stock_main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "modified_main_sha256": "308f44c41724be493bdb972c84a84844aad306a8a5b80b0dc7436b590fdbf042",
+  "engine_sha256": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3",
+  "stock_table_sha256": "cbfb61b69ed5f06b5805d812457afdda46d81891814694cd0fefa10c1f6bb61d",
+  "modified_table_sha256": "931702cc87d9157bc3f50084f6868fcc992468d17e0c2bb9d7f47810de8691a1",
+  "changed_main_bytes": 263,
+  "changed_tone_entries": 248,
+  "tone_samples": {
+    "0": [
+      0,
+      0
+    ],
+    "32": [
+      142,
+      150
+    ],
+    "64": [
+      273,
+      290
+    ],
+    "128": [
+      510,
+      541
+    ],
+    "192": [
+      750,
+      767
+    ],
+    "224": [
+      881,
+      889
+    ],
+    "255": [
+      1023,
+      1023
+    ]
+  },
+  "cases": [
+    {
+      "raw_mode": 1,
+      "space_fixture": 0,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 1,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 1,
+      "space_fixture": 1,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 1,
+      "space_fixture": 1,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 2,
+      "space_fixture": 0,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 2,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 2,
+      "space_fixture": 1,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 2,
+      "space_fixture": 1,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 0,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605df74e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": true,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": true,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605df74e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": true,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": true,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 1,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605df74e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": true,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": true,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 1,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605df74e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": true,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": true,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 4,
+      "space_fixture": 0,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605e0b4e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 4,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605e0b4e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 4,
+      "space_fixture": 1,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605e0b4e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 4,
+      "space_fixture": 1,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605e0b4e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 5,
+      "space_fixture": 0,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 5,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 5,
+      "space_fixture": 1,
+      "format": "0x100",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 5,
+      "space_fixture": 1,
+      "format": "0x200",
+      "tone_selector_input": 0,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": -1,
+      "tone_pointer": "0x605e134e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 1,
+      "tone_pointer": "0x605e114e",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    },
+    {
+      "raw_mode": 3,
+      "space_fixture": 0,
+      "format": "0x200",
+      "tone_selector_input": 2,
+      "tone_pointer": "0x605d8144",
+      "banks": [
+        {
+          "bank": 0,
+          "tone_lut_changed": false,
+          "native_instructions": 12664
+        },
+        {
+          "bank": 1,
+          "tone_lut_changed": false,
+          "native_instructions": 12662
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "modes_are_internal_ids": true,
+    "source_descriptors_are_fixtures": true,
+    "coefficient_banks_are_modeled_ram": true,
+    "cache_state": "cold fixture",
+    "modeled_services": [
+      "resource-4 lock acquired",
+      "resource-4 lock released"
+    ],
+    "camera_accessed": false,
+    "firmware_exported": false,
+    "pixels_validated": false
+  },
+  "source_sha256": {
+    "e120_lab/tone_only_probe.py": "9da1aad735253e03fa1e4a55497f4e61b57fb1a0360bcf573337fd142e69397d",
+    "e120_lab/pipeline_probe.py": "3ebb27868e3e106a982831d0b87588646b4468cc46e1251f6a7368ec61b1f616",
+    "e120_lab/qualification.py": "b9d4803996a4c5f5d55b797a79587c71d0524935b592950ac4cca12389f2c5df",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "e120_lab/initialization_probe.py": "5fcf6daeb119d58ea54b6cbe380d780e58dd8a54ee0a5a04e899934ade191f32",
+    "e120_lab/runtime.py": "824aa4e69b8ac10fd9277305a9f00cbd6cd2725270c42aca8dcda8a29eb8852b",
+    "e120_lab/grain_variants.py": "200e467a55f690e3ae5cdd878f059f264f639b402421fcf52315806f9861b558",
+    "tools/penf_emulator.py": "0b8bcb4fdd562b078393da414313886ae69e741058ba597c829efe945c59ea4a",
+    "tools/penf_boot_emulator.py": "03c4df247126b5d574dc2f6890454d4845e12e53568e905c20ed128db0a55a57"
+  }
+}
