@@ -15,10 +15,12 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
 **Vorbereitung**
 1. Reiter Look: **Fn button = NextRecipe**, **Auto update = On**, **Start mode = FilmMode**,
    **Name in EXIF = On**, Grain diag Off. Bildmodus vorher absichtlich auf **Natural** lassen.
-2. Fn2 in der Tastenbelegung auf **Next recipe** legen. Modusrad **P**.
-3. Kamera aus und an. Erwartet: Nach etwa 1 s stellt sich der Bildmodus von selbst auf
-   **Grainy Film I** (Bildmodus-Anzeige prüfen), und das Bild ist farbig. Klappt das nicht:
-   Bildmodus von Hand auf ART Grainy Film I und melden.
+2. Modusrad **P**. Kamera aus und an: „Fn button“ gilt erst ab dem nächsten Einschalten, vorher
+   heißt der Eintrag in der Tastenbelegung noch „Next look“.
+3. Erwartet: Nach etwa 1 s stellt sich der Bildmodus von selbst auf **Grainy Film I**
+   (Bildmodus-Anzeige prüfen), und das Bild ist farbig. Klappt das nicht: Bildmodus von Hand auf
+   ART Grainy Film I und melden.
+3b. Jetzt Fn2 in der Tastenbelegung auf **Next recipe** legen (steht an der Stelle von „Next look“).
 
 **A. Film-Rezepte in Grainy Film (P)**
 4. Nach dem Einschalten: Erscheint oben im Bild kurz der Name des eingestellten Rezepts
