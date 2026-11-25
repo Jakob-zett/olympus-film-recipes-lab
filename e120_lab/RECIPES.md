@@ -44,7 +44,8 @@ dann 12×H/S/L auf PEN-F-Geometrie mit vorberechneten Olympus-Antworten. Regular
 - Weißabgleich (Q12-Faktoren relativ zu Provia, über die fenykl-Farbmatrix-Basen) und Tonkurve
   (Muted-Y-Kurve `0x605DF74E`, im Speicher überschrieben) sind seit fenykl `137992c` im Plugin;
   auf der Kamera noch nicht geprüft. Die Tonkurve gilt für Muted bei Kontrast 0. Classic Neg.s
-  tonwertabhängige Tönung ist nur angenähert.
+  tonwertabhängige Tönung ist im P-Modus nur angenähert; auf dem
+  Grainy-Film-Farbträger liefert die Option „Tint“ eigene R/G/B-Gamma-Kurven ([TONE-TINT](TONE-TINT.md)).
 - Die Kamera baut die Farbkonfiguration nur bei neuer HSL-Generation neu
   ([CAMERA-RUN-1](CAMERA-RUN-1.md)); nach Rezeptwechsel Bildmodus wechseln. Spur für ein
   automatisches Update: Neuaufbau `0x60483005` (freien Block `0x604831b5`, vorbereiten `0x6048327a`,
