@@ -57,3 +57,21 @@ hinzufügt. Herstellernotiz 0x050C (Shading Compensation) ist bei allen Fotos **
 - Rezepte unterscheiden sich über ihre Tonkurven: Bei gemischten Motiven streut das Verhältnis stark
   (Motiv-abhängig), eine eigene Vignette je Rezept ist nicht nachweisbar. Muted ist der flachste
   Bildmodus; jede kontrastreichere Kurve lässt dieselbe Objektiv-Vignette stärker wirken.
+
+### Kontrollierter Test (Lauf 10, `generated/camera-runs/run15-vignette-check/`)
+
+Weiße Decke, f/1,7, 1/60 s, ISO 400 (122: f/1,8, ISO 500), RAW-Ecke/Mitte 0,42–0,46. Radialprofil
+der linearen JPEG-Helligkeit (Ringe r = 0…1, Verhältnis zweier Fotos je Ring):
+
+| Vergleich | Mitte … Rand |
+|---|---|
+| Saul Leiter: Grainy (127) / Muted (123) | 1,01 1,01 1,01 1,01 1,00 0,99 0,98 0,97 0,98 1,01 |
+| BleachBypass: Grainy (126) / Muted (125) | 1,33 1,33 1,32 1,30 1,28 1,26 1,20 1,18 1,12 1,05 |
+| Muted: Leiter (123) / Reala (122) | 1,12 1,11 1,08 1,05 1,02 0,98 0,93 0,89 0,82 0,73 |
+| Muted: BleachBypass (125) / Leiter (123) | 0,96 0,96 0,96 0,94 0,93 0,92 0,93 0,94 0,99 1,02 |
+
+- **Keine Maske in Grainy Film:** Leiter ist in Grainy und Muted gleich (±3 %).
+- **Rezepte wirken über die Tonkurve:** Leiter gegenüber Reala +12 % in der Mitte, −27 % am Rand;
+  dieselbe Objektiv-Vignette sieht damit deutlich stärker aus.
+- **BleachBypass in Grainy** hellt die Mitte um ein Drittel auf, der Rand bleibt: mehr Abfall zum
+  Rand. Vermutlich Tint Look (wirkt nur in Grainy Film, wenn Grain nicht Off ist), nicht geprüft.
