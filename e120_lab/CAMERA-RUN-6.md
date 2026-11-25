@@ -67,3 +67,5 @@ Zähler `adopts` im Status. Gilt für alle HUD-Anzeigen. FENYKL.BIN `37e45b0d…
 
 **Lauf 7 (kurz):** Kamera mit Monitor einschalten (nicht durch den Sucher schauen): Erscheint der
 Rezeptname sofort kurz auf dem Monitor? Im Log muss `adopts 1` stehen.
+
+**Lauf 7 Ergebnis (25.11.2026):** Name erscheint beim Einschalten auf dem Monitor (Rückmeldung, Log nicht ausgelesen).
