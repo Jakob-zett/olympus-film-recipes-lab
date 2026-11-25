@@ -1,31 +1,39 @@
-# Fünfter Kameralauf: alles zusammen
+# Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` mit den vier Zweigen gemergt (Auto update, Grain size, Vignette, Tint) plus
-fünf Mono-Looks (Acros, AcrosYe, AcrosR, AcrosG, Monochrome). FENYKL.BIN `357e7f2e…`
-(`fenykl/out/sd-cards/3-plugin/`). Sim 51/51, Loader akzeptiert. Einzelheiten:
+fenykl `look-muted` `bdbd711`, FENYKL.BIN `23f758ed…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
+**None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
 [TONE-TINT](TONE-TINT.md).
 
-Alle neuen Optionen stehen beim ersten Start auf Off/Stock. Gleiches ruhiges, buntes Motiv vom Tisch,
-RAW+JPEG. Pro Schritt ein Foto. Hängt die Kamera: Akku raus, `FENYKL.BIN` löschen.
+Ziel: Alles läuft im **Bildmodus Grainy Film** in **P/A/S/M**, ohne Wechsel zum ART-Modusrad.
+Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt die Kamera: Akku raus,
+`FENYKL.BIN` löschen.
 
-**A. Look-Name und Auto update** (P, Bildmodus Muted, Reiter Look: Auto update = Off)
-1. Fn2 bis **Stock** drücken: erscheint der Name in der Bildmitte? Foto.
-2. Fn2 → **ClassicChrom**, **kein** Moduswechsel, 2 s warten, Foto.
-3. Reiter Look: Auto update = **On**. Fn2 → **ClassicNeg** … weiter bis **Velvia**, sofort Foto.
+**Vorbereitung**
+1. Reiter Look: **Fn button = NextRecipe**, **Auto update = On**, Grain diag Off.
+2. Kamera aus und an (die Fn-Belegung gilt ab dem Neustart). Fn2 in der Tastenbelegung auf
+   **Next recipe** legen.
+3. Modusrad **P** (oder A). Bildmodus-Menü: **ART Grainy Film I** wählen. Gibt es ihn dort nicht:
+   bitte melden, dann geht es weiter mit dem Modusrad auf ART.
 
-**B. Mono** (weiter P, Muted)
-4. Fn2 bis **Acros**, Foto. Erwartet grau. Werden die Farben kräftiger statt grau: sofort melden.
-5. Fn2 → **AcrosR**, Foto.
+**A. Film-Rezepte in Grainy Film (P)**
+4. Fn2 drücken: Erscheint der Name (z. B. **Chrome64**) 2 s in der Bildmitte? Foto.
+5. Fn2 bis **Daily**, Foto: Farbe **ohne** Korn.
+6. Fn2 bis **Silver**, Foto: grau ohne Korn. Werden die Farben kräftiger statt grau: sofort melden.
+7. Fn2 bis **Street**, Bildmodus einmal weg und zurück auf Grainy Film I, Foto: Farbe, gröberes Korn (×2).
+8. Fn2 bis **Grit3200**, ebenso, Foto: Schwarzweiß, sehr grobes Korn.
+9. Fn2 bis **Stock**, Foto: normales Schwarzweiß-Grainy-Film.
 
-**C. Korngröße** (ART Grainy Film I; Look: Muted look = ClassicChrome, Grain = Strong)
-6. Grain size **Off**, Foto. 7. **x2**, ART-Filter einmal weg und zurück, Foto. 8. **x3**, ebenso, Foto.
+**B. Auto update ohne Moduswechsel** (Fn button bleibt NextRecipe)
+10. Fn2 bis **Chrome64**, Bildmodus nicht wechseln, 2 s warten, Foto.
+11. Fn2 bis **Vivid50**, sofort Foto: sieht es anders aus als 10 (kräftiger)?
 
-**D. Tönung** (weiter Grainy Film I; Muted look = ClassicNeg, Grain = Weak, Grain size = Off)
-9. Tint **Off**, Foto. 10. Tint **Test**, ART-Filter weg und zurück, Foto (Schatten bläulich, Lichter
-    orange?). 11. Tint **Look**, ebenso, Foto.
+**C. Tönung** (Reiter Look von Hand: Muted look = ClassicNeg, Grain = Weak, Grain size = Off)
+12. Tint **Off**, Foto. 13. Tint **Test**, Bildmodus weg und zurück, Foto (Schatten bläulich, Lichter
+    orange?). 14. Tint **Look**, ebenso, Foto.
 
-**E. Vignette** (ART **Pin Hole I**, helle gleichmäßige Fläche)
-12. Vignette **Stock**, Foto. 13. **Off**, ART-Filter weg und zurück, Foto. 14. **Heavy**, ebenso, Foto.
+**D. Vignette** (ART **Pin Hole I** als Bildmodus, helle gleichmäßige Fläche)
+15. Vignette **Stock**, Foto. 16. **Off**, Bildmodus weg und zurück, Foto. 17. **Heavy**, ebenso, Foto.
 
-Zum Schluss: Tint Off, Vignette Stock, Grain size Off. Kamera aus, Karte in den Mac.
+Zum Schluss: Fn2 bis **Stock**, Vignette Stock. Kamera aus, Karte in den Mac.
