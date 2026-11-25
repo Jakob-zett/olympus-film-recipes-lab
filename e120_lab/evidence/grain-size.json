@@ -1,0 +1,1069 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "stub_source": "~/Developer/fenykl-grain-size/sdk/projects/main/main_grain_size_stub.S",
+  "stub_sha256": "7ebeeaf1c8d3c3dd0825a79b9d3096475dc2fcdf51c0551ab04f4f3179ddb939",
+  "stub_code_sha256": "1431781d79ab854f7e5a9b2f5f4edf02bb51eee096455219277c281de6953a2b",
+  "data_change": {
+    "word": "0x605d1108",
+    "stock": "0x6046ed33",
+    "plugin": "stub"
+  },
+  "field_cases": [
+    {
+      "edit": "width/height +12/+14 only",
+      "resizer_on": false,
+      "step_h": "0x0",
+      "step_v": "0x0",
+      "input_size": "0x1700300",
+      "output_size": "0x2e00600"
+    },
+    {
+      "edit": "resize input +16/+18 only",
+      "resizer_on": true,
+      "step_h": "0x7fe",
+      "step_v": "0x7fd",
+      "input_size": "0x2e00600",
+      "output_size": "0x2e00600"
+    },
+    {
+      "edit": "both",
+      "resizer_on": true,
+      "step_h": "0x7fe",
+      "step_v": "0x7fd",
+      "input_size": "0x1700300",
+      "output_size": "0x2e00600"
+    },
+    {
+      "edit": "destination doubled (downscale)",
+      "resizer_on": true,
+      "step_h": "0x7ff",
+      "step_v": "0x7fe",
+      "input_size": "0x2e00600",
+      "output_size": "0x5c00c00"
+    }
+  ],
+  "chain_cases": [
+    {
+      "format": 2,
+      "level": "x1",
+      "q": 4096,
+      "destination": [
+        896,
+        480
+      ],
+      "source": [
+        896,
+        480
+      ],
+      "scale": 1.0,
+      "stub_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": false,
+      "step_h": "0x0",
+      "step_v": "0x0",
+      "input_size": "0x1e00380",
+      "output_size": "0x1e00380",
+      "changed_register_words": [],
+      "equals_host_edit": true,
+      "request_bytes_changed": []
+    },
+    {
+      "format": 2,
+      "level": "x1.5",
+      "q": 2731,
+      "destination": [
+        896,
+        480
+      ],
+      "source": [
+        597,
+        320
+      ],
+      "scale": 1.501,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0xaa7",
+      "step_v": "0xaa7",
+      "input_size": "0x1400255",
+      "output_size": "0x1e00380",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        44,
+        46
+      ]
+    },
+    {
+      "format": 2,
+      "level": "x2",
+      "q": 2048,
+      "destination": [
+        896,
+        480
+      ],
+      "source": [
+        448,
+        240
+      ],
+      "scale": 2.0,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x7fd",
+      "step_v": "0x7fb",
+      "input_size": "0xf001c0",
+      "output_size": "0x1e00380",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "format": 2,
+      "level": "x3",
+      "q": 1365,
+      "destination": [
+        896,
+        480
+      ],
+      "source": [
+        298,
+        159
+      ],
+      "scale": 3.007,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x54f",
+      "step_v": "0x547",
+      "input_size": "0x9f012a",
+      "output_size": "0x1e00380",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "format": 3,
+      "level": "x1",
+      "q": 4096,
+      "destination": [
+        1536,
+        736
+      ],
+      "source": [
+        1536,
+        736
+      ],
+      "scale": 1.0,
+      "stub_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": false,
+      "step_h": "0x0",
+      "step_v": "0x0",
+      "input_size": "0x2e00600",
+      "output_size": "0x2e00600",
+      "changed_register_words": [],
+      "equals_host_edit": true,
+      "request_bytes_changed": []
+    },
+    {
+      "format": 3,
+      "level": "x1.5",
+      "q": 2731,
+      "destination": [
+        1536,
+        736
+      ],
+      "source": [
+        1024,
+        490
+      ],
+      "scale": 1.5,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0xaa9",
+      "step_v": "0xaa5",
+      "input_size": "0x1ea0400",
+      "output_size": "0x2e00600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "format": 3,
+      "level": "x2",
+      "q": 2048,
+      "destination": [
+        1536,
+        736
+      ],
+      "source": [
+        768,
+        368
+      ],
+      "scale": 2.0,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x7fe",
+      "step_v": "0x7fd",
+      "input_size": "0x1700300",
+      "output_size": "0x2e00600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "format": 3,
+      "level": "x3",
+      "q": 1365,
+      "destination": [
+        1536,
+        736
+      ],
+      "source": [
+        511,
+        245
+      ],
+      "scale": 3.006,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x550",
+      "step_v": "0x54f",
+      "input_size": "0xf501ff",
+      "output_size": "0x2e00600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "format": 4,
+      "level": "x1",
+      "q": 4096,
+      "destination": [
+        1536,
+        1088
+      ],
+      "source": [
+        1536,
+        1088
+      ],
+      "scale": 1.0,
+      "stub_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": false,
+      "step_h": "0x0",
+      "step_v": "0x0",
+      "input_size": "0x4400600",
+      "output_size": "0x4400600",
+      "changed_register_words": [],
+      "equals_host_edit": true,
+      "request_bytes_changed": []
+    },
+    {
+      "format": 4,
+      "level": "x1.5",
+      "q": 2731,
+      "destination": [
+        1536,
+        1088
+      ],
+      "source": [
+        1024,
+        725
+      ],
+      "scale": 1.5,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0xaa9",
+      "step_v": "0xaa8",
+      "input_size": "0x2d50400",
+      "output_size": "0x4400600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "format": 4,
+      "level": "x2",
+      "q": 2048,
+      "destination": [
+        1536,
+        1088
+      ],
+      "source": [
+        768,
+        544
+      ],
+      "scale": 2.0,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x7fe",
+      "step_v": "0x7fe",
+      "input_size": "0x2200300",
+      "output_size": "0x4400600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "format": 4,
+      "level": "x3",
+      "q": 1365,
+      "destination": [
+        1536,
+        1088
+      ],
+      "source": [
+        511,
+        362
+      ],
+      "scale": 3.006,
+      "stub_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "resizer_on": true,
+      "step_h": "0x550",
+      "step_v": "0x550",
+      "input_size": "0x16a01ff",
+      "output_size": "0x4400600",
+      "changed_register_words": [
+        "0x9e000004",
+        "0x9e00011c",
+        "0x9e0004e0",
+        "0x9e0004fc",
+        "0x9e000c98",
+        "0x9e000c9c",
+        "0x9e000ca0",
+        "0x9e000ca4",
+        "0x9e000ca8",
+        "0x9e000cac",
+        "0x9e000cb0",
+        "0x9e000cb4",
+        "0x9e000cb8",
+        "0x9e000cbc",
+        "0x9e000cc0",
+        "0x9e000cc4",
+        "0x9e000cc8",
+        "0x9e000ccc",
+        "0x9e000cd0",
+        "0x9e000cd4",
+        "0x9e000cd8",
+        "0x9e000cdc",
+        "0x9e000ce0",
+        "0x9e000ce4",
+        "0x9e000ce8",
+        "0x9e000cec",
+        "0x9e000cf0",
+        "0x9e009c28",
+        "0x9e009c30",
+        "0x9e009c40",
+        "0x9e009c70",
+        "0x9e009c74",
+        "0x9e009c94",
+        "0x9e009ce8"
+      ],
+      "equals_host_edit": true,
+      "request_bytes_changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46,
+        47
+      ]
+    }
+  ],
+  "direct_cases": [
+    {
+      "case": "grain texture job, x2",
+      "q": 2048,
+      "changed": true,
+      "source": [
+        768,
+        368,
+        768,
+        368
+      ],
+      "halves": [
+        384,
+        184
+      ],
+      "instructions": 57,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "x1.5",
+      "q": 2731,
+      "changed": true,
+      "source": [
+        1024,
+        490,
+        1024,
+        490
+      ],
+      "halves": [
+        512,
+        245
+      ],
+      "instructions": 57,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "x3",
+      "q": 1365,
+      "changed": true,
+      "source": [
+        511,
+        245,
+        511,
+        245
+      ],
+      "halves": [
+        255,
+        122
+      ],
+      "instructions": 57,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "q 4096",
+      "q": 4096,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 27,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "q 1000 refused",
+      "q": 1000,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 29,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "stage 0x0100",
+      "q": 2048,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 11,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "source format 0x0300",
+      "q": 2048,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 14,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "destination format 0x03A4",
+      "q": 2048,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 16,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "already scaled width",
+      "q": 2048,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        768,
+        736
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 20,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    },
+    {
+      "case": "already scaled height",
+      "q": 2048,
+      "changed": false,
+      "source": [
+        1536,
+        736,
+        1536,
+        368
+      ],
+      "halves": [
+        768,
+        368
+      ],
+      "instructions": 24,
+      "preserved": [
+        "a0",
+        "d2",
+        "d3",
+        "a2",
+        "a3",
+        "sp",
+        "mdr"
+      ]
+    }
+  ],
+  "limits": [
+    "Inherited storage/allocation/CPU/task/lock/BSCH models of grain_upload.py remain.",
+    "Stops before job registration: no engine start, no resizer pixels, no visual result.",
+    "The resizer interpolation (nearest, bilinear, ...) and hardware limits are unknown.",
+    "Formats 2/3/4 only; the still capture's format code is not replayed.",
+    "Cache lifetime: a texture prepared before the option changed may be reused."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/grain_size.py": "667cac7e3fb8673d54813958f3280e0c7b96196d644d721f52a61a1899e62b6f",
+    "e120_lab/grain_upload.py": "2343e86ecd3397334f4350b1d2875b87771d4945666ee4737c0f6ba33253f1e6",
+    "e120_lab/grain_context.py": "cc44b56e54ea6b75585672a67edc0859c248eab06fed52a326308d77e09ffee4",
+    "e120_lab/grain_source.py": "40b92c74d065622477e567fdd9f109ffb16582f725325732aafae703813392c7",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
