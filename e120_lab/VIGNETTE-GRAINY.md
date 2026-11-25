@@ -36,3 +36,9 @@ Muted-Tonkurve, die `main_look.c` schon schreibt). Möglich wäre:
 - Ungeprüft: Was die Pin-Hole-Schritte (+12208) bei einem Grainy-Schlüssel außer der Maske noch
   tun (Farbe/Kontrast von Pin Hole kommen vermutlich aus dessen eigener Farbkonfiguration, nicht von
   diesem Flag). Ein Emulator für den ganzen Bildweg fehlt; das zeigt erst die Kamera.
+
+## Entscheidung (25.11.2026)
+
+Nicht umgesetzt: kein Codepatch für eine Vignette, die die Fuji-Rezepte kaum brauchen. Alle Rezepte
+stehen auf Vignette **Stock** (fenykl `883838f`), die Settings-Watch ist wieder entfernt (`bbfb256`).
+FENYKL.BIN `25bf722a…`. Die Option „Vignette“ bleibt für ART Pin Hole nutzbar.
