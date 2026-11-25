@@ -47,3 +47,25 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
 Nach dem Lauf prüfe ich im EXIF jedes Fotos das Feld Artist („fenykl: …“).
 
 Zum Schluss: Fn2 bis **Stock**, Vignette Stock. Kamera aus, Karte in den Mac.
+
+## Ergebnis (25.11.2026, Zimmerlicht, `generated/camera-runs/run9-run5/`)
+
+24 Fotos PB250055–078, Log mit drei Starts (build `998e4727`). Keine Fehler im Log, nur die bekannte
+Warnung `nested entry`.
+
+- **Start mode:** geht. Erster Start `picture mode 2 -> 12 (read back 12)`, danach `already Grainy Film`;
+  die Kamera zeigt in P „ART 5“.
+- **Fn2 = Next recipe:** geht nach Neustart (`installed "Next recipe" as 3bf`), 39 Drücke ohne Fehler.
+  Vor dem Neustart heißt der Eintrag noch „Next look“ (Anleitung korrigiert).
+- **Name im Sucher:** `feature look start 0`, kein `name not drawn`.
+- **EXIF Artist:** in allen 24 Fotos, z. B. `fenykl: Portra 400 (ClassicChrome)`.
+- **Mono-Looks:** Tri-X, Delta, Acros, Stock exakt grau (Chroma 0,0); Acros 100 wird nicht bunt.
+- **Korn:** Reala/Acros ohne Korn (HF 1,8–4,5), Delta 3200 am gröbsten (16–20), Stock 25.
+- **Fehler, Bild hinkt ein Rezept hinterher:** PB250076 (Reala, 4,6 s nach dem Wechsel) ist grau,
+  PB250077 (Acros, 4,1 s danach) bunt. Beide haben die Farbtabelle des vorigen Rezepts (Kopie 1
+  bzw. 0), obwohl `refresh: look in place` gemeldet war. Dieselbe Folge um 121–125 s war richtig.
+  Vorher Delta 3200 nur 2,5 s lang gewählt.
+- **Schnelles Durchschalten:** Die Vorschau braucht bis 2 s (`look in place 2000 ms`), das Log-Feld
+  `exif: Artist` zeigte währenddessen zeitweise einen alten Namen (z. B. Portra 160 bei Kodachrome64).
+  Die Fotos selbst tragen die richtigen Namen.
+- Teile B–D (Auto update gezielt, Tönung, Vignette) nicht gemacht.
