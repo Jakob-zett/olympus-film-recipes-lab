@@ -1,6 +1,6 @@
 # Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` `9791b97`, FENYKL.BIN `51fcac40…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+fenykl `look-muted` `3674705`, FENYKL.BIN `90ee3a27…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
 **None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
@@ -18,7 +18,9 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
    bitte melden, dann geht es weiter mit dem Modusrad auf ART.
 
 **A. Film-Rezepte in Grainy Film (P)**
-4. Fn2 drücken: Erscheint der Name (z. B. **Kodachrome64**) 2 s in der Bildmitte? Foto.
+4. Nach dem Einschalten: Erscheint oben im Bild kurz der Name des eingestellten Rezepts
+   („Recipe name“ = Brief, Reiter HUD)? Fn2 drücken: erscheint der nächste Name? Foto.
+4b. Reiter HUD: „Recipe name“ = **Always** → bleibt der Name stehen? Danach wieder Brief.
 5. Fn2 bis **Reala 100**, Foto: Farbe **ohne** Korn.
 6. Fn2 bis **Acros 100**, Foto: grau ohne Korn. Werden die Farben kräftiger statt grau: sofort melden.
 7. Fn2 bis **Superia 400**, Bildmodus einmal weg und zurück auf Grainy Film I, Foto: Farbe, gröberes Korn (×2).
