@@ -1,7 +1,7 @@
 # E120: Korngröße über den Resizer des Texturjobs
 
 Stand: 25.11.2026. Originale E120-Firmware 1.4. [Probe](grain_size.py),
-[Bericht](evidence/grain-size.json). fenykl-Prototyp: Branch `grain-size` (auf `look-muted`),
+[Bericht](evidence/grain-size.json). fenykl-Prototyp: Branch `grain-size-v2` (auf `look-muted` d71b4cf),
 Modul `sdk/projects/main/main_grain_size.c` + `main_grain_size_stub.S`.
 **Im Emulator und im fenykl-Simulator geprüft, noch nicht auf der Kamera.**
 
@@ -90,6 +90,10 @@ und dass `a0`, `d2`, `d3`, `a2`, `a3`, `sp`, `mdr` den Stock-Eintrag unveränder
 - Interpolation des Resizers ist unbekannt. Gerechnet auf der Stocktextur: 2× ergibt
   Autokorrelation bei 1 px 0,50 (nächster Nachbar) bzw. 0,72 (bilinear), 3× 0,67/0,86,
   1,5× 0,33/0,56. Bilinear senkt die Kornamplitude auf etwa 0,67 (Stärke wirkt schwächer).
+  Die Stärke ist davon getrennt: Mischerwort +112 skaliert die Amplitude etwa linear
+  ([CAMERA-RUN-4](CAMERA-RUN-4.md)); ein Verlust durch die Interpolation lässt sich mit der
+  nächsthöheren „Grain“-Stufe ausgleichen. Größe (Resizer im Texturjob) und Stärke (+112 im
+  Mischer) liegen in verschiedenen Jobs und berühren keine gemeinsamen Wörter.
 - Ob die Hardware Vergrößerung in diesem Job zulässt, zeigt erst die Kamera.
 - Format der Standbilder ist nicht nachgespielt; der Stub arbeitet formatunabhängig.
 - Die vorbereitete Textur wird gecacht: Nach einer Änderung den ART-Filter wechseln.
@@ -97,7 +101,7 @@ und dass `a0`, `d2`, `d3`, `a2`, `a3`, `sp`, `mdr` den Stock-Eintrag unveränder
 
 ## Kameratest (Benutzer)
 
-Kein Flashen; nur `FENYKL.BIN` tauschen. fenykl-Branch `grain-size` bauen.
+Kein Flashen; nur `FENYKL.BIN` tauschen. fenykl-Branch `grain-size-v2` bauen.
 
 1. `FENYKL.BIN` auf die Karte, alte `FENYKL.LOG` sichern.
 2. Reiter **Look**: „Grain diag“ = Off, „Grain“ = Off (oder Weak), „Grain size“ = **Off**.
