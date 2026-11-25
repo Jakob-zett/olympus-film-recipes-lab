@@ -34,6 +34,7 @@ Sie stecken teilweise schon im angepassten Look.
 |---|---|---|---|---|---|---|---|---|
 | 0 | Stock | beide | Stock | Off | Off | Off | Stock | alles zurück |
 | 1 | Kodachrome64 | Grainy Film | ClassicChrome | Weak | Off | Look | Soft | Kodachrome-64-Dia, feines Korn |
+| 1b | Saul Leiter | Grainy Film | Leiter | Weak | x1.5 | Off | Soft | Saul Leiters 1950er-Farbe ([LEITER](LEITER.md)) |
 | 2 | Portra 400 | Grainy Film | ClassicChrome | Strong | Off | Look | Stock | Portra-400-Stil auf Classic Chrome (Platz 1 der Community) |
 | 3 | Superia 400 | Grainy Film | ClassicNeg | Strong | x2 | Look | Stock | Superia-Negativ, grobes Korn |
 | 4 | Portra 160 | Grainy Film | ProNegStd | Weak | x1.5 | Look | Stock | weiches Porträt-Negativ (Portra 160) |

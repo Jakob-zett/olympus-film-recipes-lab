@@ -42,6 +42,46 @@ NAMES = {0: 'yellow', 6: 'orange', 1: 'red', 7: 'rose', 2: 'magenta', 8: 'violet
 SIZE = (384, 288)
 BOUNDS = (np.array([-4000, -500, -300] * 12, float), np.array([4000, 500, 300] * 12, float))
 
+# Graded looks: no Fuji LUT of their own; the target is a Fuji LUT render with a CIELAB grade on top
+# (LEITER.md). Fitted like the Fuji looks (fit_look).
+GRADED = {'leiter': 'CLASSIC-CHROME'}
+
+
+def _bump(h, centre, width):
+    d = (h - centre + 180.0) % 360.0 - 180.0
+    return np.exp(-0.5 * (d / width) ** 2)
+
+
+def leiter_grade(rgb):
+    """Saul Leiter's 1950s colour (Kodachrome/Ektachrome, often past date) on top of Classic Chrome:
+    a quiet, muted, slightly warm world with deep shadows and soft highlights, in which reds and
+    oranges (umbrellas, signs, coats) still glow. Greens go olive and pale, blues towards a dull teal.
+    CIELAB LCh, hue in degrees (red ~35, orange ~60, yellow ~90, green ~140, blue ~260)."""
+    lab = lt.lab_from_encoded(np.clip(rgb, 0, 1))
+    L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    C, h = np.hypot(a, b), np.degrees(np.arctan2(b, a)) % 360.0
+    gain = (0.80 + 0.55 * _bump(h, 35, 22) + 0.35 * _bump(h, 62, 14)
+            - 0.25 * _bump(h, 140, 40) - 0.15 * _bump(h, 245, 40))
+    h2 = h - 8.0 * _bump(h, 140, 40) - 12.0 * _bump(h, 260, 35)
+    C2 = C * gain
+    red = _bump(h, 35, 22) * np.clip(C / 60.0, 0, 1)
+    x = np.clip(L / 100.0, 0, 1)
+    t = np.clip((x - 0.75) / 0.25, 0, 1)
+    L2 = 100.0 * (x ** 1.12 - 0.05 * t * t * (3 - 2 * t)) - 4.0 * red
+    a2 = C2 * np.cos(np.radians(h2)) + 1.0
+    b2 = C2 * np.sin(np.radians(h2)) + 3.0 * x
+    return np.clip(lt.encoded_from_lab(np.stack([L2, a2, b2], -1)), 0, 1)
+
+
+def target_render(d, cube, look):
+    out = lt.fuji_render(d['lin'], cube, d['exposure'])
+    return leiter_grade(out) if look == 'leiter' else out
+
+
+def lut_name(look):
+    return GRADED.get(look) or LOOKS[look]
+
+
 # Monochrome looks (MONO-VIGNETTE.md). The Fuji LUT pack has ACROS only: filter variants put an
 # idealised colour filter (transmission per Rec.2020-linear channel, applied as a channel mixer with
 # the LUT's own weights, mono_target) in front of the ACROS LUT; "monochrome" is the luminance of PROVIA (Fuji's plain
@@ -105,10 +145,10 @@ class Model:
 
 
 def fit_look(model, data, look, luts):
-    cube = lt.read_cube(luts, member(LOOKS[look]))
+    cube = lt.read_cube(luts, member(lut_name(look)))
     src, tgt, lab_t = [], [], []
     for d in data:
-        target = lt.fuji_render(d['lin'], cube, d['exposure'])
+        target = target_render(d, cube, look)
         m = d['mask'] & (target.max(-1) < 0.97)
         src.append(d['om'][m]); tgt.append(target[m])
     src, tgt = np.concatenate(src), np.concatenate(tgt)
@@ -344,7 +384,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--luts', type=Path, default=Path('generated/fuji-references/gfx-eterna-55-3d-lut-v110.zip'))
     ap.add_argument('--out', type=Path, default=Path('generated/recipes'))
-    ap.add_argument('--looks', nargs='*', default=list(LOOKS) + list(MONO))
+    ap.add_argument('--looks', nargs='*', default=list(LOOKS) + list(MONO) + list(GRADED))
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     model = Model(hsl12.Basis('generated/hsl12/basis-shared.npz'), hsl12.Basis('generated/hsl12/basis-penf.npz'))
@@ -361,8 +401,8 @@ def main():
             score = rec['delta_lstar']
         else:
             rec = fit_look(model, data, look, a.luts)
-            cube = lt.read_cube(a.luts, member(LOOKS[look]))
-            target = lambda d: lt.fuji_render(d['lin'], cube, d['exposure'])
+            cube = lt.read_cube(a.luts, member(lut_name(look)))
+            target = lambda d, look=look, cube=cube: target_render(d, cube, look)
             shown = lambda d: render(model, d['om'], rec)
             score = rec['delta_e2000']
         (a.out / f'{look}.json').write_text(json.dumps(rec, indent=1) + '\n')

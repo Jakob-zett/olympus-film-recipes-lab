@@ -24,11 +24,11 @@ E120_FW = Path('firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN')
 PENF_TABLE_SHA = 'a33d64bdb78ac41b'
 BASE = 0x60021020
 ORDER = ['classic-chrome', 'classic-neg', 'provia', 'astia', 'velvia', 'pro-neg-std', 'eterna',
-         'reala-ace', 'eterna-bb', 'acros', 'acros-ye', 'acros-r', 'acros-g', 'monochrome']
+         'reala-ace', 'eterna-bb', 'acros', 'acros-ye', 'acros-r', 'acros-g', 'monochrome', 'leiter']
 LABELS = {'classic-chrome': 'ClassicChrome', 'classic-neg': 'ClassicNeg', 'provia': 'Provia',
           'astia': 'Astia', 'velvia': 'Velvia', 'pro-neg-std': 'ProNegStd', 'eterna': 'Eterna',
           'reala-ace': 'RealaAce', 'eterna-bb': 'EternaBB', 'acros': 'Acros', 'acros-ye': 'AcrosYe',
-          'acros-r': 'AcrosR', 'acros-g': 'AcrosG', 'monochrome': 'Monochrome'}
+          'acros-r': 'AcrosR', 'acros-g': 'AcrosG', 'monochrome': 'Monochrome', 'leiter': 'Leiter'}
 
 
 def main():

@@ -1,6 +1,6 @@
 # Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` `54a5161`, FENYKL.BIN `aa61c398…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+fenykl `look-muted` `7298c08`, FENYKL.BIN `2f45f04f…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
 **None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
@@ -23,7 +23,8 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
 6. Fn2 bis **Acros 100**, Foto: grau ohne Korn. Werden die Farben kräftiger statt grau: sofort melden.
 7. Fn2 bis **Superia 400**, Bildmodus einmal weg und zurück auf Grainy Film I, Foto: Farbe, gröberes Korn (×2).
 8. Fn2 bis **Delta 3200**, ebenso, Foto: Schwarzweiß, sehr grobes Korn.
-9. Fn2 bis **Stock**, Foto: normales Schwarzweiß-Grainy-Film.
+9. Fn2 bis **Saul Leiter**, Bildmodus weg und zurück, Foto: ruhig, warm, Rot leuchtet.
+9b. Fn2 bis **Stock**, Foto: normales Schwarzweiß-Grainy-Film.
 
 **B. Auto update ohne Moduswechsel** (Fn button bleibt NextRecipe)
 10. Fn2 bis **Kodachrome64**, Bildmodus nicht wechseln, 2 s warten, Foto.
