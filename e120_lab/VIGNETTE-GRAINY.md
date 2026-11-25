@@ -42,3 +42,18 @@ Muted-Tonkurve, die `main_look.c` schon schreibt). Möglich wäre:
 Nicht umgesetzt: kein Codepatch für eine Vignette, die die Fuji-Rezepte kaum brauchen. Alle Rezepte
 stehen auf Vignette **Stock** (fenykl `883838f`), die Settings-Watch ist wieder entfernt (`bbfb256`).
 FENYKL.BIN `25bf722a…`. Die Option „Vignette“ bleibt für ART Pin Hole nutzbar.
+
+## Nachfrage: Macht Grainy Film selbst eine stärkere Vignette als Muted?
+
+Messung über alle gesicherten Fotos mit ORF (104): Ecke/Mitte der linearen Helligkeit im JPEG
+geteilt durch dieselbe Größe im RAW (rawpy, linear, Kamera-WB), also nur, was die Verarbeitung
+hinzufügt. Herstellernotiz 0x050C (Shading Compensation) ist bei allen Fotos **0 (aus)**.
+
+- **Gleiches Motiv, gleiche Belichtung** (Lauf 4): Muted PB240017–019 1,13 / 1,21 / 1,14, Grainy
+  Film PB240020–021 1,18 / 1,18; Muted PB240022 1,26, Grainy PB240024–025 1,24 / 1,24. → Grainy Film
+  fügt **keine** eigene Vignette hinzu.
+- Die dunklen Ecken kommen vom Objektiv bei f/1,7 (Decke PB250100–103: Ecken im RAW 31–34 % der
+  Mitte).
+- Rezepte unterscheiden sich über ihre Tonkurven: Bei gemischten Motiven streut das Verhältnis stark
+  (Motiv-abhängig), eine eigene Vignette je Rezept ist nicht nachweisbar. Muted ist der flachste
+  Bildmodus; jede kontrastreichere Kurve lässt dieselbe Objektiv-Vignette stärker wirken.
