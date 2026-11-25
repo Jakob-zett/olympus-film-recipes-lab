@@ -1,0 +1,9657 @@
+{
+ "passed": true,
+ "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+ "static": {
+  "key_table": [
+   {
+    "row": 0,
+    "address": "0x60601c44",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 1,
+    "address": "0x60601c4c",
+    "stored": "0x1",
+    "target": "0x604b816a",
+    "key": "0x1010066",
+    "art": "DAYDREAM",
+    "variant": 1,
+    "home": 1,
+    "groups": [
+     "0x60600960"
+    ],
+    "curves_sRGB": [
+     "0x605d8b44",
+     "0x605d8b44",
+     "0x605d8b44"
+    ],
+    "three_different_curves": false
+   },
+   {
+    "row": 2,
+    "address": "0x60601c54",
+    "stored": "0xff0031",
+    "target": "0x604b817c",
+    "key": "0x2000096",
+    "art": null,
+    "variant": 0,
+    "home": 1,
+    "groups": [
+     "0x60600980"
+    ],
+    "curves_sRGB": [
+     "0x605d8f44",
+     "0x605d8f44",
+     "0x605d8f44"
+    ],
+    "three_different_curves": false
+   },
+   {
+    "row": 3,
+    "address": "0x60601c5c",
+    "stored": "0x2",
+    "target": "0x604b817c",
+    "key": "0x1010067",
+    "art": "LIGHT_TONE",
+    "variant": 1,
+    "home": 2,
+    "groups": [
+     "0x60600980"
+    ],
+    "curves_sRGB": [
+     "0x605d8f44",
+     "0x605d8f44",
+     "0x605d8f44"
+    ],
+    "three_different_curves": false
+   },
+   {
+    "row": 4,
+    "address": "0x60601c64",
+    "stored": "0x14",
+    "target": "0x604b8245",
+    "key": "0x1010079",
+    "art": "VINTAGE",
+    "variant": 1,
+    "home": 4,
+    "groups": [
+     "0x60600a80",
+     "0x60600aa0",
+     "0x60600ac0"
+    ],
+    "curves_sRGB": [
+     "0x605daf44",
+     "0x605db144",
+     "0x605db344"
+    ],
+    "three_different_curves": true
+   },
+   {
+    "row": 5,
+    "address": "0x60601c6c",
+    "stored": "0x10014",
+    "target": "0x604b828b",
+    "key": "0x1020079",
+    "art": "VINTAGE",
+    "variant": 2,
+    "home": 4,
+    "groups": [
+     "0x60600ae0",
+     "0x60600b00",
+     "0x60600b20"
+    ],
+    "curves_sRGB": [
+     "0x605dbb44",
+     "0x605dbd44",
+     "0x605dbf44"
+    ],
+    "three_different_curves": true
+   },
+   {
+    "row": 6,
+    "address": "0x60601c74",
+    "stored": "0x6",
+    "target": "0x604b818e",
+    "key": "0x101006b",
+    "art": "CROSS_PROCESS",
+    "variant": 1,
+    "home": 6,
+    "groups": [
+     "0x606009a0",
+     "0x606009c0",
+     "0x606009e0"
+    ],
+    "curves_sRGB": [
+     "0x605d9344",
+     "0x605d9544",
+     "0x605d9744"
+    ],
+    "three_different_curves": true
+   },
+   {
+    "row": 7,
+    "address": "0x60601c7c",
+    "stored": "0x10006",
+    "target": "0x604b81f6",
+    "key": "0x102006b",
+    "art": "CROSS_PROCESS",
+    "variant": 2,
+    "home": 6,
+    "groups": [
+     "0x60600a20",
+     "0x60600a40",
+     "0x60600a60"
+    ],
+    "curves_sRGB": [
+     "0x605da344",
+     "0x605da544",
+     "0x605da744"
+    ],
+    "three_different_curves": true
+   },
+   {
+    "row": 8,
+    "address": "0x60601c84",
+    "stored": "0x20014",
+    "target": "0x604b82d0",
+    "key": "0x1030079",
+    "art": "VINTAGE",
+    "variant": 3,
+    "home": 4,
+    "groups": [
+     "0x60600b40",
+     "0x60600b60",
+     "0x60600b80"
+    ],
+    "curves_sRGB": [
+     "0x605dc744",
+     "0x605dc944",
+     "0x605dcb44"
+    ],
+    "three_different_curves": true
+   },
+   {
+    "row": 9,
+    "address": "0x60601c8c",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 10,
+    "address": "0x60601c94",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 11,
+    "address": "0x60601c9c",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 12,
+    "address": "0x60601ca4",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 13,
+    "address": "0x60601cac",
+    "stored": "0x0",
+    "target": "0x604b8320"
+   },
+   {
+    "row": 14,
+    "address": "0x60601cb4",
+    "stored": "0xff002e",
+    "target": "0x604b817c",
+    "key": "0x2000093",
+    "art": null,
+    "variant": 0,
+    "home": 14,
+    "groups": [
+     "0x60600980"
+    ],
+    "curves_sRGB": [
+     "0x605d8f44",
+     "0x605d8f44",
+     "0x605d8f44"
+    ],
+    "three_different_curves": false
+   },
+   {
+    "row": 15,
+    "address": "0x60601cbc",
+    "stored": "0xffff",
+    "target": "0x604b81d3",
+    "key": "0x1020064",
+    "art": "POPART",
+    "variant": 2,
+    "home": 15,
+    "groups": [
+     "0x60600a00"
+    ],
+    "curves_sRGB": [
+     "0x605d9f44",
+     "0x605d9f44",
+     "0x605d9f44"
+    ],
+    "three_different_curves": false
+   }
+  ],
+  "three_curve_cases": {
+   "VINTAGE 1": {
+    "at_16": [
+     401,
+     429,
+     438
+    ],
+    "at_64": [
+     825,
+     843,
+     717
+    ],
+    "at_128": [
+     945,
+     966,
+     855
+    ],
+    "at_192": [
+     1003,
+     1009,
+     925
+    ],
+    "at_255": [
+     1023,
+     1023,
+     954
+    ]
+   },
+   "VINTAGE 2": {
+    "at_16": [
+     510,
+     419,
+     545
+    ],
+    "at_64": [
+     954,
+     850,
+     792
+    ],
+    "at_128": [
+     1007,
+     983,
+     954
+    ],
+    "at_192": [
+     1019,
+     1013,
+     998
+    ],
+    "at_255": [
+     1023,
+     1023,
+     1011
+    ]
+   },
+   "CROSS_PROCESS 1": {
+    "at_16": [
+     111,
+     277,
+     113
+    ],
+    "at_64": [
+     802,
+     860,
+     865
+    ],
+    "at_128": [
+     995,
+     991,
+     1023
+    ],
+    "at_192": [
+     1017,
+     1016,
+     1023
+    ],
+    "at_255": [
+     1023,
+     1023,
+     1023
+    ]
+   },
+   "CROSS_PROCESS 2": {
+    "at_16": [
+     169,
+     49,
+     82
+    ],
+    "at_64": [
+     813,
+     580,
+     650
+    ],
+    "at_128": [
+     956,
+     935,
+     968
+    ],
+    "at_192": [
+     1006,
+     1003,
+     1012
+    ],
+    "at_255": [
+     1023,
+     1023,
+     1023
+    ]
+   },
+   "VINTAGE 3": {
+    "at_16": [
+     251,
+     263,
+     382
+    ],
+    "at_64": [
+     666,
+     654,
+     576
+    ],
+    "at_128": [
+     965,
+     906,
+     868
+    ],
+    "at_192": [
+     1013,
+     994,
+     985
+    ],
+    "at_255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  "default_groups": {
+   "0x60600920": [
+    "0x605d8344",
+    "0x605d8544",
+    "0x605d8344",
+    "0x605dd744",
+    "0x605d8344",
+    "0x605d8544",
+    "0x605d8344",
+    "0x605dd744"
+   ],
+   "0x60600940": [
+    "0x605d8744",
+    "0x605d8944",
+    "0x605d8744",
+    "0x605dd944",
+    "0x605d8744",
+    "0x605d8944",
+    "0x605d8744",
+    "0x605dd944"
+   ]
+  },
+  "key_table_references": [
+   "0x604b7b7d",
+   "0x604b8145"
+  ],
+  "plugin_fnv": {
+   "table": "0x260b6bc3",
+   "code": "0x5c947efa",
+   "gamma": "0x579fced"
+  }
+ },
+ "stub_source": "fenykl sdk/projects/main/main_tint_stub.S",
+ "stub_source_sha256": "66037a3aba7586b080441640acba9a68e3492993da6f71ec7d2a54a6abd14025",
+ "stub_bytes": 141,
+ "stub_sha256": "74405782405d38dbe27c9d91a9a3a6feef46b48326610c6308f6257fe0c54b97",
+ "changed_main_offsets": 11,
+ "plugin_rows": [
+  {
+   "row": "0x60601c8c",
+   "key": "0x1010068",
+   "stored": "0x3"
+  },
+  {
+   "row": "0x60601c94",
+   "key": "0x1020068",
+   "stored": "0x10003"
+  }
+ ],
+ "direct_selector_cases": [
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "candidate": [
+    "0x605d8b44",
+    "0x605d8b44",
+    "0x605d8b44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "candidate": [
+    "0x605d8d44",
+    "0x605d8d44",
+    "0x605d8d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000096",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010067",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "candidate": [
+    "0x605daf44",
+    "0x605db144",
+    "0x605db344"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "candidate": [
+    "0x605db544",
+    "0x605db744",
+    "0x605db944"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "candidate": [
+    "0x605dbb44",
+    "0x605dbd44",
+    "0x605dbf44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "candidate": [
+    "0x605dc144",
+    "0x605dc344",
+    "0x605dc544"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "candidate": [
+    "0x605d9344",
+    "0x605d9544",
+    "0x605d9744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "candidate": [
+    "0x605d9944",
+    "0x605d9b44",
+    "0x605d9d44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "candidate": [
+    "0x605da344",
+    "0x605da544",
+    "0x605da744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x102006b",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "candidate": [
+    "0x605da944",
+    "0x605dab44",
+    "0x605dad44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "candidate": [
+    "0x605dc744",
+    "0x605dc944",
+    "0x605dcb44"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1030079",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "candidate": [
+    "0x605dcd44",
+    "0x605dcf44",
+    "0x605dd144"
+   ],
+   "returned": [
+    0,
+    0
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "candidate": [
+    "0x605d8f44",
+    "0x605d8f44",
+    "0x605d8f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2000093",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "candidate": [
+    "0x605d9144",
+    "0x605d9144",
+    "0x605d9144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "candidate": [
+    "0x605d9f44",
+    "0x605d9f44",
+    "0x605d9f44"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020064",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "candidate": [
+    "0x605da144",
+    "0x605da144",
+    "0x605da144"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x1b101000",
+    "0x1b101200",
+    "0x1b101400"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x1b101000",
+    "0x1b101200",
+    "0x1b101400"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x1b102200",
+    "0x1b102400",
+    "0x1b102600"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x1b102200",
+    "0x1b102400",
+    "0x1b102600"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x1b101600",
+    "0x1b101800",
+    "0x1b101a00"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x1b101c00",
+    "0x1b101e00",
+    "0x1b102000"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x1b102800",
+    "0x1b102a00",
+    "0x1b102c00"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x1b102e00",
+    "0x1b103000",
+    "0x1b103200"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1010068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x1b101000",
+    "0x1b101200",
+    "0x1b101400"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x1b101000",
+    "0x1b101200",
+    "0x1b101400"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x1b102200",
+    "0x1b102400",
+    "0x1b102600"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x1b102200",
+    "0x1b102400",
+    "0x1b102600"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x1b101600",
+    "0x1b101800",
+    "0x1b101a00"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x1b101c00",
+    "0x1b101e00",
+    "0x1b102000"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x1b102800",
+    "0x1b102a00",
+    "0x1b102c00"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x1b102e00",
+    "0x1b103000",
+    "0x1b103200"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "plugin curves"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x1020068",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock (stub fell through)"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006c",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101006d",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010077",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1010078",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x101007a",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x1020066",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x2",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x3",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "candidate": [
+    "0x605d8344",
+    "0x605d8344",
+    "0x605d8344"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "candidate": [
+    "0x605d8744",
+    "0x605d8744",
+    "0x605d8744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 0,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "candidate": [
+    "0x605d8544",
+    "0x605d8544",
+    "0x605d8544"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "candidate": [
+    "0x605dd744",
+    "0x605dd744",
+    "0x605dd744"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 0,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x200",
+   "stock": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "candidate": [
+    "0x605d8944",
+    "0x605d8944",
+    "0x605d8944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 0,
+   "mode": "0x231",
+   "stock": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "candidate": [
+    "0x605dd944",
+    "0x605dd944",
+    "0x605dd944"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x200",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  },
+  {
+   "key": "0x5",
+   "space": 1,
+   "tone_byte": 2,
+   "byte1071": 2,
+   "mode": "0x231",
+   "stock": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "candidate": [
+    "0x605def4e",
+    "0x605def4e",
+    "0x605def4e"
+   ],
+   "returned": [
+    1,
+    1
+   ],
+   "outcome": "stock"
+  }
+ ],
+ "combined_cases": [
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 671,
+   "max_r_minus_b": 138,
+   "samples": {
+    "16": [
+     217,
+     281,
+     345
+    ],
+    "64": [
+     740,
+     689,
+     638
+    ],
+    "128": [
+     959,
+     904,
+     849
+    ],
+    "192": [
+     1007,
+     993,
+     979
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "test",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1010068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 0,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x0",
+   "space": 1,
+   "selector_calls": 1,
+   "stub_calls": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "outcome": "plugin curves packed",
+   "lut_offset": 2608,
+   "stock_curve": "0x605d8344",
+   "changed_bytes": 773,
+   "max_r_minus_b": 33,
+   "samples": {
+    "16": [
+     265,
+     278,
+     282
+    ],
+    "64": [
+     705,
+     662,
+     684
+    ],
+    "128": [
+     916,
+     873,
+     925
+    ],
+    "192": [
+     996,
+     986,
+     998
+    ],
+    "255": [
+     1023,
+     1023,
+     1023
+    ]
+   }
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x100",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x304",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x3a4",
+   "stage": "0xf002",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 0,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  },
+  {
+   "curves": "look",
+   "key": "0x1020068",
+   "kind": 3,
+   "format": "0x400",
+   "stage": "0x101",
+   "space": 1,
+   "selector_calls": 0,
+   "stub_calls": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outcome": "no RGB curve stage, unchanged"
+  }
+ ],
+ "unchanged_controls": [
+  {
+   "key": "0x3",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x2",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x101006b",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x1010079",
+   "kind": 0,
+   "format": "0x200",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x101006c",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x1010066",
+   "kind": 0,
+   "format": "0x100",
+   "stage": "0x100",
+   "unchanged": true
+  },
+  {
+   "key": "0x5",
+   "kind": 3,
+   "format": "0x302",
+   "stage": "0xf001",
+   "unchanged": true
+  }
+ ],
+ "limits": [
+  "Stub and data at emulator-only addresses; on the camera the plugin links the same source.",
+  "Synthetic request/job fixtures; no capture, no pixels, no JPEG. Contrast 0 in the fixtures.",
+  "Channel order c0/c1/c2 = R/G/B is inferred from the ART curves, not shown here.",
+  "Core id modelled as 0 (CPU0)."
+ ],
+ "camera_accessed": false,
+ "firmware_exported": false,
+ "source_sha256": {
+  "e120_lab/tone_tint.py": "c5c090b495f1a223d3ca0a73662b758920be312030ffd75732b723f68e647a3d",
+  "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+  "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+ }
+}
