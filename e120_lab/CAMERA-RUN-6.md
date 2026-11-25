@@ -49,3 +49,21 @@ Modusrad P, Grainy Film (Start mode), Fn2 = Next recipe, RAW+JPEG, Zimmerlicht r
 Kamera aus, Karte in den Mac. Ich prüfe: Jedes Reala-Foto bunt, jedes Acros-Foto grau, und im Log
 `press held` mit passenden `photo in flight`-Zeiten. Hängt die Kamera: Akku raus, `FENYKL.BIN`
 löschen.
+
+## Ergebnis (25.11.2026, `generated/camera-runs/run10-run6/`)
+
+**Fix bestätigt.** PB250079–087 abwechselnd Acros 100 / Reala 100, Fn2 jeweils direkt nach dem
+Foto: alle Acros grau (Chroma 0,0), alle Reala bunt (94–96), Namen im EXIF passend. Im Log
+`still: photo in flight 1000–1050 ms (mask 00000007 bzw. 00000001)`, danach
+`Fn2 press held: a photo is in flight` → `press taken after 150–600 ms`. Ohne Foto kein Halten.
+Die Vorschau braucht beim Umspringen weiterhin manchmal einen Moment (nur Anzeige).
+
+**Neuer Befund:** Nach dem Einschalten erschien der Rezeptname nur im Sucher, auf dem Monitor erst
+nach einmal Sucher und zurück. Ursache: Das Live-View-Infopanel des Monitors existiert schon,
+bevor das Plugin den Erzeugungs-Slot ersetzt, und bekam deshalb nie HUD-Widgets (`hud creates 0
+made 0` beim Start in Lauf 5). Fix fenykl `5d7a553`: Bis zum ersten eigenen Erzeugen bekommt das
+beim Start sichtbare Infopanel (Klasse `0x60C9801C`) beim ersten HUD-Ereignis einmal seine Widgets;
+Zähler `adopts` im Status. Gilt für alle HUD-Anzeigen. FENYKL.BIN `37e45b0d…`, Sim 57/57.
+
+**Lauf 7 (kurz):** Kamera mit Monitor einschalten (nicht durch den Sucher schauen): Erscheint der
+Rezeptname sofort kurz auf dem Monitor? Im Log muss `adopts 1` stehen.
