@@ -3,7 +3,7 @@
 Stand: 25.11.2026. Exaktes E-M10-II-1.4-Main (sha 309682c0…). Firmware-Probe
 [tone_tint.py](tone_tint.py) mit [Bericht](evidence/tone-tint.json), Offline-Modell
 [tone_tint_model.py](tone_tint_model.py), Ergebnisse unter `generated/tone-tint/` (Git-ignoriert).
-fenykl-Prototyp: Branch `tint` (auf `look-muted`), Modul `main_tint.c` + `main_tint_stub.S`.
+fenykl-Prototyp: Branch `tint` (`look-muted` d71b4cf eingemergt), Modul `main_tint.c` + `main_tint_stub.S`.
 **Im Emulator und Simulator geprüft, noch nicht auf der Kamera.**
 
 ## Kurzfassung
@@ -20,8 +20,8 @@ fenykl-Prototyp: Branch `tint` (auf `look-muted`), Modul `main_tint.c` + `main_t
   1,90 / 3,96 (nur aufgesetzt, Rezept unverändert) bzw. 1,46 / 3,38 (alles neu angepasst). Die
   Grauachse folgt dann Classic Negs eigener Tönung (grünlich-kühle Schatten, rötlich-warme Lichter):
   Fehler 3,33 → 2,15 / 2,05. Ein konstanter Cb/Cr-Versatz bringt auf der Grauachse nichts (3,41).
-- **Prototyp:** fenykl-Option „Tint“ (Off / Look / Test, Reiter Look). Sie wirkt nur bei
-  Grain Weak/Strong auf Grainy-Film-Fotos. Keine Code-Bytes, zwei Tabellenzeilen, ein Stub.
+- **Prototyp:** fenykl-Option „Tint“ (Off / Look / Test, Reiter Look). Sie wirkt nur, wenn Grain nicht Off ist (Weak, Strong, Heavy),
+  auf Grainy-Film-Fotos. Keine Code-Bytes, zwei Tabellenzeilen, ein Stub.
 
 ## Rangliste der Kandidaten
 
@@ -207,7 +207,7 @@ als Kanalkurve genähert, Kontrast 0. ΔE misst Abstand, nicht Geschmack.
 
 ## Prototyp in fenykl
 
-Branch `tint` (auf `look-muted`): `main_tint.c/.h`, `main_tint_stub.S`, fünf Zeilen in `main.c`,
+Branch `tint` (`look-muted` d71b4cf eingemergt): `main_tint.c/.h`, `main_tint_stub.S`, fünf Zeilen in `main.c`,
 Simulator-Test `tests/sim/main/test_main_tint.c` + `tint_fw.S`, Eintrag in `tests/test_sim.py`.
 Die Kurven kommen aus `look_tint.h`, Git-ignoriert wie `look_recipes.h`:
 
@@ -218,7 +218,7 @@ python3 -m e120_lab.tone_tint_model --out generated/tone-tint --header <fenykl>/
 - Option **„Tint“** im Reiter Look: *Off*; *Look* (die Kurve zum gewählten „Muted look“; Stock
   und Test haben keine); *Test* (Schatten R −70 / B +70, Lichter R +70 / B −70, Schwarz und Weiß
   unverändert).
-- Aktiv nur bei Grain Weak/Strong, also auf dem Farbträger Grainy Film, dessen Farben und Tonkurve
+- Aktiv nur, wenn Grain nicht Off ist (Weak, Strong, Heavy), also auf dem Farbträger Grainy Film, dessen Farben und Tonkurve
   schon das Muted-Rezept sind.
 - Beim Start prüft das Modul die exakte Firmware (FNV-1a der Tabelle `0x260B6BC3`, des Selektors
   samt Hilfsfunktionen `0x5C947EFA`, der sechs Gamma-Kurven `0x0579FCED`, die 16 Gruppenwörter,
