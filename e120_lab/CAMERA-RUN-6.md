@@ -93,3 +93,22 @@ Option schreibt die ART-Kurven `0x605D64E4…`; Grainy Film (ID 6/19) nutzt laut
 [MONO-VIGNETTE](MONO-VIGNETTE.md) die Radialtabelle `0x605D6764`, die das Modul nicht anfasst.
 
 Nebenbefund: In Pin Hole steht trotzdem `fenykl: RealaAce` im EXIF, obwohl der Look dort nicht wirkt.
+
+## Lauf 9: Pin-Hole-Effekt bei Grainy Film (vorbereitet)
+
+Lauf 8b (`run12-pinhole-effect`, PB250113–117): Herstellernotiz (Olympus CameraSettings 0x0529
+ArtFilter, 0x052F ArtFilterEffect) zeigt 113–115 = **Pin Hole** (5; Vignette Stock 0,09 / Off 0,41 /
+Heavy 0,03 Ecke/Mitte) und 116–117 = Grainy Film (6) **ohne** Pin-Hole-Effekt (nur die eigenen
+Einträge 0x8060/0x8070). Grainy Film + Pin-Hole-Effekt ist also noch ungeprüft.
+
+fenykl `8a684f3`, FENYKL.BIN `2a83b5f8…`: Start mode loggt einmal pro Sekunde die Settings 111 und
+den 19er-Block der Bildmodus-Auffrischung ([EDIT-REFRESH](EDIT-REFRESH.md)): `start: setting N = V`
+beim Start, danach `setting N: alt -> neu`. Ziel: die Setting-Nummer des ART-Effekts finden, damit
+das Plugin ihn in P selbst setzen kann.
+
+Schritte (weiße Wand/Decke, jeweils 2 s warten nach einer Änderung):
+1. Modusrad **ART**, **Grainy Film I** wählen, dann den **Effekt Pin-Hole** (ART-Menü, nach dem
+   Filter die Effektliste). Foto mit Vignette **Off**, Foto mit Vignette **Heavy**.
+2. Effekt wieder **aus**. Modusrad zurück auf **P**.
+3. Falls in P beim Bildmodus Grainy Film ein Effekt wählbar ist: dort ebenfalls Pin-Hole, Foto mit
+   Off und Heavy, danach Effekt aus.
