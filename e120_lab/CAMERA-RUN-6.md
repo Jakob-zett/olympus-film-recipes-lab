@@ -112,3 +112,26 @@ Schritte (weiße Wand/Decke, jeweils 2 s warten nach einer Änderung):
 2. Effekt wieder **aus**. Modusrad zurück auf **P**.
 3. Falls in P beim Bildmodus Grainy Film ein Effekt wählbar ist: dort ebenfalls Pin-Hole, Foto mit
    Off und Heavy, danach Effekt aus.
+
+## Lauf 9: Ergebnis (`generated/camera-runs/run13-pinhole-grainy/`)
+
+PB250118–121 sind laut Herstellernotiz wieder **Pin Hole** (ArtFilter 5, Effektliste leer), nicht
+Grainy Film mit Effekt. Vignette Off 0,49 / 0,40, Heavy 0,03 / 0,03 (Ecke/Mitte): in Pin Hole
+weiter bestätigt. Settings-Watch: nur 111 (12 → 7 → 13 …) und 362 (Variante) ändern sich; kein
+Effekt-Setting unter den 19 beobachteten. **Grainy Film + Pin-Hole-Effekt bleibt ungeprüft.**
+
+## Korngröße wirkt (aus Lauf 5, `run9-run5`)
+
+Hochpass-Rest (Gauß σ 6) auf der ruhigsten 256²-Kachel, normierte Autokorrelation bei Versatz 1/2 px:
+
+| Foto | Rezept | Korn / Größe | Std | AK 1 | AK 2 |
+|---|---|---|---|---|---|
+| 58 | Portra 400 | Strong / Off | 9,2 | 0,00 | 0,01 |
+| 56 | Kodachrome64 | Weak / Off | 4,5 | 0,06 | 0,04 |
+| 57, 60 | Leiter, Portra 160 | Weak / x1,5 | 2,1–4,3 | 0,49–0,56 | −0,06–0,05 |
+| 59, 62, 66 | Superia 400, Tri-X | Strong / x2 | 5,0–9,6 | 0,66–0,67 | 0,10–0,13 |
+| 63, 67 | Delta 3200 | Heavy / x3 | 11,5–12,1 | 0,83 | 0,45–0,46 |
+| 69 | Stock | stock | 20,4 | 0,00 | 0,01 |
+
+Ohne Größenänderung ist das Korn pixelfein (AK 1 ≈ 0); x1,5 / x2 / x3 machen es schrittweise gröber.
+Stärke (Std) folgt der Kornstufe. Log: `grainsi: factor 2731/2048/1365 / 4096`, `textures scaled`.
