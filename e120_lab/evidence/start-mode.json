@@ -1,0 +1,120 @@
+{
+  "probe": "start-mode",
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "cases": [
+    {
+      "case": "power-on in Natural",
+      "before": 1,
+      "action": "set Grainy Film I",
+      "after": 12,
+      "edit": {
+        "public_mode": 12,
+        "native_instructions": 188697,
+        "reached": [
+          {
+            "address": "0x602a0cd6",
+            "what": "per-mode hook of setting 111 (hook-table entry +0x18)"
+          },
+          {
+            "address": "0x6029d496",
+            "what": "setting change listeners (0x615dd334 / 0x615dd338)"
+          },
+          {
+            "address": "0x602dc2a3",
+            "what": "api_rec_Notify_Rec_Mode_Change"
+          },
+          {
+            "address": "0x604f9b9d",
+            "what": "image-processing side of the notification"
+          }
+        ]
+      },
+      "capture": {
+        "raw_header": "01016800",
+        "processing_key": "0x1010068"
+      }
+    },
+    {
+      "case": "power-on in Grainy Film I",
+      "before": 12,
+      "action": "none: already Grainy Film"
+    },
+    {
+      "case": "power-on in Grainy Film II (kept)",
+      "before": 13,
+      "action": "none: already Grainy Film"
+    },
+    {
+      "case": "same value set again",
+      "public_mode": 12,
+      "native_instructions": 188284,
+      "reached": [
+        {
+          "address": "0x602a0cd6",
+          "what": "per-mode hook of setting 111 (hook-table entry +0x18)"
+        },
+        {
+          "address": "0x6029d496",
+          "what": "setting change listeners (0x615dd334 / 0x615dd338)"
+        },
+        {
+          "address": "0x602dc2a3",
+          "what": "api_rec_Notify_Rec_Mode_Change"
+        },
+        {
+          "address": "0x604f9b9d",
+          "what": "image-processing side of the notification"
+        }
+      ],
+      "changed_regions": [],
+      "scratch_only": [
+        "compound_scratch_cursor",
+        "compound_scratch_cursor_uncached",
+        "compound_scratch_ring",
+        "compound_scratch_ring_uncached"
+      ],
+      "note": "hooks run, no data changes: not a colour-configuration refresh"
+    },
+    {
+      "case": "control: back to Natural",
+      "public_mode": 1,
+      "native_instructions": 221191,
+      "reached": [
+        {
+          "address": "0x602a0cd6",
+          "what": "per-mode hook of setting 111 (hook-table entry +0x18)"
+        },
+        {
+          "address": "0x6029d496",
+          "what": "setting change listeners (0x615dd334 / 0x615dd338)"
+        },
+        {
+          "address": "0x602dc2a3",
+          "what": "api_rec_Notify_Rec_Mode_Change"
+        },
+        {
+          "address": "0x604f9b9d",
+          "what": "image-processing side of the notification"
+        }
+      ]
+    }
+  ],
+  "conclusion": [
+    "Setting 111 to public 12 through 0x6029c270 runs the same follow-ups as any public edit: the per-mode hook, api_rec_Notify_Rec_Mode_Change and the change listeners. A fresh capture then carries raw mode 104 and the native key 0x01010068 (Grainy Film I).",
+    "Setting the value it already has changes no data outside the stack: it cannot rebuild a cached colour configuration and is no refresh for main_refresh.",
+    "Listener 0x6071bc7a queues only a fixed list of setting ids (not 111); listener 0x6029a059 only logs. Neither needs the GUI task."
+  ],
+  "limits": [
+    "Semaphore 100 and memory-manager exclusion are the existing narrowly checked models; physical concurrency with the GUI task is not reproduced.",
+    "The edit runs on the probe stack, not in a fenykl task; the RTOS, the GUI, live view and the screen redraw are not executed.",
+    "The capture is the metadata-producer excerpt of mode_capture, not a full still."
+  ],
+  "saved_and_active_banks_unchanged": true,
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/start_mode.py": "08a40e871aeb2db3278b650e5aa3e1d7f052bacccb0e823a06cf42d29ba2b7ac",
+    "e120_lab/mode_capture.py": "84d1d90454c9b5988b8505c95a6ffb7706d56890611fd075f06b61d2e1e4ec9f",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
