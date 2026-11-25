@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "main_sha256": "309682c05a96d3079ebcae598169d487fea7f8b2531d8ae99445d63e80ea7a39",
+  "static": [
+    {
+      "address": "0x606191e8",
+      "bytes": "3b0102004000000068050000",
+      "fact": "EXIF record Artist 0x013b: ASCII, 64 bytes, from metadata block +0x568"
+    },
+    {
+      "address": "0x60619224",
+      "bytes": "988202004000000024080000",
+      "fact": "EXIF record Copyright 0x8298: ASCII, 64 bytes, from block +0x824"
+    },
+    {
+      "address": "0x60619140",
+      "bytes": "0e01020020000000a8050000",
+      "fact": "EXIF record ImageDescription 0x010e: ASCII, 32 bytes, from block +0x5a8"
+    },
+    {
+      "address": "0x60619314",
+      "bytes": "869207007d0000008c080000",
+      "fact": "EXIF record UserComment 0x9286: UNDEFINED, 125 bytes, from block +0x88c"
+    },
+    {
+      "address": "0x60510fc1",
+      "bytes": "2cf15e900004ddbd5bb6ffc00ca000c822",
+      "fact": "per-shot fill: gate = property 0x5ef1 (getter 0x60076b84); 0 skips Artist and Copyright"
+    },
+    {
+      "address": "0x60510fd2",
+      "bytes": "5c088040fad068052d015fcd640ef014",
+      "fact": "... Artist: 0x60511e41(block + 0x568, 64 bytes, property 0x5f01)"
+    },
+    {
+      "address": "0x60510fe2",
+      "bytes": "5c088040fad024082d115fcd540ef014",
+      "fact": "... Copyright: 0x60511e41(block + 0x824, 64 bytes, property 0x5f11)"
+    },
+    {
+      "address": "0x60511e41",
+      "bytes": "87829300a2c70b8520dbf05441",
+      "fact": "string copy 0x60511e41: fills the field with spaces first"
+    },
+    {
+      "address": "0x60511e51",
+      "bytes": "1f8cdd074db6ff0004",
+      "fact": "... object pointer from the registry lookup (0x60076b5a), every call"
+    },
+    {
+      "address": "0x6050f87c",
+      "bytes": "24a805f16c8020fcdd06c16160",
+      "fact": "ImageDescription: copied from the constant 0x6061c106 (no setting)"
+    },
+    {
+      "address": "0x6050e787",
+      "bytes": "cd8718f010",
+      "fact": "0x6050e787 calls the EXIF block fill 0x6051000e (callers 0x602389d5, 0x60238b7d: take code)"
+    },
+    {
+      "address": "0x60076078",
+      "bytes": "fcaef081bea1",
+      "fact": "registry lookup 0x60076078: override table first while u16 0xa1be81f0 != 0"
+    },
+    {
+      "address": "0x600762f8",
+      "bytes": "fcdd68b10f60",
+      "fact": "Mode store template 0x600fb168 (type 0x2c)"
+    },
+    {
+      "address": "0x60076309",
+      "bytes": "fcddc0cab361",
+      "fact": "Mode store working buffer 0x61b3cac0 (+8 = the packed objects)"
+    },
+    {
+      "address": "0x60075f90",
+      "bytes": "98fcddc8cab361",
+      "fact": "registry init: Mode store records parsed with objects packed from 0x61b3cac8"
+    },
+    {
+      "address": "0x60074ed4",
+      "bytes": "5c042208200899850cf104dd58eefaffc008",
+      "fact": "save 0x60074ead: memcmp of the working buffer (store +16) with the backing"
+    },
+    {
+      "address": "0x60074f0a",
+      "bytes": "5c04048c99cd81ecf014",
+      "fact": "... and transfers the working buffer itself (0x60073b90): no registry read"
+    }
+  ],
+  "declarations": {
+    "24305": {
+      "template": "0x600fb340",
+      "elements": 1,
+      "width": 1,
+      "default": ""
+    },
+    "24321": {
+      "template": "0x600fb348",
+      "elements": 63,
+      "width": 1,
+      "default": ""
+    },
+    "24337": {
+      "template": "0x600fb38c",
+      "elements": 63,
+      "width": 1,
+      "default": ""
+    }
+  },
+  "registry": {
+    "directory": "0xa1be81f4",
+    "slots": {
+      "0x5ef1": "0xa1beb170",
+      "0x5f01": "0xa1beb178",
+      "0x5f11": "0xa1beb180"
+    },
+    "note": "slot = 0xa1be81f4 + 8 * (id >> 4) + 4 (data.prop_table, fbody_prop_slot in fenykl); the override table 0xa1bf01f4 is taken first while u16 0xa1be81f0 != 0 and its entry is set"
+  },
+  "cases": [
+    {
+      "case": "user gate on",
+      "exif_artist": "Lab Artist                                                     ",
+      "exif_copyright": "Lab Copyright                                                  ",
+      "artist_field_hex": "4c616220417274697374202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000",
+      "copyright_field_hex": "4c616220436f70797269676874202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000"
+    },
+    {
+      "case": "user gate off (stock: both fields stay zero)",
+      "exif_artist": "",
+      "exif_copyright": "",
+      "artist_field_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "copyright_field_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "case": "gate on, Artist repointed",
+      "exif_artist": "fenykl: Portra 400 (ClassicChrome)                             ",
+      "exif_copyright": "Lab Copyright                                                  ",
+      "artist_field_hex": "66656e796b6c3a20506f72747261203430302028436c61737369634368726f6d6529202020202020202020202020202020202020202020202020202020202000",
+      "copyright_field_hex": "4c616220436f70797269676874202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000",
+      "store_unchanged": true
+    },
+    {
+      "case": "restored",
+      "exif_artist": "Lab Artist                                                     ",
+      "exif_copyright": "Lab Copyright                                                  ",
+      "artist_field_hex": "4c616220417274697374202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000",
+      "copyright_field_hex": "4c616220436f70797269676874202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000",
+      "store_unchanged": true
+    },
+    {
+      "case": "gate off, gate/Artist/Copyright repointed",
+      "exif_artist": "fenykl: Portra 400 (ClassicChrome)                             ",
+      "exif_copyright": "                                                               ",
+      "artist_field_hex": "66656e796b6c3a20506f72747261203430302028436c61737369634368726f6d6529202020202020202020202020202020202020202020202020202020202000",
+      "copyright_field_hex": "20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000",
+      "store_unchanged": true
+    },
+    {
+      "case": "restored (gate off)",
+      "exif_artist": "",
+      "exif_copyright": "",
+      "artist_field_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "copyright_field_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "store_unchanged": true
+    },
+    {
+      "case": "63-character limit",
+      "exif_artist": "fenykl: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "exif_copyright": "Lab Copyright                                                  ",
+      "artist_field_hex": "66656e796b6c3a207878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787800",
+      "copyright_field_hex": "4c616220436f70797269676874202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202000"
+    }
+  ],
+  "menu_write": {
+    "setting": 361,
+    "setter": "0x602cb645",
+    "getter": "0x602cb5f2",
+    "cache_word": "0xa1c18d78",
+    "cache_after_first_get": "0x1960005c",
+    "cache_primed": {
+      "store_byte": "01",
+      "plugin_byte": "01",
+      "getter": 1,
+      "native_instructions": 121,
+      "exif_artist_while_user_off": "fenykl: Portra 400 (ClassicChrome)                             "
+    },
+    "cache_empty_hazard": {
+      "cache": "0x1a100000",
+      "plugin_byte": "00",
+      "store_byte": "00",
+      "getter_after_registry_restore": 0,
+      "getter_reads_plugin_byte": true,
+      "getter_after_cache_repair": 0
+    },
+    "note": "The plugin fills an empty cache word with the store object itself (the value the first access stores) before it repoints the gate, and puts a cache word that holds its own address back to the store object."
+  },
+  "limits": [
+    "Registry built by the original parser into a synthetic directory and payload (current_settings.setup full_mode), stock defaults copied; the whole boot, the override table and saved camera data are not reproduced.",
+    "The fill is the original excerpt on a zeroed block; the rest of 0x6051000e, the IFD writer and the JPEG/ORF file writer are not run.",
+    "Case 6 models the setter's store as a direct write through the registry word.",
+    "Which core runs the fill on the camera is not proven; the plugin stores the uncached alias, as the wb_base registry words do."
+  ],
+  "camera_accessed": false,
+  "firmware_exported": false,
+  "source_sha256": {
+    "e120_lab/exif_recipe.py": "773a63b5bf11a5d4af3d32d405dda2524e5ef55de7910afa1241413a6a0af17b",
+    "e120_lab/current_settings.py": "0cf4981d494c5bc766584b49ab85b0f171d8db5e792ef4566c76b816bcc115c7",
+    "e120_lab/native_probe.py": "1f280e126ba4fa8c33cf1cde79f3136e829bc1f2a8a73204a56795df6f532fff",
+    "toolchains/mn103-gnu-build/penf-mn103": "5568935daa5265e7248da54dbb202536ba98480b8574f992bbae0be327f214a3"
+  }
+}
