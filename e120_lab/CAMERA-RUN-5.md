@@ -1,6 +1,8 @@
 # Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` `3674705`, FENYKL.BIN `90ee3a27…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+Neu: [START-MODE](START-MODE.md) (Filmmodus beim Einschalten), [EXIF-RECIPE](EXIF-RECIPE.md) (Rezeptname im Foto).
+
+fenykl `look-muted` `badefcb`, FENYKL.BIN `308810f7…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
 **None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
@@ -11,11 +13,12 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
 `FENYKL.BIN` löschen.
 
 **Vorbereitung**
-1. Reiter Look: **Fn button = NextRecipe**, **Auto update = On**, Grain diag Off.
-2. Kamera aus und an (die Fn-Belegung gilt ab dem Neustart). Fn2 in der Tastenbelegung auf
-   **Next recipe** legen.
-3. Modusrad **P** (oder A). Bildmodus-Menü: **ART Grainy Film I** wählen. Gibt es ihn dort nicht:
-   bitte melden, dann geht es weiter mit dem Modusrad auf ART.
+1. Reiter Look: **Fn button = NextRecipe**, **Auto update = On**, **Start mode = FilmMode**,
+   **Name in EXIF = On**, Grain diag Off. Bildmodus vorher absichtlich auf **Natural** lassen.
+2. Fn2 in der Tastenbelegung auf **Next recipe** legen. Modusrad **P**.
+3. Kamera aus und an. Erwartet: Nach etwa 1 s stellt sich der Bildmodus von selbst auf
+   **Grainy Film I** (Bildmodus-Anzeige prüfen), und das Bild ist farbig. Klappt das nicht:
+   Bildmodus von Hand auf ART Grainy Film I und melden.
 
 **A. Film-Rezepte in Grainy Film (P)**
 4. Nach dem Einschalten: Erscheint oben im Bild kurz der Name des eingestellten Rezepts
@@ -38,5 +41,7 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
 
 **D. Vignette** (ART **Pin Hole I** als Bildmodus, helle gleichmäßige Fläche)
 15. Vignette **Stock**, Foto. 16. **Off**, Bildmodus weg und zurück, Foto. 17. **Heavy**, ebenso, Foto.
+
+Nach dem Lauf prüfe ich im EXIF jedes Fotos das Feld Artist („fenykl: …“).
 
 Zum Schluss: Fn2 bis **Stock**, Vignette Stock. Kamera aus, Karte in den Mac.
