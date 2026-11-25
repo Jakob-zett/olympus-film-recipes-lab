@@ -69,3 +69,27 @@ Zähler `adopts` im Status. Gilt für alle HUD-Anzeigen. FENYKL.BIN `37e45b0d…
 Rezeptname sofort kurz auf dem Monitor? Im Log muss `adopts 1` stehen.
 
 **Lauf 7 Ergebnis (25.11.2026):** Name erscheint beim Einschalten auf dem Monitor (Rückmeldung, Log nicht ausgelesen).
+
+## Lauf 8: Tönung und Vignette (25.11.2026, `generated/camera-runs/run11-tint-vignette/`)
+
+PB250090–112, Einstellungen je Foto aus dem Log (Zeitachse `panel 0`, `(was …)`-Zeilen).
+Start: `adopts 1` (Name auf dem Monitor beim Einschalten bestätigt).
+
+**Tönung** (Superia 400 / ClassicNeg, Grain Strong; neutrale Bildbereiche, Chroma < 25, CIELAB):
+
+| Foto | Tint | Schatten L 15–35 a / b | Lichter L 80–100 a / b |
+|---|---|---|---|
+| 95 | Off | 2,6 / 8,5 | −1,3 / 12,3 |
+| 96, 99 | Look | 0,3–0,5 / 8,2–9,0 | 0,2–0,4 / 11,8–13,9 |
+| 97, 98 | Test | −0,1–0,3 / −1,0 bis −3,1 | −1,4–0,4 / 16,2–17,0 |
+
+Test: Schatten um ~10 b* blauer, Lichter ~4–5 b* wärmer → Mechanismus wirkt. Look: dezent
+(Schatten etwas weniger rot), wie vom Modell vorgesehen.
+
+**Vignette:** In **Grainy Film ohne Wirkung**: Ecke/Mitte 0,35–0,38 bei Off (100, 102) und Heavy
+(101, 103) gleich. In **Pin Hole** wirkt sie: Heavy 0,02–0,03 (105, 106, 109) gegen Stock 0,07–0,10
+(107, 108). Folge: Das Vignetten-Feld der Rezepte (Soft/Strong) tut im Filmmodus nichts. Die
+Option schreibt die ART-Kurven `0x605D64E4…`; Grainy Film (ID 6/19) nutzt laut
+[MONO-VIGNETTE](MONO-VIGNETTE.md) die Radialtabelle `0x605D6764`, die das Modul nicht anfasst.
+
+Nebenbefund: In Pin Hole steht trotzdem `fenykl: RealaAce` im EXIF, obwohl der Look dort nicht wirkt.
