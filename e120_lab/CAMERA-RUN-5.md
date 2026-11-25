@@ -1,6 +1,6 @@
 # Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` `7298c08`, FENYKL.BIN `2f45f04f…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+fenykl `look-muted` `9791b97`, FENYKL.BIN `51fcac40…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
 **None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),

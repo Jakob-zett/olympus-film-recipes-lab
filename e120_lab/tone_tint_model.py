@@ -149,11 +149,13 @@ def de(lab, lab_t):
 
 # --- grey axis ------------------------------------------------------------------------------
 
-def target_grey(data, cube):
+def target_grey(data, cube, look=None):
     """The look's a*/b* for neutral scene greys, as a function of its L*."""
     expo = float(np.mean([d['exposure'] for d in data]))
     x = np.geomspace(1e-4, 2.0, 400)
     enc = lt.fuji_render(np.repeat(x[:, None], 3, 1), cube, expo)
+    if look == 'leiter':
+        enc = fr.leiter_grade(enc)
     lab = lt.lab_from_encoded(enc)
     keep = np.r_[True, np.diff(lab[:, 0]) > 1e-3]
     return lab[keep]
@@ -181,16 +183,16 @@ def grey_summary(lab_t_grey):
 # --- one look -------------------------------------------------------------------------------
 
 def run_look(model, data, look, luts, shipped):
-    cube = lt.read_cube(luts, fr.member(fr.LOOKS[look]))
+    cube = lt.read_cube(luts, fr.member(fr.lut_name(look)))
     src, tgt = [], []
     for d in data:
-        target = lt.fuji_render(d['lin'], cube, d['exposure'])
+        target = fr.target_render(d, cube, look)
         m = d['mask'] & (target.max(-1) < 0.97)
         src.append(d['om'][m]); tgt.append(target[m])
     src, tgt = np.concatenate(src), np.concatenate(tgt)
     idx = np.random.default_rng(0).permutation(len(src))[:30000]
     src, lab_t = src[idx], lt.lab_from_encoded(tgt[idx])
-    grey_t = target_grey(data, cube)
+    grey_t = target_grey(data, cube, look)
     out = dict(look=look, grey_axis=grey_summary(grey_t), variants={})
 
     for v in ('recipe', 'cbcr', 'rgb'):
@@ -241,6 +243,10 @@ def write_header(results, out):
              ' * k * 1023 / 8 in 1/1023 display units, R/G/B, fitted on top of the shipped recipe. */',
              '#ifndef _LOOK_TINT_H', '#define _LOOK_TINT_H', '', '#define LOOK_TINT_KNOTS \\']
     for look in ORDER:
+        if look in fr.MONO:   # grey looks keep their neutral grey: a zero tint keeps the index order
+            zero = ', '.join('{ ' + ', '.join('0' for _ in KNOTS) + ' }' for _ in range(3))
+            lines.append(f'\t{{ "{LABELS[look]}", {{ {zero} }} }}, \\')
+            continue
         res = json.loads((results / f'{look}.json').read_text())['variants']['rgb_addon']
         require(res['monotone'], f'{look}: tint curve not monotone')
         k = res['knots_q10']
@@ -257,7 +263,7 @@ def main():
     ap.add_argument('--luts', type=Path, default=Path('generated/fuji-references/gfx-eterna-55-3d-lut-v110.zip'))
     ap.add_argument('--recipes', type=Path, default=Path('generated/recipes'))
     ap.add_argument('--out', type=Path, default=Path('generated/tone-tint'))
-    ap.add_argument('--looks', nargs='*', default=list(fr.LOOKS))
+    ap.add_argument('--looks', nargs='*', default=list(fr.LOOKS) + list(fr.GRADED))
     a = ap.parse_args()
     if a.header:
         write_header(a.out, a.header)

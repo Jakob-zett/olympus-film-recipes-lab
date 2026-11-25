@@ -28,7 +28,9 @@ S ≈ 680 bleiben wie bei allen Looks unverändert.
 ## Im Plugin
 
 Look „Leiter“ (letzter Eintrag von „Muted look“) und Film-Rezept **„Saul Leiter“**:
-Leiter + Grain Weak + Grain size ×1,5 + Vignette Soft, Tint Off (keine Tönungskurve für diesen Look).
+Leiter + Grain Weak + Grain size ×1,5 + Tint Look + Vignette Soft.
+
+Tönung ([tone_tint_model.py](tone_tint_model.py), auch für gradierte Looks): ΔE2000 2,39/4,85 → **1,91/3,87**.
 
 Header neu erzeugen:
 
