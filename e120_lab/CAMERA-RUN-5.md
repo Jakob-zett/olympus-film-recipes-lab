@@ -4,7 +4,7 @@ Neu: [START-MODE](START-MODE.md) (Filmmodus beim Einschalten), [EXIF-RECIPE](EXI
 
 fenykl `look-muted` `badefcb`, FENYKL.BIN `308810f7…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
-**None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
+**None** (Farbträger ohne Korn). Sim 54/54, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
 [TONE-TINT](TONE-TINT.md).
 
