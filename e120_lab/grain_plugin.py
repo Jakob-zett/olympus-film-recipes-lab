@@ -42,10 +42,9 @@ NEUTRAL = 0x605D8144          # the curve the earlier Grainy stages get (linear 
 MUTED_TONE = 0x605DF74E       # Muted Y tone curve at contrast 0: what the plugin copies (stock here)
 TONE_FNV = {0x605E1F4E: 0x7817E221, 0x605E2F4E: 0xE7C7F123}   # main_grain.c GRAIN_FNV_I/II
 STOCK_LEVEL = (0x002A0000, 1024, 1024)     # mixer words +108, +112, +152 as the stock builder writes them
-# main_grain.c grain_levels: Weak, Strong and the one-word camera test levels T1..T6
-LEVELS = ((0x002A0000, 256, 1024), (0x002A0000, 512, 1024), (0x002A0000, 0, 1024),
-          (0x002A0000, 2048, 1024), (0x002A0000, 1024, 512), (0x002A0000, 1024, 0),
-          (0x002A0000, 1024, 2048), (0, 256, 1024), STOCK_LEVEL)
+# main_grain.c grain_levels: Weak, Strong, Heavy (= stock); plus the camera-run-4 test values
+LEVELS = ((0x002A0000, 256, 1024), (0x002A0000, 512, 1024), STOCK_LEVEL,
+          (0x002A0000, 0, 1024), (0x002A0000, 2048, 1024), (0x002A0000, 1024, 0))
 
 
 def assemble(stub, directory):
