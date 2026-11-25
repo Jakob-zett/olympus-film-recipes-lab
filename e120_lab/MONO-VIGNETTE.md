@@ -1,6 +1,6 @@
 # Schwarzweiß-Looks (Acros) und Vignette auf der E-M10 II
 
-Stand: 24.11.2026. Nur Lab, Desktopbibliothek und statische Firmwareanalyse.
+Stand: 25.11.2026. Lab, Desktopbibliothek, statische Firmwareanalyse und MN103-Emulator.
 **Kein Kamerazugriff, nichts auf der Kamera geprüft.**
 
 ## A. Mono-Rezepte über „Muted look“
@@ -89,20 +89,77 @@ python -m e120_lab.export_look_header --out <fenykl>/sdk/projects/main/look_reci
   wirkt damit vermutlich beim nächsten neu gebauten Slot, nicht auf eine gerade benutzte Maske.
 - Die 96×96-Bank `0x6046E0AB` (4 Stärken) baut `0x6049D1A4` über einen gleichartigen Cache.
 
-### Datenweg für die Stärke
+### Wer fordert die Masken an?
 
-Die Kurven sind Daten in demselben RAM-Bereich wie die Muted-Kurve `0x605DF74E`, die
-`main_look.c` auf der Kamera erfolgreich umschreibt. Ein Plugin könnte `0x605D6764` (ART-Radialmaske)
-oder `0x605D66E4` mit FNV-Prüfung und Rückstellung genauso überschreiben (z. B. Mischung
-`1024 − k·(1024 − v)` für schwächer/stärker oder flach = aus). Grenzen: global für alle ART-Filter
-mit dieser Kurve, nicht pro Look; welche ART-Filter (und ob Grainy Film) die Maske tatsächlich
-anwenden, ist **nicht belegt**, ebenso keine Emulator-Ausführung der Generatoren.
+Die Masken holt die Job-Ressourcenanforderung `0x6048A2AD` (über `0x60488171`) je nach Bit im
+Bedarfswort des Jobs (Kontext +16): `0x2000` → ART-Radialmaske (Slot `0x6049BD82`, Kontext +13712),
+`0x400` → `0x6049BBA7`, Grainy-Schlüssel → Kornquelle `0x6049BAB7` und 96×96-Bank `0x6049BCB1`.
+Woher das Bedarfswort pro ART-Filter/ART-Effekt kommt, ist noch nicht verfolgt.
 
-**Kein fenykl-Prototyp:** Der Datenweg ist plausibel, aber nicht solide genug (keine
-Emulator-Evidenz, unbekannter Verbraucher, Cache). Nächste Schritte: (1) `0x6046E599` und
-`0x6046E622` im MN103-Emulator mit Stock- und geänderter Kurve ausführen (Maskenpuffer
-vergleichen), (2) Verbraucher der Slots `0x6049BC86/BD59/BE45` bis zu den ART-Jobs verfolgen,
-(3) erst dann `main_vignette.c` (Kurve per CAS schreiben, FNV, Rückstellung).
+Kamerabefund aus Lauf 4 (gleiches Motiv): Ecken/Mitte der Helligkeit bei Grainy Film I
+(PB240020) 1,08, im P-Modus (PB240019) 1,11. **Stock-Grainy-Film hat praktisch keine Vignette**;
+die Radialmaske wird dort also vermutlich nicht angefordert. Erwartete Verbraucher: ART Pin Hole
+und der ART-Effekt „Pin-Hole“ (kameraseitig zu prüfen).
+
+### Emulator-Nachweis
+
+[vignette_probe.py](vignette_probe.py) führt die Original-Generatoren des exakten 1.4-Main im
+MN103-Emulator aus. Modelliert ist nur der Pool-Allokator (`0x600233DF` liefert 8320 B Scratch,
+`0x6002341E` kehrt zurück); die Maskenarithmetik bleibt Originalcode. Jede Kurve wird im
+Host-Speicher durch `1024 − k·(1024 − v)` ersetzt (nur diese 128 Bytes ändern sich).
+Mittelwert jeweils 1031 (Mitte), Werte = Ecke / Kantenmitte:
+
+| Generator | Kurve | k = 0 | k = 0,5 | k = 1 (stock) | k = 2 |
+|---|---|---|---|---|---|
+| Wrapper `0x6046E599`, 96×96 | `0x605D66E4` | 1031 / 1031 | 539 / 846 | 49 / 663 | 7 / 295 |
+| Wrapper, 96×96 | `0x605D64E4` | 1031 / 1031 | 609 / 946 | 188 / 861 | 7 / 692 |
+| ART-Radial `0x6046E622`, ID 6 und 19 (Grainy I/II), 128×128 | `0x605D6764` | 1031 / 1031 | – | 8 / 575 | 7 / 122 |
+| ART-Radial, ID 3 | `0x605D67E4` | 1031 / 1031 | – | 37 / 575 | 7 / 122 |
+
+Selektor `0x6046E5F4`: d0 0 → flach, 1/2/3 → Ecke 188 / 54 / 7. Die ID-Kurvenwahl bestätigt die
+Bittabelle. **Alle Generatoren folgen exakt den Kurvendaten; k = 0 gibt eine flache Maske.**
+Die Kurven liegen im selben geladenen Abschnitt `0x603F0000…0x60673000` wie die Muted-Kurve
+`0x605DF74E`, die `main_look.c` auf der Kamera nachweislich umschreibt.
+
+```sh
+python -m e120_lab.vignette_probe \
+  --stock firmware_files/e120-catalog/OLY_E_120_1400_0000_0000.BIN --out generated/vignette-probe/report.json
+```
+
+### fenykl-Prototyp „Vignette“
+
+fenykl-Branch `vignette` (auf `look-muted` d71b4cf), Modul `sdk/projects/main/main_vignette.c`,
+fünf Zeilen in `main.c`. Option „Vignette“ im Reiter Look: **Stock / Off / Soft / Strong / Heavy**
+(k = stock / 0 / 0,5 / 1,5 / 2). Geschrieben werden die sieben Kurven `0x605D64E4…0x605D6863`
+(896 B) über den ungecachten Alias unter Interruptmaske, nur von geprüftem Stock (FNV-1a
+`0x67133D87`) oder vom eigenen letzten Stand; die flache Kurve davor und die Bittabelle danach
+bleiben unberührt. Ändert die Firmware eine Kurve, lässt das Modul sie für immer in Ruhe.
+Stock stellt die Werte exakt wieder her. Simulator: `tests/sim/main/test_main_vignette.c`
+(Stock, alle Stufen, exakte Rückstellung, Nachbarn, fremde Änderung, Prüfsummenfehler,
+Optionsdeklaration); `test_sim.py` + `test_plugin_build.py`: 46 bestanden, 2 übersprungen.
+
+Grenzen: global für alle Masken, nicht pro Look (pro Look bräuchte eine Logikänderung in
+`main_look.c`; später z. B. ein Vignette-Feld im Rezept). Eine gerade benutzte (gecachte) Maske
+ändert sich nicht; die Stufe wirkt ab der nächsten neu gebauten Maske. Welche Bilder die Kurven
+benutzen, zeigt erst die Kamera.
+
+### Kameratest Vignette
+
+1. fenykl-Branch `vignette` bauen (vorher `look_recipes.h` erzeugen), `FENYKL.BIN` auf die Karte.
+   Im Log muss `vignette: curves 605d64e4: fnv 67133d87, ready 1` stehen.
+2. Gleichmäßig helle Fläche (weiße Wand, Laptop mit weißem Bild), Stativ/Tisch, gleiche Belichtung.
+3. ART **Pin Hole I**: je ein Foto mit Vignette **Stock**, **Off**, **Heavy**. Zwischen den Stufen
+   den ART-Filter einmal wechseln und zurück.
+   Erwartet: Off ohne dunkle Ecken, Heavy dunkler als Stock.
+4. Dasselbe mit ART **Grainy Film I** und dem ART-Effekt **Pin-Hole** (falls angeboten), sowie mit
+   Grainy Film I ohne Effekt (erwartet: kein Unterschied, siehe Lauf 4).
+5. P-Modus, Muted, Vignette Heavy: erwartet kein Unterschied (Gegenprobe).
+6. Vignette Stock, Kamera aus; `FENYKL.LOG` und `DCIM` sichern. Friert die Kamera ein: Akku raus,
+   Option auf Stock oder `FENYKL.BIN` löschen.
+
+Wirkt Off bei Pin Hole nicht, ist entweder eine andere (nicht in diesen acht Kurven liegende)
+Maske im Spiel oder die Maske war noch gecacht (dann nach Kamera-Neustart mit voreingestellter
+Stufe wiederholen).
 
 ## Kameratest (Mono-Rezepte)
 
