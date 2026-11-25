@@ -2,8 +2,8 @@
 
 Stand: 24.11.2026. Probe [auto_update.py](auto_update.py), [Bericht](evidence/auto-update.json).
 fenykl-Branch `look-refresh` (auf `look-muted`), Modul `sdk/projects/main/main_refresh.c`.
-**Emulator und statische Prüfung; auf der Kamera noch nicht geprüft. fenykl-Build und
-Sim-Tests dieses Branches sind noch nicht gelaufen (siehe Offen).**
+Stand fenykl `52cb89c` (enthält `look-muted` `d71b4cf`), FENYKL.BIN `2c998ffd…`. Sim-Tests
+(46 bestanden, 2 übersprungen) und Plugin-Build grün. **Auf der Kamera noch nicht geprüft.**
 
 ## Ergebnis
 
@@ -21,6 +21,10 @@ gilt für normale Standbilder **nicht**:
 - Nur ein **wiederverwendeter** Auftrag behält alte H/S/L-Werte. Ein Bildmoduswechsel
   Natural → Muted baut ihn neu, weil der Request-Schlüssel vom gespeicherten Schlüssel abweicht
   (Flag `0x2`) – nicht wegen einer Generation. Das Ungültigmachen von +5542 hat denselben Effekt.
+
+Passend dazu aus [CAMERA-RUN-4](CAMERA-RUN-4.md): Die Kornstufen änderten sich von Foto zu
+Foto ohne ART-Wechsel; die Mischerkonfiguration wurde also bei jedem Standbild neu gebaut.
+Ein getrennter Test „Rezeptwechsel ohne Bildmoduswechsel“ fehlt noch (Kameratest unten).
 
 ## Emulatorfälle (alle grün)
 
@@ -60,7 +64,7 @@ zusätzlich geschrieben. Andere Module (Fn-Look-Wechsel) rufen später `main_loo
 
 Kein Flashen nötig, nur `FENYKL.BIN` tauschen. Alte `FENYKL.LOG` vorher sichern.
 
-1. Plugin aus fenykl-Branch `look-refresh` bauen, `FENYKL.BIN` auf die Karte.
+1. Plugin aus fenykl-Branch `look-refresh` bauen (`FENYKL.BIN` `2c998ffd…`), auf die Karte.
 2. Modusrad **P**, Bildmodus **Muted**, RAW+JPEG, buntes ruhiges Motiv vom Tisch.
    Reiter Look: „Auto update“ = **Off**, „Muted look“ = **Stock**. Foto 1.
 3. **Ohne Bildmoduswechsel**: „Muted look“ = **Test** (alle Farben +300), Menü verlassen,
@@ -80,8 +84,9 @@ löschen.
 
 ## Offen
 
-- fenykl: `main_refresh.c` und die Änderung in `main_look.c` sind committet, aber **weder
-  gebaut noch in den Sim-Tests gelaufen**; eigener Sim-Test `test_main_refresh.c` fehlt noch.
+- Kamera: Schritte oben. Live-Bild (CPU2) nicht untersucht.
+- Sim-Test `tests/sim/main/test_main_refresh.c`: Off wartet auf die periodische Prüfung, On setzt
+  den Look einen Tick nach dem Wechsel, eine ruhende Kopie hält die Anfrage offen, Off verwirft sie.
 
 ```sh
 python3 -m e120_lab.auto_update \
