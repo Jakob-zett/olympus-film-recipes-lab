@@ -24,7 +24,7 @@ Geändert in fenykl `bdbd711` (vorher: Namen mit „ ART“/„ P“).
 
 ## Die Rezepte
 
-Eigene Namen. Als Vorbild dienten beliebte Community-Rezepte (z. B. Fuji X Weekly: Kodachrome 64,
+Namen der Vorbild-Filme (nur Anzeige im Sucher, ≤ 12 Zeichen). Als Vorbild dienten beliebte Community-Rezepte (z. B. Fuji X Weekly: Kodachrome 64,
 Reggie's Portra / Portra 400, Superia, Tri-X 400, Eterna-Bleach-Bypass-Rezepte). Abgebildet wird
 nur, was wir haben: Filmsimulation → Look, Fuji-Korn Weak/Strong → Grain, Korngröße Small → Off und
 Large → x1.5/x2. Weißabgleich-Shift, Highlight/Shadow, Color Chrome und Clarity gibt es hier nicht.
@@ -33,17 +33,17 @@ Sie stecken teilweise schon im angepassten Look.
 | # | HUD-Name | Modus | Muted look | Grain | Grain size | Tint | Vignette | Vorbild / Idee |
 |---|---|---|---|---|---|---|---|---|
 | 0 | Stock | beide | Stock | Off | Off | Off | Stock | alles zurück |
-| 1 | Chrome64 | Grainy Film | ClassicChrome | Weak | Off | Look | Soft | Kodachrome-64-Dia, feines Korn |
-| 2 | Warm400 | Grainy Film | ClassicChrome | Strong | Off | Look | Stock | Portra-400-Stil auf Classic Chrome (Platz 1 der Community) |
-| 3 | Street | Grainy Film | ClassicNeg | Strong | x2 | Look | Stock | Superia-Negativ, grobes Korn |
-| 4 | Skin160 | Grainy Film | ProNegStd | Weak | x1.5 | Look | Stock | weiches Porträt-Negativ (Portra 160) |
-| 5 | Vivid50 | Grainy Film | Velvia | Weak | Off | Look | Stock | Velvia-50-Landschaft |
-| 6 | Cine800 | Grainy Film | Eterna | Strong | x2 | Look | Soft | Kinofilm, Nacht (CineStill 800T, ohne Kunstlicht-WB) |
-| 7 | Bypass | Grainy Film | EternaBB | Weak | x1.5 | Look | Strong | Bleichbadüberbrückung, hart und entsättigt |
-| 8 | Push400 | Grainy Film | AcrosYe | Strong | x2 | Off | Soft | Tri-X 400, gepusht |
-| 9 | Grit3200 | Grainy Film | AcrosR | Heavy | x3 | Off | Strong | Delta/T-Max 3200, sehr grob |
-| 10 | Daily | Grainy Film | RealaAce | None | Off | Look | Stock | sauberer Alltag (Reala) |
-| 11 | Silver | Grainy Film | Acros | None | Off | Off | Stock | sauberes Schwarzweiß (Acros 100) |
+| 1 | Kodachrome64 | Grainy Film | ClassicChrome | Weak | Off | Look | Soft | Kodachrome-64-Dia, feines Korn |
+| 2 | Portra 400 | Grainy Film | ClassicChrome | Strong | Off | Look | Stock | Portra-400-Stil auf Classic Chrome (Platz 1 der Community) |
+| 3 | Superia 400 | Grainy Film | ClassicNeg | Strong | x2 | Look | Stock | Superia-Negativ, grobes Korn |
+| 4 | Portra 160 | Grainy Film | ProNegStd | Weak | x1.5 | Look | Stock | weiches Porträt-Negativ (Portra 160) |
+| 5 | Velvia 50 | Grainy Film | Velvia | Weak | Off | Look | Stock | Velvia-50-Landschaft |
+| 6 | CineStill800 | Grainy Film | Eterna | Strong | x2 | Look | Soft | Kinofilm, Nacht (CineStill 800T, ohne Kunstlicht-WB) |
+| 7 | BleachBypass | Grainy Film | EternaBB | Weak | x1.5 | Look | Strong | Bleichbadüberbrückung, hart und entsättigt |
+| 8 | Tri-X 400 | Grainy Film | AcrosYe | Strong | x2 | Off | Soft | Tri-X 400, gepusht |
+| 9 | Delta 3200 | Grainy Film | AcrosR | Heavy | x3 | Off | Strong | Delta/T-Max 3200, sehr grob |
+| 10 | Reala 100 | Grainy Film | RealaAce | None | Off | Look | Stock | sauberer Alltag (Reala) |
+| 11 | Acros 100 | Grainy Film | Acros | None | Off | Off | Stock | sauberes Schwarzweiß (Acros 100) |
 
 Die Werte sind Indizes in die Namenslisten der Optionen (`main_look.c` mit `LOOK_FUJI_NAMES`,
 `main_grain.c`, `main_grain_size.c`, `main_tint.c`, `main_vignette.c`). Bei den Mono-Looks bleibt Tint
@@ -54,7 +54,7 @@ prüft die Regeln: Name ≤ 12 Zeichen, Farbträger bei jedem Rezept außer Stoc
 
 - **Vignette:** Welche Bilder die Vignettenkurven benutzen, ist noch nicht belegt. Stock-Grainy-Film
   hat praktisch keine Vignette ([MONO-VIGNETTE](MONO-VIGNETTE.md) Teil B, Lauf 5 Teil E). Soft und
-  Strong wirken also vielleicht gar nicht. Daily und Silver lassen die Vignette auf
+  Strong wirken also vielleicht gar nicht. Reala 100 und Acros 100 lassen die Vignette auf
   Stock.
 - **Erst nach Neuaufbau:** Korngröße und Tint greifen erst, wenn die Kamera Textur bzw. Kurven neu
   aufbaut. Nach einem Rezeptwechsel also **Bildmodus einmal weg und zurück auf Grainy Film**. Der Look

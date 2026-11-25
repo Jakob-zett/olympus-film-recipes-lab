@@ -1,6 +1,6 @@
 # Fünfter Kameralauf: alles in einem Modus
 
-fenykl `look-muted` `bdbd711`, FENYKL.BIN `23f758ed…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
+fenykl `look-muted` `54a5161`, FENYKL.BIN `aa61c398…` (`fenykl/out/sd-cards/3-plugin/`). Enthält
 Auto update, Grain size, Vignette, Tint, fünf Mono-Looks, Film-Rezepte per Fn und die Korn-Stufe
 **None** (Farbträger ohne Korn). Sim 52/52, Loader akzeptiert. Einzelheiten: [FILM-RECIPES](FILM-RECIPES.md),
 [AUTO-UPDATE](AUTO-UPDATE.md), [GRAIN-SIZE](GRAIN-SIZE.md), [MONO-VIGNETTE](MONO-VIGNETTE.md),
@@ -18,16 +18,16 @@ Gleiches ruhiges, buntes Motiv vom Tisch, RAW+JPEG, pro Schritt ein Foto. Hängt
    bitte melden, dann geht es weiter mit dem Modusrad auf ART.
 
 **A. Film-Rezepte in Grainy Film (P)**
-4. Fn2 drücken: Erscheint der Name (z. B. **Chrome64**) 2 s in der Bildmitte? Foto.
-5. Fn2 bis **Daily**, Foto: Farbe **ohne** Korn.
-6. Fn2 bis **Silver**, Foto: grau ohne Korn. Werden die Farben kräftiger statt grau: sofort melden.
-7. Fn2 bis **Street**, Bildmodus einmal weg und zurück auf Grainy Film I, Foto: Farbe, gröberes Korn (×2).
-8. Fn2 bis **Grit3200**, ebenso, Foto: Schwarzweiß, sehr grobes Korn.
+4. Fn2 drücken: Erscheint der Name (z. B. **Kodachrome64**) 2 s in der Bildmitte? Foto.
+5. Fn2 bis **Reala 100**, Foto: Farbe **ohne** Korn.
+6. Fn2 bis **Acros 100**, Foto: grau ohne Korn. Werden die Farben kräftiger statt grau: sofort melden.
+7. Fn2 bis **Superia 400**, Bildmodus einmal weg und zurück auf Grainy Film I, Foto: Farbe, gröberes Korn (×2).
+8. Fn2 bis **Delta 3200**, ebenso, Foto: Schwarzweiß, sehr grobes Korn.
 9. Fn2 bis **Stock**, Foto: normales Schwarzweiß-Grainy-Film.
 
 **B. Auto update ohne Moduswechsel** (Fn button bleibt NextRecipe)
-10. Fn2 bis **Chrome64**, Bildmodus nicht wechseln, 2 s warten, Foto.
-11. Fn2 bis **Vivid50**, sofort Foto: sieht es anders aus als 10 (kräftiger)?
+10. Fn2 bis **Kodachrome64**, Bildmodus nicht wechseln, 2 s warten, Foto.
+11. Fn2 bis **Velvia 50**, sofort Foto: sieht es anders aus als 10 (kräftiger)?
 
 **C. Tönung** (Reiter Look von Hand: Muted look = ClassicNeg, Grain = Weak, Grain size = Off)
 12. Tint **Off**, Foto. 13. Tint **Test**, Bildmodus weg und zurück, Foto (Schatten bläulich, Lichter
